@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { ECONOMY } from "../../sim/balance";
 import { Vis } from "../../sim/fog";
+import { isExpandedMap } from "../../sim/maps";
 import { Terrain, type Biome, type Faction, type World } from "../../sim/types";
 import { Canopy } from "./canopy";
 import { coverGeos, groundCoverMat } from "./ground-cover";
@@ -203,6 +204,22 @@ interface Spot {
   r: number;
   v: number;
   sink?: number;
+}
+
+// Keep scenery batches local so the camera can cull distant props as the map grows.
+const PROP_SECTOR = 16;
+const propSector = (x: number, y: number): string =>
+  `${Math.floor(x / PROP_SECTOR)},${Math.floor(y / PROP_SECTOR)}`;
+
+function bySector<S extends { x: number; y: number }>(spots: S[]): S[][] {
+  const sectors = new Map<string, S[]>();
+  for (const spot of spots) {
+    const key = propSector(spot.x, spot.y);
+    const batch = sectors.get(key);
+    if (batch) batch.push(spot);
+    else sectors.set(key, [spot]);
+  }
+  return [...sectors.values()];
 }
 
 const _pos = new THREE.Vector3();
@@ -415,13 +432,16 @@ export class Terrain3D {
       fogged(m, { key: walls ? "groundRock" : "ground", also: (s) => patchGround(s, uniforms, walls) });
     const px = art?.pxPerTile ?? 48;
     const size = art ? art.chunk / px : Math.max(this.W, this.H); // tiles per chunk
-    const nC = art ? art.chunks[0]?.length ?? 1 : 1;
-    const nR = art ? art.chunks.length : 1;
-    const xs = this.lines(this.W, size);
-    const zs = this.lines(this.H, size);
+    const divisions = art && isExpandedMap(this.world.mapId) ? 2 : 1;
+    const span = size / divisions;
+    const nC = Math.ceil(this.W / span);
+    const nR = Math.ceil(this.H / span);
+    const xs = this.lines(this.W, span);
+    const zs = this.lines(this.H, span);
     const NX = xs.length;
 
-    // one mesh per painted chunk: its own cells, plus the near-skirt cells that mirror into it
+    // A painted chunk can share its texture across smaller meshes for tighter frustum culling.
+    // Each mesh also owns the near-skirt cells that mirror into it.
     // (so its bounds grow only by the skirt nearby, and it still culls)
     interface Acc {
       idx: number[]; pos: number[]; nor: number[]; uv: number[]; col: number[]; stone: number[]; steep: number[]; shade: number[];
@@ -430,10 +450,12 @@ export class Terrain3D {
     const accs: Acc[] = [];
     for (let r = 0; r < nR; r++)
       for (let c = 0; c < nC; c++) {
-        const tex = art?.chunks[r]?.[c] ?? null;
+        const tr = Math.floor(r / divisions);
+        const tc = Math.floor(c / divisions);
+        const tex = art?.chunks[tr]?.[tc] ?? null;
         const img = tex?.image as { width: number; height: number } | undefined;
         accs.push({
-          idx: [], pos: [], nor: [], uv: [], col: [], stone: [], steep: [], shade: [], tex, x0: c * size, z0: r * size,
+          idx: [], pos: [], nor: [], uv: [], col: [], stone: [], steep: [], shade: [], tex, x0: tc * size, z0: tr * size,
           w: img?.width ?? 1, h: img?.height ?? 1
         });
       }
@@ -497,8 +519,8 @@ export class Terrain3D {
         // paint would clamp out there, streaking the skirt
         const mx = (xs[i]! + xs[i + 1]!) / 2;
         const mz = (zs[j]! + zs[j + 1]!) / 2;
-        const c = Math.min(nC - 1, Math.floor(mirror(mx, this.W) / size));
-        const r = Math.min(nR - 1, Math.floor(mirror(mz, this.H) / size));
+        const c = Math.min(nC - 1, Math.floor(mirror(mx, this.W) / span));
+        const r = Math.min(nR - 1, Math.floor(mirror(mz, this.H) / span));
         const ak = r * nC + c;
         const a = accs[ak]!;
         const v00 = vert(a, ak, i, j);
@@ -801,20 +823,21 @@ export class Terrain3D {
   private scatter<S extends Spot>(geos: THREE.BufferGeometry[], spots: S[], mat: THREE.Material = modelMat("normal"), shadows = true): { mesh: THREE.InstancedMesh; spots: S[] }[] {
     const out: { mesh: THREE.InstancedMesh; spots: S[] }[] = [];
     geos.forEach((geo, v) => {
-      const mine = spots.filter((p) => p.v % geos.length === v);
-      if (mine.length === 0) return;
-      const mesh = new THREE.InstancedMesh(geo, mat, mine.length);
-      const m = new THREE.Matrix4();
-      mine.forEach((p, i) => {
-        _quat.setFromAxisAngle(UP, p.r);
-        m.compose(_pos.set(p.x, this.heightAt(p.x, p.y) - (p.sink ?? 0.02), p.y), _quat, _scale.set(p.s, p.s, p.s));
-        mesh.setMatrixAt(i, m);
-      });
-      mesh.castShadow = shadows;
-      mesh.receiveShadow = true;
-      mesh.computeBoundingSphere();
-      this.group.add(mesh);
-      out.push({ mesh, spots: mine });
+      const variant = spots.filter((p) => p.v % geos.length === v);
+      for (const batch of bySector(variant)) {
+        const mesh = new THREE.InstancedMesh(geo, mat, batch.length);
+        const m = new THREE.Matrix4();
+        batch.forEach((p, i) => {
+          _quat.setFromAxisAngle(UP, p.r);
+          m.compose(_pos.set(p.x, this.heightAt(p.x, p.y) - (p.sink ?? 0.02), p.y), _quat, _scale.set(p.s, p.s, p.s));
+          mesh.setMatrixAt(i, m);
+        });
+        mesh.castShadow = shadows;
+        mesh.receiveShadow = true;
+        mesh.computeBoundingSphere();
+        this.group.add(mesh);
+        out.push({ mesh, spots: batch });
+      }
     });
     return out;
   }
@@ -883,7 +906,7 @@ export class Terrain3D {
 
   /**
    * Rock crags over the outcrops (bigger in their hearts, smaller at the
-   * rims) and a few loose boulders on open ground, all one merged mesh in
+   * rims) and a few loose boulders on open ground, merged by sector in
    * the biome's rock material, coloured from the painted rock under each so
    * they belong to the art.
    */
@@ -943,8 +966,7 @@ export class Terrain3D {
       }
     }
     const stone = this.stone?.crags ?? null;
-    const geo = cragGeometry(spots, w.biome, !!stone);
-    if (!geo) return;
+    if (spots.length === 0) return;
     // textured: stone, not painted metal — matte (obsidian a little glassy), lit and fogged like the rest
     const mat = stone
       ? fogged(new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: this.look.stone.rough, metalness: 0 }), {
@@ -952,27 +974,32 @@ export class Terrain3D {
           also: (s) => patchCrag(s, stone)
         })
       : modelMat("normal");
-    const m = new THREE.Mesh(geo, mat);
-    m.castShadow = true;
-    m.receiveShadow = true;
-    this.group.add(m);
+    for (const batch of bySector(spots)) {
+      const geo = cragGeometry(batch, w.biome, !!stone);
+      if (!geo) continue;
+      const m = new THREE.Mesh(geo, mat);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      this.group.add(m);
+    }
   }
 
   private buildPiles(): void {
     const w = this.world;
     const scrap = scrapGeos();
     const crystal = crystalGeos();
-    const groups = new Map<THREE.BufferGeometry, number[]>();
+    const groups = new Map<string, { geo: THREE.BufferGeometry; tiles: number[] }>();
     for (let i = 0; i < w.terrain.length; i++) {
       const t = w.terrain[i];
       if (t !== Terrain.Scrap && t !== Terrain.Crystal) continue;
       const set = t === Terrain.Crystal ? crystal : scrap;
-      const geo = set[Math.floor(hash(i, 5) * set.length)]!;
-      const list = groups.get(geo) ?? [];
-      list.push(i);
-      groups.set(geo, list);
+      const variant = Math.floor(hash(i, 5) * set.length);
+      const key = `${t}:${variant}:${propSector(i % this.W, Math.floor(i / this.W))}`;
+      const batch = groups.get(key);
+      if (batch) batch.tiles.push(i);
+      else groups.set(key, { geo: set[variant]!, tiles: [i] });
     }
-    for (const [geo, tiles] of groups) {
+    for (const { geo, tiles } of groups.values()) {
       const mesh = new THREE.InstancedMesh(geo, modelMat("normal"), tiles.length);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
@@ -1082,10 +1109,13 @@ export class Terrain3D {
   }
 
   dispose(): void {
+    const geometries = new Set<THREE.BufferGeometry>();
     this.group.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (m.isMesh) m.geometry.dispose();
+      if (m.isMesh) geometries.add(m.geometry);
+      if (o instanceof THREE.InstancedMesh) o.dispose();
     });
+    for (const geometry of geometries) geometry.dispose();
     this.fogTex.dispose();
     fowUniforms.uFowMap.value = null;
   }

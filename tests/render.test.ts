@@ -247,6 +247,20 @@ describe("woods thinned over squads (Q2)", () => {
     return { canopy, attr: mesh.geometry.getAttribute("canopy") as THREE.InstancedBufferAttribute };
   }
 
+  it("thins only the intended instance when multiple batches use the same tree variant", () => {
+    const geo = new THREE.BufferGeometry();
+    const mat = new THREE.MeshBasicMaterial();
+    const left = new THREE.InstancedMesh(geo, mat, 1);
+    const right = new THREE.InstancedMesh(geo, mat, 1);
+    const canopy = new Canopy(32, 32, [
+      { mesh: left, spots: [{ x: 4, y: 4, s: 1 }] },
+      { mesh: right, spots: [{ x: 24, y: 24, s: 1 }] }
+    ]);
+    canopy.thin([4, 4], 1, 0.7, 1000);
+    expect(left.geometry.getAttribute("canopy").getX(0)).toBeGreaterThan(0.99);
+    expect(right.geometry.getAttribute("canopy").getX(0)).toBe(0);
+  });
+
   it("clears the canopy over and in front of a squad (toward the camera), leaves the rest, and lets it grow back", () => {
     // a squad at (10, 10); trees on it, south of it (in front), the same distance north (behind), and far off
     const { canopy, attr } = woods([

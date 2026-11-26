@@ -36,7 +36,7 @@ export class Canopy {
   private minY = ROBOT_H;
   private maxR = 0;
   /** The instanced mesh and slot of each tree; its thinning now and wanted this frame (0–1). */
-  private readonly mesh: Uint8Array;
+  private readonly mesh: Uint16Array;
   private readonly slot: Uint32Array;
   readonly fade: Float32Array;
   private readonly want: Float32Array;
@@ -59,15 +59,19 @@ export class Canopy {
     this.z = new Float32Array(n);
     this.crownY = new Float32Array(n);
     this.crownR = new Float32Array(n);
-    this.mesh = new Uint8Array(n);
+    this.mesh = new Uint16Array(n);
     this.slot = new Uint32Array(n);
     this.fade = new Float32Array(n);
     this.want = new Float32Array(n);
     this.listed = new Uint8Array(n);
     const tileOf = new Int32Array(n);
     const count = new Int32Array(W * H + 1);
+    const geometries = new Set<THREE.BufferGeometry>();
     let i = 0;
     meshes.forEach(({ mesh, spots }, m) => {
+      // Batches can share a tree variant, but their per-instance fades belong to each batch.
+      if (geometries.has(mesh.geometry)) mesh.geometry = mesh.geometry.clone();
+      else geometries.add(mesh.geometry);
       const attr = new THREE.InstancedBufferAttribute(new Float32Array(spots.length), 1);
       attr.setUsage(THREE.DynamicDrawUsage);
       mesh.geometry.setAttribute("canopy", attr);

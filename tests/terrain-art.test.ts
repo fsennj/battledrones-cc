@@ -8,7 +8,7 @@ import { EXPANDED_TERRAIN_PX, TERRAIN_CHUNK, TERRAIN_PX } from "../src/game/asse
 import { MAP_ART, terrainChunkUrl } from "../src/game/map-art";
 import { PAINT_CHUNK, PAINT_PX } from "../src/game/terrain-paint";
 import { Terrain3D } from "../src/game/three/terrain";
-import { MAPS, createMapWorld, mapById } from "../src/sim/maps";
+import { MAPS, createMapWorld, isExpandedMap, mapById } from "../src/sim/maps";
 
 // The terrain builds headless: a real scene graph, no WebGL. Its cloud shadows and the read-back of the
 // paint want a 2D canvas: a do-nothing canvas stands in for the DOM.
@@ -73,8 +73,9 @@ describe("the painted ground", () => {
         for (let i = 0; i < uv.count; i++)
           worst = Math.max(worst, -uv.getX(i), uv.getX(i) - 1, -uv.getY(i), uv.getY(i) - 1);
       }
-      // a mesh per chunk, and the far skirt's four quads (one texel each: the shader paints them as open ground)
-      expect(meshes).toBe(chunks.length ** 2 + 4);
+      // Each texture covers one mesh, or up to four on expanded maps, plus four meshes for the far skirt.
+      const divisions = isExpandedMap(def.id) ? 2 : 1;
+      expect(meshes).toBe(Math.ceil(def.size * px * divisions / chunk) ** 2 + 4);
       expect(worst).toBeLessThan(1e-4);
       expect(nearWest).toBe(farWestEnd);
     });
