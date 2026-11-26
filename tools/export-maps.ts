@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BUILDINGS } from "../src/sim/balance";
-import { MAPS, createMapWorld, isKnownMapId, mapById } from "../src/sim/maps";
+import { PLAYABLE_MAPS, createMapWorld, isKnownMapId, mapById } from "../src/sim/maps";
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), "../art/maps");
 mkdirSync(OUT, { recursive: true });
@@ -14,13 +14,13 @@ const ascii = process.argv.includes("--ascii");
 const ids = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 for (const id of ids)
   if (!isKnownMapId(id)) {
-    console.error(`unknown map "${id}": ${MAPS.map((m) => m.id).join(", ")}, or random-<biome>-<code>`);
+    console.error(`unknown map "${id}": ${PLAYABLE_MAPS.map((m) => m.id).join(", ")}, or random-<biome>-<code>`);
     process.exit(1);
   }
 // terrain enum -> char: Ground . Rock # Scrap $ Water ~ Road = Rough : Forest T Crystal * Bridge H Shallows , Deep (space)
 const CH = ".#$~=:T*H, ";
 
-for (const def of ids.length ? ids.map(mapById) : MAPS) {
+for (const def of ids.length ? ids.map(mapById) : PLAYABLE_MAPS) {
   const w = createMapWorld(def.id);
   const rows: string[] = [];
   for (let ty = 0; ty < w.height; ty++) {

@@ -147,7 +147,7 @@ const TABS: { id: Tab; label: string }[] = [
 
 const BUILDABLE: BuildingKind[] = ["fab-plant", "airpad", "assembly-bay", "tech-lab", "depot", "turret", "sam-site", "radar", "gantry"];
 const GROUND: UnitKind[] = ["harvester", "stinger", "flak-crawler", "mortar", "mastodon", "juggernaut", "lancer", "goliath"];
-const INFANTRY: UnitKind[] = ["trooper", "rocket-squad", "sniper"];
+const INFANTRY: UnitKind[] = ["trooper", "rocket-squad", "sniper", "engineer"];
 const AIR: UnitKind[] = ["scout", "wasp", "raptor", "hornet", "mender", "condor"];
 const UNIT_TABS: { tab: Tab; kinds: UnitKind[] }[] = [
   { tab: "ground", kinds: GROUND },
@@ -173,6 +173,7 @@ const MATCHUPS: Partial<Record<UnitKind | BuildingKind, { strong: string; weak: 
   raptor: { strong: "Wasps, Hornets, Scouts", weak: "Flak, Lancers, SAMs" },
   hornet: { strong: "Bases, Mastodons, Goliaths, clumps", weak: "Flak, Raptors, SAMs" },
   mender: { strong: "Keeps your army alive; the only repair a Goliath takes", weak: "Anything that shoots air" },
+  engineer: { strong: "Repairs friendly ground units and buildings", weak: "Unarmed; keep it behind your troops" },
   trooper: { strong: "Rocket Squads, light raids; shoots air too", weak: "Snipers, Mortars, Hornets, Turrets" },
   "rocket-squad": { strong: "Mastodons, Goliaths, Hornets, heavy armour", weak: "Troopers, Snipers, Mortars" },
   sniper: { strong: "Infantry at long range; hides in woods", weak: "Stingers, Wasps, anything armoured" },

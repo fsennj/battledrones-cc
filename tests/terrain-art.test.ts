@@ -4,11 +4,11 @@
  */
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { TERRAIN_CHUNK, TERRAIN_PX } from "../src/game/assets";
+import { EXPANDED_TERRAIN_PX, TERRAIN_CHUNK, TERRAIN_PX } from "../src/game/assets";
 import { MAP_ART, terrainChunkUrl } from "../src/game/map-art";
 import { PAINT_CHUNK, PAINT_PX } from "../src/game/terrain-paint";
 import { Terrain3D } from "../src/game/three/terrain";
-import { MAPS, createMapWorld } from "../src/sim/maps";
+import { MAPS, createMapWorld, mapById } from "../src/sim/maps";
 
 // The terrain builds headless: a real scene graph, no WebGL. Its cloud shadows and the read-back of the
 // paint want a 2D canvas: a do-nothing canvas stands in for the DOM.
@@ -49,6 +49,7 @@ describe("the painted ground", () => {
   // (a generated map is painted at runtime, at its own px per tile: terrain-paint.ts)
   const cases = [
     ...MAPS.map((def) => ({ def, px: TERRAIN_PX, chunk: TERRAIN_CHUNK })),
+    { def: mapById("archipelago-expanded"), px: EXPANDED_TERRAIN_PX, chunk: TERRAIN_CHUNK },
     { def: { id: "random-tropical-k3x9a", name: "a generated map", size: 108 }, px: PAINT_PX, chunk: PAINT_CHUNK }
   ];
   for (const { def, px, chunk } of cases)
@@ -58,15 +59,23 @@ describe("the painted ground", () => {
       const t = new Terrain3D(createMapWorld(def.id), "blue", { chunks, rock: null, pxPerTile: px, chunk });
       let meshes = 0;
       let worst = 0;
+      let nearWest = Infinity;
+      let farWestEnd = -Infinity;
       for (const m of t.group.children) {
         if (!(m instanceof THREE.Mesh) || !painted.has((m.material as THREE.MeshLambertMaterial).map)) continue;
         meshes++;
         const uv = m.geometry.getAttribute("uv");
+        const pos = m.geometry.getAttribute("position");
+        for (let i = 0; i < pos.count; i++) {
+          if (pos.count > 4) nearWest = Math.min(nearWest, pos.getX(i));
+          else if (pos.getX(i) < 0 && pos.getZ(i) === -4) farWestEnd = Math.max(farWestEnd, pos.getX(i));
+        }
         for (let i = 0; i < uv.count; i++)
           worst = Math.max(worst, -uv.getX(i), uv.getX(i) - 1, -uv.getY(i), uv.getY(i) - 1);
       }
       // a mesh per chunk, and the far skirt's four quads (one texel each: the shader paints them as open ground)
       expect(meshes).toBe(chunks.length ** 2 + 4);
       expect(worst).toBeLessThan(1e-4);
+      expect(nearWest).toBe(farWestEnd);
     });
 });

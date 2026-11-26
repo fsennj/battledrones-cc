@@ -141,7 +141,7 @@ const COMMAND_TYPES = new Set<Command["type"]>([
 ]);
 const UNIT_KINDS = new Set<string>([
   "harvester", "scout", "stinger", "flak-crawler", "mortar", "mastodon", "lancer", "wasp", "raptor", "hornet", "mender",
-  "trooper", "rocket-squad", "sniper", "condor", "goliath"
+  "trooper", "rocket-squad", "sniper", "condor", "goliath", "juggernaut", "engineer"
 ]);
 const BUILDING_KINDS = new Set<string>(["hq", "fab-plant", "airpad", "tech-lab", "depot", "turret", "sam-site", "radar", "assembly-bay", "gantry"]);
 const POWERS = new Set<string>(["barrage", "emp", "droppod", "hammer"]);

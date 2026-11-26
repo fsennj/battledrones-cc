@@ -1,5 +1,5 @@
 import { DIFFICULTY, type Difficulty } from "./sim/ai/commander";
-import { MAPS, isKnownMapId, mapById } from "./sim/maps";
+import { PLAYABLE_MAPS, isKnownMapId, mapById, mapPickerName } from "./sim/maps";
 import { BIOMES, RANDOM_MAP_SIZE, RANDOM_PREFIX, isRandomMapId, parseRandomMapId, randomMapId, rollRandomMapId, seedCode, seedFromText } from "./sim/mapgen";
 import type { Biome } from "./sim/types";
 import { sfx } from "./game/audio";
@@ -340,11 +340,11 @@ function showMenu(linkedMap?: string | null): void {
           <div class="maps opcards" id="opcards" role="group" aria-labelledby="menu-field-label" hidden></div>
           <p class="blurb opblurb" id="opblurb" hidden></p>
           <div class="maps" id="maps" role="group" aria-labelledby="menu-field-label">
-            ${MAPS.map(
+            ${PLAYABLE_MAPS.map(
               (m) => `
               <button class="mapcard" data-id="${m.id}">
                 <img src="${mapThumbUrl(m.id)}" alt="" draggable="false" />
-                <span class="mn">${m.name}</span>
+                <span class="mn">${mapPickerName(m)}</span>
                 <span class="mb">${m.size}×${m.size} · ${m.players === 4 ? "4 players" : m.biome}</span>
                 <span class="mbest" hidden></span>
                 <span class="mstars" hidden></span>
@@ -423,7 +423,7 @@ function showMenu(linkedMap?: string | null): void {
   // Document-relative URLs keep the cover artwork working in versioned builds.
   const art = menu.querySelector<HTMLElement>(".keyart")!;
   const showCover = (mapId: string) => {
-    const cover = mapId === "dune-sea" ? "dune-sea" : "river-valley";
+    const cover = mapId === "dune-sea" || mapId === "dune-sea-expanded" ? "dune-sea" : "river-valley";
     if (menu.dataset.cover === cover) return;
     menu.dataset.cover = cover;
     art.style.backgroundImage = `url(assets/ui/covers/${cover}.webp)`;
@@ -498,7 +498,7 @@ function showMenu(linkedMap?: string | null): void {
   /** Is this map offered in the mode picked (Last Stand isn't played on the island map)? */
   const offered = (id: string) => gameMode.mode !== "survival" || mapById(id).lastStand !== false;
   /** The map the menu shows and Play starts: the pick, or the first one offered in this mode. */
-  const shownMap = () => (offered(gameMode.mapId) ? gameMode.mapId : MAPS.find((x) => offered(x.id))!.id);
+  const shownMap = () => (offered(gameMode.mapId) ? gameMode.mapId : PLAYABLE_MAPS.find((x) => offered(x.id))!.id);
   let menuBiome: string | null = null;
   // the map and Ops rows scroll sideways on phones: fade + chevrons say so
   const mapRow = scrollCue(menu.querySelector<HTMLElement>("#maps")!);

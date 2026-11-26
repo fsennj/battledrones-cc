@@ -106,7 +106,7 @@ export default defineConfig({
           {
             urlPattern: MAP_ART,
             handler: "CacheFirst",
-            options: { cacheName: "battledrones-maps", expiration: { maxEntries: 120 } }
+            options: { cacheName: "battledrones-maps", expiration: { maxEntries: 220 } }
           },
           {
             // The versioned model URL is the cache key, so new art updates and offline rematches keep their geometry.

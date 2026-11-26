@@ -214,6 +214,12 @@ export const UNITS: Record<UnitKind, UnitStats> = {
     targets: "ground", dps: 34, range: 13, minRange: 4, shotInterval: 5,
     splash: 1.6, projectileSpeed: 5, dmgType: "explosive", fx: "shell",
     buildTime: 20, builtAt: "fab-plant", requires: "tech-lab", turret: true, radius: 0.62
+  },
+  engineer: {
+    name: "Engineer", role: "Ground repairman. Repairs friendly ground units and buildings nearby.",
+    cost: 175, hp: 105, speed: 1.85, sight: 5, domain: "ground", armor: "infantry",
+    targets: "none", dps: 0, range: 2.2, heal: 14,
+    buildTime: 8, builtAt: "assembly-bay", radius: 0.26, squad: 1
   }
 };
 

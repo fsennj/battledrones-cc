@@ -316,9 +316,11 @@ function tickProjectiles(w: World, incidents: Incident[]): void {
   w.projectiles = keep;
 }
 
-/** Menders: repair the most damaged friendly nearby. */
+/** Repair the most damaged friendly nearby. Ground repairs need a clear approach. */
 function tickHealer(w: World, u: Unit, engaged: Set<number>): void {
   const stats = UNITS[u.kind];
+  const engineer = u.kind === "engineer";
+  if (engineer && u.order.type !== "idle" && u.order.type !== "attackMove") return;
   const reach = stats.range + COMBAT.acquireBonus + (u.order.type === "idle" ? 2.5 : 0);
   let best: { id: number; x: number; y: number; d: number; unit: boolean } | null = null;
   let bestScore = Infinity;
@@ -327,6 +329,7 @@ function tickHealer(w: World, u: Unit, engaged: Set<number>): void {
     if (o.goliath && isStunned(w, o.id)) continue; // an EMP blocks repair on a Goliath while it lasts
     const d = hypot(o.x - u.x, o.y - u.y);
     if (d > reach) continue;
+    if (engineer && (o.hp <= 0 || o.goliath || domainOf(o) !== "ground" || !repairLine(w, u, o.x, o.y))) continue;
     // (a Goliath with a weapon down, or about to come back, comes first)
     const s = d + (o.hp / UNITS[o.kind].hp) * 3 - (o.goliath ? repairUrgency(o) : 0);
     if (s < bestScore) {
@@ -338,10 +341,11 @@ function tickHealer(w: World, u: Unit, engaged: Set<number>): void {
     if (b.faction !== u.faction || b.hp >= BUILDINGS[b.kind].hp) continue;
     const d = distToBuilding(b, u.x, u.y);
     if (d > reach) continue;
+    const c = buildingCenter(b);
+    if (engineer && (b.hp <= 0 || !repairLine(w, u, c.x, c.y))) continue;
     const s = d + 2 + (b.hp / BUILDINGS[b.kind].hp) * 3;
     if (s < bestScore) {
       bestScore = s;
-      const c = buildingCenter(b);
       best = { id: b.id, x: c.x, y: c.y, d, unit: false };
     }
   }
@@ -365,6 +369,17 @@ function tickHealer(w: World, u: Unit, engaged: Set<number>): void {
   }
   if (w.tick % 5 === 0)
     w.fx.push({ type: "heal", x: u.x, y: u.y, tx: best.x, ty: best.y, sourceId: u.id, targetId: best.id });
+}
+
+function repairLine(w: World, u: Unit, x: number, y: number): boolean {
+  const dx = x - u.x;
+  const dy = y - u.y;
+  const steps = Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) * 3);
+  for (let i = 1; i <= steps; i++) {
+    const tile = terrainAt(w, Math.floor(u.x + dx * i / steps), Math.floor(u.y + dy * i / steps));
+    if (!TERRAIN[tile].footSpeed) return false;
+  }
+  return true;
 }
 
 /**

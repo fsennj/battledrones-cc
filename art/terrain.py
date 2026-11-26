@@ -51,6 +51,7 @@ OUT_DIR = ROOT / "public" / "assets" / "maps"
 PREVIEW_DIR = ROOT / "art" / "previews"
 
 PX = 48  # pixels per tile
+EXPANDED_PX = 24  # doubled map edge, same maximum texture footprint as the classic maps
 CHUNK = 1024
 WEBP_QUALITY = (82, 78, 74, 70, 66, 62)  # highest that fits the budget wins
 BUDGET = 1.5 * 1024 * 1024               # bytes of chunks per map up to 64 x 64 tiles (soft target)
@@ -745,6 +746,11 @@ def render(mid: str, debug: bool = False) -> dict:
         curb = sstep(0.07, 0.01, side) * cfg["road_curb"]
         road_rgb *= (1 - 0.12 * edge - curb + lip * (0.04 + 0.17 * grit))[:, None]
         road_rgb *= (1 + 0.085 * n_big[ys, xs])[:, None]
+        if mid.endswith("-expanded") and biome in ("temperate", "arctic", "volcanic"):
+            # Worn paint on the paved shoulders makes the road network easy to read from above.
+            stripe = sstep(0.085, 0.13, side) * sstep(0.25, 0.18, side)
+            wear = sstep(-0.65, 0.45, n_fine[ys, xs] + 0.45 * n_big[ys, xs])
+            blend_into(road_rgb, np.array([0.62, 0.56, 0.41], np.float32), stripe * wear * 0.56)
         mm = m_road[ys, xs][:, None]
         img[ys, xs] = img[ys, xs] * (1 - mm) + road_rgb * mm
         del e_road, m_road, acc, ys, xs, road_rgb, wsum, wk, sel, mm
@@ -976,6 +982,9 @@ def render(mid: str, debug: bool = False) -> dict:
     for b in bridges:
         draw_bridge(img, Hterr, m_deck, b, road_t, cfg, rng)
 
+    if mid.endswith("-expanded"):
+        build_aprons(img, T, d["hqs"], n_fine)
+
     # ---- 9. doodads + trees
     sprites = get_sprites(biome)
     place_doodads(img, Hterr, d, cfg, sprites, e_for, e_rock)
@@ -1010,6 +1019,34 @@ def render(mid: str, debug: bool = False) -> dict:
     stats = write_outputs(mid, out, T, debug)
     stats["seconds"] = round(time.time() - t0, 1)
     return stats
+
+
+def build_aprons(img: np.ndarray, terrain: np.ndarray, hqs: list[dict], grain: np.ndarray) -> None:
+    """Seamed concrete aprons and worn hazard markings around starting HQs."""
+    for hq in hqs:
+        cx = hq["tx"] + hq["size"] / 2
+        cy = hq["ty"] + hq["size"] / 2
+        x0, x1 = max(0, int((cx - 4) * PX)), min(img.shape[1], int((cx + 4) * PX))
+        y0, y1 = max(0, int((cy - 4) * PX)), min(img.shape[0], int((cy + 4) * PX))
+        x = (np.arange(x0, x1, dtype=np.float32) + 0.5) / PX - cx
+        y = (np.arange(y0, y1, dtype=np.float32) + 0.5) / PX - cy
+        xx, yy = np.meshgrid(x, y)
+        ax, ay = np.abs(xx), np.abs(yy)
+        edge = np.maximum(np.maximum(ax, ay), (ax + ay + 0.75) / 2)
+        base = img[y0:y1, x0:x1]
+        n = grain[y0:y1, x0:x1]
+        tiles = terrain[np.floor(cy + y).astype(int)[:, None], np.floor(cx + x).astype(int)]
+        opens = np.isin(tiles, [GROUND, ROUGH, ROAD])
+        blend_into(base, np.array([0.16, 0.17, 0.17], np.float32), sstep(3.58, 3.1, edge) * opens * 0.65)
+        slab = np.clip(0.48 + 0.046 * n + 0.018 * np.sin(np.floor(xx + 3.5) * 3 + np.floor(yy + 3.5) * 2), 0, 1)
+        joints = np.minimum(np.abs((xx % 1) - 0.5), np.abs((yy % 1) - 0.5))
+        slab *= 0.78 + 0.22 * sstep(0.007, 0.052, joints)
+        cool = slab[..., None] * np.array([0.91, 0.97, 1.02], np.float32)
+        blend_into(base, cool, sstep(3.27, 3.12, edge) * opens * 0.93)
+        band = sstep(2.72, 2.81, edge) * sstep(3.07, 2.99, edge)
+        corners = sstep(1.75, 2.05, np.minimum(ax, ay))
+        slashes = ((xx + yy) % 0.42 < 0.19)
+        blend_into(base, np.array([0.77, 0.62, 0.27], np.float32), band * corners * slashes * opens * 0.88)
 
 
 def grade(img: np.ndarray, g: dict) -> np.ndarray:
@@ -1397,11 +1434,13 @@ def write_outputs(mid: str, im: Image.Image, T: np.ndarray, debug: bool) -> dict
 
 
 def main(argv: list[str]) -> None:
+    global PX
     debug = "--debug" in argv
     ids = [a for a in argv if not a.startswith("--")]
     if not ids:
         ids = sorted(p.stem for p in MAPS_DIR.glob("*.json"))
     for mid in ids:
+        PX = EXPANDED_PX if mid.endswith("-expanded") else 48
         st = render(mid, debug)
         over = " (over budget)" if st["bytes"] > st["budget"] else ""
         print(f"{mid}: {st['cols']}x{st['rows']} chunks, {st['bytes'] / 1024:.0f} KB at q{st['quality']}{over} "

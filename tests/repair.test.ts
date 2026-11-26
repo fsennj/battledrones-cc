@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { BUILDINGS, ECONOMY, TICK_RATE } from "../src/sim/balance";
+import { BUILDINGS, ECONOMY, TICK_RATE, UNITS } from "../src/sim/balance";
 import { step } from "../src/sim/sim";
-import { createWorld, spawnBuilding } from "../src/sim/world";
+import { Terrain } from "../src/sim/types";
+import { createWorld, setTerrain, spawnBuilding, spawnUnit } from "../src/sim/world";
 
 type W = ReturnType<typeof createWorld>;
 
@@ -76,5 +77,39 @@ describe("building repair", () => {
     hq.damagedTick = -1000;
     step(w, [repair(hq.id)]);
     expect(hq.repairing).toBe(true);
+  });
+});
+
+describe("field engineer", () => {
+  it("trains at an Assembly Bay, then repairs a building and a ground unit", () => {
+    const { w, t } = hurtTurret(1000);
+    const bay = spawnBuilding(w, "assembly-bay", "blue", 8, 5);
+    step(w, [{ type: "produce", faction: "blue", buildingId: bay.id, unit: "engineer" }]);
+    seconds(w, UNITS.engineer.buildTime + 1);
+    const engineer = [...w.units.values()].find((u) => u.kind === "engineer")!;
+    expect(engineer).toBeDefined();
+    seconds(w, 6);
+    expect(t.hp).toBeGreaterThan(BUILDINGS.turret.hp / 2);
+    const tank = spawnUnit(w, "stinger", "blue", engineer.x + 1, engineer.y);
+    tank.hp = 10;
+    seconds(w, 1);
+    expect(tank.hp).toBeGreaterThan(10);
+  });
+
+  it("respects a move command and skips aircraft and targets across water", () => {
+    const { w } = hurtTurret(0);
+    const engineer = spawnUnit(w, "engineer", "blue", 3.5, 10.5);
+    const tank = spawnUnit(w, "stinger", "blue", 5.5, 10.5);
+    const plane = spawnUnit(w, "hornet", "blue", 3.5, 11);
+    tank.hp = plane.hp = 10;
+    setTerrain(w, 4, 10, Terrain.Water);
+    seconds(w, 1);
+    expect([tank.hp, plane.hp]).toEqual([10, 10]);
+    setTerrain(w, 4, 10, Terrain.Bridge);
+    step(w, [{ type: "move", faction: "blue", unitIds: [engineer.id], x: 3.5, y: 12 }]);
+    expect(tank.hp).toBe(10);
+    seconds(w, 5);
+    expect(tank.hp).toBeGreaterThan(10);
+    expect(plane.hp).toBe(10);
   });
 });

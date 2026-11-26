@@ -55,7 +55,7 @@ const head = Number(q.get("head") ?? 0);
 const facs = (icon ? q.get("faction") ?? "blue" : q.get("faction") ?? "blue,red").split(",") as Faction[];
 const only = icon ? "icon" : q.get("only");
 const anim = q.get("anim") ?? "walk";
-const BOTS: BotKind[] = ["trooper", "rocket-squad", "sniper"];
+const BOTS: BotKind[] = ["trooper", "rocket-squad", "sniper", "engineer"];
 const AIR: string[] = ["scout", "wasp", "raptor", "hornet", "mender", "condor"];
 // units at their in-game size (unitScale), each row spaced to fit its biggest hulls
 const box = new THREE.Box3();

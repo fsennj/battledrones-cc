@@ -38,7 +38,7 @@
  *   nonce 16 (1…65535; 0: none)  heard 16 (the peer nonce this phone hears; 0: none)  rxq 3
  *   ping 8 (link clock at the start of the packet carrying it, 10 ms units, mod 256)
  *   echo 8 (the newest peer ping heard)  hold 7 (10 ms units from hearing it to this packet's start; 127: too old, or none)
- *   hasConfig 1 (host only), then: map 4 (0–5: MAPS index; 8–12: random map of BIOMES[map − 8], then seed 32)
+ *   hasConfig 1 (host only), then: map 4 (0–5: classic map; 8–12: biome, then seed 32; 15: expanded map, then index 3)
  *     mutators 12 (MUTATOR_IDS order, first mutator first)  delay 3 (D − 3)  hostSide 1 (0: the host plays blue)  fast 1
  *   confHash 16 (0: none yet)  pick 2 (OPENER_IDS index; 3: none)  picked 1  go 1, then theirs 2 (the peer's pick as held here)
  *
@@ -154,7 +154,7 @@
 import { PACKET_SYMBOLS, TS } from "../link/modem/params";
 import type { BandPlan, BandRole, LinkPacket, ModemMode } from "../link/transport";
 import { BIOMES, parseRandomMapId, randomMapId } from "../sim/mapgen";
-import { MAPS, mapBansMutator } from "../sim/maps";
+import { EXPANDED_MAPS, MAPS, mapBansMutator, mapById } from "../sim/maps";
 import { OPENER_IDS, allowedOpener, openerBlocked, type OpenerId } from "../sim/openers";
 import { hash32 } from "../sim/rand";
 import { MUTATOR_IDS, isMutatorId, type MutatorId } from "../sim/rules";
@@ -163,7 +163,7 @@ import type { Faction, World } from "../sim/types";
 import { BitReader, BitWriter, CodecError } from "./codec";
 
 /** The lobby protocol's version: bumped with any change to the frame or the rules, so the lobby can say which phone is older. */
-export const LOBBY_PROTO = 1;
+export const LOBBY_PROTO = 2;
 /** The longest lobby frame (a random map, and GO). */
 export const LOBBY_FRAME_MAX = 157;
 /** Round trips kept; D comes from their median. */
@@ -231,6 +231,7 @@ const PERIOD_GUESS_MS = 200;
 const SLOTS_KEPT = 6;
 /** Map codes 8… are random maps, BIOMES order. */
 const MAP_RANDOM = 8;
+const MAP_EXPANDED = 15;
 const MUTATOR_BITS = 12;
 /** type, role, proto and build: the part every protocol version shares. */
 const HEADER_BITS = 2 + 1 + 4 + 16;
@@ -307,15 +308,18 @@ const ROLES: readonly BandRole[] = ["host", "guest"];
 const SIDES: readonly Faction[] = ["blue", "red"];
 /** The maps a duel can be played on, in their frame codes' order: the 2-player ones (a four-player map is no duel). */
 export const DUEL_MAPS = MAPS.filter((m) => m.players !== 4);
+const EXPANDED_DUEL_MAPS = EXPANDED_MAPS.filter((m) => m.players !== 4);
 const PICK_NONE = 3;
 
 const pickCode = (p: OpenerId | null): number => (p === null ? PICK_NONE : OPENER_IDS.indexOf(p));
 const pickOf = (code: number): OpenerId | null => OPENER_IDS[code] ?? null;
 
-/** A map's code in the frame (and a random map's seed). Throws RangeError for a map no frame can name (a ninth built-in map needs a wider field, and a new LOBBY_PROTO). */
-function mapCode(mapId: string): { code: number; seed: number | null } {
+/** A map's code in the frame and its extra index or seed, if needed. */
+function mapCode(mapId: string): { code: number; seed: number | null; expanded?: number } {
   const i = DUEL_MAPS.findIndex((m) => m.id === mapId);
   if (i >= 0 && i < MAP_RANDOM) return { code: i, seed: null };
+  const expanded = EXPANDED_DUEL_MAPS.findIndex((m) => m.id === mapId);
+  if (expanded >= 0) return { code: MAP_EXPANDED, seed: null, expanded };
   const r = parseRandomMapId(mapId);
   const b = r ? BIOMES.indexOf(r.biome) : -1;
   if (r && b >= 0 && MAP_RANDOM + b < 16) return { code: MAP_RANDOM + b, seed: r.seed };
@@ -354,8 +358,10 @@ export function writeLobbyFrame(f: LobbyFrame): { bits: Uint8Array; nbits: numbe
   if (f.config) {
     const c = f.config;
     const m = mapCode(c.mapId);
+    if (m.expanded !== undefined && f.proto < 2) throw new RangeError("expanded maps need lobby protocol 2");
     wr.bits(m.code, 4);
     if (m.seed !== null) wr.bits(m.seed, 32);
+    if (m.expanded !== undefined) wr.bits(m.expanded, 3);
     for (const id of c.mutators) if (!isMutatorId(id)) throw new RangeError(`no mutator ${id}`);
     if (MUTATOR_IDS.length > MUTATOR_BITS) throw new RangeError("more mutators than the frame's field: widen it, and bump LOBBY_PROTO");
     for (const id of MUTATOR_IDS) wr.bit(c.mutators.includes(id) ? 1 : 0);
@@ -402,7 +408,11 @@ export function readLobbyFrame(bits: Uint8Array, nbits: number): LobbyFrame {
     let mapId: string;
     if (code < DUEL_MAPS.length) mapId = DUEL_MAPS[code]!.id;
     else if (code >= MAP_RANDOM && code < MAP_RANDOM + BIOMES.length) mapId = randomMapId(BIOMES[code - MAP_RANDOM]!, rd.bits(32));
-    else throw new CodecError(`map code ${code}`);
+    else if (code === MAP_EXPANDED && head.proto >= 2) {
+      const map = EXPANDED_DUEL_MAPS[rd.bits(3)];
+      if (!map) throw new CodecError("invalid expanded map index");
+      mapId = map.id;
+    } else throw new CodecError(`map code ${code}`);
     const mutators: MutatorId[] = [];
     for (let i = 0; i < MUTATOR_BITS; i++) {
       if (!rd.bit()) continue;
@@ -707,8 +717,8 @@ export class Pairing {
       for (const id of o.host.mutators) if (!isMutatorId(id)) throw new RangeError(`no mutator ${id}`);
       mapCode(o.host.map); // (throws if no frame can name it)
       // (as activeMutators() does: a mutator the map bans isn't played, so the config doesn't list it)
-      const def = MAPS.find((m) => m.id === o.host!.map);
-      const mutators = MUTATOR_IDS.filter((id) => o.host!.mutators.includes(id) && !(def && mapBansMutator(def, id)));
+      const def = mapById(o.host.map);
+      const mutators = MUTATOR_IDS.filter((id) => o.host!.mutators.includes(id) && !mapBansMutator(def, id));
       this.host = { map: o.host.map, mutators, hostSide: o.host.hostSide ?? "blue" };
     } else this.host = null;
     this.nonce = this.draw();

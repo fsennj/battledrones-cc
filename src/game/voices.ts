@@ -74,6 +74,7 @@ export const VOICES: Record<UnitKind, VoiceSpec> = {
   raptor: { f0: 360, wave: "sawtooth", formants: [1100, 2500], q: 7, syl: 60, dry: 0.15, gain: 0.93 },
   hornet: { f0: 110, wave: "sawtooth", formants: [600, 1150], q: 6, syl: 125, dry: 0.1, fm: { hz: 38, depth: 0.12 }, gain: 1.18 },
   mender: { f0: 660, wave: "sine", formants: [1300, 2600], q: 4, syl: 120, dry: 0.9, partial: 2.76, bell: true, gain: 0.95 },
+  engineer: { f0: 380, wave: "triangle", formants: [900, 2100], q: 5, syl: 90, dry: 0.55, gain: 0.95 },
   // robot infantry: troopers chirp high in a chorus (a partial a hair sharp beats against the pitch), rocket
   // crews bark gruff and buzzy, sniper pairs murmur low and calm; the Condor drones like an engine under rotors
   trooper: { f0: 430, wave: "square", formants: [950, 2200], q: 6, syl: 55, dry: 0.3, partial: 1.012, gain: 0.85 },

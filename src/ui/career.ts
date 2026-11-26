@@ -1,6 +1,6 @@
 import { DIFFICULTY, STRATEGIES, type Difficulty } from "../sim/ai/commander";
 import { AWARDS, MEDALS, MEDAL_IDS, type MedalId } from "../sim/awards";
-import { MAPS, mapById, mapBansMutator } from "../sim/maps";
+import { PLAYABLE_MAPS, mapById, mapBansMutator, mapPickerName } from "../sim/maps";
 import { isRandomMapId } from "../sim/mapgen";
 import { MUTATORS, MUTATOR_IDS, bannedBy, rulesOf, toggleMutator, type MutatorId } from "../sim/rules";
 import type { BuildingKind, Faction, UnitKind, World } from "../sim/types";
@@ -261,22 +261,22 @@ export function showCareerSheet(host: HTMLElement, c: CareerData = loadCareer())
     const n = c.medals[id] ?? 0;
     return `<div class="medalcell${n ? " got" : ""}"><em>${m.icon}</em><b>${m.name}</b><small>${m.desc}</small>${n ? `<span class="cnt">×${n}</span>` : ""}</div>`;
   }).join("");
-  // (built-in maps only: the total is out of MAPS.length × 9)
-  const totalStars = Object.entries(c.stars).reduce((s, [k, m]) => s + (isRandomMapId(k) ? 0 : starCount(m)), 0);
+  const totalStars = PLAYABLE_MAPS.reduce((total, m) =>
+    total + diffs.reduce((sum, d) => sum + starCount(c.stars[recordKey(m.id, d)] ?? 0), 0), 0);
   // maps with their own ★★ time (the Archipelago: 12:00)
-  const ownTimes = MAPS.filter((m) => m.starSecs !== undefined)
+  const ownTimes = PLAYABLE_MAPS.filter((m) => m.starSecs !== undefined && !m.id.endsWith("-expanded"))
     .map((m) => ` (${starLabelsFor(m.id)[1]!.replace("Win in under ", "")} on ${m.name})`)
     .join("");
-  const starRows = MAPS.map(
-    (m) => `<tr><td>${m.name}</td>${diffs
+  const starRows = PLAYABLE_MAPS.map(
+    (m) => `<tr><td>${mapPickerName(m)}</td>${diffs
       .map((d) => {
         const mask = c.stars[recordKey(m.id, d)] ?? 0;
         return `<td class="st${mask ? " got" : ""}">${starsText(mask)}</td>`;
       })
       .join("")}</tr>`
   ).join("");
-  const lsRows = MAPS.filter((m) => m.lastStand !== false).map(
-    (m) => `<tr><td>${m.name}</td>${diffs
+  const lsRows = PLAYABLE_MAPS.filter((m) => m.lastStand !== false).map(
+    (m) => `<tr><td>${mapPickerName(m)}</td>${diffs
       .map((d) => {
         const b = loadBest(m.id, d);
         return `<td>${b ? `🛡 ${b.best}` : "—"}</td>`;
@@ -296,7 +296,7 @@ export function showCareerSheet(host: HTMLElement, c: CareerData = loadCareer())
        <button class="sheet-close x" aria-label="Close">✕</button></div>
      <div class="cs-stats">
        <span><b>${c.wins}</b>wins</span><span><b>${c.losses}</b>losses</span>
-       <span><b>${totalStars}</b>/${MAPS.length * 9} stars</span>
+       <span><b>${totalStars}</b>/${PLAYABLE_MAPS.length * 9} stars</span>
        <span><b>🔥 ${currentStreak(c, day)}</b>daily streak${c.daily.bestStreak > 1 ? ` (best ${c.daily.bestStreak})` : ""}</span>
      </div>
      <h3>Ops <small>${opsCompleted(c)}/${OPS.length} complete</small></h3>

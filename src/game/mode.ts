@@ -1,5 +1,5 @@
 import type { Difficulty } from "../sim/ai/commander";
-import { isKnownMapId, mapBansMutator, mapById, type MatchOptions } from "../sim/maps";
+import { DEFAULT_MAP_ID, isExpandedMap, isKnownMapId, mapBansMutator, mapById, type MatchOptions } from "../sim/maps";
 import { isRandomMapId } from "../sim/mapgen";
 import { isMutatorId, type MutatorId } from "../sim/rules";
 import { opById, type OpDef } from "../sim/ops";
@@ -14,7 +14,7 @@ export type GameType = "skirmish" | "survival" | "ops";
 export const gameMode = {
   /** AI vs AI: both factions computer-controlled, player just watches. */
   spectator: false,
-  mapId: "riverlands",
+  mapId: DEFAULT_MAP_ID,
   difficulty: "normal" as Difficulty,
   mode: "skirmish" as GameType,
   /** Skirmish mutators picked on the menu (saved with the settings). */
@@ -108,9 +108,11 @@ export function loadSettings(): void {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return;
-    const s = JSON.parse(raw) as Partial<typeof gameMode>;
+    const s = JSON.parse(raw) as Partial<typeof gameMode> & { expandedMaps?: boolean };
     // (a map this build doesn't have, or a malformed random id: back to the default)
-    gameMode.mapId = typeof s.mapId === "string" && isKnownMapId(s.mapId) ? s.mapId : "riverlands";
+    gameMode.mapId = typeof s.mapId === "string" && isKnownMapId(s.mapId) ? s.mapId : DEFAULT_MAP_ID;
+    const expanded = `${gameMode.mapId}-expanded`;
+    if (!s.expandedMaps && isExpandedMap(expanded)) gameMode.mapId = expanded;
     if (s.difficulty === "easy" || s.difficulty === "normal" || s.difficulty === "hard")
       gameMode.difficulty = s.difficulty;
     if (s.mode === "skirmish" || s.mode === "survival" || s.mode === "ops") gameMode.mode = s.mode;
@@ -125,7 +127,7 @@ export function loadSettings(): void {
 export function saveSettings(): void {
   if (gameMode.daily || gameMode.op) return; // the Daily Op's / an op's map and difficulty are not the player's picks
   try {
-    localStorage.setItem(KEY, JSON.stringify({ mapId: gameMode.mapId, difficulty: gameMode.difficulty, mode: gameMode.mode, mutators: gameMode.mutators, opId: gameMode.opId, uncharted: gameMode.uncharted }));
+    localStorage.setItem(KEY, JSON.stringify({ mapId: gameMode.mapId, expandedMaps: true, difficulty: gameMode.difficulty, mode: gameMode.mode, mutators: gameMode.mutators, opId: gameMode.opId, uncharted: gameMode.uncharted }));
   } catch {
     /* ignore */
   }

@@ -34,7 +34,8 @@ export type UnitKind =
    */
   | "goliath"
   /** Siege artillery walker: huge reach, devastating against buildings, helpless up close. Appended last so existing unit indices stay put. */
-  | "juggernaut";
+  | "juggernaut"
+  | "engineer";
 
 export type BuildingKind =
   | "hq"

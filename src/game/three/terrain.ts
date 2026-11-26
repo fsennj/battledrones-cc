@@ -39,7 +39,7 @@ const NEAR = 4;
 /** The mirrored relief has eased flat this far out (tiles); mirrored water and lava stop here. */
 const FLAT = 3;
 /** Near-skirt grid lines past the lattice-fine first tile: coarser as it flattens. */
-const NEAR_LINES = [1.5, 2, 2.5, FLAT];
+const NEAR_LINES = [1.5, 2, 2.5, FLAT, NEAR];
 /**
  * Fog texel targets (see the fog shader in materials.ts). Unexplored is already a full shroud at a
  * tile's heart; Uncharted's 1 also pushes it right up to the explored edge, past the edge's mist bank.

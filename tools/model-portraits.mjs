@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 // (src/game/assets.ts UNIT_KINDS and BUILDING_KINDS, then the two map objectives)
 const UNITS = [
   "harvester", "scout", "stinger", "flak-crawler", "mortar", "mastodon", "lancer",
-  "wasp", "raptor", "hornet", "mender", "trooper", "rocket-squad", "sniper", "condor", "goliath", "juggernaut"
+  "wasp", "raptor", "hornet", "mender", "trooper", "rocket-squad", "sniper", "condor", "goliath", "juggernaut", "engineer"
 ];
 const BUILDINGS = ["hq", "fab-plant", "airpad", "tech-lab", "depot", "turret", "sam-site", "radar", "assembly-bay", "gantry"];
 const OBJECTIVES = ["uplink", "supply-crate"];
@@ -26,7 +26,7 @@ const SHOWROOM = { pitch: 50, turn: 0.6, solo: false };
 /** Robots are characters: one of the squad, weapon up, from lower down and turned to face the viewer. */
 const ROBOT = { pitch: 30, turn: 2.5, solo: true };
 const FRAMING = {
-  trooper: ROBOT, "rocket-squad": ROBOT, sniper: ROBOT, goliath: { pitch: 30, turn: 0.6, solo: false },
+  trooper: ROBOT, "rocket-squad": ROBOT, sniper: ROBOT, engineer: ROBOT, goliath: { pitch: 30, turn: 0.6, solo: false },
   // (their dishes face north at rest, so from the showroom angle we'd see their backs: turn them to the viewer)
   radar: { ...SHOWROOM, head: 2.6 },
   uplink: { ...SHOWROOM, head: 2.6 }

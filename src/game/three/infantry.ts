@@ -29,7 +29,7 @@ import { AMBER, BARREL, CONDOR_BAY, GM, GM_D, GM_L, TEAMS, WHITE } from "./model
  */
 
 type Team = (typeof TEAMS)[Faction];
-export type BotKind = "trooper" | "rocket-squad" | "sniper";
+export type BotKind = "trooper" | "rocket-squad" | "sniper" | "engineer";
 
 /** A robot's joints, one bone each, in this order. */
 export const J = { root: 0, hips: 1, torso: 2, head: 3, armL: 4, armR: 5, gun: 6, thighL: 7, shinL: 8, thighR: 9, shinR: 10 } as const;
@@ -91,8 +91,7 @@ interface Spec {
   seatGun: Vec3;
 }
 
-const SPECS: Record<BotKind, Spec> = {
-  trooper: {
+const TROOPER: Spec = {
     n: 5, size: 1.42,
     slots: [[0, -0.25], [-0.25, -0.04], [0.25, -0.06], [-0.15, 0.23], [0.14, 0.24]],
     falls: [4, 1, 3, 2, 0],
@@ -104,7 +103,11 @@ const SPECS: Record<BotKind, Spec> = {
     swing: [0.62, 0.3], lean: -0.16, crouch: 0, stance: 0.34, lift: 0.032, cycle: 0.4,
     brace: [0.32, -0.4, -0.24, -0.2, 0.012],
     seatArms: 0.8, seatGun: [0.5, 0, 0]
-  },
+};
+
+const SPECS: Record<BotKind, Spec> = {
+  trooper: TROOPER,
+  engineer: { ...TROOPER, n: 1, size: 1.7, slots: [[0, 0]], falls: [0] },
   "rocket-squad": {
     n: 3, size: 1.4,
     slots: [[0, -0.2], [-0.22, 0.11], [0.21, 0.13]],
@@ -263,6 +266,36 @@ const PARTS: Record<BotKind, (t: Team) => Parts> = {
     light(b, [0, 0.034, -0.05], 0.008);
     P[J.gun] = b.build();
     return P;
+  },
+
+  engineer: (t) => {
+    const p = PARTS.trooper(t);
+    // Pale work armour, a bright visor and a repair pack with two coolant bottles.
+    const mint = 0x63ffd5;
+    let b = pb();
+    b.block(0.106, 0.085, 0.076, [0, 0.054, 0], WHITE, { bevel: 0.013 });
+    b.block(0.106, 0.09, 0.05, [0, 0.055, 0.055], t.main, { bevel: 0.01 });
+    b.box(0.036, 0.026, 0.007, [0, 0.07, 0.083], mint, { glow: 0.8 });
+    for (const side of [-1, 1]) {
+      b.block(0.05, 0.038, 0.063, [side * 0.071, 0.081, 0], t.main, { bevel: 0.008 });
+      b.cyl(0.014, 0.014, 0.074, 8, [side * 0.045, 0.058, 0.086], GM_D);
+      b.cyl(0.012, 0.012, 0.036, 8, [side * 0.045, 0.064, 0.088], mint, { glow: 0.55 });
+    }
+    p[J.torso]?.dispose();
+    p[J.torso] = b.build();
+    b = pb();
+    b.block(0.064, 0.058, 0.062, [0, 0.029, 0], WHITE, { bevel: 0.014 });
+    b.box(0.059, 0.02, 0.013, [0, 0.029, -0.027], mint, { glow: 0.9 });
+    b.box(0.02, 0.006, 0.046, [0, 0.058, 0], t.main);
+    p[J.head]?.dispose();
+    p[J.head] = b.build();
+    b = pb();
+    b.block(0.046, 0.049, 0.068, [0, 0.015, -0.027], GM_D, { bevel: 0.007 });
+    b.block(0.05, 0.017, 0.043, [0, 0.035, -0.023], AMBER);
+    for (const x of [-0.018, 0.018]) b.box(0.012, 0.018, 0.031, [x, 0.019, -0.062], mint, { glow: 1 });
+    p[J.gun]?.dispose();
+    p[J.gun] = b.build();
+    return p;
   },
 
   "rocket-squad": (t) => {

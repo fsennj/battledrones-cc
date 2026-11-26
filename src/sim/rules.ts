@@ -124,7 +124,7 @@ export const GROUND_COMBAT: UnitKind[] = ["stinger", "flak-crawler", "mortar", "
  * Condor — the starting Trooper Squad is kept to guard home, and a dropship
  * would fly it into the fight.
  */
-export const NO_GROUND_COMBAT: UnitKind[] = [...GROUND_COMBAT, "condor"];
+export const NO_GROUND_COMBAT: UnitKind[] = [...GROUND_COMBAT, "condor", "engineer"];
 
 /** Robot infantry: the squads an Assembly Bay builds. */
 export const INFANTRY_SQUADS: UnitKind[] = ["trooper", "rocket-squad", "sniper"];

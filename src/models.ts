@@ -41,7 +41,7 @@ interface Model {
   neutral?: boolean;
 }
 
-const BOTS: BotKind[] = ["trooper", "rocket-squad", "sniper"];
+const BOTS: BotKind[] = ["trooper", "rocket-squad", "sniper", "engineer"];
 const LASER_TINT: Record<Faction, number> = { blue: 0x7fd4ff, red: 0xff6a4a, green: 0x8affa6, purple: 0xd6a4ff }; // (render/fx.ts)
 const FLASH = 0xffd27a;
 // the Flak Crawler's gait (render/entities.ts): stride length (tiles), swing (rad), foot lift

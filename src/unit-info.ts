@@ -71,6 +71,10 @@ export const FEATURES: Record<UnitKind, string[]> = {
     "Keeps an army in the fight longer; the AI uses them as army escorts.",
     "Unarmed and lightly armoured — Raptors and Flak pick them off."
   ],
+  engineer: [
+    "An unarmed ground repairman. Automatically repairs one damaged friendly ground unit or building at a time.",
+    "Starts by your HQ in standard matches on expanded battlefields. Train replacements at an Assembly Bay."
+  ],
   trooper: [
     `Five rifle bots fighting as one squad: one HP pool, and a robot falls each time it loses a fifth of it — the squad's firepower falls with them.`,
     "The cheapest unit that can shoot aircraft, at half effect. Every side starts the match with one squad.",
@@ -103,7 +107,7 @@ export const FEATURES: Record<UnitKind, string[]> = {
 export const GROUPS: { title: string; kinds: UnitKind[] }[] = [
   { title: "Built at the HQ", kinds: ["harvester"] },
   { title: "Fab Plant — ground vehicles", kinds: ["stinger", "flak-crawler", "mortar", "mastodon", "lancer"] },
-  { title: "Assembly Bay — robot infantry", kinds: ["trooper", "rocket-squad", "sniper"] },
+  { title: "Assembly Bay — robot infantry", kinds: ["trooper", "rocket-squad", "sniper", "engineer"] },
   { title: "Airpad — flying drones", kinds: ["scout", "wasp", "raptor", "hornet", "mender", "condor"] },
   { title: "Gantry — Goliath", kinds: ["goliath"] }
 ];
@@ -143,7 +147,7 @@ function weaponLine(kind: UnitKind): string {
   // four weapon systems, the long-ranged first (damage takes them in that order)
   if (kind === "goliath")
     return (["mortars", "laser", "cannons", "mg"] as const).map((k) => goliathWeapon(GOLIATH.weapons[k])).join("<br />");
-  if (u.heal) return `<b>Repair beam</b> · ${u.heal} HP/s · range ${u.range}`;
+  if (u.heal) return `<b>Repair</b> · ${u.heal} HP/s · range ${u.range}`;
   return armedLine(u);
 }
 

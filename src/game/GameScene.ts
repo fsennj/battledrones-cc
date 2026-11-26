@@ -4,7 +4,7 @@ import { BUILDINGS, ECONOMY, GOLIATH, TICK_RATE, UNITS } from "../sim/balance";
 import { canPlaceBuilding, nearestReachableResource } from "../sim/economy";
 import { isExplored, isVisible, tickFog } from "../sim/fog";
 import { unitSeenBy } from "../sim/infantry";
-import { createMapWorld, mapById } from "../sim/maps";
+import { createMapWorld, isExpandedMap, mapById } from "../sim/maps";
 import { OPENERS, OPENER_IDS, allowedOpener, applyOpener, openerBlocked, pickAiOpener, type OpenerId } from "../sim/openers";
 import { step } from "../sim/sim";
 import type { Building, Command, Faction, FxEvent, PerSide, Unit, World } from "../sim/types";
@@ -695,7 +695,7 @@ export class GameScene {
   private openingZoom(): number {
     const { x0, y0, x1, y1 } = this.playArea;
     // Leave at least a local sector around the base, even on a small phone.
-    return Math.min(32, (x1 - x0) / 17, (y1 - y0) / 16);
+    return Math.min(isExpandedMap(this.world.mapId) ? 42 : 32, (x1 - x0) / 17, (y1 - y0) / 16);
   }
 
   /** Fit the whole battlefield clear of the HUD, with room around its edges. */
@@ -1252,7 +1252,11 @@ export class GameScene {
         if (target ? !this.unitVisible(target) : !this.seesPoint(ev.tx, ev.ty)) return;
         const from = this.entities.pos(ev.sourceId);
         const to = this.entities.pos(ev.targetId);
-        if (from && to) this.fx.heal({ x: from.x, y: from.y, h: from.h - 0.05 }, { x: to.x, y: to.y, h: (to.h + to.top) / 2 });
+        if (from && to) {
+          const engineer = w.units.get(ev.sourceId)?.kind === "engineer";
+          const h = engineer ? from.h + (from.top - from.h) * 0.55 : from.h - 0.05;
+          this.fx.heal({ x: from.x, y: from.y, h }, { x: to.x, y: to.y, h: (to.h + to.top) / 2 });
+        }
         break;
       }
       case "built": {

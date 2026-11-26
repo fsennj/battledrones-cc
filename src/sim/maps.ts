@@ -522,12 +522,105 @@ export const MAPS: MapDef[] = [
   }
 ];
 
+interface Expansion {
+  blurb: string;
+  routes: Pt[][];
+  relay: Pt;
+  ford?: number;
+  homeField?: Pt;
+}
+
+// Routes are drawn on the original map's coordinate frame, then doubled with the land.
+const EXPANSIONS: Record<string, Expansion> = {
+  "proving-grounds": {
+    blurb: "Ridge passes, a western road and a southern bypass link the two bases.",
+    routes: [[[6, 39], [5, 32], [8, 23], [13, 17], [18, 15]], [[8, 42], [19, 39], [27, 35], [33, 28], [37, 24]]],
+    relay: [13, 17]
+  },
+  riverlands: {
+    blurb: "Three bridges and four fords cross the valley. Roads link both banks to the flanks.",
+    routes: [[[7, 49], [10, 35], [15, 26], [20, 21], [24, 15], [28, 12]], [[8, 50], [22, 46], [32, 47], [37, 43], [42, 33], [52, 34]]],
+    relay: [15, 26], ford: 1, homeField: [5.5, 5.5]
+  },
+  "dune-sea": {
+    blurb: "Mesa passes and long tracks on both sides of the oasis give armour room to move.",
+    routes: [[[6, 47], [7, 36], [9, 25], [13, 18], [17, 12], [23, 8]], [[8, 50], [19, 49], [29, 45], [38, 38], [45, 32], [48, 23]]],
+    relay: [38, 38]
+  },
+  frostbite: {
+    blurb: "Cross the frozen basin on two causeways or take the roads around the shoreline.",
+    routes: [[[8, 39], [14, 34], [18, 26], [20, 17], [22, 10]], [[8, 42], [21, 42], [32, 40], [39, 35], [42, 29]]],
+    relay: [14, 34], homeField: [5.5, -2.5]
+  },
+  ashlands: {
+    blurb: "New metal bridges cut across the lava plateaus, with service roads on both flanks.",
+    routes: [[[8, 56], [12, 48], [18, 41], [24, 32], [30, 27]], [[8, 58], [23, 59], [39, 61], [49, 61], [55, 54], [57, 45]]],
+    relay: [18, 41], homeField: [2.5, 5.5]
+  },
+  "compass-rose": {
+    blurb: "Four commanders share a broad central plateau, stream bridges and cross-country roads.",
+    routes: [[[8, 64], [10, 53], [11, 45], [11, 40], [11, 29], [12, 24]], [[10, 65], [23, 62], [32, 59], [39, 56], [45, 50]]],
+    relay: [11, 40], homeField: [5.5, 5.5]
+  },
+  archipelago: {
+    blurb: "Four mainland crossings open the channel. Condors still carry infantry to the relay islands.",
+    routes: [[[16, 89], [19, 76], [21, 61], [25, 52], [38, 39], [51, 26], [61, 22]], [[17, 90], [32, 90], [48, 87], [61, 77]]],
+    relay: [21, 61]
+  }
+};
+
+const double = ([x, y]: Pt): Pt => [x * 2, y * 2];
+const WET = [Terrain.Water, Terrain.Deep];
+
+function expandMap(base: MapDef): MapDef {
+  const expansion = EXPANSIONS[base.id]!;
+  const [hx, hy] = base.hq;
+  const hq: Pt = [hx * 2, hy * 2];
+  return {
+    ...base,
+    id: `${base.id}-expanded`,
+    size: base.size * 2,
+    hq,
+    blurb: expansion.blurb,
+    startUnits: [...(base.startUnits ?? []), "engineer"],
+    uplinks: [...base.uplinks.map((u) => Array.isArray(u) ? double(u) : { ...u, at: double(u.at) }), double(expansion.relay)],
+    dropSites: [...base.dropSites.map(double), double(expansion.relay)],
+    paint(p) {
+      const original = createWorld(base.size, base.size);
+      if (base.id === "proving-grounds") createClassicTerrain(original);
+      else base.paint(new Painter(original, base.seed, base.players === 4));
+      for (let y = 0; y < p.w.height; y++) {
+        for (let x = 0; x < p.w.width; x++) {
+          setTerrain(p.w, x, y, terrainAt(original, x >> 1, y >> 1));
+        }
+      }
+      for (const [i, points] of expansion.routes.entries()) {
+        const route = points.map(double);
+        p.stroke(route, 4.6, Terrain.Rough, 0.2, [G]);
+        p.stroke(route, 2.8, Terrain.Road, 0, LAND);
+        p.stroke(route, 2.8, i === expansion.ford ? Terrain.Shallows : Terrain.Bridge, 0, WET);
+      }
+      // A close starter field keeps the first build on pace while the larger fields reward expansion.
+      const [fieldX, fieldY] = expansion.homeField ?? [7.5, 2];
+      p.blob(hq[0] + fieldX, hq[1] + fieldY, 1.75, Terrain.Scrap, 0.22, OPEN);
+      p.blob(expansion.relay[0] * 2 + 4, expansion.relay[1] * 2 + 3, 1.6, Terrain.Crystal, 0.22, OPEN);
+    }
+  };
+}
+
+export const EXPANDED_MAPS = MAPS.map(expandMap);
+export const PLAYABLE_MAPS = [...EXPANDED_MAPS, ...MAPS];
+export const DEFAULT_MAP_ID = "riverlands-expanded";
+export const isExpandedMap = (id: string): boolean => EXPANDED_MAPS.some((m) => m.id === id);
+export const mapPickerName = (def: MapDef): string =>
+  MAPS.includes(def) ? `${def.name} · Classic` : def.name;
+
 /** A map by id: a built-in one, or a generated one ("random-<biome>-<code>", mapgen.ts); else the first map. */
 export const mapById = (id: string): MapDef =>
-  MAPS.find((m) => m.id === id) ?? (isRandomMapId(id) ? randomMapDef(id) : null) ?? MAPS[0]!;
+  PLAYABLE_MAPS.find((m) => m.id === id) ?? (isRandomMapId(id) ? randomMapDef(id) : null) ?? MAPS[0]!;
 
 /** Is this a map id the game can build: a built-in map, or a well-formed generated one? */
-export const isKnownMapId = (id: string): boolean => MAPS.some((m) => m.id === id) || (isRandomMapId(id) && randomMapDef(id) !== null);
+export const isKnownMapId = (id: string): boolean => PLAYABLE_MAPS.some((m) => m.id === id) || (isRandomMapId(id) && randomMapDef(id) !== null);
 
 /** The original MVP map layout, tile for tile. */
 function createClassicTerrain(w: World): void {
@@ -661,7 +754,10 @@ export function createMapWorld(id: string, opts: MatchOptions = {}): World {
     }
     if (opts.objectives) setupObjectives(w, def.uplinks, def.dropSites);
   }
-  if (opts.survival) setupSurvival(w, opts.survival);
+  if (opts.survival) {
+    if (isExpandedMap(id)) spawnStartUnits(w, "blue", ["engineer"], squads[0]!);
+    setupSurvival(w, opts.survival);
+  }
   if (opts.op) setupOp(w, opts.op);
   return w;
 }

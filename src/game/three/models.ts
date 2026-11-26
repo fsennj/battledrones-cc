@@ -581,6 +581,7 @@ const UNIT_MODELS: Record<UnitKind, UnitBuilder> = {
   trooper: (t) => squadModel("trooper", t),
   "rocket-squad": (t) => squadModel("rocket-squad", t),
   sniper: (t) => squadModel("sniper", t),
+  engineer: (t) => squadModel("engineer", t),
 
   condor: (t) => {
     // a ducted-fan dropship: an armoured nose under an amber canopy, an open-roofed troop bay
@@ -1379,7 +1380,7 @@ const UNIT_SIZE: Record<UnitKind, number> = {
   harvester: 1.15, scout: 0.85, stinger: 0.95, "flak-crawler": 1.0, mortar: 1.15, mastodon: 1.45,
   lancer: 1.05, wasp: 1.0, raptor: 1.15, hornet: 1.5, mender: 0.85,
   // (a squad's formation spans about its radius × 2: the robots are modelled at map scale, see unitScale)
-  trooper: 0.8, "rocket-squad": 0.8, sniper: 0.7,
+  trooper: 0.8, "rocket-squad": 0.8, sniper: 0.7, engineer: 0.45,
   condor: 1.5,
   // (shoulders and pauldrons: it stands over twice as tall, see goliath.ts)
   goliath: 2.05,
@@ -1387,7 +1388,7 @@ const UNIT_SIZE: Record<UnitKind, number> = {
   juggernaut: 1.7
 };
 /** Robot infantry is built at map scale (tiles): formations sized to the squad's radius. */
-const MAP_SCALE = new Set<UnitKind>(["trooper", "rocket-squad", "sniper"]);
+const MAP_SCALE = new Set<UnitKind>(["trooper", "rocket-squad", "sniper", "engineer"]);
 /** Units read a touch bigger than their footprint in 3D, as in any RTS. */
 const UNIT_BUMP = 1.12;
 const scales = new Map<UnitKind, number>();
