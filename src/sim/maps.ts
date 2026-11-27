@@ -71,6 +71,8 @@ export interface MapDef {
   starSecs?: number;
   /** A generated map (mapgen.ts): its seed, layout and finished terrain grid. */
   random?: RandomMapInfo;
+  /** Blue-side approach waypoints to the opposing bank, in flank order. */
+  flanks?: Pt[];
 }
 
 /** What mapgen.ts records about a generated map. */
@@ -582,6 +584,7 @@ function expandMap(base: MapDef): MapDef {
     size: base.size * 2,
     hq,
     blurb: expansion.blurb,
+    ...(base.id === "riverlands" ? { flanks: [[48, 30], [82, 66], [94, 75]] as Pt[] } : {}),
     startUnits: [...(base.startUnits ?? []), "engineer"],
     uplinks: [...base.uplinks.map((u) => Array.isArray(u) ? double(u) : { ...u, at: double(u.at) }), double(expansion.relay)],
     dropSites: [...base.dropSites.map(double), double(expansion.relay)],
@@ -609,9 +612,65 @@ function expandMap(base: MapDef): MapDef {
 }
 
 export const EXPANDED_MAPS = MAPS.map(expandMap);
-export const PLAYABLE_MAPS = [...EXPANDED_MAPS, ...MAPS];
-export const DEFAULT_MAP_ID = "riverlands-expanded";
-export const isExpandedMap = (id: string): boolean => EXPANDED_MAPS.some((m) => m.id === id);
+export const NEW_BATTLEFIELDS: MapDef[] = [
+  {
+    id: "crosswind-basin-expanded", name: "Crosswind Basin", biome: "temperate", size: 112,
+    blurb: "Five crossings connect two road loops. Control the centre or swing wide past the reservoir.",
+    hq: [12, 78], seed: 163, startUnits: ["engineer"],
+    uplinks: [[56, 56], [62, 19], [49, 36]], dropSites: [[43, 26], [42, 55], [40, 84]],
+    flanks: [[66, 19], [67, 36], [67, 76], [65, 94]],
+    paint(p) {
+      const river: Pt[] = [[51, -3], [51, 12], [57, 24], [59, 38], [54, 48], [56, 56]];
+      p.stroke(river, 12, Terrain.Rough, 0.22, [G]);
+      p.stroke(river, 6, Terrain.Water, 0.21);
+      p.blob(51, 9, 7, Terrain.Water, 0.22);
+      p.blob(23, 19, 7, Terrain.Forest, 0.35, OPEN);
+      p.blob(33, 65, 6, Terrain.Forest, 0.35, OPEN);
+      p.blob(37, 48, 3.4, Terrain.Rock, 0.27, OPEN);
+      p.blob(12, 39, 3, Terrain.Rock, 0.28, OPEN);
+      p.scatter(5, 9, 47, 102, 19, 2.2, Terrain.Forest, [G]);
+      p.stroke([[14, 79], [21, 70], [21, 47], [28, 23], [39, 18], [46, 19]], 3, Terrain.Road, 0.1, LAND);
+      p.stroke([[15, 81], [30, 93], [43, 91], [46, 75], [44, 57], [41, 36], [39, 18]], 3, Terrain.Road, 0.08, LAND);
+      for (const [y, x0, x1, crossing] of [[19, 39, 73, Terrain.Bridge], [36, 40, 73, Terrain.Shallows], [56, 43, 69, Terrain.Bridge]] as const) {
+        const line: Pt[] = [[x0, y], [x1, y]];
+        p.stroke(line, 3.3, Terrain.Road, 0, LAND);
+        p.stroke(line, 3.3, crossing, 0, WET);
+      }
+      p.blob(18, 78, 1.9, Terrain.Scrap, 0.2, OPEN);
+      p.blob(32, 81, 2.8, Terrain.Scrap, 0.25, OPEN);
+      p.blob(35, 32, 2.5, Terrain.Scrap, 0.25, OPEN);
+      p.blob(47, 69, 2.1, Terrain.Crystal, 0.25, OPEN);
+    }
+  },
+  {
+    id: "iron-junction-expanded", name: "Iron Junction", biome: "desert", size: 128,
+    blurb: "Two rim roads and three mesa passes meet at a central relay. Cross-links let armies change lanes.",
+    hq: [14, 94], seed: 173, startUnits: ["engineer"],
+    uplinks: [[64, 64], [60, 27], [69, 43]], dropSites: [[39, 43], [54, 67], [43, 96]],
+    flanks: [[78, 17], [82, 41], [82, 87], [84, 110]],
+    paint(p) {
+      for (const [x, y, r] of [[62, 31, 8], [59, 53, 6], [62, 75, 5.5], [35, 77, 5], [36, 24, 4.5]]) {
+        p.blob(x!, y!, r! + 2.4, Terrain.Rough, 0.24, [G]);
+        p.blob(x!, y!, r!, Terrain.Rock, 0.23, OPEN);
+      }
+      p.scatter(6, 8, 58, 119, 21, 2.6, Terrain.Rough, [G]);
+      p.stroke([[16, 95], [26, 82], [30, 60], [31, 36], [34, 17], [78, 17]], 3.4, Terrain.Road, 0.09, LAND);
+      p.stroke([[16, 98], [34, 110], [84, 110], [96, 91]], 3.4, Terrain.Road, 0.09, LAND);
+      p.stroke([[31, 36], [48, 41], [83, 41], [96, 51]], 3.1, Terrain.Road, 0.07, LAND);
+      p.stroke([[30, 60], [47, 64], [81, 64], [98, 68]], 3.4, Terrain.Road, 0.07, LAND);
+      p.stroke([[34, 110], [43, 95], [48, 84], [47, 64], [48, 41], [51, 17]], 2.6, Terrain.Road, 0.1, LAND);
+      p.blob(20, 95, 1.8, Terrain.Scrap, 0.18, OPEN);
+      p.blob(28, 104, 2.4, Terrain.Scrap, 0.23, OPEN);
+      p.blob(44, 53, 2.6, Terrain.Scrap, 0.26, OPEN);
+      p.blob(56, 69, 2, Terrain.Crystal, 0.22, OPEN);
+    }
+  }
+];
+
+const LARGE_BATTLEFIELDS = [...NEW_BATTLEFIELDS, ...EXPANDED_MAPS];
+export const PLAYABLE_MAPS = [...LARGE_BATTLEFIELDS, ...MAPS];
+export const DEFAULT_MAP_ID = "crosswind-basin-expanded";
+export const isExpandedMap = (id: string): boolean => LARGE_BATTLEFIELDS.some((m) => m.id === id);
 export const mapPickerName = (def: MapDef): string =>
   MAPS.includes(def) ? `${def.name} · Classic` : def.name;
 

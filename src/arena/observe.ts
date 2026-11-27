@@ -105,6 +105,8 @@ function orderText(w: World, fr: Frame, u: Unit): string {
       return `move ${p(o.x, o.y)}`;
     case "attackMove":
       return `attack-move ${p(o.x, o.y)}`;
+    case "fieldRepair":
+      return `repair #${o.targetId}`;
     case "attack": {
       // (a target that slipped back into the fog isn't named: the side can't see it)
       const t = w.units.get(o.targetId);

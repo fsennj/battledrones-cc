@@ -2,7 +2,7 @@ import { BUILDINGS, TERRAIN, TICK_RATE, UNITS } from "./balance";
 import { canWalk, goliathReachAt, isLifted } from "./goliath";
 import { crushes, isInfantry, tickCrush } from "./infantry";
 import { Terrain, type Faction, type Unit, type World } from "./types";
-import { domainOf, frameTileOf, inBounds, moveClassOf, passable, regionAt, regionLabels, terrainMult, terrainSpeed, type LandClass, type MoveClass } from "./world";
+import { buildingCenter, distToBuilding, domainOf, frameTileOf, inBounds, moveClassOf, passable, regionAt, regionLabels, terrainMult, terrainSpeed, type LandClass, type MoveClass } from "./world";
 import { QUARTER, turnVec } from "./sides";
 import { atan2, cos, hypot, sin } from "./fmath";
 
@@ -49,7 +49,7 @@ export function findPath(
   mc: MoveClass = "ground",
   faction?: Faction
 ): { x: number; y: number }[] | null {
-  const pass = (x: number, y: number) => passable(w, x, y, mc);
+  const pass = (x: number, y: number) => passable(w, x, y, mc, faction);
   // scan orders run in the side's own frame (red's is blue's turned 180°, green's
   // and purple's a quarter turn), so equal-cost ties resolve as mirror images for
   // every side (see sideFrame)
@@ -239,7 +239,7 @@ export function moveUnitToward(w: World, u: Unit, x: number, y: number): boolean
     u.pathGoal = null;
     return true;
   }
-  if (!passable(w, Math.floor(wp.x), Math.floor(wp.y), mc)) {
+  if (!passable(w, Math.floor(wp.x), Math.floor(wp.y), mc, u.faction)) {
     // world changed under the path (new building etc.) — replan next tick
     u.path = null;
     return false;
@@ -303,11 +303,14 @@ export function tickMovement(w: World, pausedIds: Set<number>, spots: Map<number
     if (pausedIds.has(u.id)) continue;
     if (!canWalk(u)) continue; // a Goliath digging in, anchored, packing up or on a lift (its order waits)
     if (o.type === "move" || o.type === "attackMove") {
-      if (moveUnitToward(w, u, o.x, o.y)) u.order = { type: "idle" };
+      if (moveUnitToward(w, u, o.x, o.y)) {
+        const breach = o.type === "attackMove" && u.pathGoal ? breachTarget(w, u, o.x, o.y) : null;
+        u.order = breach ? { type: "attack", targetId: breach, resume: { type: "attackMove", x: o.x, y: o.y } } : { type: "idle" };
+      }
     } else if (o.type === "attack") {
       const p = approachPoint(w, u, o.targetId);
       if (!p) {
-        u.order = { type: "idle" };
+        u.order = o.resume ?? { type: "idle" };
         continue;
       }
       const minRange = UNITS[u.kind].minRange ?? 0;
@@ -317,6 +320,11 @@ export function tickMovement(w: World, pausedIds: Set<number>, spots: Map<number
         const k = (minRange + 0.8) / Math.max(d, 0.01);
         moveUnitToward(w, u, p.x + (u.x - p.x) * k, p.y + (u.y - p.y) * k);
       } else if (moveUnitToward(w, u, p.x, p.y) && d > reachFor(w, u, o.targetId)) {
+        const breach = !o.resume && u.pathGoal ? breachTarget(w, u, p.x, p.y) : null;
+        if (breach && breach !== o.targetId) {
+          u.order = { type: "attack", targetId: breach, resume: o };
+          continue;
+        }
         // (combat pauses it once in range.) Got as close as the ground allows and still out of
         // range of a target across the water: give it up, so the unit fights what it can reach
         const mc = moveClassOf(u.kind);
@@ -336,6 +344,23 @@ export function tickMovement(w: World, pausedIds: Set<number>, spots: Map<number
   }
   separate(w, driving);
   if (moved.length > 0) tickCrush(w, moved);
+}
+
+/** A blocked assault can fight through a reachable hostile wall or gate and resume its order. */
+function breachTarget(w: World, unit: Unit, x: number, y: number): number | null {
+  const stats = UNITS[unit.kind];
+  const mc = moveClassOf(unit.kind);
+  if (mc === "air" || (stats.targets !== "ground" && stats.targets !== "both")) return null;
+  const candidates = [...w.buildings.values()]
+    .filter((b) => b.faction !== unit.faction && b.hp > 0 && (b.kind === "wall" || b.kind === "gate"))
+    .map((b) => ({ b, score: distToBuilding(b, unit.x, unit.y) + distToBuilding(b, x, y) }))
+    .sort((a, b) => a.score - b.score);
+  for (const { b } of candidates) {
+    const c = buildingCenter(b);
+    const last = findPath(w, unit.x, unit.y, c.x, c.y, mc, unit.faction)?.at(-1);
+    if (last && distToBuilding(b, last.x, last.y) <= stats.range) return b.id;
+  }
+  return null;
 }
 
 const KIND_INDEX: Record<string, number> = Object.fromEntries(Object.keys(UNITS).map((k, i) => [k, i]));
@@ -441,7 +466,7 @@ function nudge(w: World, u: Unit, dx: number, dy: number): void {
   const nx = Math.min(w.width - m, Math.max(m, u.x + dx));
   const ny = Math.min(w.height - m, Math.max(m, u.y + dy));
   const mc = moveClassOf(u.kind);
-  if (!passable(w, Math.floor(nx), Math.floor(ny), mc)) return;
+  if (!passable(w, Math.floor(nx), Math.floor(ny), mc, u.faction)) return;
   // never across a corner into another region (a one-tile pocket of water, an island): A* can't
   // take that step back, so the unit would be stranded
   if (mc !== "air") {

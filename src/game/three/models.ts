@@ -694,6 +694,52 @@ function squadModel(kind: BotKind, t: Team): ModelDef {
 // ---------------------------------------------------------- buildings ---
 
 const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
+  wall: (t) => {
+    const b = siteB();
+    b.block(1, 0.13, 1, [0, 0.065, 0], GM_D, { bevel: 0.035 });
+    b.block(0.98, 0.55, 0.98, [0, 0.33, 0], GM, { taper: 0.15, bevel: 0.05 });
+    b.block(0.85, 0.07, 0.85, [0, 0.62, 0], t.dark, { bevel: 0.035 });
+    for (const x of [-0.23, 0.23]) for (const z of [-0.23, 0.23])
+      b.block(0.34, 0.045, 0.34, [x, 0.675, z], t.main, { bevel: 0.03 });
+    return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 0.72 };
+  },
+  gate: (t) => {
+    const b = siteB();
+    b.block(1, 0.04, 0.97, [0, 0.02, 0], GM_D, { bevel: 0.02 });
+    for (const x of [-0.39, 0.39]) {
+      b.block(0.21, 0.92, 0.62, [x, 0.46, 0], GM, { bevel: 0.03 });
+      b.block(0.21, 0.115, 0.66, [x, 0.92, 0], t.main, { bevel: 0.025 });
+      light(b, [x, 0.9, -0.31], 0.065);
+    }
+    const shutter = partB();
+    shutter.block(0.60, 0.58, 0.15, [0, 0.30, 0], GM_L, { bevel: 0.025 });
+    for (const z of [-0.08, 0.08]) {
+      shutter.box(0.58, 0.08, 0.018, [0, 0.49, z], t.main);
+      shutter.box(0.58, 0.06, 0.018, [0, 0.12, z], HAZ);
+    }
+    return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 1,
+      parts: { shutter: { geo: shutter.build(), at: [0, 0, 0] } } };
+  },
+  "flak-tower": (t) => {
+    const b = siteB();
+    b.block(0.94, 0.15, 0.94, [0, 0.075, 0], GM_D, { bevel: 0.04 });
+    b.drum(0.32, 0.24, 0.77, 8, [0, 0.52, 0], GM, { bevel: 0.03 });
+    b.cyl(0.29, 0.29, 0.11, 8, [0, 0.88, 0], t.main);
+    const head = partB();
+    head.block(0.40, 0.26, 0.34, [0, 0.14, 0], GM_L, { bevel: 0.05 });
+    const pitch = 0.55;
+    for (const x of [-0.135, 0.135]) for (const y of [0.11, 0.22])
+      barrel(head, [x, y, -0.04], 0.029, 0.46, pitch, BARREL);
+    head.box(0.25, 0.05, 0.26, [0, 0.29, 0.04], t.main);
+    return { hull: b.build(), turret: head.build(), mount: [0, 0.95, 0], muzzle: barrelTip([0, 0.22, -0.04], 0.46, pitch), rotors: [], height: 1.42 };
+  },
+  mine: (t) => {
+    const b = siteB();
+    b.drum(0.33, 0.26, 0.09, 8, [0, 0.05, 0], GM_D, { bevel: 0.02 });
+    b.drum(0.23, 0.19, 0.06, 8, [0, 0.12, 0], t.main, { bevel: 0.018 });
+    for (const x of [-0.12, 0.12]) light(b, [x, 0.155, 0], 0.048);
+    return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 0.19 };
+  },
   hq: (t) => {
     const b = siteB();
     b.block(2.9, 0.16, 2.9, [0, 0.06, 0], GM_D, { taper: 0.03, bevel: 0.04 });

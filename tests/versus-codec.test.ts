@@ -106,6 +106,7 @@ function handWritten(): Sample[] {
     }
     add({ type: "attack", faction: f, unitIds: [1, 2, 3], targetId: 0 }, ctx);
     add({ type: "attack", faction: f, unitIds: [TOP], targetId: TOP }, ctx);
+    add({ type: "fieldRepair", faction: f, unitIds: [1, 2, 3], targetId: TOP }, ctx);
     for (const type of ["stop", "anchor", "packUp"] as const) add({ type, faction: f, unitIds: [0, 1, TOP] }, ctx);
     for (const unit of UNIT_KINDS) {
       add({ type: "produce", faction: f, buildingId: 12, unit }, ctx);
@@ -370,7 +371,7 @@ describe("the command codec", () => {
     for (let t = COMMAND_TYPES.length; t < 32; t++) expect(one(bits([t, 5], [0, 40])), `type ${t}`).toThrow(/outside its table/);
     // a unit kind or building kind outside its table
     expect(one(bits([T("produce"), 5], [0b010, 3], [UNIT_KINDS.length, 5]))).toThrow(/outside its table/);
-    expect(one(bits([T("startBuilding"), 5], [10, 4]))).toThrow(/outside its table/);
+    expect(one(bits([T("startBuilding"), 5], [BUILDING_KINDS.length, 4]))).toThrow(/outside its table/);
     // sameAsPrevious with no previous list
     expect(one(bits([T("stop"), 5], [1, 1]))).toThrow(/no previous/);
     // a cell off the map, a tile off the map
@@ -436,9 +437,9 @@ describe("the command codec", () => {
 
   it("has complete, explicit tables", () => {
     expect(TABLES_COMPLETE).toBe(true);
-    expect(CODEC_VERSION).toBe(4);
+    expect(CODEC_VERSION).toBe(5);
     expect(new Set(COMMAND_TYPES).size).toBe(COMMAND_TYPES.length);
-    expect(COMMAND_TYPES.length).toBe(21);
+    expect(COMMAND_TYPES.length).toBe(22);
     expect(new Set(UNIT_KINDS)).toEqual(new Set(Object.keys(UNITS)));
     expect(UNIT_KINDS.length).toBe(Object.keys(UNITS).length);
     expect(new Set(BUILDING_KINDS)).toEqual(new Set(Object.keys(BUILDINGS)));

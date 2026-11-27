@@ -131,7 +131,7 @@ export interface Hud {
   destroy(): void;
 }
 
-type Tab = "build" | "ground" | "infantry" | "air";
+type Tab = "build" | "defense" | "ground" | "infantry" | "air";
 /** The duel exit a pause menu is asking about. */
 type DuelAsk = "resign" | "resign-leave" | "leave";
 
@@ -142,10 +142,13 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "build", label: "Base" },
   { id: "ground", label: "Vehicles" },
   { id: "infantry", label: "Infantry" },
-  { id: "air", label: "Aircraft" }
+  { id: "air", label: "Aircraft" },
+  { id: "defense", label: "Defences" }
 ];
 
-const BUILDABLE: BuildingKind[] = ["fab-plant", "airpad", "assembly-bay", "tech-lab", "depot", "turret", "sam-site", "radar", "gantry"];
+const BASE: BuildingKind[] = ["fab-plant", "airpad", "assembly-bay", "tech-lab", "depot", "radar", "gantry"];
+const DEFENCES: BuildingKind[] = ["wall", "gate", "turret", "flak-tower", "sam-site", "mine"];
+const BUILDABLE = [...BASE, ...DEFENCES];
 const GROUND: UnitKind[] = ["harvester", "stinger", "flak-crawler", "mortar", "mastodon", "juggernaut", "lancer", "goliath"];
 const INFANTRY: UnitKind[] = ["trooper", "rocket-squad", "sniper", "engineer"];
 const AIR: UnitKind[] = ["scout", "wasp", "raptor", "hornet", "mender", "condor"];
@@ -212,7 +215,7 @@ function weaponState(u: Unit, k: GoliathWeapon): "on" | "held" | "boot" | "off" 
 /** Compact labels for the narrow build buttons. */
 const SHORT: Partial<Record<UnitKind | BuildingKind, string>> = {
   "fab-plant": "Fab", "tech-lab": "Tech", "sam-site": "SAM", "flak-crawler": "Flak", harvester: "Harvester",
-  "assembly-bay": "Bay", trooper: "Troopers", "rocket-squad": "Rockets", sniper: "Snipers"
+  "assembly-bay": "Bay", "flak-tower": "Flak Tower", trooper: "Troopers", "rocket-squad": "Rockets", sniper: "Snipers"
 };
 
 const MINIMAP_PX = 256;
@@ -478,7 +481,8 @@ export function createHud(api: HudApi): Hud {
   function renderGrid(): void {
     gridEl.innerHTML = "";
     const keys =
-      tab === "build" ? BUILDABLE.map((k) => `b:${k}`) : UNIT_TABS.find((t) => t.tab === tab)!.kinds.map((k) => `u:${k}`);
+      tab === "build" ? BASE.map((k) => `b:${k}`) :
+        tab === "defense" ? DEFENCES.map((k) => `b:${k}`) : UNIT_TABS.find((t) => t.tab === tab)!.kinds.map((k) => `u:${k}`);
     for (const k of keys) gridEl.appendChild(buttons.get(k)!);
     for (const el of tabsEl.querySelectorAll<HTMLButtonElement>(".tab")) {
       const selected = el.dataset.tab === tab;
@@ -1202,7 +1206,7 @@ export function createHud(api: HudApi): Hud {
       chips.push({ id: "clear", label: "✕", on: () => ctrl.clearSelection() });
     } else if (ctrl.selectedBuilding !== null && !ctrl.spectator) {
       const b = w.buildings.get(ctrl.selectedBuilding);
-      if (b && (b.hp < BUILDINGS[b.kind].hp || b.repairing))
+      if (b && b.kind !== "mine" && (b.hp < BUILDINGS[b.kind].hp || b.repairing))
         chips.push({ id: "repair", label: b.repairing ? "Repairing…" : "Repair", active: !!b.repairing, on: () => ctrl.repairSelected() });
       if (b && b.kind !== "hq") {
         const refund = Math.floor(BUILDINGS[b.kind].cost * ECONOMY.sellRefund * (b.hp / BUILDINGS[b.kind].hp));
@@ -1221,6 +1225,12 @@ export function createHud(api: HudApi): Hud {
         chips.push({ id: "army", label: narrow && (showIdle || call) ? "⚔ Army" : "⚔ Select army", on: () => ctrl.selectArmy() });
       if (showIdle)
         chips.push({ id: "idle", label: `💤 Idle ${idle.length}`, cls: "idle", on: () => ctrl.selectUnits(ctrl.idleArmy()) });
+      const engineer = [...w.units.values()].find((u) => u.faction === PLAYER && u.kind === "engineer");
+      if (engineer && (!narrow || !call)) chips.push({ id: "engineer", label: "Engineer", on: () => {
+        ctrl.selectUnits([engineer.id]);
+        api.centerCamera(engineer.x, engineer.y);
+        toast("Tap a damaged ally to send the Engineer there");
+      } });
       if (call) chips.push(call);
     }
     renderChips(chips);
@@ -1245,8 +1255,9 @@ export function createHud(api: HudApi): Hud {
         // (not once it has been placed: in a sound duel the placement may still be on its way)
         if (ctrl.view().pending?.ready) ctrl.placing = p.kind;
       }, "good");
-      if (tab !== "build") {
-        tab = "build";
+      const readyTab = DEFENCES.includes(p.kind) ? "defense" : "build";
+      if (tab !== readyTab) {
+        tab = readyTab;
         renderGrid();
       }
     }
@@ -1270,7 +1281,7 @@ export function createHud(api: HudApi): Hud {
       } else prog.hidden = true;
     }
     // unit buttons
-    const tabQ: Record<Tab, number> = { build: 0, ground: 0, infantry: 0, air: 0 };
+    const tabQ: Record<Tab, number> = { build: 0, defense: 0, ground: 0, infantry: 0, air: 0 };
     for (const kind of ALL_UNITS) {
       const el = buttons.get(`u:${kind}`)!;
       const pt = parts.get(`u:${kind}`)!;
@@ -1303,11 +1314,12 @@ export function createHud(api: HudApi): Hud {
     }
     for (const el of tabsEl.children) {
       const t = (el as HTMLElement).dataset.tab as Tab;
-      const n = t === "build" ? (p ? 1 : 0) : tabQ[t];
+      const pendingHere = !!p && t === (DEFENCES.includes(p.kind) ? "defense" : "build");
+      const n = pendingHere ? 1 : tabQ[t];
       const badge = el.querySelector<HTMLElement>(".tbadge")!;
       badge.hidden = n === 0 || t === tab;
-      badge.textContent = t === "build" ? (p?.ready ? "!" : "•") : String(n);
-      badge.classList.toggle("hot", t === "build" && !!p?.ready);
+      badge.textContent = pendingHere ? (p.ready ? "!" : "•") : String(n);
+      badge.classList.toggle("hot", pendingHere && !!p.ready);
     }
 
     const now = performance.now();

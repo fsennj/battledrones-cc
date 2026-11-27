@@ -45,6 +45,7 @@ import { QUARTER, turnTile, turnVec } from "./sides";
 export function buildingBlocker(w: World, faction: Faction, kind: BuildingKind): string | null {
   const stats = BUILDINGS[kind];
   if (kind === "hq") return "Unique";
+  if (w.ops && stats.fieldDefense) return "Skirmish and Last Stand";
   const banned = bannedBy(w, kind, faction);
   if (banned) return banned;
   // a Gantry builds nothing but Goliaths: banned with them
@@ -135,7 +136,7 @@ export function canPlaceBuilding(
  */
 export function inBaseRange(w: World, faction: Faction, cx: number, cy: number): boolean {
   for (const b of w.buildings.values())
-    if (b.faction === faction && !b.outpost && distToBuilding(b, cx, cy) <= ECONOMY.buildRadius) return true;
+    if (b.faction === faction && !b.outpost && !BUILDINGS[b.kind].fieldDefense && distToBuilding(b, cx, cy) <= ECONOMY.buildRadius) return true;
   return false;
 }
 
@@ -151,7 +152,7 @@ export function placeBuilding(w: World, faction: Faction, tx: number, ty: number
   f.pending = null;
   w.fx.push({ type: "built", faction, id: b.id });
   // paths that ran across the new footprint must re-plan
-  invalidatePathsThrough(w, b);
+  if (b.kind !== "mine") invalidatePathsThrough(w, b);
 }
 
 export function sellBuilding(w: World, faction: Faction, buildingId: number): void {
@@ -169,7 +170,7 @@ export function sellBuilding(w: World, faction: Faction, buildingId: number): vo
 /** Toggles repair on one of the faction's own buildings (not while it is being built: it is in `buildings` only when finished). */
 export function toggleRepair(w: World, faction: Faction, buildingId: number): void {
   const b = w.buildings.get(buildingId);
-  if (!b || b.faction !== faction) return;
+  if (!b || b.faction !== faction || b.kind === "mine") return;
   if (b.repairing) b.repairing = false;
   else if (b.hp < BUILDINGS[b.kind].hp) b.repairing = true;
 }
@@ -406,7 +407,7 @@ function findSpawnSpot(w: World, b: Footprint, kind: UnitKind, homeOnly = true):
         const tx = Math.floor(b.tx) + dx;
         const ty = Math.floor(b.ty) + dy;
         if (!inBounds(w, tx, ty)) continue;
-        if (mc !== "air" && (!passable(w, tx, ty, mc) || (homeOnly && !onHomeLand(w, b.faction, tx, ty)))) continue;
+        if (mc !== "air" && (!passable(w, tx, ty, mc, b.faction) || (homeOnly && !onHomeLand(w, b.faction, tx, ty)))) continue;
         const back = flip ? dy - (size - 1) : -dy; // own-frame "south" first
         ring.push({ x: tx + 0.5, y: ty + 0.5, pref: back + Math.abs(dx - (size - 1) / 2) * 0.5 });
       }
@@ -494,8 +495,8 @@ export function nearestReachableResource(
         if (dx === 0 && dy === 0) continue;
         const nx = cx + dx;
         const ny = cy + dy;
-        if (!passable(w, nx, ny, "ground")) continue;
-        if (dx !== 0 && dy !== 0 && (!passable(w, cx + dx, cy, "ground") || !passable(w, cx, cy + dy, "ground")))
+        if (!passable(w, nx, ny, "ground", faction)) continue;
+        if (dx !== 0 && dy !== 0 && (!passable(w, cx + dx, cy, "ground", faction) || !passable(w, cx, cy + dy, "ground", faction)))
           continue;
         const ni = ny * W + nx;
         if (seen[ni]) continue;

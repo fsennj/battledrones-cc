@@ -3,6 +3,7 @@ import { BUILDINGS, ECONOMY, TICK_RATE, UNITS } from "../../sim/balance";
 import { isInfantry, squadAlive } from "../../sim/infantry";
 import { liftedBy } from "../../sim/lift";
 import type { Building, BuildingKind, Faction, FxEvent, Unit, UnitKind, WeaponFx, World } from "../../sim/types";
+import { buildingAtTile, domainOf } from "../../sim/world";
 import { baySeats, RIDER_SCALE, SquadRig, type BotKind, type Footprint } from "../three/infantry";
 import { discMat, eliteUniform, setVariant, type Variant } from "../three/materials";
 import { CRAWLER_LEGS, buildingDef, instance, unitDef, unitScale, type ModelDef, type ModelInstance } from "../three/models";
@@ -1108,6 +1109,23 @@ export class EntityRenderer {
     // a remembered enemy building out of sight keeps the health it had when last seen (a Gantry is never out of sight)
     v.seen = friendly || always || this.footprintSeen(v);
     v.gantry?.update(b, dtMs, alpha, visible);
+    const shutter = v.m.parts.shutter;
+    if (shutter && v.seen) {
+      const joined = (dx: number, dy: number) => {
+        const side = buildingAtTile(this.world, b.tx + dx, b.ty + dy);
+        return side?.faction === b.faction && (side.kind === "wall" || side.kind === "gate") ? 1 : 0;
+      };
+      v.m.root.rotation.y = joined(0, 1) + joined(0, -1) > joined(1, 0) + joined(-1, 0) ? Math.PI / 2 : 0;
+      let open = false;
+      for (const u of this.world.units.values()) {
+        if (u.faction === b.faction && domainOf(u) === "ground" && Math.hypot(u.x - v.cx, u.y - v.cy) < 1.65) {
+          open = true;
+          break;
+        }
+      }
+      shutter.position.y += ((open ? 0.57 : 0) - shutter.position.y) * Math.min(1, dtMs / 110);
+      shutter.scale.y = 1 - shutter.position.y / 0.60;
+    }
     if (v.seen) v.hp = b.hp / BUILDINGS[b.kind].hp;
     const ratio = v.hp;
     this.setVariant(v, v.seen && performance.now() < v.warmUntil ? "warm" : ratio < 0.5 ? "damaged" : "normal");

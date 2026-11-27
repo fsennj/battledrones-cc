@@ -8,7 +8,7 @@ import { POWER_NAMES, powerBlocker, powerCost, powerStatus, type PowerStatus } f
 import { carrierOf, freeSeats, isLoaded } from "../sim/transport";
 import type { BuildingKind, Command, Faction, GoliathMode, PendingBuilding, PowerKind, Unit, UnitKind, UnitOrder, World } from "../sim/types";
 import { buildingAtTile, distToBuilding, domainOf, isResource, moveClassOf, onHomeLand, regionAt, tileIndex } from "../sim/world";
-import { engageable } from "../sim/combat";
+import { engageable, engineerCanRepair } from "../sim/combat";
 import { Squads } from "./squads";
 
 /**
@@ -283,7 +283,8 @@ export function ordersAhead(w: World, orders: readonly Command[] | null): Orders
         }
         break;
       case "attack":
-        for (const u of named(c, lifting)) edit(u).order = { type: "attack", targetId: c.targetId };
+      case "fieldRepair":
+        for (const u of named(c, lifting)) edit(u).order = { type: c.type, targetId: c.targetId };
         break;
       case "harvest": {
         const tx = Math.floor(c.x);
@@ -385,6 +386,7 @@ function sameOrder(a: Command, b: Command): boolean {
     case "unload":
       return samePoint(a, b as typeof a);
     case "attack":
+    case "fieldRepair":
       return b.type === a.type && a.targetId === b.targetId;
     case "board":
       return b.type === a.type && a.carrierId === b.carrierId;
@@ -682,6 +684,7 @@ export class Controller {
       return;
     }
 
+    if (!toggle && (hit.kind === "ownUnit" || hit.kind === "ownBuilding") && this.repairTap(hit.id)) return;
     if (hit.kind === "ownUnit") {
       if (toggle) this.toggleUnit(hit.id);
       else if (!this.boardTap(hit.id)) this.selectUnits([hit.id]);
@@ -1142,6 +1145,15 @@ export class Controller {
 
   repairSelected(): void {
     if (this.selectedBuilding !== null) this.enqueue({ type: "repair", faction: PLAYER, buildingId: this.selectedBuilding });
+  }
+
+  /** A tap or a desktop order-click directs a selected Engineer to a damaged ally. */
+  repairTap(targetId: number): boolean {
+    if (this.spectator || this.placing || !engineerCanRepair(this.world, PLAYER, targetId)) return false;
+    const selected = [...this.selectedUnits];
+    if (!selected.length || !selected.every((id) => id !== targetId && this.world.units.get(id)?.kind === "engineer")) return false;
+    this.enqueue({ type: "fieldRepair", faction: PLAYER, unitIds: selected, targetId });
+    return true;
   }
 
   sellSelected(): void {

@@ -73,6 +73,7 @@ export const FEATURES: Record<UnitKind, string[]> = {
   ],
   engineer: [
     "An unarmed ground repairman. Automatically repairs one damaged friendly ground unit or building at a time.",
+    "Select him and tap a damaged ally to send him directly there.",
     "Starts by your HQ in standard matches on expanded battlefields. Train replacements at an Assembly Bay."
   ],
   trooper: [
@@ -225,7 +226,7 @@ export type SiteKind = BuildingKind | ObjectiveKind;
 export const BUILDING_GROUPS: { title: string; kinds: SiteKind[] }[] = [
   { title: "Command and economy", kinds: ["hq", "depot", "radar"] },
   { title: "Production", kinds: ["fab-plant", "airpad", "assembly-bay", "tech-lab", "gantry"] },
-  { title: "Defences", kinds: ["turret", "sam-site"] },
+  { title: "Defences", kinds: ["wall", "gate", "turret", "flak-tower", "sam-site", "mine"] },
   { title: "Map objectives", kinds: ["uplink", "supply-crate"] }
 ];
 
@@ -326,6 +327,10 @@ const BUILDING_FEATURES: Record<BuildingKind, string[]> = {
     "Can't shoot at anything on the ground: tanks and artillery roll right past it.",
     "Pair it with a Turret to cover both."
   ],
+  wall: ["Place consecutive wall tiles to block ground movement.", "Leave a gap for a Gate so your own units can pass."],
+  gate: ["The gate opens for friendly ground units automatically.", "Hostile ground units must break it or take a different route."],
+  "flak-tower": ["Fast anti-air fire for close defence.", "Use SAM Sites when you need extra reach."],
+  mine: ["Detonates once when an enemy ground unit enters the tile.", "Friendly units and aircraft can pass over it. Clear known mines from range."],
   radar: [
     `Sees ${BUILDINGS.radar.sight} tiles in every direction, the widest view in the game, its dish sweeping round.`,
     "Watch for attacks coming through the fog, or spot the next field.",

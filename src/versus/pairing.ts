@@ -154,7 +154,7 @@
 import { PACKET_SYMBOLS, TS } from "../link/modem/params";
 import type { BandPlan, BandRole, LinkPacket, ModemMode } from "../link/transport";
 import { BIOMES, parseRandomMapId, randomMapId } from "../sim/mapgen";
-import { EXPANDED_MAPS, MAPS, mapBansMutator, mapById } from "../sim/maps";
+import { EXPANDED_MAPS, MAPS, NEW_BATTLEFIELDS, mapBansMutator, mapById } from "../sim/maps";
 import { OPENER_IDS, allowedOpener, openerBlocked, type OpenerId } from "../sim/openers";
 import { hash32 } from "../sim/rand";
 import { MUTATOR_IDS, isMutatorId, type MutatorId } from "../sim/rules";
@@ -308,7 +308,7 @@ const ROLES: readonly BandRole[] = ["host", "guest"];
 const SIDES: readonly Faction[] = ["blue", "red"];
 /** The maps a duel can be played on, in their frame codes' order: the 2-player ones (a four-player map is no duel). */
 export const DUEL_MAPS = MAPS.filter((m) => m.players !== 4);
-const EXPANDED_DUEL_MAPS = EXPANDED_MAPS.filter((m) => m.players !== 4);
+const EXPANDED_DUEL_MAPS = [...EXPANDED_MAPS.filter((m) => m.players !== 4), ...NEW_BATTLEFIELDS];
 const PICK_NONE = 3;
 
 const pickCode = (p: OpenerId | null): number => (p === null ? PICK_NONE : OPENER_IDS.indexOf(p));

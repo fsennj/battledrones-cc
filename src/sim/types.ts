@@ -49,7 +49,11 @@ export type BuildingKind =
   /** Builds robot infantry. */
   | "assembly-bay"
   /** Top of the tree: builds the Goliath (one per side, always visible to the enemy). */
-  | "gantry";
+  | "gantry"
+  | "wall"
+  | "gate"
+  | "flak-tower"
+  | "mine";
 
 /** Armor classes: weapons deal a damage-type-specific multiple vs each. */
 export type ArmorClass = "light" | "medium" | "heavy" | "structure" | "infantry";
@@ -102,7 +106,8 @@ export type UnitOrder =
   | { type: "idle" }
   | { type: "move"; x: number; y: number }
   | { type: "attackMove"; x: number; y: number }
-  | { type: "attack"; targetId: number }
+  | { type: "attack"; targetId: number; resume?: { type: "attackMove"; x: number; y: number } | { type: "attack"; targetId: number } }
+  | { type: "fieldRepair"; targetId: number }
   | { type: "harvest"; fieldX: number; fieldY: number; phase: HarvestPhase }
   /**
    * Infantry: walk to Condor `carrierId` and climb aboard (transport.ts).
@@ -839,6 +844,7 @@ export type Command =
   | { type: "move"; faction: Faction; unitIds: number[]; x: number; y: number }
   | { type: "attackMove"; faction: Faction; unitIds: number[]; x: number; y: number }
   | { type: "attack"; faction: Faction; unitIds: number[]; targetId: number }
+  | { type: "fieldRepair"; faction: Faction; unitIds: number[]; targetId: number }
   | { type: "harvest"; faction: Faction; unitIds: number[]; x: number; y: number }
   | { type: "stop"; faction: Faction; unitIds: number[] }
   /** `buildingId`: a production building, or an anchored Goliath's unit id (it trains infantry, goliath.ts). */

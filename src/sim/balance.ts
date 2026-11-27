@@ -72,6 +72,8 @@ export interface UnitStats extends ArmedStats {
 }
 
 export interface BuildingStats extends ArmedStats {
+  /** A defensive structure that cannot extend a base's construction radius. */
+  fieldDefense?: boolean;
   name: string;
   role: string;
   cost: number;
@@ -274,6 +276,26 @@ export const BUILDINGS: Record<BuildingKind, BuildingStats> = {
     name: "Gantry", role: "Builds the Goliath. One per side, and the enemy can always see it.",
     cost: 600, hp: 1200, sight: 5, size: 3, buildTime: 25,
     requiresAll: ["fab-plant", "airpad", "tech-lab", "assembly-bay"], unique: true, alwaysVisible: true,
+    targets: "none", dps: 0, range: 0
+  },
+  wall: {
+    name: "Wall", role: "Armoured barrier. Stops hostile and friendly ground units.",
+    cost: 35, hp: 620, sight: 1, size: 1, buildTime: 1, fieldDefense: true,
+    targets: "none", dps: 0, range: 0
+  },
+  gate: {
+    name: "Gate", role: "Lets friendly ground units through and stops enemy ground units.",
+    cost: 85, hp: 480, sight: 2, size: 1, buildTime: 2, fieldDefense: true,
+    targets: "none", dps: 0, range: 0
+  },
+  "flak-tower": {
+    name: "Flak Tower", role: "Short-range anti-air tower with fast flak bursts.",
+    cost: 220, hp: 670, sight: 6, size: 1, buildTime: 8, fieldDefense: true,
+    targets: "air", dps: 32, range: 5.5, shotInterval: 0.45, dmgType: "flak", fx: "flak"
+  },
+  mine: {
+    name: "Mine", role: "One-use trap. Triggers when an enemy ground unit enters its tile.",
+    cost: 60, hp: 35, sight: 0, size: 1, buildTime: 2, fieldDefense: true,
     targets: "none", dps: 0, range: 0
   }
 };

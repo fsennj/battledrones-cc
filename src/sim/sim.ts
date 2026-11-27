@@ -1,4 +1,4 @@
-import { cleanupDeaths, eliminate, isOut, tickCombat } from "./combat";
+import { cleanupDeaths, eliminate, engineerCanRepair, isOut, tickCombat, tickMines } from "./combat";
 import { isMulti, otherSide, sidesOf } from "./sides";
 import {
   applyEconomyCommand,
@@ -41,6 +41,7 @@ export function step(w: World, commands: Command[]): void {
   tickTransport(w); // squads board Condors, Condors fly drops (transport.ts)
   tickLift(w); // Condor pairs hook onto and carry Goliaths (lift.ts)
   tickMovement(w, engaged, spots); // (then separation, and Mastodons crushing squads)
+  tickMines(w);
   cleanupDeaths(w);
   tickGoliaths(w); // anchoring and packing up, weapon systems going offline and rebooting (goliath.ts)
   tickLove(w); // Robot Love: enemy Goliaths that meet fall in love, a draw (goliath.ts)
@@ -77,6 +78,15 @@ function applyCommand(w: World, c: Command, held?: HeldLiftOrders): void {
         const u = w.units.get(id);
         if (!u || u.faction !== c.faction || lifting.has(id)) continue;
         u.order = { type: "attack", targetId: c.targetId };
+        u.path = null;
+      }
+      break;
+    case "fieldRepair":
+      if (!engineerCanRepair(w, c.faction, c.targetId)) break;
+      for (const id of c.unitIds) {
+        const u = w.units.get(id);
+        if (!u || id === c.targetId || u.faction !== c.faction || u.kind !== "engineer") continue;
+        u.order = { type: "fieldRepair", targetId: c.targetId };
         u.path = null;
       }
       break;

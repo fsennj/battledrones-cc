@@ -2,11 +2,12 @@ import { BUILDINGS, ECONOMY, GOLIATH, OBJECTIVES, UNITS } from "../balance";
 import { TICK_RATE } from "../balance";
 import { buildingBlocker, canPlaceBuilding, nearestReachableResource, nearestScrapTile, unitBlocker } from "../economy";
 import { isVisible, knownBuildings } from "../fog";
-import { isOut } from "../combat";
+import { engineerCanRepair, isOut } from "../combat";
 import { QUARTER, isMulti, rivalsOf, turnPoint } from "../sides";
 import { isInfantry } from "../infantry";
 import { earlyCallBonus, survivalHoldPoint, waveBudget } from "../modes/survival";
 import { findPath } from "../movement";
+import { isExpandedMap, mapById } from "../maps";
 import { isWoundedVeteran, veteranRetreats } from "./veterans";
 import { planMenders } from "./menders";
 import { bannedBy, infantryArmy } from "../rules";
@@ -61,6 +62,7 @@ import {
   isResource,
   moveClassOf,
   nearestDropOff,
+  passable,
   regionAt,
   regionLabels,
   sideFrame,
@@ -242,6 +244,7 @@ export interface AiState {
   skippedDepots: number;
   /** Army value when the current wave launched (for retreat decisions). */
   waveValue: number;
+  flankers?: Set<number>;
   /**
    * A free-for-all: the rival this commander is out to beat (pickFocus), and
    * the tick it looks again. Absent in a duel: there is only one.
@@ -458,7 +461,8 @@ export function tickAi(w: World, faction: Faction, s: AiState): Command[] {
   const gantryWanted = (!!hq || !!baseGoliath) && wantGantry(w, faction, s, { armyValue, threatened, home: origin, enemyHome });
   /** Where a building of `kind` goes: defences by the mining line, radar forward, the Gantry behind the HQ (it is big, and always seen), the rest by the HQ. */
   const anchorFor = (kind: BuildingKind) =>
-    kind === "turret" || kind === "sam-site" || (kind === "depot" && !hq)
+    kind === "mine" ? towardEnemy(w, hqC, 7) :
+    kind === "turret" || kind === "sam-site" || kind === "flak-tower" || (kind === "depot" && !hq)
       ? guardPoint
       : kind === "radar" ? towardEnemy(w, hqC, 4) : kind === "gantry" ? towardEnemy(w, hqC, -5) : hqC;
   // (no HQ: every building goes up in a Goliath's ring, and a full ring is skipped, not started and refunded)
@@ -748,6 +752,25 @@ export function tickAi(w: World, faction: Faction, s: AiState): Command[] {
   // --- 0b. Menders follow whoever needs them, and come home when nobody does
   // (ai/menders.ts; no wave, guard post or sweep takes them after this; our Goliaths first)
   cmds.push(...planMenders(faction, army, myBuildings, used, hqC, enemyHqPos, goliaths, w));
+  if (isExpandedMap(w.mapId)) {
+    const target = myBuildings.filter((b) => b.hp < BUILDINGS[b.kind].hp * 0.8 && engineerCanRepair(w, faction, b.id))
+      .sort((a, b) => Number(b.kind === "hq") - Number(a.kind === "hq") || a.hp / BUILDINGS[a.kind].hp - b.hp / BUILDINGS[b.kind].hp)[0];
+    const engineer = target && mine.find((u) => u.kind === "engineer" && u.order.type === "idle" && dist(u.x, u.y, target.tx + 0.5, target.ty + 0.5) < 15);
+    if (engineer && target) cmds.push({ type: "fieldRepair", faction, unitIds: [engineer.id], targetId: target.id });
+  }
+  if (threatened) s.flankers?.clear();
+  for (const id of s.flankers ?? []) {
+    const u = w.units.get(id);
+    if (!u) {
+      s.flankers!.delete(id);
+      continue;
+    }
+    if (used.has(id)) continue;
+    if (u.order.type === "idle") {
+      launchWave(w, cmds, faction, [u], pickPriorityTarget(w, faction, seen, enemyHqPos, focus), used);
+      s.flankers!.delete(id);
+    } else used.add(id);
+  }
 
   // --- 1. threat response: answer unengaged intruders with counters -------
   for (const t of threats.slice(0, 3)) {
@@ -883,7 +906,24 @@ export function tickAi(w: World, faction: Faction, s: AiState): Command[] {
           dist(u.order.x, u.order.y, staging.x, staging.y) < 1 && dist(u.x, u.y, staging.x, staging.y) <= 2 * STAGE_RADIUS &&
           !staged.includes(u)
       );
-      launchWave(w, cmds, faction, [...staged, ...marching], target, used);
+      const wave = [...staged, ...marching];
+      if (diff.harass && !threatened && !s.strategy.airOnly && wave.length >= 7) {
+        const route = flankRoute(w, faction, wave, target);
+        if (route) {
+          const group = wave.filter((u) => UNITS[u.kind].domain === "ground" && UNITS[u.kind].targets !== "none" && UNITS[u.kind].speed >= 1.6)
+            .sort((a, b) => UNITS[b.kind].speed - UNITS[a.kind].speed || a.id - b.id)
+            .slice(0, Math.floor(wave.length / 3));
+          if (group.length >= 2) {
+            s.flankers ??= new Set();
+            for (const u of group) {
+              used.add(u.id);
+              s.flankers.add(u.id);
+            }
+            cmds.push({ type: "attackMove", faction, unitIds: group.map((u) => u.id), x: route.x, y: route.y });
+          }
+        }
+      }
+      launchWave(w, cmds, faction, wave.filter((u) => !used.has(u.id)), target, used);
     } else {
       for (const u of idleArmy()) {
         if (dist(u.x, u.y, enemyHqPos.x, enemyHqPos.y) < 14) {
@@ -1010,6 +1050,24 @@ function pickPriorityTarget(w: World, faction: Faction, seen: Unit[], fallback: 
   return { x: fallback.x, y: fallback.y, domain: "ground", armor: "structure" };
 }
 
+/** Choose a marked ground approach away from the centre and known enemy gun positions. */
+function flankRoute(w: World, faction: Faction, units: Unit[], target: PriorityTarget): { x: number; y: number } | undefined {
+  const routes = mapById(w.mapId).flanks;
+  const ground = units.find((u) => moveClassOf(u.kind) === "ground");
+  if (!routes || !ground) return;
+  const defenses = knownBuildings(w, faction).filter((b) => BUILDINGS[b.kind].targets !== "none");
+  const axisX = target.x - ground.x;
+  const axisY = target.y - ground.y;
+  const axisLength = Math.max(1, dist(ground.x, ground.y, target.x, target.y));
+  return routes.map(([x, y]) => turnPoint(QUARTER[faction], w.width, w.height, x, y))
+    .filter((p) => passable(w, Math.floor(p.x), Math.floor(p.y), "ground", faction))
+    .map((p) => ({ ...p, score: dist(p.x, p.y, ground.x, ground.y) * 0.35 + dist(p.x, p.y, target.x, target.y) * 0.45
+      - Math.abs(axisX * (p.y - ground.y) - axisY * (p.x - ground.x)) / axisLength * 0.65
+      + defenses.reduce((v, b) => v + (dist(b.tx + 0.5, b.ty + 0.5, p.x, p.y) <= BUILDINGS[b.kind].range + 2 ? 18 : 0), 0) }))
+    .sort((a, b) => a.score - b.score)
+    .find((p) => !!findPath(w, ground.x, ground.y, p.x, p.y, "ground", faction));
+}
+
 /** Send a wave at a target: attackers attack it, the rest (and anything that can't hurt it, a Sniper Team at a building) escort. */
 function launchWave(
   w: World,
@@ -1130,6 +1188,14 @@ function nextBuilding(
   if (w.survival) order.push("turret", "sam-site", "turret", "turret", "sam-site", "turret");
   for (let i = 0; i < s.extraSams; i++) order.splice(Math.min(order.length, 2 + i), 0, "sam-site");
   for (let i = 0; i < s.extraTurrets; i++) order.splice(Math.min(order.length, 2 + i), 0, "turret");
+  if (isExpandedMap(w.mapId)) {
+    if (s.extraSams > 0) order.splice(Math.min(order.length, 2), 0, "flak-tower");
+    if ((s.strategy.name === "ironclad" || w.survival) && (have.get("turret") ?? 0) > 0 && w.tick > 750) {
+      const index = Math.min(order.length, 5);
+      if (!myBuildings.some((b) => b.kind === "mine") && w.factions[faction].scrap >= BUILDINGS.mine.cost * 3)
+        order.splice(index, 0, "mine");
+    }
+  }
   // Mastodons (or Hornets) seen, or a Condor to fill (Airborne): an Assembly Bay, early in the queue
   if (((s.strategy.bayVsArmour && s.seenHeavy >= 2) || flysGivenCondor(w, faction, s)) && !order.includes("assembly-bay"))
     order.splice(Math.min(order.length, 3), 0, "assembly-bay");
@@ -1222,7 +1288,7 @@ function findPlacementSpot(
   // round every building of the base (outposts never give build range) and every dug-in Goliath's ring
   const centres: { c: { x: number; y: number }; r: number }[] = [];
   for (const b of w.buildings.values())
-    if (b.faction === faction && !b.outpost) centres.push({ c: buildingCenter(b), r: ECONOMY.buildRadius + 2 });
+    if (b.faction === faction && !b.outpost && !BUILDINGS[b.kind].fieldDefense) centres.push({ c: buildingCenter(b), r: ECONOMY.buildRadius + 2 });
   const dugIn = goliathsOf(w, faction).filter(isAnchored);
   if (kind !== "hq") for (const g of dugIn) centres.push({ c: g, r: Math.ceil(GOLIATH.buildRing + size) });
   /** A tile's lane round a dug-in Goliath's feet stays open (it walks out again once packed up). */

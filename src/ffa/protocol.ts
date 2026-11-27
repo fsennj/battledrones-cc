@@ -137,13 +137,13 @@ export type GuestMsg =
 
 const COMMAND_TYPES = new Set<Command["type"]>([
   "move", "attackMove", "attack", "harvest", "stop", "produce", "cancelProduce", "startBuilding", "cancelBuilding",
-  "placeBuilding", "sell", "rally", "calldown", "board", "unload", "anchor", "packUp", "lift", "resign", "repair"
+  "placeBuilding", "sell", "rally", "calldown", "board", "unload", "anchor", "packUp", "lift", "resign", "repair", "fieldRepair"
 ]);
 const UNIT_KINDS = new Set<string>([
   "harvester", "scout", "stinger", "flak-crawler", "mortar", "mastodon", "lancer", "wasp", "raptor", "hornet", "mender",
   "trooper", "rocket-squad", "sniper", "condor", "goliath", "juggernaut", "engineer"
 ]);
-const BUILDING_KINDS = new Set<string>(["hq", "fab-plant", "airpad", "tech-lab", "depot", "turret", "sam-site", "radar", "assembly-bay", "gantry"]);
+const BUILDING_KINDS = new Set<string>(["hq", "fab-plant", "airpad", "tech-lab", "depot", "turret", "sam-site", "radar", "assembly-bay", "gantry", "wall", "gate", "flak-tower", "mine"]);
 const POWERS = new Set<string>(["barrage", "emp", "droppod", "hammer"]);
 
 const num = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x) && Math.abs(x) < 1e6;
@@ -168,6 +168,7 @@ export function sanitizeCommand(raw: unknown, side: Faction): Command | null {
     case "harvest":
       return ids(c.unitIds) && num(c.x) && num(c.y) ? { type, ...base, unitIds: c.unitIds.slice(), x: c.x, y: c.y } : null;
     case "attack":
+    case "fieldRepair":
       return ids(c.unitIds) && int(c.targetId) ? { type, ...base, unitIds: c.unitIds.slice(), targetId: c.targetId } : null;
     case "stop":
     case "anchor":

@@ -8,7 +8,7 @@ import { leaveWreck, scatterGantry } from "./salvage";
 import { bailOut, canBailOut } from "./transport";
 import { Terrain, type ArmorClass, type Building, type Domain, type Faction, type TargetDomain, type Unit, type World } from "./types";
 import { rulesOf } from "./rules";
-import { buildingCenter, canGetWithin, distToBuilding, domainOf, hqOf, moveClassOf, removeBuilding, terrainAt } from "./world";
+import { buildingAtTile, buildingCenter, canGetWithin, distToBuilding, domainOf, hqOf, moveClassOf, removeBuilding, terrainAt } from "./world";
 import { atan2, hypot } from "./fmath";
 import { isMulti, otherSide, sidesOf } from "./sides";
 
@@ -66,7 +66,7 @@ export function findTarget(
   // buildings are ground targets
   if (canHit(targets, "ground"))
     for (const b of w.buildings.values()) {
-      if (b.faction === faction) continue;
+      if (b.faction === faction || b.kind === "mine") continue;
       const d = distToBuilding(b, x, y);
       if (d > radius || d < minRange) continue;
       const s = d + (BUILDINGS[b.kind].targets === "none" ? 3 : 1);
@@ -237,6 +237,26 @@ export function strikeDamage(w: World, hits: { id: number; damage: number }[], a
   retaliate(w, incidents);
 }
 
+/** A ground unit entering the marked mine tile triggers one blast against enemy ground units. */
+export function tickMines(w: World): void {
+  for (const unit of w.units.values()) {
+    if (unit.hp <= 0 || domainOf(unit) !== "ground") continue;
+    const mine = buildingAtTile(w, Math.floor(unit.x), Math.floor(unit.y));
+    if (!mine || mine.kind !== "mine" || mine.faction === unit.faction || mine.hp <= 0) continue;
+    const { x, y } = buildingCenter(mine);
+    const hits = [];
+    for (const other of w.units.values()) {
+      if (other.hp <= 0 || other.faction === mine.faction || domainOf(other) !== "ground") continue;
+      const d = hypot(other.x - x, other.y - y);
+      if (d <= 1.2) hits.push({ id: other.id, damage: 125 * (1 - 0.45 * d / 1.2) });
+    }
+    strikeDamage(w, hits, mine.id);
+    w.fx.push({ type: "explosion", x, y, size: 1.2, air: false, kind: "impact" });
+    // Keep the mine through kill attribution. Cleanup removes the spent tile this tick.
+    mine.hp = 0;
+  }
+}
+
 /**
  * One weapon system of a multi-weapon unit (a Goliath's, goliath.ts): its
  * stats and its own clock. The shooter's torso is aimed by the caller.
@@ -316,13 +336,37 @@ function tickProjectiles(w: World, incidents: Incident[]): void {
   w.projectiles = keep;
 }
 
-/** Repair the most damaged friendly nearby. Ground repairs need a clear approach. */
+type RepairTarget = { id: number; x: number; y: number; d: number; unit: boolean };
+
+export function engineerCanRepair(w: World, side: Faction, id: number): boolean {
+  const u = w.units.get(id);
+  if (u) return u.faction === side && u.hp > 0 && u.hp < UNITS[u.kind].hp && !u.goliath && domainOf(u) === "ground";
+  const b = w.buildings.get(id);
+  return !!b && b.faction === side && b.kind !== "mine" && b.hp > 0 && b.hp < BUILDINGS[b.kind].hp;
+}
+
+/** Repair the most damaged friendly nearby, or the Engineer's assigned target. */
 function tickHealer(w: World, u: Unit, engaged: Set<number>): void {
   const stats = UNITS[u.kind];
   const engineer = u.kind === "engineer";
+  if (engineer && u.order.type === "fieldRepair") {
+    const id = u.order.targetId;
+    if (!engineerCanRepair(w, u.faction, id) || id === u.id) {
+      u.order = { type: "idle" };
+      return;
+    }
+    const target = w.units.get(id);
+    const building = w.buildings.get(id);
+    const point = target ?? buildingCenter(building!);
+    const distance = building ? distToBuilding(building, u.x, u.y) : hypot(point.x - u.x, point.y - u.y);
+    if (distance <= stats.range && repairLine(w, u, point.x, point.y)) {
+      healTarget(w, u, { id, x: point.x, y: point.y, d: distance, unit: !!target }, engaged);
+    } else if (moveUnitToward(w, u, point.x, point.y)) u.order = { type: "idle" };
+    return;
+  }
   if (engineer && u.order.type !== "idle" && u.order.type !== "attackMove") return;
   const reach = stats.range + COMBAT.acquireBonus + (u.order.type === "idle" ? 2.5 : 0);
-  let best: { id: number; x: number; y: number; d: number; unit: boolean } | null = null;
+  let best: RepairTarget | null = null;
   let bestScore = Infinity;
   for (const o of w.units.values()) {
     if (o.faction !== u.faction || o.id === u.id || o.hp >= UNITS[o.kind].hp) continue;
@@ -338,7 +382,7 @@ function tickHealer(w: World, u: Unit, engaged: Set<number>): void {
     }
   }
   for (const b of w.buildings.values()) {
-    if (b.faction !== u.faction || b.hp >= BUILDINGS[b.kind].hp) continue;
+    if (b.faction !== u.faction || b.kind === "mine" || b.hp >= BUILDINGS[b.kind].hp) continue;
     const d = distToBuilding(b, u.x, u.y);
     if (d > reach) continue;
     const c = buildingCenter(b);
@@ -357,9 +401,13 @@ function tickHealer(w: World, u: Unit, engaged: Set<number>): void {
     }
     return;
   }
+  healTarget(w, u, best, engaged);
+}
+
+function healTarget(w: World, u: Unit, best: RepairTarget, engaged: Set<number>): void {
   engaged.add(u.id);
   u.aim = atan2(best.x - u.x, -(best.y - u.y));
-  const amount = (stats.heal ?? 0) / TICK_RATE;
+  const amount = (UNITS[u.kind].heal ?? 0) / TICK_RATE;
   if (best.unit) {
     const o = w.units.get(best.id)!;
     o.hp = Math.min(UNITS[o.kind].hp, o.hp + amount);
@@ -420,7 +468,7 @@ export function tickCombat(w: World): Set<number> {
     if (u.order.type === "attack") {
       const t = targetPosition(w, u.order.targetId);
       if (!t || !canHit(stats.targets, t.domain) || hidden(w, u.faction, u.order.targetId)) {
-        u.order = { type: "idle" }; // gone, out of reach, or vanished into the woods
+        u.order = u.order.resume ?? { type: "idle" }; // gone, out of reach, or vanished into the woods
       } else if (distTo(w, u.order.targetId, u.x, u.y) > stats.range && !engageable(w, u, u.order.targetId)) {
         u.order = { type: "idle" }; // across the water from us: stand down and fight what we can reach
       } else {
@@ -496,9 +544,9 @@ function goliathWeapons(w: World, u: Unit, healers: Unit[], incidents: Incident[
     // (the reach of the weapons it still has that can hit it: a Goliath's shrinks as they go)
     const reach = t ? goliathReachAt(u, t.domain) : 0;
     if (!t || hidden(w, u.faction, id) || reach === 0) {
-      u.order = { type: "idle" }; // gone, out of reach, or vanished into the woods
+      u.order = u.order.resume ?? { type: "idle" }; // gone, out of reach, or vanished into the woods
     } else if (distTo(w, id, u.x, u.y) > reach && !engageable(w, u, id, reach)) {
-      u.order = { type: "idle" }; // across the water from us
+      u.order = u.order.resume ?? { type: "idle" }; // across the water from us
     } else ordered = id;
   }
   let holds = false;
@@ -714,6 +762,7 @@ export function cleanupDeaths(w: World): void {
   for (const { b, killer } of deadBuildings) {
     if (b.kind === "gantry") scatterGantry(w, b); // a half-built Goliath strews scrap
     removeBuilding(w, b);
+    if (b.kind === "mine") continue; // a fired mine already showed its blast; a shot mine is disabled
     w.factions[b.faction].stats.buildingsLost++;
     const value = BUILDINGS[b.kind].cost || 500;
     const c = buildingCenter(b);

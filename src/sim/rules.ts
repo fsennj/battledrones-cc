@@ -177,14 +177,14 @@ export const MUTATORS: Record<MutatorId, MutatorDef> = {
     // AI-vs-AI Air War drew at 25:00); turrets and the HQ gun still shoot back.
     // Infantry and their Assembly Bay are ground combat too (the starting squad stays home,
     // so no Condor either: NO_GROUND_COMBAT)
-    desc: "No ground combat units, Condors, Fab Plants, Assembly Bays or SAM sites: dogfights decide it",
+    desc: "No ground combat units, Condors, Fab Plants, Assembly Bays, SAM Sites or Flak Towers. Dogfights decide it",
     bansUnits: NO_GROUND_COMBAT,
     // (and no Goliath, which Nomads, Robot Love and Goliath Armada are about)
     conflicts: ["infantrywar", "airborne", "nomads", "robotlove", "armada"],
-    bansBuildings: ["fab-plant", "assembly-bay", "sam-site"],
+    bansBuildings: ["fab-plant", "assembly-bay", "sam-site", "flak-tower"],
     apply: (r) => {
       r.bannedUnits.push(...NO_GROUND_COMBAT);
-      r.bannedBuildings.push("fab-plant", "assembly-bay", "sam-site");
+      r.bannedBuildings.push("fab-plant", "assembly-bay", "sam-site", "flak-tower");
     }
   },
   infantrywar: {

@@ -51,7 +51,7 @@
  */
 import type { BuildingKind, Command, Faction, PowerKind, UnitKind } from "../sim/types";
 
-export const CODEC_VERSION = 4;
+export const CODEC_VERSION = 5;
 
 /** A split piece is at most this many bits, so any command fits in an empty turn. */
 export const C_MAX = 96;
@@ -63,7 +63,7 @@ const UE_MAX = 2 ** (UE_ZEROS_MAX + 1) - 2;
 
 export const COMMAND_TYPES = [
   "move", "attackMove", "attack", "harvest", "stop", "produce", "cancelProduce", "startBuilding", "cancelBuilding",
-  "placeBuilding", "sell", "rally", "callWave", "calldown", "board", "unload", "anchor", "packUp", "lift", "resign", "repair"
+  "placeBuilding", "sell", "rally", "callWave", "calldown", "board", "unload", "anchor", "packUp", "lift", "resign", "repair", "fieldRepair"
 ] as const satisfies readonly Command["type"][];
 
 export const UNIT_KINDS = [
@@ -72,7 +72,7 @@ export const UNIT_KINDS = [
 ] as const satisfies readonly UnitKind[];
 
 export const BUILDING_KINDS = [
-  "hq", "fab-plant", "airpad", "tech-lab", "depot", "turret", "sam-site", "radar", "assembly-bay", "gantry"
+  "hq", "fab-plant", "airpad", "tech-lab", "depot", "turret", "sam-site", "radar", "assembly-bay", "gantry", "wall", "gate", "flak-tower", "mine"
 ] as const satisfies readonly BuildingKind[];
 
 export const POWER_KINDS = ["barrage", "emp", "droppod", "hammer"] as const satisfies readonly PowerKind[];
@@ -256,7 +256,8 @@ function canonical(c: Command, ctx: CanonContext): Command | null {
       const y = point(c.y, H);
       return unitIds && x !== null && y !== null ? { type: c.type, faction, unitIds, x, y } : null;
     }
-    case "attack": {
+    case "attack":
+    case "fieldRepair": {
       const unitIds = unitList(c.unitIds);
       const targetId = idOf(c.targetId);
       return unitIds && targetId !== null ? { type: c.type, faction, unitIds, targetId } : null;
@@ -401,6 +402,7 @@ export function encodeCommand(wr: BitWriter, c: Command, map: MapSize, prev: rea
       writePoint(wr, c.x, c.y, map);
       return c.unitIds;
     case "attack":
+    case "fieldRepair":
       writeUnits(wr, c.unitIds, prev);
       writeId(wr, c.targetId);
       return c.unitIds;
@@ -540,7 +542,8 @@ export function decodeCommand(
       const y = readCoord(rd, map.height);
       return { command: { type, faction, unitIds, x, y }, units: unitIds };
     }
-    case "attack": {
+    case "attack":
+    case "fieldRepair": {
       const unitIds = readUnits(rd, prev);
       return { command: { type, faction, unitIds, targetId: readId(rd) }, units: unitIds };
     }

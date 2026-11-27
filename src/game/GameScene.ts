@@ -1392,13 +1392,13 @@ export class GameScene {
         // (orders to the same tile share a waypoint: one tap sends the whole selection there)
         key = (Math.floor(o.x) * 4096 + Math.floor(o.y)) * 2 + (o.type === "move" ? 2 : 1);
         col = o.type === "move" ? 0x7ec1ff : 0x7ef29b;
-      } else if (o.type === "attack") {
+      } else if (o.type === "attack" || o.type === "fieldRepair") {
         const t = this.entities.pos(o.targetId);
         if (!t || !this.entities.isShown(o.targetId)) continue;
         tx = t.gx;
         ty = t.gy;
         key = -1 - o.targetId;
-        col = 0xff5a4a;
+        col = o.type === "fieldRepair" ? 0x63ffd5 : 0xff5a4a;
       } else if (o.type === "board") {
         // a squad walking to its Condor: a blue line to the craft
         const t = this.entities.pos(o.carrierId);
@@ -1756,6 +1756,7 @@ export class GameScene {
         // right-click on our own Condor with squads selected (or a squad with Condors selected) loads it,
         // and on our own Goliath with two empty Condors selected lifts it
         if (hit.kind === "ownUnit" && this.ctrl.boardTap(hit.id)) return;
+        if ((hit.kind === "ownUnit" || hit.kind === "ownBuilding") && this.ctrl.repairTap(hit.id)) return;
         // right-click never re-selects; own entities count as ground
         if (hit.kind === "ownUnit" || hit.kind === "ownBuilding") hit = { kind: "ground" };
         this.ctrl.tapWorld(p.x, p.y, hit);

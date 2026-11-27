@@ -92,13 +92,16 @@ export const moveClassOf = (kind: UnitKind): MoveClass =>
   UNITS[kind].domain === "air" ? "air" : UNITS[kind].hover ? "hover" : UNITS[kind].squad ? "foot" : "ground";
 
 /** Can a unit of this movement class stand on the tile? */
-export function passable(w: World, tx: number, ty: number, mc: MoveClass): boolean {
+export function passable(w: World, tx: number, ty: number, mc: MoveClass, faction?: Faction): boolean {
   if (!inBounds(w, tx, ty)) return false;
   if (mc === "air") return true;
   const i = tileIndex(w, tx, ty);
   const info = TERRAIN[w.terrain[i] as Terrain];
   if (!(mc === "hover" ? info.hover : mc === "foot" ? info.footSpeed > 0 : info.ground)) return false;
-  return w.occupancy[i] === 0;
+  const id = w.occupancy[i];
+  if (!id) return true;
+  const b = w.buildings.get(id);
+  return b?.kind === "mine" || (b?.kind === "gate" && b.faction === faction);
 }
 
 // --------------------------------------------------------------- regions ---

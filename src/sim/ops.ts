@@ -146,7 +146,7 @@ export interface OpSetup {
 }
 
 const ALL_UNITS = Object.keys(UNITS) as UnitKind[];
-const ALL_BUILDINGS = (Object.keys(BUILDINGS) as BuildingKind[]).filter((k) => k !== "hq");
+const ALL_BUILDINGS = (Object.keys(BUILDINGS) as BuildingKind[]).filter((k) => k !== "hq" && !BUILDINGS[k].fieldDefense);
 /** An enemy commander that defends but never raids or assaults. */
 const DEFENSIVE: Partial<Strategy> = { assaultValue: Infinity, harassGroup: Infinity };
 

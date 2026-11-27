@@ -49,6 +49,17 @@ export function worldHash(w: World): string {
     h.num(u.y);
     h.num(u.hp);
     h.str(u.order.type);
+    if (u.order.type === "fieldRepair") h.num(u.order.targetId);
+    if (u.order.type === "attack" && u.order.resume) {
+      h.num(u.order.targetId);
+      const resume = u.order.resume;
+      h.str(resume.type);
+      if (resume.type === "attack") h.num(resume.targetId);
+      else {
+        h.num(resume.x);
+        h.num(resume.y);
+      }
+    }
     h.num(u.cargo);
   }
   for (const id of [...w.buildings.keys()].sort((a, b) => a - b)) {
