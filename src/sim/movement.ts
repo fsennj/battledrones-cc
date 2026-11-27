@@ -1,8 +1,8 @@
 import { BUILDINGS, TERRAIN, TICK_RATE, UNITS } from "./balance";
 import { canWalk, goliathReachAt, isLifted } from "./goliath";
 import { crushes, isInfantry, tickCrush } from "./infantry";
-import { Terrain, type Faction, type Unit, type World } from "./types";
-import { buildingCenter, distToBuilding, domainOf, frameTileOf, inBounds, moveClassOf, passable, regionAt, regionLabels, terrainMult, terrainSpeed, type LandClass, type MoveClass } from "./world";
+import { Terrain, type Building, type Faction, type Unit, type World } from "./types";
+import { distToBuilding, domainOf, frameTileOf, inBounds, moveClassOf, passable, regionAt, regionLabels, terrainMult, terrainSpeed, type LandClass, type MoveClass } from "./world";
 import { QUARTER, turnVec } from "./sides";
 import { atan2, cos, hypot, sin } from "./fmath";
 
@@ -35,6 +35,8 @@ function stepCost(w: World, idx: number, mc: MoveClass): number {
 
 /** A* working arrays, grown to the largest map seen and reused by every search. */
 let scratch: { g: Float32Array; from: Int32Array; seen: Uint32Array; shut: Uint32Array; gen: number } | null = null;
+type Reached = (x: number, y: number) => boolean;
+interface BlockedPath { reached?: Reached }
 
 /**
  * 8-directional A* over the tile grid, weighted by terrain speed (roads are
@@ -47,7 +49,8 @@ export function findPath(
   toX: number,
   toY: number,
   mc: MoveClass = "ground",
-  faction?: Faction
+  faction?: Faction,
+  blocked?: BlockedPath
 ): { x: number; y: number }[] | null {
   const pass = (x: number, y: number) => passable(w, x, y, mc, faction);
   // scan orders run in the side's own frame (red's is blue's turned 180°, green's
@@ -191,7 +194,9 @@ export function findPath(
         }
       }
   }
-  return null; // unreachable
+  // Valid until the next search. An assault can reuse the explored side of a blockade.
+  if (blocked) blocked.reached = (x, y) => inBounds(w, x, y) && sc.shut[y * W + x] === gen;
+  return null;
 }
 
 /** Tiles per tick this unit moves at its current position. */
@@ -203,7 +208,7 @@ export function unitStepSpeed(w: World, u: Unit): number {
  * Advance a unit one tick toward (x, y). Ground units follow an A* path
  * (computed/cached here); air units fly straight. Returns true on arrival.
  */
-export function moveUnitToward(w: World, u: Unit, x: number, y: number): boolean {
+export function moveUnitToward(w: World, u: Unit, x: number, y: number, blocked?: BlockedPath): boolean {
   const mc = moveClassOf(u.kind);
   const speed = unitStepSpeed(w, u);
   if (mc === "air") {
@@ -223,7 +228,7 @@ export function moveUnitToward(w: World, u: Unit, x: number, y: number): boolean
     !u.pathGoal ||
     hypot(u.pathGoal.x - x, u.pathGoal.y - y) > 0.6
   ) {
-    u.path = findPath(w, u.x, u.y, x, y, mc, u.faction);
+    u.path = findPath(w, u.x, u.y, x, y, mc, u.faction, blocked);
     u.pathGoal = { x, y };
     if (!u.path) return true; // unreachable: give up (caller goes idle)
   }
@@ -297,14 +302,20 @@ export function vehicleSpots(w: World): Map<number, { x: number; y: number }> {
 export function tickMovement(w: World, pausedIds: Set<number>, spots: Map<number, { x: number; y: number }> = new Map()): void {
   /** Where each crusher stood before it moved (to tell who actually drove). */
   const crushers: { u: Unit; x: number; y: number }[] = [];
+  const blocked: BlockedPath = {};
+  const reachedTiles = () => blocked.reached;
+  let fortifications: Building[] | undefined;
+  const barriers = () => (fortifications ??= [...w.buildings.values()].filter((b) => b.hp > 0 && (b.kind === "wall" || b.kind === "gate")));
   for (const u of w.units.values()) if (crushes(u.kind)) crushers.push({ u, x: u.x, y: u.y });
   for (const u of w.units.values()) {
     const o = u.order;
     if (pausedIds.has(u.id)) continue;
     if (!canWalk(u)) continue; // a Goliath digging in, anchored, packing up or on a lift (its order waits)
+    blocked.reached = undefined;
     if (o.type === "move" || o.type === "attackMove") {
-      if (moveUnitToward(w, u, o.x, o.y)) {
-        const breach = o.type === "attackMove" && u.pathGoal ? breachTarget(w, u, o.x, o.y) : null;
+      if (moveUnitToward(w, u, o.x, o.y, o.type === "attackMove" ? blocked : undefined)) {
+        const reached = reachedTiles();
+        const breach = reached ? breachTarget(barriers(), reached, u, o.x, o.y) : null;
         u.order = breach ? { type: "attack", targetId: breach, resume: { type: "attackMove", x: o.x, y: o.y } } : { type: "idle" };
       }
     } else if (o.type === "attack") {
@@ -319,8 +330,10 @@ export function tickMovement(w: World, pausedIds: Set<number>, spots: Map<number
         // artillery: back off out of minimum range instead of closing in
         const k = (minRange + 0.8) / Math.max(d, 0.01);
         moveUnitToward(w, u, p.x + (u.x - p.x) * k, p.y + (u.y - p.y) * k);
-      } else if (moveUnitToward(w, u, p.x, p.y) && d > reachFor(w, u, o.targetId)) {
-        const breach = !o.resume && u.pathGoal ? breachTarget(w, u, p.x, p.y) : null;
+      } else if (moveUnitToward(w, u, p.x, p.y, blocked) && d > reachFor(w, u, o.targetId)) {
+        const reached = reachedTiles();
+        const forts = reached ? barriers() : [];
+        const breach = reached && !o.resume ? breachTarget(forts, reached, u, p.x, p.y) : null;
         if (breach && breach !== o.targetId) {
           u.order = { type: "attack", targetId: breach, resume: o };
           continue;
@@ -329,9 +342,10 @@ export function tickMovement(w: World, pausedIds: Set<number>, spots: Map<number
         // range of a target across the water: give it up, so the unit fights what it can reach
         const mc = moveClassOf(u.kind);
         const here = regionAt(w, Math.floor(u.x), Math.floor(u.y), mc);
-        if (here && regionAt(w, Math.floor(p.x), Math.floor(p.y), mc) !== here) {
+        if (forts.length || (here && regionAt(w, Math.floor(p.x), Math.floor(p.y), mc) !== here)) {
           u.ignore = { id: o.targetId, until: w.tick + IGNORE_TICKS };
           u.order = { type: "idle" };
+          if (forts.length) u.autoTargetId = null;
         }
       }
     }
@@ -347,20 +361,22 @@ export function tickMovement(w: World, pausedIds: Set<number>, spots: Map<number
 }
 
 /** A blocked assault can fight through a reachable hostile wall or gate and resume its order. */
-function breachTarget(w: World, unit: Unit, x: number, y: number): number | null {
+function breachTarget(forts: Building[], reached: Reached, unit: Unit, x: number, y: number): number | null {
   const stats = UNITS[unit.kind];
-  const mc = moveClassOf(unit.kind);
-  if (mc === "air" || (stats.targets !== "ground" && stats.targets !== "both")) return null;
-  const candidates = [...w.buildings.values()]
-    .filter((b) => b.faction !== unit.faction && b.hp > 0 && (b.kind === "wall" || b.kind === "gate"))
-    .map((b) => ({ b, score: distToBuilding(b, unit.x, unit.y) + distToBuilding(b, x, y) }))
-    .sort((a, b) => a.score - b.score);
-  for (const { b } of candidates) {
-    const c = buildingCenter(b);
-    const last = findPath(w, unit.x, unit.y, c.x, c.y, mc, unit.faction)?.at(-1);
-    if (last && distToBuilding(b, last.x, last.y) <= stats.range) return b.id;
+  if (stats.targets !== "ground" && stats.targets !== "both") return null;
+  let best: number | null = null;
+  let bestScore = Infinity;
+  for (const b of forts) {
+    if (b.faction === unit.faction) continue;
+    const { tx, ty } = b;
+    if (!reached(tx - 1, ty) && !reached(tx + 1, ty) && !reached(tx, ty - 1) && !reached(tx, ty + 1)) continue;
+    const score = distToBuilding(b, unit.x, unit.y) + distToBuilding(b, x, y);
+    if (score < bestScore) {
+      best = b.id;
+      bestScore = score;
+    }
   }
-  return null;
+  return best;
 }
 
 const KIND_INDEX: Record<string, number> = Object.fromEntries(Object.keys(UNITS).map((k, i) => [k, i]));

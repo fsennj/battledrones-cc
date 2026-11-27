@@ -733,7 +733,7 @@ export function cleanupDeaths(w: World): void {
   for (const b of w.buildings.values()) {
     if (b.hp > 0) continue;
     deadBuildings.push({ b, killer: killerOf(w, b.lastAttackerId) });
-    creditKill(w, b.faction, b.lastAttackerId, BUILDINGS[b.kind].cost || 500, true);
+    if (b.kind !== "mine") creditKill(w, b.faction, b.lastAttackerId, BUILDINGS[b.kind].cost || 500, true);
   }
   for (const { u, killer } of deadUnits) {
     const id = u.id;

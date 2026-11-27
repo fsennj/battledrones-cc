@@ -59,6 +59,17 @@ describe("field defences", () => {
     expect(tank.x).toBeGreaterThan(18);
   });
 
+  it("drops an unreachable attack when only friendly barriers are reachable", () => {
+    const w = twoBases();
+    for (let y = 0; y < w.height; y++) if (y !== 14) setTerrain(w, 15, y, Terrain.Rock);
+    spawnBuilding(w, "wall", "blue", 15, 14);
+    for (let y = 11; y < 17; y++) spawnBuilding(w, "wall", "red", 20, y);
+    const tank = spawnUnit(w, "stinger", "blue", 6.5, 14.5);
+    const HQ = [...w.buildings.values()].find((b) => b.kind === "hq" && b.faction === "red")!;
+    step(w, [{ type: "attack", faction: "blue", unitIds: [tank.id], targetId: HQ.id }]);
+    expect(tank.order.type).toBe("idle");
+  });
+
   it("detonates a mine once on a hostile ground unit and spares allies and aircraft", () => {
     const w = twoBases();
     const trap = spawnBuilding(w, "mine", "blue", 12, 12);
@@ -73,6 +84,7 @@ describe("field defences", () => {
     expect(ally.hp).toBe(UNITS.harvester.hp);
     expect(aircraft.hp).toBe(UNITS.scout.hp);
     expect(w.fx.filter((fx) => fx.type === "explosion")).toHaveLength(1);
+    expect(w.factions.red.stats.buildingsKilled).toBe(0);
   });
 
   it("uses the flak tower against aircraft only", () => {
