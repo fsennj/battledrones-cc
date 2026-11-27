@@ -11,7 +11,7 @@ import * as THREE from "three";
 export const FOV = 12;
 /** Pitch (degrees below the horizon) zoomed all the way out / all the way in. */
 const PITCH_FAR = 74;
-const PITCH_NEAR = 45;
+const PITCH_NEAR = 40;
 const ZOOM_FAR = 20;
 const ZOOM_NEAR = 110;
 const FAR_CLIP = 600;

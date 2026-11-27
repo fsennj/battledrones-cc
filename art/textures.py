@@ -10,6 +10,7 @@ crags standing on the outcrops, so the walls and crags are the same stone as
 the painted tops.
 
     public/assets/textures/rock-<biome>.webp   512 x 512, seamless
+    public/assets/textures/surface-<biome>.webp   512 x 512, seamless ground/rough/road detail
 
 Usage:  python3 art/textures.py      (art/terrain.py also refreshes those of the biomes it paints)
 
@@ -149,5 +150,24 @@ def write_rock_textures(biomes: Iterable[str] = BIOMES) -> None:
         print(f"rock-{biome}: {SIZE}x{SIZE}, {b.tell() / 1024:.0f} KB at q{q}{over}")
 
 
+def write_ground_detail_textures() -> None:
+    """Pack the fine luminance of ground, rough and road materials into RGB."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    for biome in BIOMES:
+        channels = []
+        for material in ("ground", "rough", "road"):
+            src = np.asarray(Image.open(RAW / f"tex-{biome}-{material}.webp").convert("RGB"), np.float32) / 255.0
+            rng = np.random.default_rng([ord(c) for c in biome + material])
+            tile = resample_periodic(make_seamless(src, rng), SIZE)
+            light = lum(np.asarray(tile, np.float32) / 255.0)
+            detail = light - blur_wrap(light, 12)
+            channel = np.clip(0.5 + detail * (0.11 / max(detail.std(), 0.015)), 0, 1)
+            channels.append(Image.fromarray((channel * 255 + 0.5).astype(np.uint8)))
+        path = OUT / f"surface-{biome}.webp"
+        Image.merge("RGB", channels).save(path, "WEBP", lossless=True, method=6)
+        print(f"{path.name}: {SIZE}x{SIZE}, {path.stat().st_size / 1024:.0f} KB")
+
+
 if __name__ == "__main__":
     write_rock_textures()
+    write_ground_detail_textures()

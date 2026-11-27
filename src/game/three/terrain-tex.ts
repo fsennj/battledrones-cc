@@ -1,4 +1,8 @@
 import * as THREE from "three";
+import { BUILDINGS } from "../../sim/balance";
+import { isExpandedMap, mapById } from "../../sim/maps";
+import { turnPoint } from "../../sim/sides";
+import { Terrain, type World } from "../../sim/types";
 import { prng } from "./terrain-props";
 
 /**
@@ -136,6 +140,38 @@ export function terrainNoise(): THREE.DataTexture {
   tex.generateMipmaps = true;
   tex.needsUpdate = true;
   noise = tex;
+  return tex;
+}
+
+/** Material weights and the baked HQ aprons, sampled at tile centres. */
+export function groundSurfaceMask(world: World): THREE.DataTexture {
+  // Use the map's original starts, including empty pads in modes such as Nomads.
+  const aprons = isExpandedMap(world.mapId) ? mapById(world.mapId) : null;
+  const half = BUILDINGS.hq.size / 2;
+  const centres = aprons ? (aprons.players === 4 ? [0, 1, 2, 3] : [0, 2]).map(q =>
+    turnPoint(q, world.width, world.height, aprons.hq[0] + half, aprons.hq[1] + half)
+  ) : [];
+  const data = new Uint8Array(world.terrain.length * 4);
+  world.terrain.forEach((tile, i) => {
+    if (tile === Terrain.Ground || tile === Terrain.Forest) data[i * 4] = 255;
+    else if (tile === Terrain.Rough || tile === Terrain.Scrap) data[i * 4 + 1] = 255;
+    else if (tile === Terrain.Road) data[i * 4 + 2] = 255;
+    if (tile === Terrain.Ground || tile === Terrain.Rough || tile === Terrain.Road) {
+      const x = i % world.width + 0.5;
+      const y = Math.floor(i / world.width) + 0.5;
+      for (const centre of centres) {
+        const dx = Math.abs(x - centre.x);
+        const dy = Math.abs(y - centre.y);
+        const edge = Math.max(dx, dy, (dx + dy + 0.75) / 2);
+        // Fade into the painted pad's rim, leaving its hazard markings intact.
+        const weight = THREE.MathUtils.smoothstep(3.3 - edge, 0, 0.8);
+        data[i * 4 + 3] = Math.max(data[i * 4 + 3]!, Math.round(weight * 255));
+      }
+    }
+  });
+  const tex = new THREE.DataTexture(data, world.width, world.height);
+  tex.magFilter = tex.minFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
   return tex;
 }
 

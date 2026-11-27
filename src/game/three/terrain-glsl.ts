@@ -5,8 +5,7 @@ import type * as THREE from "three";
  * Shader patches for the terrain's own materials (on top of the fog-of-war
  * patch every lit material gets, see materials.ts):
  *
- * - **Ground**: a fine procedural grain, embossed from the north-west like
- *   the painted hillshade, so the painted art stays crisp close in; and the
+ * - **Ground**: high-resolution surface grain over the painted terrain; and the
  *   world past the map's edge (the skirt) dims and greys, so the
  *   battlefield's bounds read at a glance, its mirrored paint blurring into
  *   the biome's open ground within a few tiles and fading into the sky.
@@ -122,6 +121,11 @@ export interface GroundUniforms extends EdgeUniforms {
   uFarGround: { value: THREE.Color };
 }
 
+export interface SurfaceUniforms {
+  uSurfaceDetail: { value: THREE.Texture };
+  uSurfaceMask: { value: THREE.DataTexture };
+}
+
 /**
  * The cliff walls (ground shader, after the paint): where the land is steep and on the rock itself, fade to
  * the rock material projected onto the wall (so it never shows stretched down the slope like the paint does),
@@ -169,8 +173,10 @@ function swap(src: string, anchor: string, by: string): string {
  * Patch the painted ground material (call from `fogged`'s `also`); with `rock`, its cliff walls show the rock
  * material (the geometry then carries `aStone` and `aSteep`, see Terrain3D.stoneAt).
  */
-export function patchGround(s: Shader, u: GroundUniforms, rock: RockUniforms | null = null): void {
-  Object.assign(s.uniforms, u, rock ?? {});
+export function patchGround(
+  s: Shader, u: GroundUniforms, rock: RockUniforms | null = null, surface: SurfaceUniforms | null = null
+): void {
+  Object.assign(s.uniforms, u, rock ?? {}, surface ?? {});
   let attributes = "attribute float aContactShade;\nvarying float vContactShade;";
   let varyings = "vContactShade = aContactShade;";
   if (rock) {
@@ -185,6 +191,7 @@ export function patchGround(s: Shader, u: GroundUniforms, rock: RockUniforms | n
     .replace(
       "#include <fog_pars_fragment>",
       `#include <fog_pars_fragment>\n${EDGE_DECL}\n${rock ? `${ROCK_DECL}\nvarying vec4 vStone;\nvarying float vSteep;` : ""}
+      ${surface ? "uniform sampler2D uSurfaceDetail;\nuniform sampler2D uSurfaceMask;" : ""}
       uniform vec3 uDetail;
       uniform vec4 uGroundGrade;
       uniform vec3 uFarGround;
@@ -202,11 +209,34 @@ export function patchGround(s: Shader, u: GroundUniforms, rock: RockUniforms | n
         // past the edge the mirrored paint blurs (a coarser mip), so it never reads as a copy of the map
         float blur = min( od * 1.3, 5.0 );
         diffuseColor *= texture2D( map, vMapUv, blur );
-        // unsharp mask: the paint minus a softer mip of itself, so close in it reads crisp, not smeared
-        // (high rock is softened a little instead: its paint is busy enough under the crags)
-        vec3 soft = texture2D( map, vMapUv, blur + 1.5 ).rgb;
-        float sharp = mix( uDetail.z * closeDetail, -0.5, smoothstep( 0.35, 0.8, vFowW.y ) ) * ( 1.0 - smoothstep( 0.0, 1.0, od ) );
-        diffuseColor.rgb = max( diffuseColor.rgb + ( diffuseColor.rgb - soft ) * sharp, 0.0 );
+        // At magnification a mip bias can still sample level zero twice. Use an actual coarser mip.
+        float sharp = mix( uDetail.z, -0.35, smoothstep( 0.35, 0.8, vFowW.y ) ) * closeDetail
+          * ( 1.0 - smoothstep( 0.0, 1.0, od ) );
+        vec2 paintSize = vec2( textureSize( map, 0 ) );
+        vec2 paintDx = dFdx( vMapUv ) * paintSize;
+        vec2 paintDy = dFdy( vMapUv ) * paintSize;
+        if ( abs( sharp ) > 0.001 ) {
+          float paintLod = 0.5 * log2( max( 1.0, max( dot( paintDx, paintDx ), dot( paintDy, paintDy ) ) ) );
+          vec3 soft = textureLod( map, vMapUv, paintLod + 1.35 + blur ).rgb;
+          const vec3 luminance = vec3( 0.2126, 0.7152, 0.0722 );
+          float contrast = dot( diffuseColor.rgb - soft, luminance ) / max( 0.03, dot( diffuseColor.rgb, luminance ) );
+          diffuseColor.rgb *= 1.0 + clamp( contrast * sharp, -0.22, 0.22 );
+        }
+        ${surface ? /* glsl */ `
+        // 512 texels over four tiles, in world space so paint chunk boundaries do not break the detail.
+        vec2 detailUv = mat2( 0.238, 0.077, -0.077, 0.238 ) * vFowW.xz;
+        vec2 detailDx = dFdx( detailUv );
+        vec2 detailDy = dFdy( detailUv );
+        if ( closeDetail > 0.0 && od < 0.45 ) {
+          vec2 samplePoint = bdMirror( vFowW.xz );
+          vec4 weights = textureLod( uSurfaceMask, samplePoint / ( uFowSize - 2.0 ), 0.0 );
+          vec3 detail = textureGrad( uSurfaceDetail, detailUv, detailDx, detailDy ).rgb - 0.5;
+          // The apron joints in the painted map line up with the tile grid.
+          vec2 grid = abs( fract( samplePoint + 0.5 ) - 0.5 );
+          float joint = 1.0 - smoothstep( 0.008, 0.026 + 0.5 * groundPx, min( grid.x, grid.y ) );
+          float grain = mix( dot( weights.rgb, detail ) * 1.65, detail.b * 0.55 - 0.17 * joint, weights.a );
+          diffuseColor.rgb *= 1.0 + grain * closeDetail * ( 1.0 - smoothstep( 0.0, 0.45, od ) );
+        }` : ""}
       }
       #endif`
     )

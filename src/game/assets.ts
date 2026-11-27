@@ -40,6 +40,17 @@ const loadRock = (loader: THREE.TextureLoader, biome: Biome): Promise<THREE.Text
     return null;
   });
 
+/** Packed, linear-space detail for grass, rough ground and roads. */
+const loadSurface = (loader: THREE.TextureLoader, biome: Biome): Promise<THREE.Texture | null> =>
+  loader.loadAsync(`assets/textures/surface-${biome}.webp`).then((tex) => {
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.anisotropy = 8;
+    return tex;
+  }).catch(() => {
+    console.warn("terrain detail texture failed:", biome);
+    return null;
+  });
+
 /**
  * Load a map's painted terrain chunks (draped over the 3D heightfield) and
  * its biome's rock material. A missing chunk loads as null — the terrain
@@ -55,19 +66,26 @@ export async function loadTerrainArt(
 ): Promise<TerrainArt> {
   const loader = new THREE.TextureLoader();
   if (isRandomMapId(mapId)) {
-    const [art, rock] = await Promise.all([paintTerrainArt(mapById(mapId), progress), loadRock(loader, biome), loadGlbModels(invalidateGlb)]);
-    return { ...art, rock };
+    const [art, rock, surface] = await Promise.all([
+      paintTerrainArt(mapById(mapId), progress), loadRock(loader, biome), loadSurface(loader, biome), loadGlbModels(invalidateGlb)
+    ]);
+    return { ...art, rock, surface };
   }
   const pxPerTile = isExpandedMap(mapId) ? EXPANDED_TERRAIN_PX : TERRAIN_PX;
   const n = terrainChunks(mapSize, pxPerTile);
   let done = 0;
-  const total = n * n + 1;
+  const total = n * n + 2;
   const chunks: (THREE.Texture | null)[][] = [];
   let rock: THREE.Texture | null = null;
+  let surface: THREE.Texture | null = null;
   const jobs: Promise<void>[] = [
     loadGlbModels(invalidateGlb),
     loadRock(loader, biome).then((tex) => {
       rock = tex;
+      progress?.(++done / total);
+    }),
+    loadSurface(loader, biome).then((tex) => {
+      surface = tex;
       progress?.(++done / total);
     })
   ];
@@ -88,7 +106,7 @@ export async function loadTerrainArt(
     }
   }
   await Promise.all(jobs);
-  return { chunks, rock, pxPerTile, chunk: TERRAIN_CHUNK };
+  return { chunks, rock, surface, pxPerTile, chunk: TERRAIN_CHUNK };
 }
 
 /** Overview image size (px), as art/terrain.py writes the built-in maps' thumbs. */

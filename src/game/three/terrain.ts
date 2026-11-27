@@ -6,10 +6,10 @@ import { Terrain, type Biome, type Faction, type World } from "../../sim/types";
 import { Canopy } from "./canopy";
 import { coverGeos, groundCoverMat } from "./ground-cover";
 import { canopyMat, fogged, fowUniforms, modelMat } from "./materials";
-import { patchCrag, patchGround, patchLiquid, type GroundUniforms, type LiquidUniforms, type RockUniforms } from "./terrain-glsl";
+import { patchCrag, patchGround, patchLiquid, type GroundUniforms, type LiquidUniforms, type RockUniforms, type SurfaceUniforms } from "./terrain-glsl";
 import { bridgeGeometry, type DeckSpan } from "./terrain-bridges";
 import { cragGeometry, crystalGeos, hash, scrapGeos, treeGeos, type CragSpot } from "./terrain-props";
-import { PaintedColors, terrainNoise, textureMean } from "./terrain-tex";
+import { groundSurfaceMask, PaintedColors, terrainNoise, textureMean } from "./terrain-tex";
 import { cloudTexture } from "./textures";
 
 /**
@@ -177,6 +177,8 @@ export interface TerrainArt {
   chunks: (THREE.Texture | null)[][];
   /** The biome's tileable rock material for the cliff walls and crags (null = failed: they go untextured). */
   rock: THREE.Texture | null;
+  /** Tileable close-up detail for ground, rough terrain and roads. */
+  surface?: THREE.Texture | null;
   /** Painted px per tile and chunk size (px). */
   pxPerTile: number;
   chunk: number;
@@ -262,6 +264,7 @@ export class Terrain3D {
    * the walls' colour per rock tile (linear rgb, W×H): the painted rock there.
    */
   private stone: { walls: RockUniforms; crags: RockUniforms; tints: Float32Array } | null;
+  private surface: SurfaceUniforms | null;
 
   /**
    * `uncharted`: the map is played blind (mode.ts unchartedMatch), so its unexplored ground is shrouded
@@ -278,6 +281,10 @@ export class Terrain3D {
     this.buildLattice();
     const painted = art ? new PaintedColors(this.W, this.H, art.chunks, art.pxPerTile, art.chunk) : null;
     this.stone = art?.rock ? this.stoneUniforms(art.rock, painted) : null;
+    this.surface = art?.surface ? {
+      uSurfaceDetail: { value: art.surface },
+      uSurfaceMask: { value: groundSurfaceMask(world) }
+    } : null;
     this.buildGround(art, painted);
     this.buildWater();
     this.buildBridges();
@@ -428,8 +435,9 @@ export class Terrain3D {
       uFarGround: { value: this.look.farSea ? new THREE.Color(this.look.abyss ?? this.look.deep) : this.openGround(painted) }
     };
     const walls = this.stone?.walls ?? null;
+    const key = `ground:${walls ? "rock" : "flat"}:${this.surface ? "detail" : "paint"}`;
     const groundMat = <T extends THREE.Material>(m: T) =>
-      fogged(m, { key: walls ? "groundRock" : "ground", also: (s) => patchGround(s, uniforms, walls) });
+      fogged(m, { key, also: (s) => patchGround(s, uniforms, walls, this.surface) });
     const px = art?.pxPerTile ?? 48;
     const size = art ? art.chunk / px : Math.max(this.W, this.H); // tiles per chunk
     const divisions = art && isExpandedMap(this.world.mapId) ? 2 : 1;
@@ -1116,6 +1124,8 @@ export class Terrain3D {
       if (o instanceof THREE.InstancedMesh) o.dispose();
     });
     for (const geometry of geometries) geometry.dispose();
+    this.surface?.uSurfaceMask.value.dispose();
+    this.surface?.uSurfaceDetail.value.dispose();
     this.fogTex.dispose();
     fowUniforms.uFowMap.value = null;
   }
