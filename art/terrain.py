@@ -980,7 +980,7 @@ def render(mid: str, debug: bool = False) -> dict:
     bridges = bridge_specs(T, cfg.get("bridge_reach", 12.0))
     m_deck = np.zeros((H, W), np.float32)
     for b in bridges:
-        draw_bridge(img, Hterr, m_deck, b, road_t, cfg, rng)
+        draw_bridge(img, Hterr, m_deck, b, road_t, cfg, rng, T)
 
     if mid.endswith("-expanded"):
         build_aprons(img, T, d["hqs"], n_fine)
@@ -1109,7 +1109,7 @@ def _hash01(i: np.ndarray, seed: int) -> np.ndarray:
     return ((h ^ (h >> 16)) & 0xFFFF).astype(np.float32) / 65535.0
 
 
-def draw_bridge(img, Hterr, m_deck, b, road_t, cfg, rng):
+def draw_bridge(img, Hterr, m_deck, b, road_t, cfg, rng, terrain):
     """A built bridge deck (plates or planks) with side girders/railings, aligned to
     the bridge axis. Its height goes into Hterr so it casts a shadow on the water."""
     H, W = img.shape[:2]
@@ -1130,6 +1130,10 @@ def draw_bridge(img, Hterr, m_deck, b, road_t, cfg, rng):
     hw = wd / 2
     dend = np.minimum(u - t0, t1 - u)
     mask = sstep(-0.7, 0.7, dend) * sstep(-0.7, 0.7, hw - av)
+    # The 3D mesh owns the abutments. Keep its baked counterpart off the dry approach roads.
+    tiles = terrain[(np.arange(y0, y1) // PX)[:, None], np.arange(x0, x1) // PX]
+    wet = np.isin(tiles, (WATER, SHALLOWS, BRIDGE, DEEP))
+    mask *= wet
     beam_w = 0.13 * PX
     style = cfg.get("deck", "road")
     n = road_t.shape[0]
@@ -1203,7 +1207,7 @@ def draw_bridge(img, Hterr, m_deck, b, road_t, cfg, rng):
         du = np.minimum(ph, sp - ph)
         over = 0.2 * PX
         beam = sstep(0.085 * PX, 0.05 * PX, du) * sstep(hw + over, hw + over - 2.0, av)
-        beam *= sstep(0.6 * PX, 1.0 * PX, dend) * (1 - mask)
+        beam *= sstep(0.6 * PX, 1.0 * PX, dend) * (1 - mask) * wet
         bc = railc * (0.85 - 0.3 * sstep(hw, hw + over, av))[..., None]
         bm = beam[..., None]
         reg[:] = reg * (1 - bm) + bc * bm
