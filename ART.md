@@ -169,21 +169,24 @@ out to the whole map the ground is 3.8-8.4 px per tile (measured at 1600×900, A
 Expanded to Frostbite Expanded), where minification does the work either way. Only maps
 too big to hold 48 px stay coarser — `px_per_tile()` keeps 24 px where 48 would paint more
 than 8192 px per edge, which today is Archipelago Expanded alone (216 tiles:
-48 px would be 121 chunks and ~640 MB of GPU texture for one match). A whole
+48 px would be 121 chunks and ~640 MB of GPU texture for one match). Maps a player
+generates are painted in the browser at 24 px (`PAINT_PX`, `src/game/terrain-paint.ts`):
+there the budget is their own CPU, not our repository, so they are not covered by any
+of this. A whole
 map's chunks sit in GPU memory at once, so the grids are worth knowing: 5×5
 chunks ≈ 133 MB (the 96-tile expanded maps), 6×6 ≈ 192 MB (112 and 128 tiles,
 and Archipelago Expanded at its coarse 24 px), 7×7 ≈ 261 MB (Compass Rose
 Expanded, 144 tiles — the worst case). `src/game/assets.ts` recomputes the same
-px-per-tile and grid from the map's size, and `tests/terrain-art.test.ts` pins
-both against the baked `meta.json` and the chunks' own header sizes, so code and
-baked art cannot drift apart unnoticed. The game asks for the chunks with a hash
-of them on their URLs (`vite.config.ts`), so a repainted map reaches players past
-the service worker's cache with nothing to bump by hand. One hole worth knowing:
-the chunk paths are not revision-unique and the map cache is `CacheFirst`, so a
-device that still runs the previous build gets a mix — its cached old chunks for
-most of the grid, new bytes for whatever was evicted — and samples that mix with
-the old grid (paint stretched on one chunk, a quarter of the map missing on the
-next) until the new build activates there. It:
+px-per-tile and grid from the map's size, and `tests/terrain-art.test.ts` measures
+both against the baked `meta.json` and against every chunk's own header, so code
+and baked art cannot drift apart unnoticed. Chunk URLs carry a hash of the chunks
+(`vite.config.ts`), so a repainted map reaches players past the service worker's
+cache with nothing to bump by hand, and a device still running the previous build
+keeps asking for its own old `?v=` and gets its own cached chunks. Two edges of
+that to know: a `thumb.webp` is asked for at a bare path, so a repainted map's
+picker image changes when the precache updates rather than instantly, and a device
+that has evicted one of its chunks can fetch new bytes and sample them with its
+old grid for a single load. It:
 
 - makes the generated materials tile seamlessly and hides repetition with
   large-scale noise variation, blending in a secondary ground material;
@@ -203,15 +206,18 @@ next) until the new build activates there. It:
   budget scales with area past 64×64 tiles: the 108-tile Archipelago's 36
   chunks get ~4.3 MB and come out at ~3.7 MB, q78). The big battlefields
   land between 3.2 MB (Proving Grounds Expanded) and 7.3 MB (Compass Rose
-  Expanded, 49 chunks at q74), all inside that scaled budget.
+  Expanded, 49 chunks at q74). The bake prints the quality and size it settled
+  on; that run log is the record, since `meta.json` carries layout, not bytes.
 
 `python3 art/terrain.py --debug` also writes a grid-overlay QA image.
 
-Painting the 108-tile Archipelago takes about 4 minutes and ~9 GB of RAM. The maps
-baked at 48 px take 1-5 minutes and 2.9-7.4 GB (Proving Grounds Expanded 64 s /
-2.9 GB, Compass Rose Expanded 184 s / 7.4 GB, peak RSS measured with `/usr/bin/time
--v`), so paint just the map you changed (`python3 art/terrain.py archipelago`) and
-run at most two at a time, each under `ulimit -v 12G`.
+Paint one map at a time: the expanded maps peak at 3.0-7.7 GB of RAM (peak RSS,
+`/usr/bin/time -v`) in 64-284 s — Proving Grounds Expanded 64 s / 3.0 GB, Crosswind
+Basin Expanded 284 s / 5.6 GB, Compass Rose Expanded 184 s / 7.7 GB — and the container
+an agent bakes in is capped at 10 GB. Archipelago Expanded at its coarse 24 px takes
+106 s / 4.3 GB, the 108-tile Archipelago about 4 minutes / 9 GB. So name the map you
+changed (`python3 art/terrain.py archipelago`), and remember a run refreshes that
+biome's rock material too, which every map of the same biome draws (`art/textures.py`).
 
 ### The tropical set and the open sea (Archipelago)
 

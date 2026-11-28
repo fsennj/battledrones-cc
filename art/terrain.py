@@ -389,9 +389,14 @@ def tiled(t: np.ndarray, H: int, W: int, k: int, oy: int, ox: int) -> np.ndarray
     return v[ys[:, None], xs]
 
 
-def tex_layer(t: np.ndarray, H: int, W: int, rng, noise: Noise, variants: int = 3, feat: float = 4.5 * PX,
+def tex_layer(t: np.ndarray, H: int, W: int, rng, noise: Noise, variants: int = 3, feat: float | None = None,
               sharp: float = 3.0) -> np.ndarray:
-    """Anti-tiled full-image layer: several dihedral/offset copies mixed by noise."""
+    """Anti-tiled full-image layer: several dihedral/offset copies mixed by noise.
+    feat is the mixing blob in pixels; None takes 4.5 tiles at the scale this map is painted at.
+    (Not a plain default argument: that would freeze the value of PX at import time and give the
+    one coarse map a variation 9 tiles wide instead of 4.5.)"""
+    if feat is None:
+        feat = 4.5 * PX
     n = t.shape[0]
     ks = rng.permutation(8)[:variants]
     m = t.mean((0, 1))
@@ -1412,8 +1417,12 @@ def write_outputs(mid: str, im: Image.Image, T: np.ndarray, debug: bool) -> dict
             break
     paths = {out / f"t_{c}_{r}.webp": data for (c, r), data in blobs.items()}
     for path, data in paths.items():
-        path.write_bytes(data)
-    for old in out.glob("t_*.webp"):
+        # through a temp name, so a bake stopped halfway leaves the previous map rather than a
+        # chunk written to the end of the stream (a torn WebP still carries its full header size)
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_bytes(data)
+        tmp.replace(path)
+    for old in list(out.glob("t_*.webp")) + list(out.glob("*.tmp")):
         if old not in paths:
             old.unlink()
     meta = dict(pxPerTile=PX, chunk=CHUNK, cols=cols, rows=rows, width=W, height=H)

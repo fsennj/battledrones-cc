@@ -44,6 +44,8 @@ describe("terrain chunk URLs", () => {
 const bakedMeta = import.meta.glob("../public/assets/maps/*/meta.json", { eager: true, import: "default" }) as
   Record<string, { pxPerTile: number; chunk: number; cols: number; rows: number; width: number; height: number }>;
 const bakedChunks = Object.keys(import.meta.glob("../public/assets/maps/*/t_*_*.webp"));
+const exportedMaps = import.meta.glob("../art/maps/*.json", { eager: true, import: "default" }) as
+  Record<string, { width: number; height: number }>;
 
 // (no Node types in this project: fs is read untyped, as in tests/portraits.test.ts)
 const fs: { readFileSync(path: string): Uint8Array } = await import(/* @vite-ignore */ ["node", "fs"].join(":"));
@@ -75,13 +77,24 @@ describe("the baked art in the tree", () => {
       // what scale the paint really is at. Art baked at the wrong scale with a tidy meta.json
       // could not pass this.
       expect([meta!.width, meta!.height], "painted image size").toEqual([def.size * px, def.size * px]);
-      const rest = def.size * px - (n - 1) * TERRAIN_CHUNK;
-      expect(webpSize(`public/assets/maps/${def.id}/t_0_0.webp`), "corner chunk bytes").toEqual([TERRAIN_CHUNK, TERRAIN_CHUNK]);
-      expect(webpSize(`public/assets/maps/${def.id}/t_${n - 1}_${n - 1}.webp`), "last chunk bytes").toEqual([rest, rest]);
+      // meta.json is the baker's own words, so the pixels are measured too: each patch's header
+      // must be what the loader's geometry expects (1024 px, or the remainder of size × px in the
+      // last row and column). Art baked at another scale, or an old patch left inside a grown
+      // grid, cannot pass this: the ground's UVs divide by the image that was really loaded.
       for (let c = 0; c < n; c++)
-        for (let r = 0; r < n; r++)
-          expect(bakedChunks, `t_${c}_${r}.webp`).toContain(`../public/assets/maps/${def.id}/t_${c}_${r}.webp`);
+        for (let r = 0; r < n; r++) {
+          const f = `public/assets/maps/${def.id}/t_${c}_${r}.webp`;
+          expect(webpSize(f), `${f} bytes`).toEqual([
+            Math.min(TERRAIN_CHUNK, def.size * px - c * TERRAIN_CHUNK),
+            Math.min(TERRAIN_CHUNK, def.size * px - r * TERRAIN_CHUNK),
+          ]);
+        }
+      expect(bakedChunks.filter((k) => k.includes(`/${def.id}/`)).length, "patch files on disk").toBe(n * n);
     });
+
+  it("every exported map is square (the loader is handed one size, not a width and a height)", () => {
+    for (const [file, m] of Object.entries(exportedMaps)) expect([m.width, m.height], file).toEqual([m.width, m.width]);
+  });
 });
 
 describe("the painted ground", () => {

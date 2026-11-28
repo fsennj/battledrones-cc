@@ -108,9 +108,11 @@ export default defineConfig({
             handler: "CacheFirst",
             options: {
               cacheName: "battledrones-maps",
-              // 412 terrain chunks + 16 thumbs across the 16 built-in maps, and a match reads up to 49 of
-              // them: below the population, workbox's LRU drops chunks a player has just fetched and every
-              // map switch re-downloads megabytes. (was 220, already under today's 228)
+              // 412 terrain chunks + 16 thumbnails across the 16 built-in maps (each grid comes from
+              // terrainChunks()), and the biggest map reads 49 of them in one match. Below that
+              // population, workbox's LRU drops chunks a player has just fetched and every map switch
+              // re-downloads megabytes. Under the previous layout the population was 212 + 16 = 228,
+              // which the old 220 already cut into.
               expiration: { maxEntries: 600 }
             }
           },

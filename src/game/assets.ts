@@ -16,7 +16,9 @@ export { mapAssetBase } from "./map-art";
  * 24 — Archipelago Expanded (216 tiles) would be 121 chunks and ~640 MB of GPU texture
  * for one match, so it is the one coarse map. The largest map we do bake fine is Compass
  * Rose Expanded: 49 chunks, ~260 MB. A whole map's textures sit in GPU memory at once, so
- * the upgrade path past this is per-chunk LOD streaming, not a higher global px. */
+ * the upgrade path past this is per-chunk LOD streaming, not a higher global px. Maps the
+ * player generates are painted on their own CPU at PAINT_PX (24, terrain-paint.ts), which
+ * is a different budget: there the cost is the player's frame time, not our repository. */
 export const TERRAIN_PX = 48;
 export const TERRAIN_PX_COARSE = 24;
 export const TERRAIN_CHUNK = 1024;
