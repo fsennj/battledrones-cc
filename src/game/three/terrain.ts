@@ -440,7 +440,11 @@ export class Terrain3D {
       fogged(m, { key, also: (s) => patchGround(s, uniforms, walls, this.surface) });
     const px = art?.pxPerTile ?? 48;
     const size = art ? art.chunk / px : Math.max(this.W, this.H); // tiles per chunk
-    const divisions = art && isExpandedMap(this.world.mapId) ? 2 : 1;
+    // Quarters of a chunk, so the frustum can cull a huge battlefield in pieces. Only worth it
+    // when a chunk is wide — the coarse 24 px art is 42 tiles across; at 48 px a chunk is ~21
+    // tiles, small enough to cull as one mesh. (Runtime-painted maps never had this and keep
+    // their one mesh per chunk.)
+    const divisions = art && isExpandedMap(this.world.mapId) && art.chunk / px > 32 ? 2 : 1;
     const span = size / divisions;
     const nC = Math.ceil(this.W / span);
     const nR = Math.ceil(this.H / span);

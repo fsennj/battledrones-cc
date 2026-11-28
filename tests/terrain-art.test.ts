@@ -4,11 +4,11 @@
  */
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { EXPANDED_TERRAIN_PX, TERRAIN_CHUNK, TERRAIN_PX } from "../src/game/assets";
+import { TERRAIN_CHUNK, TERRAIN_PX, terrainChunks, terrainPxPerTile } from "../src/game/assets";
 import { MAP_ART, terrainChunkUrl } from "../src/game/map-art";
 import { PAINT_CHUNK, PAINT_PX } from "../src/game/terrain-paint";
 import { Terrain3D } from "../src/game/three/terrain";
-import { MAPS, createMapWorld, isExpandedMap, mapById } from "../src/sim/maps";
+import { createMapWorld, isExpandedMap, PLAYABLE_MAPS } from "../src/sim/maps";
 
 // The terrain builds headless: a real scene graph, no WebGL. Its cloud shadows and the read-back of the
 // paint want a 2D canvas: a do-nothing canvas stands in for the DOM.
@@ -34,6 +34,56 @@ describe("terrain chunk URLs", () => {
   });
 });
 
+/**
+ * The game asks for a px-per-tile and a chunk grid it computes from the map's size,
+ * never from what art/terrain.py actually wrote. Merging the code without the baked
+ * art (or the other way round) would show up as ground without paint and still pass
+ * every other test, so pin the two together. (the globs are read by vite at build
+ * time; a JSON import needs no node types and a chunk glob only lists paths)
+ */
+const bakedMeta = import.meta.glob("../public/assets/maps/*/meta.json", { eager: true, import: "default" }) as
+  Record<string, { pxPerTile: number; chunk: number; cols: number; rows: number; width: number; height: number }>;
+const bakedChunks = Object.keys(import.meta.glob("../public/assets/maps/*/t_*_*.webp"));
+
+// (no Node types in this project: fs is read untyped, as in tests/portraits.test.ts)
+const fs: { readFileSync(path: string): Uint8Array } = await import(/* @vite-ignore */ ["node", "fs"].join(":"));
+
+/** A WebP's canvas size, from its header (the chunks are lossy VP8; VP8X and VP8L read too). */
+function webpSize(file: string): [number, number] {
+  const b = fs.readFileSync(file);
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  const tag = (at: number) => String.fromCharCode(...b.subarray(at, at + 4));
+  if (tag(0) + tag(8) !== "RIFFWEBP") throw new Error(`${file}: not a WebP`);
+  const u24 = (at: number) => b[at]! | (b[at + 1]! << 8) | (b[at + 2]! << 16);
+  if (tag(12) === "VP8X") return [1 + u24(24), 1 + u24(27)];
+  if (tag(12) === "VP8 ") return [v.getUint16(26, true) & 0x3fff, v.getUint16(28, true) & 0x3fff];
+  const bits = v.getUint32(21, true);
+  return [1 + (bits & 0x3fff), 1 + ((bits >> 14) & 0x3fff)];
+}
+
+describe("the baked art in the tree", () => {
+  for (const def of PLAYABLE_MAPS)
+    it(`${def.id} (${def.size}²): baked the way the loader asks for`, () => {
+      const meta = bakedMeta[`../public/assets/maps/${def.id}/meta.json`];
+      const px = terrainPxPerTile(def.size);
+      const n = terrainChunks(def.size);
+      expect(meta?.pxPerTile, "px per tile baked vs asked").toBe(px);
+      expect(meta?.chunk, "chunk size").toBe(TERRAIN_CHUNK);
+      expect([meta?.cols, meta?.rows], "chunk grid").toEqual([n, n]);
+      // meta.json is the baker's own words, so check the pixels too: the corner chunk is a
+      // full 1024 px and the last one carries the remainder of size × px, which together say
+      // what scale the paint really is at. Art baked at the wrong scale with a tidy meta.json
+      // could not pass this.
+      expect([meta!.width, meta!.height], "painted image size").toEqual([def.size * px, def.size * px]);
+      const rest = def.size * px - (n - 1) * TERRAIN_CHUNK;
+      expect(webpSize(`public/assets/maps/${def.id}/t_0_0.webp`), "corner chunk bytes").toEqual([TERRAIN_CHUNK, TERRAIN_CHUNK]);
+      expect(webpSize(`public/assets/maps/${def.id}/t_${n - 1}_${n - 1}.webp`), "last chunk bytes").toEqual([rest, rest]);
+      for (let c = 0; c < n; c++)
+        for (let r = 0; r < n; r++)
+          expect(bakedChunks, `t_${c}_${r}.webp`).toContain(`../public/assets/maps/${def.id}/t_${c}_${r}.webp`);
+    });
+});
+
 describe("the painted ground", () => {
   /** A stand-in for each chunk the painter writes: its size is all the ground reads. */
   const chunksFor = (size: number, px = TERRAIN_PX, chunk = TERRAIN_CHUNK) => {
@@ -46,10 +96,10 @@ describe("the painted ground", () => {
 
   // A 108-tile map's last chunk is only 1⅓ tiles wide, a 48-tile map's 5⅓: both narrower than the
   // mirrored skirt past the map's edge, which once took its paint from the last chunk and streaked.
-  // (a generated map is painted at runtime, at its own px per tile: terrain-paint.ts)
+  // (PLAYABLE_MAPS covers every baked map, classic and big; a generated map is painted at
+  // runtime, at its own px per tile: terrain-paint.ts)
   const cases = [
-    ...MAPS.map((def) => ({ def, px: TERRAIN_PX, chunk: TERRAIN_CHUNK })),
-    { def: mapById("archipelago-expanded"), px: EXPANDED_TERRAIN_PX, chunk: TERRAIN_CHUNK },
+    ...PLAYABLE_MAPS.map((def) => ({ def, px: terrainPxPerTile(def.size), chunk: TERRAIN_CHUNK })),
     { def: { id: "random-tropical-k3x9a", name: "a generated map", size: 108 }, px: PAINT_PX, chunk: PAINT_CHUNK }
   ];
   for (const { def, px, chunk } of cases)
@@ -73,9 +123,12 @@ describe("the painted ground", () => {
         for (let i = 0; i < uv.count; i++)
           worst = Math.max(worst, -uv.getX(i), uv.getX(i) - 1, -uv.getY(i), uv.getY(i) - 1);
       }
-      // Each texture covers one mesh, or up to four on expanded maps, plus four meshes for the far skirt.
-      const divisions = isExpandedMap(def.id) ? 2 : 1;
-      expect(meshes).toBe(Math.ceil(def.size * px * divisions / chunk) ** 2 + 4);
+      // One mesh per chunk, or four where a coarse chunk is wide enough that culling it in
+      // quarters pays (only the big battlefields' 24 px art); plus four for the far skirt.
+      const divisions = isExpandedMap(def.id) && chunk / px > 32 ? 2 : 1;
+      const meshesExpected = Math.ceil((def.size * px * divisions) / chunk) ** 2 + 4;
+      expect(meshes).toBe(meshesExpected);
+      expect(meshes).toBeLessThanOrEqual(200); // (one draw call per mesh: a grid that coarsens would be a regression)
       expect(worst).toBeLessThan(1e-4);
       expect(nearWest).toBe(farWestEnd);
     });

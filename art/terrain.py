@@ -5,7 +5,7 @@ Paints a top-down terrain image for every map in ``art/maps/<id>.json`` from
 the map's tile grid plus the AI-generated material textures and decoration
 sprite sheets in ``art/raw``, then writes the game-ready chunks:
 
-    public/assets/maps/<id>/t_<col>_<row>.webp   48 px per tile, 1024 px chunks
+    public/assets/maps/<id>/t_<col>_<row>.webp   1024 px chunks, 48 px per tile (24 on a map too big for that)
     public/assets/maps/<id>/meta.json
     public/assets/maps/<id>/thumb.webp          256x256 overview (map picker, minimap)
     art/previews/terrain-<id>.jpg               ~1200 px QA preview
@@ -50,8 +50,10 @@ RAW = ROOT / "art" / "raw"
 OUT_DIR = ROOT / "public" / "assets" / "maps"
 PREVIEW_DIR = ROOT / "art" / "previews"
 
-PX = 48  # pixels per tile
-EXPANDED_PX = 24  # doubled map edge, same maximum texture footprint as the classic maps
+PX_FINE = 48  # the bake scale we want: play happens at 30-58 CSS px per tile, so coarser paint magnifies into blocks
+COARSE_PX = 24  # only for maps too big to bake at PX_FINE (see px_per_tile)
+MAX_EDGE = 8192  # longest painted image we accept: 48 px on a 216-tile map would be 121 chunks, ~640 MB of GPU texture
+PX = PX_FINE  # the scale the current map is painted at; main() sets it per map from px_per_tile()
 CHUNK = 1024
 WEBP_QUALITY = (82, 78, 74, 70, 66, 62)  # highest that fits the budget wins
 BUDGET = 1.5 * 1024 * 1024               # bytes of chunks per map up to 64 x 64 tiles (soft target)
@@ -747,7 +749,9 @@ def render(mid: str, debug: bool = False) -> dict:
         road_rgb *= (1 - 0.12 * edge - curb + lip * (0.04 + 0.17 * grit))[:, None]
         road_rgb *= (1 + 0.085 * n_big[ys, xs])[:, None]
         if mid.endswith("-expanded") and biome in ("temperate", "arctic", "volcanic"):
-            # Worn paint on the paved shoulders makes the road network easy to read from above.
+            # Worn paint on the paved shoulders makes the road network easy to read from above,
+            # which the big battlefields need most. Scale-invariant (side is a fraction of a
+            # tile), so it reads the same at any px per tile.
             stripe = sstep(0.085, 0.13, side) * sstep(0.25, 0.18, side)
             wear = sstep(-0.65, 0.45, n_fine[ys, xs] + 0.45 * n_big[ys, xs])
             blend_into(road_rgb, np.array([0.62, 0.56, 0.41], np.float32), stripe * wear * 0.56)
@@ -1374,6 +1378,13 @@ def place_doodads(img, Hterr, d, cfg, sprites, e_for, e_rock):
 
 # ----------------------------------------------------------------- output ---
 
+def px_per_tile(edge: int) -> int:
+    """Bake scale for a map edge in tiles; mirrors terrainPxPerTile() in src/game/assets.ts.
+    Reads PX_FINE only, never the per-map PX that main() reassigns: the choice must not
+    depend on which map was painted last."""
+    return PX_FINE if edge * PX_FINE <= MAX_EDGE else COARSE_PX
+
+
 def map_budget(T: np.ndarray) -> float:
     return BUDGET * max(1.0, T.size / BUDGET_TILES)
 
@@ -1444,7 +1455,9 @@ def main(argv: list[str]) -> None:
     if not ids:
         ids = sorted(p.stem for p in MAPS_DIR.glob("*.json"))
     for mid in ids:
-        PX = EXPANDED_PX if mid.endswith("-expanded") else 48
+        m = load_map(mid)
+        # width/height of the exported grid: the same number src/sim/maps.ts's MapDef.size gives the loader
+        PX = px_per_tile(max(m["width"], m["height"]))
         st = render(mid, debug)
         over = " (over budget)" if st["bytes"] > st["budget"] else ""
         print(f"{mid}: {st['cols']}x{st['rows']} chunks, {st['bytes'] / 1024:.0f} KB at q{st['quality']}{over} "

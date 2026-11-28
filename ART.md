@@ -158,10 +158,32 @@ px per tile; the world is 64 px per tile, so sprites draw at 0.5×.
 Each map's grid (exported from `src/sim/maps.ts` by
 `tools/export-maps.ts`) is painted into a full-map image at **48 px per
 tile**, written as 1024 px WebP chunks (`public/assets/maps/<id>/t_<c>_<r>.webp`)
-plus `meta.json` and a 256 px `thumb.webp` (map picker and minimap). The
-game asks for the chunks with a hash of them on their URLs (`vite.config.ts`),
-so a repainted map reaches players past the service worker's cache with
-nothing to bump by hand. It:
+plus `meta.json` and a 256 px `thumb.webp` (map picker and minimap).
+
+Where the eye reads the ground is where the paint has to hold: a match opens at 42 CSS
+px per tile (`GameScene.ts DEFAULT_ZOOM`) and the camera work plays between 30 and 58
+(`director.ts CINE.zoom`), so 48 px lands near 1:1 there. At the deepest zoom the player
+can reach (110, `GameScene.ts MAX_ZOOM`) 48 px is still magnified about 2.3× — better
+than the 4.6× the old 24 px art gave at that point, not pixel-perfect; pulled all the way
+out to the whole map the ground is 3.8-8.4 px per tile (measured at 1600×900, Archipelago
+Expanded to Frostbite Expanded), where minification does the work either way. Only maps
+too big to hold 48 px stay coarser — `px_per_tile()` keeps 24 px where 48 would paint more
+than 8192 px per edge, which today is Archipelago Expanded alone (216 tiles:
+48 px would be 121 chunks and ~640 MB of GPU texture for one match). A whole
+map's chunks sit in GPU memory at once, so the grids are worth knowing: 5×5
+chunks ≈ 133 MB (the 96-tile expanded maps), 6×6 ≈ 192 MB (112 and 128 tiles,
+and Archipelago Expanded at its coarse 24 px), 7×7 ≈ 261 MB (Compass Rose
+Expanded, 144 tiles — the worst case). `src/game/assets.ts` recomputes the same
+px-per-tile and grid from the map's size, and `tests/terrain-art.test.ts` pins
+both against the baked `meta.json` and the chunks' own header sizes, so code and
+baked art cannot drift apart unnoticed. The game asks for the chunks with a hash
+of them on their URLs (`vite.config.ts`), so a repainted map reaches players past
+the service worker's cache with nothing to bump by hand. One hole worth knowing:
+the chunk paths are not revision-unique and the map cache is `CacheFirst`, so a
+device that still runs the previous build gets a mix — its cached old chunks for
+most of the grid, new bytes for whatever was evicted — and samples that mix with
+the old grid (paint stretched on one chunk, a quarter of the map missing on the
+next) until the new build activates there. It:
 
 - makes the generated materials tile seamlessly and hides repetition with
   large-scale noise variation, blending in a secondary ground material;
@@ -179,12 +201,17 @@ nothing to bump by hand. It:
   HQ), each with a soft drop shadow;
 - chooses the highest WebP quality that keeps each map near 1.5 MB (the
   budget scales with area past 64×64 tiles: the 108-tile Archipelago's 36
-  chunks get ~4.3 MB and come out at ~3.7 MB, q78).
+  chunks get ~4.3 MB and come out at ~3.7 MB, q78). The big battlefields
+  land between 3.2 MB (Proving Grounds Expanded) and 7.3 MB (Compass Rose
+  Expanded, 49 chunks at q74), all inside that scaled budget.
 
 `python3 art/terrain.py --debug` also writes a grid-overlay QA image.
 
-Painting the 108-tile Archipelago takes about 4 minutes and ~9 GB of RAM,
-so paint just the map you changed (`python3 art/terrain.py archipelago`).
+Painting the 108-tile Archipelago takes about 4 minutes and ~9 GB of RAM. The maps
+baked at 48 px take 1-5 minutes and 2.9-7.4 GB (Proving Grounds Expanded 64 s /
+2.9 GB, Compass Rose Expanded 184 s / 7.4 GB, peak RSS measured with `/usr/bin/time
+-v`), so paint just the map you changed (`python3 art/terrain.py archipelago`) and
+run at most two at a time, each under `ulimit -v 12G`.
 
 ### The tropical set and the open sea (Archipelago)
 

@@ -106,7 +106,13 @@ export default defineConfig({
           {
             urlPattern: MAP_ART,
             handler: "CacheFirst",
-            options: { cacheName: "battledrones-maps", expiration: { maxEntries: 220 } }
+            options: {
+              cacheName: "battledrones-maps",
+              // 412 terrain chunks + 16 thumbs across the 16 built-in maps, and a match reads up to 49 of
+              // them: below the population, workbox's LRU drops chunks a player has just fetched and every
+              // map switch re-downloads megabytes. (was 220, already under today's 228)
+              expiration: { maxEntries: 600 }
+            }
           },
           {
             // The versioned model URL is the cache key, so new art updates and offline rematches keep their geometry.

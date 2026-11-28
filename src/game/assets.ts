@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { Biome, BuildingKind, UnitKind } from "../sim/types";
 import { isRandomMapId } from "../sim/mapgen";
-import { isExpandedMap, mapById } from "../sim/maps";
+import { mapById } from "../sim/maps";
 import { mapAssetBase, terrainChunkUrl } from "./map-art";
 import { paintMapPixels, paintTerrainArt } from "./terrain-paint";
 import type { TerrainArt } from "./three/terrain";
@@ -10,10 +10,24 @@ import { invalidateGlb } from "./three/models";
 
 export { mapAssetBase } from "./map-art";
 
-/** Painted terrain images: 48 px per tile, split into 1024 px chunks. */
+/** Painted terrain images: 48 px per tile, split into 1024 px chunks. A match plays at
+ * 30-58 CSS px per tile and opens at 42 (GameScene.ts, director.ts), so 48 px lands near
+ * 1:1 where the ground is actually read. ponytail: a map too big to hold 48 px stays at
+ * 24 — Archipelago Expanded (216 tiles) would be 121 chunks and ~640 MB of GPU texture
+ * for one match, so it is the one coarse map. The largest map we do bake fine is Compass
+ * Rose Expanded: 49 chunks, ~260 MB. A whole map's textures sit in GPU memory at once, so
+ * the upgrade path past this is per-chunk LOD streaming, not a higher global px. */
 export const TERRAIN_PX = 48;
-export const EXPANDED_TERRAIN_PX = 24;
+export const TERRAIN_PX_COARSE = 24;
 export const TERRAIN_CHUNK = 1024;
+
+/** Longest painted full-map image we accept, in px: 8x8 chunks, ~340 MB of GPU texture with mips. */
+const TERRAIN_MAX_EDGE = 8192;
+
+/** px per tile a map's baked art exists at (art/terrain.py:px_per_tile writes it). */
+export function terrainPxPerTile(mapSize: number): number {
+  return mapSize * TERRAIN_PX <= TERRAIN_MAX_EDGE ? TERRAIN_PX : TERRAIN_PX_COARSE;
+}
 
 export const UNIT_KINDS: UnitKind[] = [
   "harvester", "scout", "stinger", "flak-crawler", "mortar", "mastodon", "lancer",
@@ -24,8 +38,8 @@ export const BUILDING_KINDS: BuildingKind[] = [
 ];
 
 /** Terrain chunk grid for a map (chunks per side). */
-export function terrainChunks(mapSize: number, pxPerTile = TERRAIN_PX): number {
-  return Math.ceil((mapSize * pxPerTile) / TERRAIN_CHUNK);
+export function terrainChunks(mapSize: number): number {
+  return Math.ceil((mapSize * terrainPxPerTile(mapSize)) / TERRAIN_CHUNK);
 }
 
 /** A biome's rock material (art/textures.py): the 3D cliffs and crags are textured with it. */
@@ -71,8 +85,7 @@ export async function loadTerrainArt(
     ]);
     return { ...art, rock, surface };
   }
-  const pxPerTile = isExpandedMap(mapId) ? EXPANDED_TERRAIN_PX : TERRAIN_PX;
-  const n = terrainChunks(mapSize, pxPerTile);
+  const n = terrainChunks(mapSize);
   let done = 0;
   const total = n * n + 2;
   const chunks: (THREE.Texture | null)[][] = [];
@@ -106,7 +119,7 @@ export async function loadTerrainArt(
     }
   }
   await Promise.all(jobs);
-  return { chunks, rock, surface, pxPerTile, chunk: TERRAIN_CHUNK };
+  return { chunks, rock, surface, pxPerTile: terrainPxPerTile(mapSize), chunk: TERRAIN_CHUNK };
 }
 
 /** Overview image size (px), as art/terrain.py writes the built-in maps' thumbs. */

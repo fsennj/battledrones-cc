@@ -2451,7 +2451,9 @@ The battle is drawn with three.js (`src/game/three/`, wired up by
 y up.
 
 - **Camera** (`three/camera.ts`): a perspective rig looking north and down
-  at a ground point. Zoom is CSS px per tile at that point (18–110); the
+  at a ground point. Zoom is CSS px per tile at that point: 110 at the top
+  (`MAX_ZOOM`) down to whatever fits the whole map on screen (the overview zoom,
+  viewport-bound — about 4 px/tile for Archipelago Expanded at 1600×900); the
   pitch eases from 62° zoomed out (a strategic, near top-down read) to 47°
   close in. Pan keeps the ground under the finger, pinch/wheel zoom keeps
   the point under the anchor, and every screen↔ground conversion (taps,
@@ -2729,7 +2731,8 @@ tools/        # map export, balance harness, pacing panel, smoke test, screensho
   Input produces **commands** applied at tick boundaries; the sim is
   deterministic and testable.
 - One 2048² mipmapped sprite atlas (WebP, ~1.3 MB); painted terrain as
-  1024 px chunks per map (48 px per tile).
+  1024 px chunks per map (48 px per tile; 24 where 48 would paint past 8192 px
+  per edge, which today is Archipelago Expanded).
 
 ## Explicitly out of scope (for now)
 
