@@ -441,9 +441,9 @@ export class Terrain3D {
     const size = art ? art.chunk / art.pxPerTile : Math.max(this.W, this.H); // tiles per chunk
     const px = art?.pxPerTile ?? 0; // the patch image's px per tile; only read by the baked meshes below
     // Quarters of a chunk, so the frustum can cull a huge battlefield in pieces. Only worth it
-    // when a chunk is wide — the coarse 24 px art is 42 tiles across; at 48 px a chunk is ~21
-    // tiles, small enough to cull as one mesh. (Runtime-painted maps never had this and keep
-    // their one mesh per chunk.)
+    // when a chunk covers more than 32 tiles — i.e. art at the 24 px floor, which no built-in
+    // map uses today (largest is 216 tiles at 32 px: 32 tiles per chunk, culled whole).
+    // (Runtime-painted maps never had this and keep their one mesh per chunk.)
     const divisions = art && isExpandedMap(this.world.mapId) && art.chunk / art.pxPerTile > 32 ? 2 : 1;
     const span = size / divisions;
     const nC = Math.ceil(this.W / span);

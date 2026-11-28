@@ -174,16 +174,19 @@ not pixel-perfect; pulled all the way out to the whole map the ground is 3.8-8.4
 tile (measured at 1600×900, Archipelago Expanded to Frostbite Expanded), where
 minification does the work either way. Past 48 px the scale steps down so that every map
 pays about the same: `px_per_tile()` takes the largest of 48, 32, 24 whose full-map image
-stays inside 8192 px per edge (at most 8 patches per edge). That is what Archipelago
-Expanded spends — 216 tiles at 32 px, the same 6912 px image Compass Rose paints at
-48 px. The 24 px floor only starts being chosen past 256 tiles, which no built-in map is,
-so no map is left coarse. Maps a player generates are painted in the browser at 24 px (`PAINT_PX`,
+stays inside 8192 px per edge — at most 8 patches per edge, which holds up to 341 tiles.
+That is what Archipelago Expanded spends — 216 tiles at 32 px, the same 6912 px image
+Compass Rose paints at 48 px. The 24 px floor is only reached past 256 tiles and is kept
+even past 341, where the painted image would exceed the limit rather than paint coarser
+ground; no built-in map gets near either line, so none is left coarse. Maps a player
+generates are painted in the browser at 24 px (`PAINT_PX`,
 `src/game/terrain-paint.ts`): there the budget is their own CPU, not our repository, so
 they are not covered by any of this. A whole
-map's chunks sit in GPU memory at once, so the grids are worth knowing: 5×5
-chunks ≈ 133 MB (the 96-tile expanded maps), 6×6 ≈ 192 MB (112 and 128 tiles),
-7×7 ≈ 261 MB (Compass Rose Expanded at 48 px and Archipelago Expanded at 32 px —
-the worst case). `src/game/assets.ts` recomputes the same
+map's chunks sit in GPU memory at once, so the grids are worth knowing (MiB, with the
+mip chain): 3×3 ≈ 48 (the 48-64 tile classics), 4×4 ≈ 85 (Compass Rose at 72),
+5×5 ≈ 133 (the 96-tile expanded maps), 6×6 ≈ 192 (the 112- and 128-tile expanded maps,
+and the 108-tile Archipelago at 48 px), 7×7 ≈ 261 (Compass Rose Expanded at 48 px and
+Archipelago Expanded at 32 px — the worst case). `src/game/assets.ts` recomputes the same
 px-per-tile and grid from the map's size, and `tests/terrain-art.test.ts` measures
 both against the baked `meta.json` and against every chunk's own header, so code
 and baked art cannot drift apart unnoticed **in the tree at build time**. At runtime a
@@ -214,22 +217,25 @@ stays wrong on that device until its build updates. It:
 - scatters tree-crown doodads through and over forest edges and other
   decorations sparsely (big ones only on unbuildable ground, never near an
   HQ), each with a soft drop shadow;
-- chooses the highest WebP quality that keeps each map near 1.5 MB (the
-  budget scales with area past 64×64 tiles: the 108-tile Archipelago's 36
-  chunks get ~4.3 MB and come out at ~3.7 MB, q78). The big battlefields
-  land between 3.2 MB (Proving Grounds Expanded) and 7.3 MB (Compass Rose
-  Expanded, 49 chunks at q74). The bake prints the quality and size it settled
+- chooses the highest WebP quality that keeps each map inside its budget: 1.5 MiB,
+  scaled by area past 64×64 tiles (the 108-tile Archipelago gets 4.3 MiB for its 36
+  chunks, and they come out at the 4131 KB the bake prints, q82). The big battlefields
+  land between 3159 KB (Proving Grounds Expanded) and 7372 KB (Archipelago Expanded,
+  49 chunks at q82); Compass Rose Expanded follows at 7332 KB (q74). The bake prints the
+  quality and size it settled
   on; that run log is the record, since `meta.json` carries layout, not bytes.
 
 `python3 art/terrain.py --debug` also writes a grid-overlay QA image.
 
-Paint one map at a time: the expanded maps peak at 3.0-7.7 GB of RAM (peak RSS,
-`/usr/bin/time -v`) in 64-284 s — Proving Grounds Expanded 64 s / 3.0 GB, Crosswind
-Basin Expanded 284 s / 5.6 GB, Compass Rose Expanded 184 s / 7.7 GB — and the container
-an agent bakes in is capped at 10 GB. Archipelago Expanded at its 32 px tier takes
-278 s / 7.2 GB (at 24 px it was 106 s / 4.3 GB); the classic 108-tile Archipelago,
-painted at 48 px, 95 s / 4.1 GB. All measured here with `/usr/bin/time -v`, bake time
-excluding interpreter start-up. So name the map you
+Paint one map at a time: peak RAM is what bites, so these are peak RSS from
+`/usr/bin/time -v` wrapping the baker itself (GB here = 10⁹ bytes, and the timer must wrap
+`python`, not a shell that bakes several maps — a wrapper reports the largest of them).
+The 48 px expanded maps take 64-284 s and 3.1-7.7 GB: Proving Grounds Expanded 64 s /
+3.1 GB, Crosswind Basin Expanded 284 s / 5.6 GB, Compass Rose Expanded 184 s / 7.7 GB.
+Archipelago Expanded at its 32 px tier takes 278 s / 7.6 GB (at 24 px it was 106 s /
+4.3 GB). A classic map at 48 px is the cheap end: the 108-tile Archipelago took 92 s /
+4.3 GB. The container an agent bakes in is capped at 10 GB, so the widest map at its
+finest tier is the run that would not fit twice. All figures measured here. So name the map you
 changed (`python3 art/terrain.py archipelago`), and remember a run refreshes that
 biome's rock material too, which every map of the same biome draws (`art/textures.py`).
 

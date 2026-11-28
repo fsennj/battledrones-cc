@@ -4,7 +4,7 @@
  */
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { TERRAIN_CHUNK, TERRAIN_PX, TERRAIN_PX_COARSE, TERRAIN_PX_MID, terrainChunks, terrainPxPerTile } from "../src/game/assets";
+import { TERRAIN_CHUNK, TERRAIN_MAX_EDGE, TERRAIN_PX, TERRAIN_PX_COARSE, TERRAIN_PX_MID, terrainChunks, terrainPxPerTile } from "../src/game/assets";
 import { MAP_ART, terrainChunkUrl } from "../src/game/map-art";
 import { PAINT_CHUNK, PAINT_PX } from "../src/game/terrain-paint";
 import { Terrain3D } from "../src/game/three/terrain";
@@ -101,7 +101,12 @@ describe("the baked art in the tree", () => {
     expect(terrainPxPerTile(216)).toBe(TERRAIN_PX_MID);
     expect(terrainPxPerTile(300)).toBe(TERRAIN_PX_COARSE);
     expect([terrainChunks(144), terrainChunks(216)], "same patch grid, same memory").toEqual([7, 7]);
-    expect(terrainPxPerTile(400), "the floor holds rather than painting a huge image").toBe(TERRAIN_PX_COARSE);
+    // Past 341 tiles the floor is still returned even though the image then exceeds
+    // TERRAIN_MAX_EDGE — the limit bounds the tier choice, it is not a hard clamp, and no
+    // built-in map (largest 216) gets anywhere near it.
+    expect(terrainPxPerTile(400)).toBe(TERRAIN_PX_COARSE);
+    expect(341 * TERRAIN_PX_COARSE <= TERRAIN_MAX_EDGE, "8 patches still fit at 341 tiles").toBe(true);
+    expect(342 * TERRAIN_PX_COARSE, "342 tiles is where the floor would exceed the limit").toBeGreaterThan(TERRAIN_MAX_EDGE);
   });
 
   it("every exported map is square (the loader is handed one size, not a width and a height)", () => {
@@ -148,8 +153,8 @@ describe("the painted ground", () => {
         for (let i = 0; i < uv.count; i++)
           worst = Math.max(worst, -uv.getX(i), uv.getX(i) - 1, -uv.getY(i), uv.getY(i) - 1);
       }
-      // One mesh per chunk, or four where a coarse chunk is wide enough that culling it in
-      // quarters pays (only the big battlefields' 24 px art); plus four for the far skirt.
+      // One mesh per chunk, or four where a chunk covers more than 32 tiles (art at the 24 px
+      // floor — none of the built-in maps, largest 216 tiles at 32 px); plus four for the far skirt.
       const divisions = isExpandedMap(def.id) && chunk / px > 32 ? 2 : 1;
       const meshesExpected = Math.ceil((def.size * px * divisions) / chunk) ** 2 + 4;
       expect(meshes).toBe(meshesExpected);

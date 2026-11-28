@@ -17,7 +17,9 @@ export { mapAssetBase } from "./map-art";
  *  play area is small (`GameScene.ts:openingZoom`) — a phone opens near 23, where 48 px is
  *  minified rather than magnified. A whole map's textures sit in GPU memory at once, so the
  *  ladder below spends one budget: the largest step whose full-map image stays inside
- *  TERRAIN_MAX_EDGE, at most 8 patches per edge. Maps the player generates are painted on
+ *  TERRAIN_MAX_EDGE, at most 8 patches per edge up to 341 tiles (past that the 24 px
+ *  floor is still used, so no built-in map is left coarse and none needs the limit). Maps
+ *  the player generates are painted on
  *  their own CPU at PAINT_PX (24, terrain-paint.ts), a different budget: there the cost is
  *  their frame time, not our repository. */
 export const TERRAIN_PX = 48;
@@ -25,8 +27,8 @@ export const TERRAIN_PX_MID = 32;
 export const TERRAIN_PX_COARSE = 24;
 export const TERRAIN_CHUNK = 1024;
 
-/** Longest painted full-map image we accept, in px: 8x8 chunks, ~340 MB of GPU texture with mips. */
-const TERRAIN_MAX_EDGE = 8192;
+/** Longest painted full-map image we accept, in px: 8x8 chunks, ~341 MiB of GPU texture with mips. */
+export const TERRAIN_MAX_EDGE = 8192;
 
 /** px per tile a map's baked art exists at (art/terrain.py:px_per_tile writes it): the
  *  largest step whose full-map image still fits TERRAIN_MAX_EDGE, so every map pays about
