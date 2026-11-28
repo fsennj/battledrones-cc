@@ -10,25 +10,30 @@ import { invalidateGlb } from "./three/models";
 
 export { mapAssetBase } from "./map-art";
 
-/** Painted terrain images: 48 px per tile, split into 1024 px chunks. A match plays at
- * 30-58 CSS px per tile and opens at 42 (GameScene.ts, director.ts), so 48 px lands near
- * 1:1 where the ground is actually read. ponytail: a map too big to hold 48 px stays at
- * 24 — Archipelago Expanded (216 tiles) would be 121 chunks and ~640 MB of GPU texture
- * for one match, so it is the one coarse map. The largest map we do bake fine is Compass
- * Rose Expanded: 49 chunks, ~260 MB. A whole map's textures sit in GPU memory at once, so
- * the upgrade path past this is per-chunk LOD streaming, not a higher global px. Maps the
- * player generates are painted on their own CPU at PAINT_PX (24, terrain-paint.ts), which
- * is a different budget: there the cost is the player's frame time, not our repository. */
+/** Painted terrain images: 48 px per tile where the map fits that, split into 1024 px
+ *  chunks. The camera's real working band is 27-75 CSS px per tile (`director.ts`: the
+ *  CINE.zoom aim values 30/42/58, wrapped in the clamp at wide*0.9 .. close*1.3), and a
+ *  match opens at up to 42 on an expanded map or 32 on a classic one, lower still when the
+ *  play area is small (`GameScene.ts:openingZoom`) — a phone opens near 23, where 48 px is
+ *  minified rather than magnified. A whole map's textures sit in GPU memory at once, so the
+ *  ladder below spends one budget: the largest step whose full-map image stays inside
+ *  TERRAIN_MAX_EDGE, at most 8 patches per edge. Maps the player generates are painted on
+ *  their own CPU at PAINT_PX (24, terrain-paint.ts), a different budget: there the cost is
+ *  their frame time, not our repository. */
 export const TERRAIN_PX = 48;
+export const TERRAIN_PX_MID = 32;
 export const TERRAIN_PX_COARSE = 24;
 export const TERRAIN_CHUNK = 1024;
 
 /** Longest painted full-map image we accept, in px: 8x8 chunks, ~340 MB of GPU texture with mips. */
 const TERRAIN_MAX_EDGE = 8192;
 
-/** px per tile a map's baked art exists at (art/terrain.py:px_per_tile writes it). */
+/** px per tile a map's baked art exists at (art/terrain.py:px_per_tile writes it): the
+ *  largest step whose full-map image still fits TERRAIN_MAX_EDGE, so every map pays about
+ *  the same for its ground instead of stopping at one coarse tier. */
 export function terrainPxPerTile(mapSize: number): number {
-  return mapSize * TERRAIN_PX <= TERRAIN_MAX_EDGE ? TERRAIN_PX : TERRAIN_PX_COARSE;
+  for (const px of [TERRAIN_PX, TERRAIN_PX_MID, TERRAIN_PX_COARSE]) if (mapSize * px <= TERRAIN_MAX_EDGE) return px;
+  return TERRAIN_PX_COARSE;
 }
 
 export const UNIT_KINDS: UnitKind[] = [
@@ -88,6 +93,8 @@ export async function loadTerrainArt(
     return { ...art, rock, surface };
   }
   const n = terrainChunks(mapSize);
+  const px = terrainPxPerTile(mapSize);
+  const full = mapSize * px; // the painted image's edge, which the grid below tiles
   let done = 0;
   const total = n * n + 2;
   const chunks: (THREE.Texture | null)[][] = [];
@@ -109,10 +116,20 @@ export async function loadTerrainArt(
     chunks.push(row);
     for (let c = 0; c < n; c++) {
       row.push(null);
+      // what this grid expects from this patch; a patch that disagrees is art from another bake
+      const want = [Math.min(TERRAIN_CHUNK, full - c * TERRAIN_CHUNK), Math.min(TERRAIN_CHUNK, full - r * TERRAIN_CHUNK)];
       jobs.push(
         loader
           .loadAsync(terrainChunkUrl(mapId, c, r))
           .then((tex) => {
+            // Stretched paint is the harm here, not a crash, so the patch stays — but a device
+            // that kept a previous build's cached patch must not be silent about it. A decoder
+            // that reports no size at all stays unknown rather than becoming a false alarm.
+            const img = tex.image as { width?: number; height?: number } | undefined;
+            const off = (got: number | undefined, expect: number | undefined) =>
+              got !== undefined && got > 0 && expect !== undefined && got !== expect;
+            if (off(img?.width, want[0]) || off(img?.height, want[1]))
+              console.warn("terrain patch disagrees with the grid:", mapId, c, r, `got ${img?.width}x${img?.height}`, `want ${want[0]}x${want[1]}`);
             row[c] = tex;
           })
           .catch(() => console.warn("terrain chunk failed:", mapId, c, r))

@@ -157,36 +157,48 @@ px per tile; the world is 64 px per tile, so sprites draw at 0.5×.
 
 Each map's grid (exported from `src/sim/maps.ts` by
 `tools/export-maps.ts`) is painted into a full-map image at **48 px per
-tile**, written as 1024 px WebP chunks (`public/assets/maps/<id>/t_<c>_<r>.webp`)
-plus `meta.json` and a 256 px `thumb.webp` (map picker and minimap).
+tile** where the map fits that, written as 1024 px WebP chunks
+(`public/assets/maps/<id>/t_<c>_<r>.webp`) plus the baker's manifest
+(`meta.json`, read by `tests/terrain-art.test.ts`, not at runtime) and a
+256 px `thumb.webp` (map picker and minimap).
 
-Where the eye reads the ground is where the paint has to hold: a match opens at 42 CSS
-px per tile (`GameScene.ts DEFAULT_ZOOM`) and the camera work plays between 30 and 58
-(`director.ts CINE.zoom`), so 48 px lands near 1:1 there. At the deepest zoom the player
-can reach (110, `GameScene.ts MAX_ZOOM`) 48 px is still magnified about 2.3× — better
-than the 4.6× the old 24 px art gave at that point, not pixel-perfect; pulled all the way
-out to the whole map the ground is 3.8-8.4 px per tile (measured at 1600×900, Archipelago
-Expanded to Frostbite Expanded), where minification does the work either way. Only maps
-too big to hold 48 px stay coarser — `px_per_tile()` keeps 24 px where 48 would paint more
-than 8192 px per edge, which today is Archipelago Expanded alone (216 tiles:
-48 px would be 121 chunks and ~640 MB of GPU texture for one match). Maps a player
-generates are painted in the browser at 24 px (`PAINT_PX`, `src/game/terrain-paint.ts`):
-there the budget is their own CPU, not our repository, so they are not covered by any
-of this. A whole
+Where the eye reads the ground is where the paint has to hold. An expanded map opens at
+up to 42 CSS px per tile and a classic one at up to 32, and both open lower when the play
+area is small — `GameScene.ts:openingZoom` also divides the play area, so a phone opens
+near 23 (`390/17`), where 48 px is minified rather than magnified. The camera's own work
+sits between 27 and 75.4 (`director.ts`: the CINE.zoom aim values 30/42/58, then a
+`wide*0.9 .. close*1.3` clamp around push and breathing), so 48 px lands near 1:1 across
+almost all of it. At the deepest zoom the player can reach (110, `GameScene.ts MAX_ZOOM`)
+48 px is still magnified about 2.3× — better than the 4.6× the old 24 px art gave there,
+not pixel-perfect; pulled all the way out to the whole map the ground is 3.8-8.4 px per
+tile (measured at 1600×900, Archipelago Expanded to Frostbite Expanded), where
+minification does the work either way. Past 48 px the scale steps down so that every map
+pays about the same: `px_per_tile()` takes the largest of 48, 32, 24 whose full-map image
+stays inside 8192 px per edge (at most 8 patches per edge). That is what Archipelago
+Expanded spends — 216 tiles at 32 px, the same 6912 px image Compass Rose paints at
+48 px. The 24 px floor only starts being chosen past 256 tiles, which no built-in map is,
+so no map is left coarse. Maps a player generates are painted in the browser at 24 px (`PAINT_PX`,
+`src/game/terrain-paint.ts`): there the budget is their own CPU, not our repository, so
+they are not covered by any of this. A whole
 map's chunks sit in GPU memory at once, so the grids are worth knowing: 5×5
-chunks ≈ 133 MB (the 96-tile expanded maps), 6×6 ≈ 192 MB (112 and 128 tiles,
-and Archipelago Expanded at its coarse 24 px), 7×7 ≈ 261 MB (Compass Rose
-Expanded, 144 tiles — the worst case). `src/game/assets.ts` recomputes the same
+chunks ≈ 133 MB (the 96-tile expanded maps), 6×6 ≈ 192 MB (112 and 128 tiles),
+7×7 ≈ 261 MB (Compass Rose Expanded at 48 px and Archipelago Expanded at 32 px —
+the worst case). `src/game/assets.ts` recomputes the same
 px-per-tile and grid from the map's size, and `tests/terrain-art.test.ts` measures
 both against the baked `meta.json` and against every chunk's own header, so code
-and baked art cannot drift apart unnoticed. Chunk URLs carry a hash of the chunks
+and baked art cannot drift apart unnoticed **in the tree at build time**. At runtime a
+chunk that is simply missing degrades to flat-coloured ground with one `console.warn`, so
+the release step probes the deployed tree too (index, `sw.js`, one corner patch per
+repainted map); a patch that loads but carries another bake's pixel size is now named in
+the console by `loadTerrainArt`. Chunk URLs carry a hash of the chunks
 (`vite.config.ts`), so a repainted map reaches players past the service worker's
 cache with nothing to bump by hand, and a device still running the previous build
 keeps asking for its own old `?v=` and gets its own cached chunks. Two edges of
 that to know: a `thumb.webp` is asked for at a bare path, so a repainted map's
 picker image changes when the precache updates rather than instantly, and a device
 that has evicted one of its chunks can fetch new bytes and sample them with its
-old grid for a single load. It:
+old grid — and because the map rule is `CacheFirst` with no age limit, that patch
+stays wrong on that device until its build updates. It:
 
 - makes the generated materials tile seamlessly and hides repetition with
   large-scale noise variation, blending in a secondary ground material;
@@ -214,8 +226,10 @@ old grid for a single load. It:
 Paint one map at a time: the expanded maps peak at 3.0-7.7 GB of RAM (peak RSS,
 `/usr/bin/time -v`) in 64-284 s — Proving Grounds Expanded 64 s / 3.0 GB, Crosswind
 Basin Expanded 284 s / 5.6 GB, Compass Rose Expanded 184 s / 7.7 GB — and the container
-an agent bakes in is capped at 10 GB. Archipelago Expanded at its coarse 24 px takes
-106 s / 4.3 GB, the 108-tile Archipelago about 4 minutes / 9 GB. So name the map you
+an agent bakes in is capped at 10 GB. Archipelago Expanded at its 32 px tier takes
+278 s / 7.2 GB (at 24 px it was 106 s / 4.3 GB); the classic 108-tile Archipelago,
+painted at 48 px, 95 s / 4.1 GB. All measured here with `/usr/bin/time -v`, bake time
+excluding interpreter start-up. So name the map you
 changed (`python3 art/terrain.py archipelago`), and remember a run refreshes that
 biome's rock material too, which every map of the same biome draws (`art/textures.py`).
 

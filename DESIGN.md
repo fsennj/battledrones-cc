@@ -59,8 +59,11 @@ buildings, and renamed the Titan tank the Mastodon.
   Painted map terrain is cached on first play and served cache-first after
   that, so its chunk URLs carry the map's revision, a hash of its chunks
   taken at build time (`src/game/map-art.ts`): a repainted map comes from new
-  URLs, never from a returning player's cache (where the Archipelago's
-  96-tile paint once turned up on its 108-tile grid).
+  URLs, not from a returning player's cache (where the Archipelago's
+  96-tile paint once turned up on its 108-tile grid). The edge that mechanism
+  does not cover is spelled out in `ART.md` §3: a device still running the
+  previous build can fetch new bytes under its own old revision key after
+  evicting one, and keeps sampling them with its old grid until it updates.
 - **Testing:** Vitest for the simulation (economy, pathfinding, combat,
   terrain, tech tree, AI, maps); a Playwright smoke test that drives the
   real touch input paths; a headless balance harness (`tools/balance.ts`).
@@ -2454,8 +2457,8 @@ y up.
   at a ground point. Zoom is CSS px per tile at that point: 110 at the top
   (`MAX_ZOOM`) down to whatever fits the whole map on screen (the overview zoom,
   viewport-bound — about 4 px/tile for Archipelago Expanded at 1600×900); the
-  pitch eases from 62° zoomed out (a strategic, near top-down read) to 47°
-  close in. Pan keeps the ground under the finger, pinch/wheel zoom keeps
+  pitch eases from 74° zoomed out (`PITCH_FAR`, a strategic, near top-down read)
+  to 40° close in (`PITCH_NEAR`). Pan keeps the ground under the finger, pinch/wheel zoom keeps
   the point under the anchor, and every screen↔ground conversion (taps,
   edge arrows, the minimap's view trapezoid, earshot) goes through it.
   Shake is an offset in the camera plane.
@@ -2731,8 +2734,9 @@ tools/        # map export, balance harness, pacing panel, smoke test, screensho
   Input produces **commands** applied at tick boundaries; the sim is
   deterministic and testable.
 - One 2048² mipmapped sprite atlas (WebP, ~1.3 MB); painted terrain as
-  1024 px chunks per map (48 px per tile; 24 where 48 would paint past 8192 px
-  per edge, which today is Archipelago Expanded).
+  1024 px chunks per map (48 px per tile, stepping to 32 and then 24 for maps
+  whose full-map image would paint past 8192 px per edge — that lands 32 px on
+  Archipelago Expanded, 24 px on no built-in map).
 
 ## Explicitly out of scope (for now)
 

@@ -18,7 +18,7 @@ Usage:  python3 art/terrain.py [map ids...] [--debug]
 
 Rendering is deterministic for a given map JSON (all randomness is seeded from
 the map seed). ``--debug`` also writes a full-size QA image with impassable tiles
-(rock / deep water) outlined in red, shallows in yellow and forest in cyan to
+(rock / water / deep water) outlined in red, shallows in yellow and forest in cyan to
 ``art/previews/terrain-<id>-grid.jpg`` for checking edge fidelity.
 
 Chunk quality is chosen per map: the highest of WEBP_QUALITY whose chunks fit in
@@ -50,9 +50,10 @@ RAW = ROOT / "art" / "raw"
 OUT_DIR = ROOT / "public" / "assets" / "maps"
 PREVIEW_DIR = ROOT / "art" / "previews"
 
-PX_FINE = 48  # the bake scale we want: play happens at 30-58 CSS px per tile, so coarser paint magnifies into blocks
-COARSE_PX = 24  # only for maps too big to bake at PX_FINE (see px_per_tile)
-MAX_EDGE = 8192  # longest painted image we accept: 48 px on a 216-tile map would be 121 chunks, ~640 MB of GPU texture
+PX_FINE = 48  # the bake scale we want: play happens at 27-75 CSS px per tile, so coarser paint magnifies into blocks
+PX_MID = 32  # first step down when a map is too big for PX_FINE but fits MAX_EDGE at 32
+COARSE_PX = 24  # floor, for maps that need even 32 px painted past MAX_EDGE
+MAX_EDGE = 8192  # longest painted image we accept: at most 8x8 chunks (~360 MB of GPU texture with mips)
 PX = PX_FINE  # the scale the current map is painted at; main() sets it per map from px_per_tile()
 CHUNK = 1024
 WEBP_QUALITY = (82, 78, 74, 70, 66, 62)  # highest that fits the budget wins
@@ -1385,9 +1386,13 @@ def place_doodads(img, Hterr, d, cfg, sprites, e_for, e_rock):
 
 def px_per_tile(edge: int) -> int:
     """Bake scale for a map edge in tiles; mirrors terrainPxPerTile() in src/game/assets.ts.
-    Reads PX_FINE only, never the per-map PX that main() reassigns: the choice must not
-    depend on which map was painted last."""
-    return PX_FINE if edge * PX_FINE <= MAX_EDGE else COARSE_PX
+    Reads PX_FINE / PX_MID only, never the per-map PX that main() reassigns: the choice must
+    not depend on which map was painted last. The largest step that keeps the painted image
+    inside MAX_EDGE wins, so every map gets the same pixel budget rather than two tiers."""
+    for px in (PX_FINE, PX_MID, COARSE_PX):
+        if edge * px <= MAX_EDGE:
+            return px
+    return COARSE_PX
 
 
 def map_budget(T: np.ndarray) -> float:
@@ -1434,7 +1439,8 @@ def write_outputs(mid: str, im: Image.Image, T: np.ndarray, debug: bool) -> dict
     pv = im.resize((int(round(W * s)), int(round(H * s))), Image.LANCZOS)
     pv.save(PREVIEW_DIR / f"terrain-{mid}.jpg", "JPEG", quality=88)
     if debug:
-        # outline impassable tiles (rock, deep water) in red, shallows/forest in yellow
+        # outline the tiles a tracked vehicle cannot cross (rock, water, deep water) in red,
+        # shallows/forest in yellow and cyan
         dbg = np.asarray(im).copy()
         h, w = T.shape
         for codes, col in (([ROCK, WATER, DEEP], (255, 0, 0)), ([SHALLOWS], (255, 255, 0)), ([FOREST], (0, 255, 255))):

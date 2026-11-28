@@ -4,7 +4,7 @@
  */
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { TERRAIN_CHUNK, TERRAIN_PX, terrainChunks, terrainPxPerTile } from "../src/game/assets";
+import { TERRAIN_CHUNK, TERRAIN_PX, TERRAIN_PX_COARSE, TERRAIN_PX_MID, terrainChunks, terrainPxPerTile } from "../src/game/assets";
 import { MAP_ART, terrainChunkUrl } from "../src/game/map-art";
 import { PAINT_CHUNK, PAINT_PX } from "../src/game/terrain-paint";
 import { Terrain3D } from "../src/game/three/terrain";
@@ -91,6 +91,18 @@ describe("the baked art in the tree", () => {
         }
       expect(bakedChunks.filter((k) => k.includes(`/${def.id}/`)).length, "patch files on disk").toBe(n * n);
     });
+
+  it("steps 48 → 32 → 24 px on the image's edge, not the tile count", () => {
+    // One budget, spent the same way on every map: 144 tiles at 48 px and 216 tiles at
+    // 32 px both paint a 6912 px image, so the widest map gets finer ground for the same
+    // texture memory as the biggest battlefield. The 24 px step only starts being chosen
+    // past 256 tiles, which no built-in map is.
+    expect(terrainPxPerTile(144)).toBe(TERRAIN_PX);
+    expect(terrainPxPerTile(216)).toBe(TERRAIN_PX_MID);
+    expect(terrainPxPerTile(300)).toBe(TERRAIN_PX_COARSE);
+    expect([terrainChunks(144), terrainChunks(216)], "same patch grid, same memory").toEqual([7, 7]);
+    expect(terrainPxPerTile(400), "the floor holds rather than painting a huge image").toBe(TERRAIN_PX_COARSE);
+  });
 
   it("every exported map is square (the loader is handed one size, not a width and a height)", () => {
     for (const [file, m] of Object.entries(exportedMaps)) expect([m.width, m.height], file).toEqual([m.width, m.width]);
