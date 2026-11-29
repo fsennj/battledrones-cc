@@ -389,8 +389,7 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
         vec2 wq = texture2D( uTNoise, vXZ * 0.031 + 0.5 ).rg - 0.5;
         vec4 c = texture2D( uTNoise, vXZ * 0.074 + wq * 0.12 + vec2( uWT * 0.0016, uWT * 0.0009 ) );
         float n = texture2D( uTNoise, vXZ * 0.21 ).r;
-        float ragged = vDepth + ( texture2D( uTNoise, vXZ * 0.19 ).g - 0.5 ) * 0.3 + ( n - 0.5 ) * 0.14;
-        float deep = smoothstep( 0.1, 0.34, ragged );
+        float deep = smoothstep( 0.1, 0.34, vDepth );
         // further out the leads between floes widen and more of the floes are gone
         float gap = mix( 0.012, 0.1, deep ) + ( n - 0.5 ) * 0.05;
         // (over the shallows the shelf is whole: only out over the deep do floes go missing)
@@ -422,8 +421,7 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
         vec2 h2 = texture2D( uTNoise, vXZ * 0.17 + flow * 1.7 ).rg;
         float heat = clamp( h1 * 0.85 + h2.x * 0.4 - 0.2, 0.0, 1.0 );
         // (it cools toward the banks: more crust there)
-        float bank = vDepth + ( texture2D( uTNoise, vXZ * 0.23 ).r - 0.5 ) * 0.26;
-        float cool = 1.0 - smoothstep( 0.04, 0.3, bank );
+        float cool = 1.0 - smoothstep( 0.04, 0.3, vDepth );
         vec4 c = texture2D( uTNoise, vXZ * 0.095 + flow + ( h2 - 0.5 ) * 0.07 );
         vec4 clinker = texture2D( uTNoise, vXZ * 0.70 + flow );
         float rag = clinker.r - 0.5;
@@ -437,7 +435,7 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
         float split = 1.0 - smoothstep( 0.0, 0.05, texture2D( uTNoise, vXZ * 0.26 - flow * 0.5 + ( h2 - 0.5 ) * 0.1 ).b );
         vec3 seep = uDeep * ( 0.02 + 0.85 * edge * edge + 0.6 * split );
         lavaGlow = mix( open, seep, crust );
-        lavaGlow *= smoothstep( 0.0, 0.14, bank ) * 0.85 + 0.15;
+        lavaGlow *= smoothstep( 0.0, 0.08, vDepth ) * 0.7 + 0.3;
         vec3 solid = mix( vec3( 0.011, 0.009, 0.008 ), vec3( 0.046, 0.029, 0.021 ), clinker.g * ( 0.65 + 0.35 * h2.x ) );
         wc = mix( vec3( 0.008, 0.005, 0.004 ), solid, crust );
         alpha = 1.0;
