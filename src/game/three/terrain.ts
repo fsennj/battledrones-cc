@@ -6,6 +6,7 @@ import { Terrain, type Biome, type Faction, type World } from "../../sim/types";
 import { Canopy } from "./canopy";
 import { coverGeos, groundCoverMat } from "./ground-cover";
 import { canopyMat, fogged, fowUniforms, modelMat } from "./materials";
+import { shoreDistance } from "./shore";
 import { patchCrag, patchGround, patchLiquid, type GroundUniforms, type LiquidUniforms, type RockUniforms, type SurfaceUniforms } from "./terrain-glsl";
 import { bridgeGeometry, type DeckSpan } from "./terrain-bridges";
 import { cragGeometry, crystalGeos, hash, scrapGeos, treeGeos, type CragSpot } from "./terrain-props";
@@ -169,6 +170,9 @@ function fbm(x: number, y: number): number {
   return valueNoise(x * 1.3, y * 1.3) * 0.55 + valueNoise(x * 2.9, y * 2.9) * 0.3 + valueNoise(x * 6.1, y * 6.1) * 0.15;
 }
 
+const isWet = (t: number): boolean =>
+  t === Terrain.Water || t === Terrain.Shallows || t === Terrain.Deep || t === Terrain.Bridge;
+
 /** Reflect a coordinate back into [0, L] across the map's edge. */
 const mirror = (v: number, L: number) => Math.min(L, Math.max(0, v < 0 ? -v : v > L ? 2 * L - v : v));
 
@@ -322,9 +326,11 @@ export class Terrain3D {
   /** The analytic height: tile heights blended over ~a tile, plus terrain-weighted noise. */
   private heightFn(x: number, z: number): number {
     const R = 0.95;
-    let sum = 0;
-    let wsum = 0;
+    // wet and dry tiles are blended apart, then joined along the curved shore
+    const land = [0, 0];
+    const sea = [0, 0];
     let noise = 0;
+    let wsum = 0;
     const tx0 = Math.floor(x - R - 0.5);
     const ty0 = Math.floor(z - R - 0.5);
     for (let ty = ty0; ty <= Math.floor(z + R); ty++)
@@ -333,12 +339,21 @@ export class Terrain3D {
         if (d >= R) continue;
         const w = (1 - d / R) * (1 - d / R);
         const t = this.tile(tx, ty);
-        sum += (TILE_H[t] ?? 0) * w;
+        const side = isWet(t) ? sea : land;
+        side[0]! += (TILE_H[t] ?? 0) * w;
+        side[1]! += w;
         noise += (TILE_NOISE[t] ?? 0.02) * w;
         wsum += w;
       }
     if (wsum <= 0) return 0;
-    const base = sum / wsum;
+    let base: number;
+    if (!land[1] || !sea[1]) base = (land[0]! + sea[0]!) / wsum;
+    else {
+      const d = shoreDistance(x, z, (tx, ty) => isWet(this.tile(tx, ty)));
+      const k = Math.min(1, Math.max(0, d / 0.7 + 0.5));
+      const dry = land[0]! / land[1]!;
+      base = dry + (sea[0]! / sea[1]! - dry) * k * k * (3 - 2 * k);
+    }
     const amp = noise / wsum;
     return base + (fbm(x, z) - 0.45) * amp * 2;
   }

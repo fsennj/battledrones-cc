@@ -321,30 +321,43 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
       "#include <color_fragment>",
       /* glsl */ `#include <color_fragment>
       float od = bdOutside( vXZ );
-      float dk = smoothstep( 0.0, 0.32, vDepth );
+      float dk = smoothstep( 0.0, uMode < 0.5 ? 0.42 : 0.32, vDepth );
       vec3 lavaGlow = vec3( 0.0 );
       vec2 waterTilt = vec2( 0.0 );
       vec3 wc;
       float alpha;
       if ( uMode < 0.5 ) {
-        // Broad swells carry a second set of shorter ripples. Fade the latter
-        // when they are smaller than a pixel in the strategic overview.
         float n1 = texture2D( uTNoise, vXZ * 0.06 + vec2( uWT * 0.009, uWT * 0.005 ) ).r;
         float n2 = texture2D( uTNoise, vXZ * 0.11 - vec2( uWT * 0.007, -uWT * 0.011 ) ).g;
         float n = ( n1 + n2 ) * 0.5;
+        // Ripples are the slopes of two drifting noise fields (sine trains read as painted
+        // stripes). The short set fades once it is smaller than a pixel in the overview.
         float footprint = max( length( dFdx( vXZ ) ), length( dFdy( vXZ ) ) );
         float close = 1.0 - smoothstep( 0.07, 0.32, footprint );
+        // (both are turned off the grid and bent by the broad noise, so the tiling never shows)
+        vec2 w1 = mat2( 0.8, 0.6, -0.6, 0.8 ) * vXZ * 0.12 + vec2( n2, n1 ) * 0.3 + vec2( uWT * 0.011, uWT * 0.006 );
+        vec2 w2 = mat2( 0.29, -0.96, 0.96, 0.29 ) * vXZ * 0.23 + vec2( n1, -n2 ) * 0.55 - vec2( uWT * 0.017, -uWT * 0.013 );
+        vec2 e = vec2( 0.012, 0.0 );
+        float h1 = texture2D( uTNoise, w1 ).r;
+        float h2 = texture2D( uTNoise, w2 ).g;
+        vec2 slope1 = vec2( texture2D( uTNoise, w1 + e.xy ).r - h1, texture2D( uTNoise, w1 + e.yx ).r - h1 );
+        vec2 slope2 = vec2( texture2D( uTNoise, w2 + e.xy ).g - h2, texture2D( uTNoise, w2 + e.yx ).g - h2 );
+        waterTilt = clamp( slope1 * 1.8 + slope2.yx * ( 1.3 * close ), -0.22, 0.22 );
+        // (the foam and reef bands below still pulse on these)
         float swell = dot( vXZ, vec2( 1.62, 0.7 ) ) - uWT * 0.88 + n1 * 7.0 + n2 * 2.3;
         float crossSwell = dot( vXZ, vec2( -0.91, 2.07 ) ) + uWT * 0.65 + n2 * 5.6 - n1 * 1.4;
-        float ripple = dot( vXZ, vec2( 5.8, -4.3 ) ) - uWT * 1.45 + n2 * 7.0;
-        waterTilt = vec2( 0.12, 0.05 ) * cos( swell ) + vec2( -0.048, 0.105 ) * cos( crossSwell )
-          + vec2( 0.064, -0.056 ) * cos( ripple ) * close;
 
         float ocean = smoothstep( 0.45, 1.16, vDepth );
         waterTilt *= mix( 1.0, 0.56, ocean );
         wc = mix( mix( uShallow, uDeep, dk ), uAbyss, ocean );
-        wc *= 0.86 + 0.23 * n + 0.055 * sin( crossSwell ) + 0.05 * sin( swell );
-        alpha = mix( 0.15, 0.94, dk );
+        // a clear turquoise band over the shelf, then the depth takes over
+        wc = mix( wc, uShallow * 1.08, ( 1.0 - smoothstep( 0.06, 0.34, vDepth ) ) * 0.45 );
+        wc *= 0.84 + 0.26 * n + 0.2 * ( h1 - 0.5 ) + 0.12 * ( h2 - 0.5 ) * close;
+        // thin wave crests along the contours of the two drifting fields, in broken patches
+        float crestA = 1.0 - smoothstep( 0.0, 0.035, abs( h1 - 0.5 + 0.35 * ( h2 - 0.5 ) ) );
+        float crestB = 1.0 - smoothstep( 0.0, 0.05, abs( h2 - 0.56 ) );
+        wc += vec3( 0.2, 0.34, 0.4 ) * ( ( crestA * smoothstep( 0.4, 0.75, n2 ) * 0.55 + crestB * smoothstep( 0.45, 0.8, n1 ) * 0.35 * close ) * dk );
+        alpha = mix( 0.1, 0.9, dk );
         vec3 view = normalize( cameraPosition - vFowW );
         float reflection = pow( 1.0 - clamp( dot( view, normalize( vec3( waterTilt.x, 1.0, waterTilt.y ) ) ), 0.0, 1.0 ), 4.0 );
         wc = mix( wc, vec3( 0.42, 0.63, 0.76 ), min( 0.48, reflection * 0.65 ) * dk );

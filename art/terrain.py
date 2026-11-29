@@ -57,9 +57,9 @@ MAX_EDGE = 8192  # longest painted image we accept: at most 8x8 chunks (~341 MiB
 PX = PX_FINE  # the scale the current map is painted at; main() sets it per map from px_per_tile()
 CHUNK = 1024
 WEBP_QUALITY = (82, 78, 74, 70, 66, 62)  # highest that fits the budget wins
-BUDGET = 1.5 * 1024 * 1024               # bytes of chunks per map up to 64 x 64 tiles (soft target)
+BUDGET = 2.2 * 1024 * 1024               # bytes of chunks per map up to 64 x 64 tiles (soft target)
 BUDGET_TILES = 64 * 64                   # bigger maps get the budget scaled by their area
-SOFTEN = 0.8                             # px blur on ground-level textures (big byte saver)
+SOFTEN = 0.3                             # px blur on ground-level textures (big byte saver)
 THUMB = 256
 PREVIEW = 1200
 
@@ -84,7 +84,7 @@ BIOMES: dict[str, dict] = {
             near_mul=(0.95, 1.15, 1.05), near_add=(0.05, 0.10, 0.07),
             deep_mul=(0.62, 0.78, 0.86), deep_add=(0.0, 0.01, 0.03),
             clarity=0.45, bed="rough", bed_mul=(1.0, 1.0, 1.0), bed_color=(0.6, 0.55, 0.43),
-            sh_mul=(0.9, 1.1, 1.08), sh_add=(0.06, 0.15, 0.15), sh_opacity=0.38,
+            sh_mul=(0.9, 1.08, 1.06), sh_add=(0.02, 0.08, 0.09), sh_opacity=0.52,
             foam=(0.86, 0.92, 0.9), wet=0.28,
         ),
         rock_h=0.95, forest_h=0.5, tree_h=0.7,
@@ -270,9 +270,44 @@ class Noise:
         return total / (s + 1e-6)
 
 
-def tile_sdf(mask: np.ndarray, blur: float = 0.3, lr: int = 12, pad: int = 4) -> np.ndarray:
-    """Signed distance (in output px, positive inside) to the boundary of a tile mask,
-    smoothed by a Gaussian of ``blur`` tiles (rounds corners), at full resolution."""
+# Organic outlines. Must mirror src/game/three/shore.ts: the 3D water surface is cut along the same line.
+SHORE_R = 1.75      # tiles of neighbourhood that vote on each point
+SHORE_GAIN = 2.4    # tiles of signed distance per unit of vote
+SHORE_KEEP = 0.45   # the outline never strays further than this from the tile edge: tile centres stay true
+SHORE_WARP = 0.22   # meander amplitude in tiles
+
+
+def shore_warp(x: np.ndarray, y: np.ndarray):
+    dx = 0.6 * np.sin(1.7 * y + 0.6 * np.sin(0.9 * x)) + 0.4 * np.sin(3.9 * y + 2.3 * x + 1.1)
+    dy = 0.6 * np.sin(1.6 * x + 0.6 * np.sin(1.1 * y) + 2.0) + 0.4 * np.sin(3.7 * x - 2.6 * y + 0.4)
+    return x + SHORE_WARP * dx, y + SHORE_WARP * dy
+
+
+def organic_field(mask: np.ndarray, sharp: np.ndarray, lr: int) -> np.ndarray:
+    """Signed distance in tiles: a smooth vote of the surrounding tiles, held near the sharp edge."""
+    h, w = mask.shape
+    y, x = np.meshgrid((np.arange(h * lr, dtype=np.float32) + 0.5) / lr,
+                       (np.arange(w * lr, dtype=np.float32) + 0.5) / lr, indexing="ij")
+    x, y = shore_warp(x, y)
+    bx, by = np.floor(x).astype(np.int32), np.floor(y).astype(np.int32)
+    inside = np.zeros_like(x)
+    total = np.zeros_like(x)
+    for oy in range(-2, 3):
+        for ox in range(-2, 3):
+            tx, ty = bx + ox, by + oy
+            d = np.hypot(tx + 0.5 - x, ty + 0.5 - y)
+            wt = np.maximum(0.0, 1.0 - d / SHORE_R) ** 2
+            total += wt
+            inside += wt * mask[np.clip(ty, 0, h - 1), np.clip(tx, 0, w - 1)]
+    s = (inside / np.maximum(total, 1e-6) - 0.5) * SHORE_GAIN
+    return np.clip(s, sharp - SHORE_KEEP, sharp + SHORE_KEEP).astype(np.float32)
+
+
+def tile_sdf(mask: np.ndarray, blur: float = 0.3, lr: int = 12, pad: int = 4,
+             organic: bool = True) -> np.ndarray:
+    """Signed distance (in output px, positive inside) to the boundary of a tile mask, at full
+    resolution. ``organic`` draws curved outlines (water, roads, mud); otherwise the tile edge is
+    only rounded by a Gaussian of ``blur`` tiles (rock and woods, which carry 3D objects)."""
     h, w = mask.shape
     if not mask.any():
         return np.full((h * PX, w * PX), -1e4, np.float32)
@@ -283,9 +318,12 @@ def tile_sdf(mask: np.ndarray, blur: float = 0.3, lr: int = 12, pad: int = 4) ->
     din = ndi.distance_transform_edt(big)
     dout = ndi.distance_transform_edt(~big)
     sdf = np.where(big, din - 0.5, 0.5 - dout).astype(np.float32)
-    if blur > 0:
+    if not organic and blur > 0:
         sdf = ndi.gaussian_filter(sdf, blur * lr)
-    sdf = sdf[pad * lr: -pad * lr, pad * lr: -pad * lr] * (PX / lr)
+    sdf = sdf[pad * lr: -pad * lr, pad * lr: -pad * lr]
+    if organic:
+        sdf = ndi.gaussian_filter(organic_field(mask, sdf / lr, lr) * lr, 0.08 * lr)
+    sdf = sdf * (PX / lr)
     return upsample(sdf, h * PX, w * PX)
 
 
@@ -344,11 +382,11 @@ def _wrap_blur(a: np.ndarray, sigma: float) -> np.ndarray:
     return ndi.gaussian_filter(a, sigma, mode="wrap")
 
 
-FLATTEN = dict(ground=0.74, ground2=0.66, rough=0.64, liquid=0.35, road=0.7, forest=0.5)
+FLATTEN = dict(ground=0.6, ground2=0.55, rough=0.55, liquid=0.35, road=0.55, forest=0.5)
 
 # Diffuse colour targets (RGB bytes), after balancing the source textures' coarse and fine detail.
 MATERIAL_TONES = {
-    "temperate": dict(ground=(101, 122, 50), ground2=(132, 109, 76), rough=(104, 87, 68), road=(113, 108, 98)),
+    "temperate": dict(ground=(101, 122, 50), ground2=(132, 109, 76), rough=(104, 87, 68), road=(142, 118, 88)),
     "desert": dict(ground=(199, 153, 99), ground2=(167, 130, 87), rough=(137, 106, 75), road=(138, 114, 87)),
     "arctic": dict(ground=(218, 226, 234), ground2=(176, 196, 217), rough=(112, 118, 124), road=(137, 146, 154)),
     "volcanic": dict(ground=(87, 83, 83), ground2=(72, 68, 68), rough=(96, 72, 60), road=(115, 106, 96)),
@@ -371,7 +409,7 @@ def get_texture(biome: str, mat: str, scale: float) -> np.ndarray:
             L = lum(a)
             soft = _wrap_blur(L, 4)
             a += (tone - a.mean((0, 1))) * 0.8
-            a += (0.35 * (soft - _wrap_blur(L, 30)) - 0.4 * (L - soft))[..., None]
+            a += (0.35 * (soft - _wrap_blur(L, 30)) + 0.12 * (L - soft))[..., None]
     n = max(16, int(round(len(a) * scale)))
     t = np.asarray(resample_periodic(a, n), np.float32) / 255.0
     _TEX_CACHE[key] = t
@@ -633,6 +671,13 @@ def render(mid: str, debug: bool = False) -> dict:
     img[..., 0] *= 1 + lw * nw
     img[..., 2] *= 1 - lw * nw
     ground_relief(img, m2, biome, seed, n_big)
+    if biome in ("temperate", "tropical"):
+        # tussocks: clumps lit from the upper left, thinning out over bare patches
+        tuft = noise.fbm(H, W, 0.4 * PX, octaves=3, persistence=0.55)
+        lit = np.clip(hillshade(ndi.gaussian_filter(np.maximum(tuft, 0), 1.2) * 0.09 * PX), 0.65, 1.35)
+        k = 0.55 * (1 - m2)
+        img *= (1 + k * (lit - 1) + 0.05 * k * np.clip(tuft, -2, 2))[..., None]
+        del tuft, lit, k
     del m2, nb, nw
 
     Hterr = np.zeros((H, W), np.float32)   # height field for cast shadows
@@ -681,7 +726,7 @@ def render(mid: str, debug: bool = False) -> dict:
     peb = cfg.get("pebbles", 0.0)
     if peb > 0:
         open_ground = np.isin(T, [GROUND, ROUGH])
-        allow = sstep(0.1 * PX, 0.4 * PX, tile_sdf(open_ground, blur=0.3))
+        allow = sstep(0.1 * PX, 0.4 * PX, tile_sdf(open_ground, blur=0.3, organic=False))
         clus = upsample(noise.fbm(H // 8, W // 8, 5 * PX / 8, octaves=2), H, W)
         nz = noise.fbm(H, W, 0.22 * PX, octaves=2, persistence=0.4)
         thr = 2.85 - 0.35 * peb - 0.45 * clus
@@ -705,15 +750,15 @@ def render(mid: str, debug: bool = False) -> dict:
         if "road_wobble" in cfg:  # built roads (boardwalks) keep straighter edges
             e_road = rs + cfg["road_wobble"] * (0.07 * PX * n_edge + 0.035 * PX * n_fine)
         else:
-            e_road = rs + 0.07 * PX * n_edge + 0.035 * PX * n_fine
-        m_road = sstep(-1.35, 1.35, e_road)
+            e_road = rs + 0.035 * PX * n_edge + 0.03 * PX * n_fine
+        m_road = sstep(-0.09 * PX, 0.07 * PX, e_road + 0.05 * PX * n_fine)
         # A broad, mottled gravel verge with a narrow contact shadow under the road lip.
         verge = sstep(-0.32 * PX, -0.04 * PX, e_road + 0.035 * PX * n_fine) * (1 - m_road)
         contact = sstep(-0.11 * PX, -0.015 * PX, e_road) * (1 - m_road)
         gravel = rough_t.mean((0, 1)) * 1.08
         verge *= 0.30 + 0.26 * sstep(-0.55, 1.1, n_fine)
         blend_into(img, gravel, verge)
-        img *= (1 - 0.23 * contact)[..., None]
+        img *= (1 - 0.1 * contact)[..., None]
         del rs, verge, contact
         # oriented texture: blend 4 orientations by local road direction
         lowm = ndi.gaussian_filter(np.isin(T, [ROAD, BRIDGE]).astype(np.float32), 0.9)
@@ -752,15 +797,14 @@ def render(mid: str, debug: bool = False) -> dict:
         lip = sstep(0.015, 0.052, side) * sstep(0.16, 0.075, side)
         grit = sstep(-0.3, 1.25, n_fine[ys, xs])
         curb = sstep(0.07, 0.01, side) * cfg["road_curb"]
-        road_rgb *= (1 - 0.12 * edge - curb + lip * (0.04 + 0.17 * grit))[:, None]
+        road_rgb *= (1 - 0.07 * edge - 0.4 * curb + lip * (0.02 + 0.07 * grit))[:, None]
         road_rgb *= (1 + 0.085 * n_big[ys, xs])[:, None]
-        if mid.endswith("-expanded") and biome in ("temperate", "arctic", "volcanic"):
-            # Worn paint on the paved shoulders makes the road network easy to read from above,
-            # which the big battlefields need most. Scale-invariant (side is a fraction of a
-            # tile), so it reads the same at any px per tile.
-            stripe = sstep(0.085, 0.13, side) * sstep(0.25, 0.18, side)
-            wear = sstep(-0.65, 0.45, n_fine[ys, xs] + 0.45 * n_big[ys, xs])
-            blend_into(road_rgb, np.array([0.62, 0.56, 0.41], np.float32), stripe * wear * 0.56)
+        if "road_wobble" not in cfg:  # two pairs of wheel ruts following the verge (not on boardwalks)
+            at = side + 0.05 * n_edge[ys, xs]
+            rut = np.exp(-((at - 0.5) / 0.1) ** 2)
+            ridge = np.exp(-((at - 0.73) / 0.07) ** 2)
+            worn = 0.65 + 0.35 * sstep(-0.9, 0.6, n_big[ys, xs])
+            road_rgb *= (1 + worn * (0.16 * ridge - 0.3 * rut))[:, None]
         mm = m_road[ys, xs][:, None]
         img[ys, xs] = img[ys, xs] * (1 - mm) + road_rgb * mm
         del e_road, m_road, acc, ys, xs, road_rgb, wsum, wk, sel, mm
@@ -781,6 +825,8 @@ def render(mid: str, debug: bool = False) -> dict:
             Lb = lum(bed)
             bed = (0.35 + 0.65 * Lb / (Lb.mean() + 1e-6))[..., None] * np.asarray(wc["bed_color"], np.float32)
         if not volcanic:
+            # the bed shelves into the deep instead of ending on a step
+            m_deep = sstep(-0.38 * PX, 0.22 * PX, e_deep + 0.12 * PX * n_edge) * m_water
             # land side: wet darker band
             wet = sstep(-0.3 * PX, 0.0, e_wet) * (1 - m_water) * wc["wet"]
             img *= (1 - wet[..., None] * np.array([1.0, 0.95, 0.85], np.float32))
@@ -872,7 +918,7 @@ def render(mid: str, debug: bool = False) -> dict:
             if wc.get("ford_stones", True) and has[SHALLOWS]:
                 # rounded stones on the ford bed, seen through the water film
                 nz2 = noise.fbm(H, W, 0.26 * PX, octaves=2, persistence=0.35)
-                stn = sstep(0.7, 1.15, nz2)
+                stn = sstep(0.45, 0.9, nz2)
                 hs = ndi.gaussian_filter(stn, 1.5) * 7.0
                 shs = np.clip(hillshade(hs), 0.4, 1.6)
                 stone_col = tiled(tex("rock"), H, W, 5, 11, 53) * np.asarray(wc["sh_mul"], np.float32) * 1.05
@@ -926,7 +972,7 @@ def render(mid: str, debug: bool = False) -> dict:
     # ---- 6. forest canopy
     e_for = None
     if has[FOREST]:
-        e_for = sdf([FOREST], blur=0.3) + 0.2 * PX * n_edge + 0.08 * PX * n_fine
+        e_for = tile_sdf(T == FOREST, blur=0.3, organic=False) + 0.2 * PX * n_edge + 0.08 * PX * n_fine
         m_for = sstep(-0.06 * PX, 0.06 * PX, e_for)
         # AO on the ground around woods
         ao = np.maximum(ao, np.exp(np.minimum(e_for, 0) / (0.28 * PX)) * (1 - m_for) * 0.32)
@@ -950,7 +996,7 @@ def render(mid: str, debug: bool = False) -> dict:
     # ---- 7. rock / cliffs
     e_rock = None
     if has[ROCK]:
-        e_rock = sdf([ROCK], blur=0.28) + 0.12 * PX * n_edge + 0.05 * PX * n_fine
+        e_rock = tile_sdf(T == ROCK, blur=0.28, organic=False) + 0.12 * PX * n_edge + 0.05 * PX * n_fine
         m_rock = sstep(-1.3, 1.3, e_rock)
         rk = tex_layer(tex("rock"), H, W, rng, noise)
         Lr = lum(rk)

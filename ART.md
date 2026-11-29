@@ -298,3 +298,11 @@ them as sprites so they visibly shrink as they're mined.
   `node tools/model-portraits.mjs <kind> --faction=red`.
 - Changing a map in `src/sim/maps.ts` requires re-exporting and re-painting
   its terrain (`npm run maps && npm run art:terrain -- <id>`).
+
+## Outlines of water, roads and mud
+
+Water, roads, mud and scrap stains follow a curved outline instead of the tile edge
+(`organic_field()` in `art/terrain.py`). The outline stays within 0.45 tiles of the tile edge, so
+every tile centre keeps its terrain. `src/game/three/shore.ts` is the same formula for the 3D water
+surface: change both together. Rock and woods keep the tile outline because 3D objects stand on it.
+
