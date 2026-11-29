@@ -1,7 +1,7 @@
 # Changelog of this fork
 
 Fork of [Battle Drones](https://github.com/simonw/battledrones) by Simon Willison (Apache-2.0),
-fork base `ca4f13b`. Covers `ca4f13b..00ab5d0`, 25 to 29 November 2026. Entries come from commit
+fork base `ca4f13b`. Covers `ca4f13b..7cfbddb`, 25 to 29 November 2026. Entries come from commit
 messages, changed-file lists and development notes.
 
 ## What changed
@@ -55,3 +55,13 @@ messages, changed-file lists and development notes.
 - Map baker detail scale fixed, Archipelago Expanded repainted, stronger art tests (`de48977`).
 - Archipelago Expanded raised to 32 px per tile (`0b56e90`).
 - Documentation, comment and test corrections, no runtime change according to the commit (`00ab5d0`).
+
+### 29.11. Ground, water and roads
+
+- Water, road and mud outlines follow a curve held close to the tile edge; the 3D water surface
+  follows the same line (`05935dd`, `01eec0a`, `7cfbddb`).
+- Crisper ground materials, grass tussocks, new temperate dirt road with wheel ruts (ambientCG
+  Ground067, CC0).
+- New water ripples and wave crests. All 16 painted maps re-baked.
+- Known limits: stepped coastlines remain, ice and lava maps look nearly unchanged, bridges are
+  unchanged. The map download grows from about 58 MB to 99 MB.
