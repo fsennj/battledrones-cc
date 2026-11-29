@@ -72,3 +72,13 @@ messages, changed-file lists and development notes.
 - Desert, snow and ash ground get lit relief; non-temperate roads keep their edge (`ee69d49`).
 - Stepped coastlines remain; ice and lava surfaces look nearly unchanged.
 
+### 29.11. Natural coastlines, ice, lava, bridges
+
+- The enlarged maps are no longer built from 2x2 tile blocks: coasts, woods and cliffs curve
+  naturally. Both sides stay identical; roads, route corridors, bridges, resources, relays and drop
+  spots stay where they were. Saved replays of enlarged maps from earlier builds no longer match.
+- Round resource patches, new lava and ice surfaces, straight decks for long angled bridges, and a
+  fix for broken geometry on very short bridge pieces.
+- Still open: some short crossings keep an L-shaped deck; ice floes and square resource-free scree
+  patches on desert maps still look simple.
+

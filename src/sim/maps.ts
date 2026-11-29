@@ -573,9 +573,9 @@ const EXPANSIONS: Record<string, Expansion> = {
 
 const double = ([x, y]: Pt): Pt => [x * 2, y * 2];
 
-/** Terrain that may be reshaped when a map is doubled. Resources and crossings stay tile-exact. */
+/** Terrain that may be reshaped when a map is doubled. Resources, roads and crossings stay tile-exact. */
 const SHAPED = new Set<Terrain>([
-  Terrain.Ground, Terrain.Rough, Terrain.Forest, Terrain.Rock, Terrain.Water, Terrain.Shallows, Terrain.Deep, Terrain.Road
+  Terrain.Ground, Terrain.Rough, Terrain.Forest, Terrain.Rock, Terrain.Water, Terrain.Shallows, Terrain.Deep
 ]);
 
 /**
@@ -584,7 +584,7 @@ const SHAPED = new Set<Terrain>([
  * coasts, woods and cliffs come out as natural curves. The wander is summed over the map's turns,
  * which keeps all sides' ground identical.
  */
-function upscale(original: World, out: World, seed: number, turns: 2 | 4): void {
+function upscale(original: World, out: World, seed: number, turns: 2 | 4, keep: Pt[], routes: Pt[][]): void {
   const S = original.width;
   const mid = S / 2;
   const turn = (x: number, y: number, q: number): Pt => {
@@ -605,11 +605,35 @@ function upscale(original: World, out: World, seed: number, turns: 2 | 4): void 
     const k = 1.5 / Math.sqrt(turns);
     return [dx * k, dy * k];
   };
+  /** Distance from (x, y) to the segment a–b. */
+  const toSegment = (x: number, y: number, [ax, ay]: Pt, [bx, by]: Pt): number => {
+    const k = Math.min(1, Math.max(0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / Math.max(1e-9, hypot(bx - ax, by - ay) * hypot(bx - ax, by - ay))));
+    return hypot(x - ax - k * (bx - ax), y - ay - k * (by - ay));
+  };
+  // ground that must not move: the corridors of the road routes and their crossings, the banks a
+  // bridge lands on, and supply-drop and relay spots (any side's)
+  const fixed = (tx: number, ty: number): boolean => {
+    for (let dy = -1; dy <= 1; dy++)
+      for (let dx = -1; dx <= 1; dx++)
+        if (inBounds(original, tx + dx, ty + dy) && terrainAt(original, tx + dx, ty + dy) === Terrain.Bridge) return true;
+    for (const [kx, ky] of keep)
+      for (let q = 0; q < turns; q++) {
+        const [u, v] = turn(kx - mid, ky - mid, q);
+        if (hypot(tx + 0.5 - mid - u, ty + 0.5 - mid - v) < 2) return true;
+      }
+    for (let q = 0; q < turns; q++) {
+      // (turning the tile instead of the route: the same test for every side)
+      const [u, v] = turn(tx + 0.5 - mid, ty + 0.5 - mid, q);
+      for (const route of routes)
+        for (let i = 0; i + 1 < route.length; i++) if (toSegment(u + mid, v + mid, route[i]!, route[i + 1]!) < 2.4) return true;
+    }
+    return false;
+  };
   for (let y = 0; y < out.height; y++)
     for (let x = 0; x < out.width; x++) {
       const exact = terrainAt(original, x >> 1, y >> 1);
       let pick = exact;
-      if (SHAPED.has(exact)) {
+      if (SHAPED.has(exact) && !fixed(x >> 1, y >> 1)) {
         const ox = (x + 0.5) / 2;
         const oy = (y + 0.5) / 2;
         const [dx, dy] = wander(ox, oy, 900);
@@ -633,6 +657,18 @@ function upscale(original: World, out: World, seed: number, turns: 2 | 4): void 
       }
       setTerrain(out, x, y, pick);
     }
+  // a reshaped tile with no like neighbour is a speck (a one-tile lava dot): put it back
+  const specks: [number, number][] = [];
+  for (let y = 0; y < out.height; y++)
+    for (let x = 0; x < out.width; x++) {
+      const t = terrainAt(out, x, y);
+      if (t === terrainAt(original, x >> 1, y >> 1)) continue;
+      const alone = ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).every(
+        ([dx, dy]) => !inBounds(out, x + dx, y + dy) || terrainAt(out, x + dx, y + dy) !== t
+      );
+      if (alone) specks.push([x, y]);
+    }
+  for (const [x, y] of specks) setTerrain(out, x, y, terrainAt(original, x >> 1, y >> 1));
 }
 const WET = [Terrain.Water, Terrain.Deep];
 
@@ -654,7 +690,8 @@ function expandMap(base: MapDef): MapDef {
       const original = createWorld(base.size, base.size);
       if (base.id === "proving-grounds") createClassicTerrain(original);
       else base.paint(new Painter(original, base.seed, base.players === 4));
-      upscale(original, p.w, base.seed, base.players === 4 ? 4 : 2);
+      const spots = [...base.dropSites, ...base.uplinks.map((u) => (Array.isArray(u) ? u : u.at)), expansion.relay];
+      upscale(original, p.w, base.seed, base.players === 4 ? 4 : 2, spots, expansion.routes);
       for (const [i, points] of expansion.routes.entries()) {
         const route = points.map(double);
         p.stroke(route, 4.6, Terrain.Rough, 0.2, [G]);
