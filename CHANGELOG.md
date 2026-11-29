@@ -1,7 +1,7 @@
 # Changelog of this fork
 
 Fork of [Battle Drones](https://github.com/simonw/battledrones) by Simon Willison (Apache-2.0),
-fork base `ca4f13b`. Covers `ca4f13b..ee69d49`, 25 to 29 November 2026. Entries come from commit
+fork base `ca4f13b`. Covers `ca4f13b..a9a34a1`, 25 to 29 November 2026. Entries come from commit
 messages, changed-file lists and development notes.
 
 ## What changed
