@@ -746,7 +746,8 @@ def render(mid: str, debug: bool = False) -> dict:
     # ---- 4. roads
     road_t = tex("road")
     if has[ROAD] or has[BRIDGE]:
-        rs = tile_sdf(np.isin(T, [ROAD, BRIDGE]), blur=cfg.get("road_blur", 0.45))
+        # boardwalks (road_wobble) are built: they keep their straight, tile-true edges
+        rs = tile_sdf(np.isin(T, [ROAD, BRIDGE]), blur=cfg.get("road_blur", 0.45), organic="road_wobble" not in cfg)
         if "road_wobble" in cfg:  # built roads (boardwalks) keep straighter edges
             e_road = rs + cfg["road_wobble"] * (0.07 * PX * n_edge + 0.035 * PX * n_fine)
         else:

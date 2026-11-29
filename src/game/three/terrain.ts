@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { ECONOMY } from "../../sim/balance";
 import { Vis } from "../../sim/fog";
+import { isRandomMapId } from "../../sim/mapgen";
 import { isExpandedMap } from "../../sim/maps";
 import { Terrain, type Biome, type Faction, type World } from "../../sim/types";
 import { Canopy } from "./canopy";
@@ -347,7 +348,8 @@ export class Terrain3D {
       }
     if (wsum <= 0) return 0;
     let base: number;
-    if (!land[1] || !sea[1]) base = (land[0]! + sea[0]!) / wsum;
+    // (seeded maps are painted at runtime by terrain-paint.ts with its own outline: leave them be)
+    if (!land[1] || !sea[1] || isRandomMapId(this.world.mapId)) base = (land[0]! + sea[0]!) / wsum;
     else {
       const d = shoreDistance(x, z, (tx, ty) => isWet(this.tile(tx, ty)));
       // The surface crosses the water level exactly on the shore, and steeply on the dry side,
