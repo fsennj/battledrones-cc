@@ -386,7 +386,7 @@ FLATTEN = dict(ground=0.6, ground2=0.55, rough=0.55, liquid=0.35, road=0.55, for
 
 # Diffuse colour targets (RGB bytes), after balancing the source textures' coarse and fine detail.
 MATERIAL_TONES = {
-    "temperate": dict(ground=(101, 122, 50), ground2=(132, 109, 76), rough=(104, 87, 68), road=(142, 118, 88)),
+    "temperate": dict(ground=(101, 122, 50), ground2=(132, 109, 76), rough=(104, 87, 68), road=(160, 136, 102)),
     "desert": dict(ground=(199, 153, 99), ground2=(167, 130, 87), rough=(137, 106, 75), road=(138, 114, 87)),
     "arctic": dict(ground=(218, 226, 234), ground2=(176, 196, 217), rough=(112, 118, 124), road=(137, 146, 154)),
     "volcanic": dict(ground=(87, 83, 83), ground2=(72, 68, 68), rough=(96, 72, 60), road=(115, 106, 96)),
@@ -671,6 +671,20 @@ def render(mid: str, debug: bool = False) -> dict:
     img[..., 0] *= 1 + lw * nw
     img[..., 2] *= 1 - lw * nw
     ground_relief(img, m2, biome, seed, n_big)
+    if biome in ("desert", "arctic", "volcanic"):
+        # wind-shaped relief lit from the upper left: dune ripples, snow drifts, ash and slag
+        angle, along, across, height = {"desert": (24, 1.5, 0.22, 0.11), "arctic": (-27, 1.8, 0.45, 0.13),
+                                        "volcanic": (28, 0.5, 0.3, 0.14)}[biome]
+        form = swell_field(Noise(seed + 911), H, W, angle, along * PX, across * PX)
+        form = form + 0.6 * noise.fbm(H, W, 0.55 * PX, octaves=3)
+        lit = np.clip(hillshade(ndi.gaussian_filter(form, 1.5) * height * PX), 0.62, 1.32) - 1
+        lit *= 0.5 * (0.35 + 0.65 * sstep(-0.8, 0.8, n_big))
+        if biome == "arctic":  # snow shadows turn blue
+            lit = np.stack([lit * 1.25, lit, lit * 0.6], axis=-1)
+        else:
+            lit = lit[..., None]
+        img *= 1 + lit
+        del form, lit
     if biome in ("temperate", "tropical"):
         # tussocks: clumps lit from the upper left, thinning out over bare patches
         tuft = noise.fbm(H, W, 0.4 * PX, octaves=3, persistence=0.55)
@@ -752,14 +766,15 @@ def render(mid: str, debug: bool = False) -> dict:
             e_road = rs + cfg["road_wobble"] * (0.07 * PX * n_edge + 0.035 * PX * n_fine)
         else:
             e_road = rs + 0.035 * PX * n_edge + 0.03 * PX * n_fine
-        m_road = sstep(-0.09 * PX, 0.07 * PX, e_road + 0.05 * PX * n_fine)
+        m_road = sstep(-0.09 * PX, 0.07 * PX, e_road + 0.05 * PX * n_fine) if "road_wobble" in cfg else \
+            sstep(-0.3 * PX, 0.22 * PX, e_road + 0.14 * PX * n_fine + 0.08 * PX * n_edge)
         # A broad, mottled gravel verge with a narrow contact shadow under the road lip.
         verge = sstep(-0.32 * PX, -0.04 * PX, e_road + 0.035 * PX * n_fine) * (1 - m_road)
         contact = sstep(-0.11 * PX, -0.015 * PX, e_road) * (1 - m_road)
         gravel = rough_t.mean((0, 1)) * 1.08
-        verge *= 0.30 + 0.26 * sstep(-0.55, 1.1, n_fine)
+        verge *= 0.14 + 0.2 * sstep(-0.55, 1.1, n_fine)
         blend_into(img, gravel, verge)
-        img *= (1 - 0.1 * contact)[..., None]
+        img *= (1 - (0.1 if "road_wobble" in cfg else 0.0) * contact)[..., None]
         del rs, verge, contact
         # oriented texture: blend 4 orientations by local road direction
         lowm = ndi.gaussian_filter(np.isin(T, [ROAD, BRIDGE]).astype(np.float32), 0.9)
@@ -798,14 +813,15 @@ def render(mid: str, debug: bool = False) -> dict:
         lip = sstep(0.015, 0.052, side) * sstep(0.16, 0.075, side)
         grit = sstep(-0.3, 1.25, n_fine[ys, xs])
         curb = sstep(0.07, 0.01, side) * cfg["road_curb"]
-        road_rgb *= (1 - 0.07 * edge - 0.4 * curb + lip * (0.02 + 0.07 * grit))[:, None]
+        if "road_wobble" in cfg:
+            road_rgb *= (1 - 0.07 * edge - 0.4 * curb + lip * (0.02 + 0.07 * grit))[:, None]
         road_rgb *= (1 + 0.085 * n_big[ys, xs])[:, None]
         if "road_wobble" not in cfg:  # two pairs of wheel ruts following the verge (not on boardwalks)
-            at = side + 0.05 * n_edge[ys, xs]
-            rut = np.exp(-((at - 0.5) / 0.1) ** 2)
-            ridge = np.exp(-((at - 0.73) / 0.07) ** 2)
+            at = side + 0.09 * n_edge[ys, xs]
+            rut = np.exp(-((at - 0.62) / 0.16) ** 2)
+            ridge = np.exp(-((at - 0.95) / 0.14) ** 2)
             worn = 0.65 + 0.35 * sstep(-0.9, 0.6, n_big[ys, xs])
-            road_rgb *= (1 + worn * (0.16 * ridge - 0.3 * rut))[:, None]
+            road_rgb *= (1 + worn * (0.06 * ridge - 0.13 * rut))[:, None]
         mm = m_road[ys, xs][:, None]
         img[ys, xs] = img[ys, xs] * (1 - mm) + road_rgb * mm
         del e_road, m_road, acc, ys, xs, road_rgb, wsum, wk, sel, mm

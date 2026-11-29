@@ -347,9 +347,13 @@ export class Terrain3D {
         wsum += w;
       }
     if (wsum <= 0) return 0;
+    const random = isRandomMapId(this.world.mapId);
+    if (sea[1] && !random) {
+      sea[0] = this.seaBed(x, z) * sea[1];
+    }
     let base: number;
     // (seeded maps are painted at runtime by terrain-paint.ts with its own outline: leave them be)
-    if (!land[1] || !sea[1] || isRandomMapId(this.world.mapId)) base = (land[0]! + sea[0]!) / wsum;
+    if (!land[1] || !sea[1] || random) base = (land[0]! + sea[0]!) / wsum;
     else {
       const d = shoreDistance(x, z, (tx, ty) => isWet(this.tile(tx, ty)));
       // The surface crosses the water level exactly on the shore, and steeply on the dry side,
@@ -359,6 +363,26 @@ export class Terrain3D {
     }
     const amp = noise / wsum;
     return base + (fbm(x, z) - 0.45) * amp * 2;
+  }
+
+  /**
+   * Depth of the sea floor from the wet tiles of a wider circle than the land blend, so the
+   * border between shelf, ford and open water curves instead of stepping tile by tile.
+   */
+  private seaBed(x: number, z: number): number {
+    const R = 2.1;
+    let sum = 0;
+    let wsum = 0;
+    for (let ty = Math.floor(z - R - 0.5); ty <= Math.floor(z + R); ty++)
+      for (let tx = Math.floor(x - R - 0.5); tx <= Math.floor(x + R); tx++) {
+        const t = this.tile(tx, ty);
+        const d = Math.hypot(tx + 0.5 - x, ty + 0.5 - z);
+        if (d >= R || !isWet(t)) continue;
+        const w = (1 - d / R) ** 3;
+        sum += TILE_H[t]! * w;
+        wsum += w;
+      }
+    return wsum > 0 ? sum / wsum : WATER_LEVEL;
   }
 
   private buildLattice(): void {
