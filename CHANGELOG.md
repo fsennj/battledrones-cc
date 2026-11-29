@@ -1,7 +1,7 @@
 # Changelog of this fork
 
 Fork of [Battle Drones](https://github.com/simonw/battledrones) by Simon Willison (Apache-2.0),
-fork base `ca4f13b`. Covers `ca4f13b..7cfbddb`, 25 to 29 November 2026. Entries come from commit
+fork base `ca4f13b`. Covers `ca4f13b..ee69d49`, 25 to 29 November 2026. Entries come from commit
 messages, changed-file lists and development notes.
 
 ## What changed
@@ -65,3 +65,10 @@ messages, changed-file lists and development notes.
 - New water ripples and wave crests. All 16 painted maps re-baked.
 - Known limits: stepped coastlines remain, ice and lava maps look nearly unchanged, bridges are
   unchanged. The map download grows from about 58 MB to 99 MB.
+
+### 29.11. Roads, water and dry ground
+
+- Temperate maps: roads grow softly into the grass, lighter dirt track, calmer water (`9675deb`).
+- Desert, snow and ash ground get lit relief; non-temperate roads keep their edge (`ee69d49`).
+- Stepped coastlines remain; ice and lava surfaces look nearly unchanged.
+
