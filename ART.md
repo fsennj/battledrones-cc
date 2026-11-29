@@ -306,3 +306,8 @@ Water, roads, mud and scrap stains follow a curved outline instead of the tile e
 every tile centre keeps its terrain. `src/game/three/shore.ts` is the same formula for the 3D water
 surface: change both together. Rock and woods keep the tile outline because 3D objects stand on it.
 
+
+Bake of 2026-11-29 (all 16 maps, one at a time): about 40 minutes, `public/assets/maps` 99 MB
+(was 58 MB), largest map `archipelago-expanded` 13.7 MB. Several maps land on the lowest WebP
+quality (q62) and over their byte budget. These figures replace the older size and timing figures
+above.

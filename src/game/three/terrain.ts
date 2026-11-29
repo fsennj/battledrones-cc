@@ -350,9 +350,10 @@ export class Terrain3D {
     if (!land[1] || !sea[1]) base = (land[0]! + sea[0]!) / wsum;
     else {
       const d = shoreDistance(x, z, (tx, ty) => isWet(this.tile(tx, ty)));
-      const k = Math.min(1, Math.max(0, d / 0.7 + 0.5));
-      const dry = land[0]! / land[1]!;
-      base = dry + (sea[0]! / sea[1]! - dry) * k * k * (3 - 2 * k);
+      // The surface crosses the water level exactly on the shore, and steeply on the dry side,
+      // so a dry tile centre that sits close to it (an islet, a causeway) stays above water.
+      const bank = d < 0 ? land[0]! / land[1]! : sea[0]! / sea[1]!;
+      base = WATER_LEVEL + (bank - WATER_LEVEL) * Math.min(1, Math.abs(d) / (d < 0 ? 0.08 : 0.35));
     }
     const amp = noise / wsum;
     return base + (fbm(x, z) - 0.45) * amp * 2;
