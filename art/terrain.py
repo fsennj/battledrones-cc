@@ -707,7 +707,7 @@ def render(mid: str, debug: bool = False) -> dict:
         for code in (SCRAP, CRYSTAL):
             if not has[code]:
                 continue
-            e = sdf([code], blur=0.4) + 0.2 * PX * n_edge + 0.06 * PX * n_fine + 0.08 * PX
+            e = tile_sdf(T == code, blur=0.85, organic=False) + 0.45 * PX * n_edge + 0.09 * PX * n_fine + 0.2 * PX
             m = hmask(e, 0.12 * PX, det) * cfg.get("stain_opacity", 0.9)
             st = img * 0.2 + rl * 0.8
             st = st * np.asarray(cfg["stain"], np.float32)

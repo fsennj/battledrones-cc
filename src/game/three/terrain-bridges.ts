@@ -127,10 +127,25 @@ export function bridgeRuns(g: ArrayLike<number>, W: number, H: number): { runOf:
     // ...squared to the grid or its diagonal, the only ways tiles lay a clean straight band (a short
     // run over a narrow river is too square to say more precisely, and the maps lay no other)
     const fit = bank[3]! > 1 ? 0.5 * Math.atan2(2 * cov(2), cov(0) - cov(1)) : 0;
-    const ang = Math.round(fit / (Math.PI / 4)) * (Math.PI / 4);
+    // a long thin run says its own angle (a causeway at 15 degrees would otherwise step tile by tile)
+    let sxx = 0;
+    let szz = 0;
+    let sxz = 0;
+    for (const i of tiles) {
+      const dx = (i % W) + 0.5 - mx;
+      const dz = Math.floor(i / W) + 0.5 - mz;
+      sxx += dx * dx;
+      szz += dz * dz;
+      sxz += dx * dz;
+    }
+    const root = Math.hypot(sxx - szz, 2 * sxz);
+    const long = sxx + szz + root > 6 * (sxx + szz - root + 1e-6);
+    const own = 0.5 * Math.atan2(2 * sxz, sxx - szz);
+    const skew = long && Math.abs(Math.sin(2 * own)) > 0.28;
+    const ang = skew ? own : Math.round(fit / (Math.PI / 4)) * (Math.PI / 4);
     const ux = Math.cos(ang);
     const uz = Math.sin(ang);
-    const run: BridgeRun = { tiles, mx, mz, ang, ux, uz, slant: Math.abs(Math.sin(2 * ang)) > 0.5, mid: 0, hl: 0, hw: 0 };
+    const run: BridgeRun = { tiles, mx, mz, ang, ux, uz, slant: skew || Math.abs(Math.sin(2 * ang)) > 0.5, mid: 0, hl: 0, hw: 0 };
     runs.push(run);
     if (!run.slant) continue;
     let vv = 0;
@@ -234,6 +249,8 @@ export function bridgeGeometry(w: World, colour: number, steel: boolean): { geo:
       }
       for (let ti = 0; ti <= 8; ti++) {
         const k0 = ti * 2;
+        // a stub shorter than the trim leaves nothing to measure (an unbounded width would follow)
+        if (k0 > nu - k0) break;
         let h = Infinity;
         for (let k = k0; k <= nu - k0; k++) h = Math.min(h, reach[k]!);
         const score = h - ti * 0.05 - Math.abs(c) * 0.1;

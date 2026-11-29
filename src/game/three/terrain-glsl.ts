@@ -387,7 +387,8 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
       } else if ( uMode > 1.5 ) {
         // icy sea: a solid shelf over the shallows breaking up into drifting floes over the deep
         vec2 wq = texture2D( uTNoise, vXZ * 0.031 + 0.5 ).rg - 0.5;
-        vec4 c = texture2D( uTNoise, vXZ * 0.074 + wq * 0.12 + vec2( uWT * 0.0016, uWT * 0.0009 ) );
+        vec2 jag = ( texture2D( uTNoise, vXZ * 0.47 ).rg - 0.5 ) * 0.016;
+        vec4 c = texture2D( uTNoise, vXZ * 0.074 + wq * 0.12 + jag + vec2( uWT * 0.0016, uWT * 0.0009 ) );
         float n = texture2D( uTNoise, vXZ * 0.21 ).r;
         float deep = smoothstep( 0.1, 0.34, vDepth );
         // further out the leads between floes widen and more of the floes are gone
@@ -407,6 +408,10 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
         vec3 water = mix( uShallow * 0.5, uDeep, dk ) * ( 0.8 + 0.4 * n ) * ( 1.0 - shade * 0.4 );
         vec3 ice = mix( vec3( 0.31, 0.52, 0.69 ), vec3( 0.89, 0.94, 0.98 ), smoothstep( 0.06, 0.68, inner * 0.70 + ( n - 0.5 ) * 0.5 ) );
         ice *= ( 0.91 + 0.16 * scratches.r ) * ( 1.0 - crack * 0.27 * inner );
+        // wind-packed snow in patches, bare grey-blue ice between, and fine grain over both
+        float cover = smoothstep( 0.45, 0.6, texture2D( uTNoise, vXZ * 0.115 + wq * 0.4 ).g );
+        float grain = texture2D( uTNoise, vXZ * 0.83 ).r;
+        ice = mix( ice * vec3( 0.56, 0.72, 0.84 ), ice * 1.05, cover ) * ( 0.78 + 0.44 * grain );
         // (and its sunward, north-west rim catches the light)
         ice = mix( ice, vec3( 1.0 ), ( 1.0 - plate2 ) * 0.5 );
         // (submerged ice shows pale cyan just under the surface at each floe's edge)
@@ -425,18 +430,24 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
         vec4 c = texture2D( uTNoise, vXZ * 0.095 + flow + ( h2 - 0.5 ) * 0.07 );
         vec4 clinker = texture2D( uTNoise, vXZ * 0.70 + flow );
         float rag = clinker.r - 0.5;
-        float has = 1.0 - smoothstep( 0.42, 0.5, c.a * 0.55 + heat * 0.75 - cool * 0.35 );
+        float has = 1.0 - smoothstep( 0.56, 0.66, c.a * 0.55 + heat * 0.75 - cool * 0.35 );
         float crust = smoothstep( 0.1, 0.13, c.b + ( h2.y - 0.5 ) * 0.08 + rag * 0.07 ) * has;
         // yellow-hot veins wind along the flow (contours of the churn), in the hottest runs
         float vein = ( 1.0 - smoothstep( 0.0, 0.07, abs( h2.y - 0.5 ) ) ) * smoothstep( 0.35, 0.7, heat );
         vec3 open = mix( uDeep * ( 0.6 + 0.35 * heat ), uShallow, max( vein * 0.65, smoothstep( 0.7, 1.0, heat ) * 0.5 ) );
+        // the open melt churns: dull red skin torn by bright seams at two scales
+        float churn = texture2D( uTNoise, vXZ * 0.31 + flow * 2.1 + ( h2 - 0.5 ) * 0.3 ).g;
+        float skin = texture2D( uTNoise, vXZ * 0.74 - flow * 1.4 ).r;
+        float seam = 1.0 - smoothstep( 0.0, 0.06, abs( churn - 0.5 ) );
+        open *= 0.34 + 0.55 * churn + 0.3 * skin;
+        open = mix( open, uShallow * 1.15, seam * ( 0.35 + 0.65 * heat ) );
         // the crust glows where it's thin — round its rim and along the cracks splitting it
         float edge = 1.0 - smoothstep( 0.1, 0.26, c.b + rag * 0.07 );
         float split = 1.0 - smoothstep( 0.0, 0.05, texture2D( uTNoise, vXZ * 0.26 - flow * 0.5 + ( h2 - 0.5 ) * 0.1 ).b );
         vec3 seep = uDeep * ( 0.02 + 0.85 * edge * edge + 0.6 * split );
         lavaGlow = mix( open, seep, crust );
         lavaGlow *= smoothstep( 0.0, 0.08, vDepth ) * 0.7 + 0.3;
-        vec3 solid = mix( vec3( 0.011, 0.009, 0.008 ), vec3( 0.046, 0.029, 0.021 ), clinker.g * ( 0.65 + 0.35 * h2.x ) );
+        vec3 solid = mix( vec3( 0.011, 0.009, 0.008 ), vec3( 0.075, 0.045, 0.03 ), clinker.g * ( 0.65 + 0.35 * h2.x ) ) * ( 0.6 + 0.8 * texture2D( uTNoise, vXZ * 1.5 + flow ).g );
         wc = mix( vec3( 0.008, 0.005, 0.004 ), solid, crust );
         alpha = 1.0;
       }

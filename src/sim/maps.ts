@@ -572,6 +572,68 @@ const EXPANSIONS: Record<string, Expansion> = {
 };
 
 const double = ([x, y]: Pt): Pt => [x * 2, y * 2];
+
+/** Terrain that may be reshaped when a map is doubled. Resources and crossings stay tile-exact. */
+const SHAPED = new Set<Terrain>([
+  Terrain.Ground, Terrain.Rough, Terrain.Forest, Terrain.Rock, Terrain.Water, Terrain.Shallows, Terrain.Deep, Terrain.Road
+]);
+
+/**
+ * Doubles a map without turning every tile into a 2×2 block: each new tile takes the terrain most
+ * of its old neighbourhood votes for, read from a position that wanders with smooth noise, so
+ * coasts, woods and cliffs come out as natural curves. The wander is summed over the map's turns,
+ * which keeps all sides' ground identical.
+ */
+function upscale(original: World, out: World, seed: number, turns: 2 | 4): void {
+  const S = original.width;
+  const mid = S / 2;
+  const turn = (x: number, y: number, q: number): Pt => {
+    for (let i = 0; i < q; i++) [x, y] = turns === 4 ? [-y, x] : [-x, -y];
+    return [x, y];
+  };
+  const wander = (x: number, y: number, salt: number): Pt => {
+    let dx = 0;
+    let dy = 0;
+    for (let q = 0; q < turns; q++) {
+      const [u, v] = turn(x - mid, y - mid, q);
+      const nx = valueNoise(u * 0.45 + 40, v * 0.45 + 40, seed + salt) - 0.5;
+      const ny = valueNoise(u * 0.45 + 40, v * 0.45 + 40, seed + salt + 1) - 0.5;
+      const [bx, by] = turn(nx, ny, (turns - q) % turns);
+      dx += bx;
+      dy += by;
+    }
+    const k = 1.5 / Math.sqrt(turns);
+    return [dx * k, dy * k];
+  };
+  for (let y = 0; y < out.height; y++)
+    for (let x = 0; x < out.width; x++) {
+      const exact = terrainAt(original, x >> 1, y >> 1);
+      let pick = exact;
+      if (SHAPED.has(exact)) {
+        const ox = (x + 0.5) / 2;
+        const oy = (y + 0.5) / 2;
+        const [dx, dy] = wander(ox, oy, 900);
+        const px = ox + dx;
+        const py = oy + dy;
+        const votes = new Map<Terrain, number>();
+        let best = 0;
+        for (let ty = Math.floor(py) - 1; ty <= Math.floor(py) + 1; ty++)
+          for (let tx = Math.floor(px) - 1; tx <= Math.floor(px) + 1; tx++) {
+            const t = terrainAt(original, Math.min(S - 1, Math.max(0, tx)), Math.min(S - 1, Math.max(0, ty)));
+            if (!SHAPED.has(t)) continue;
+            const near = Math.max(0, 1 - hypot(tx + 0.5 - px, ty + 0.5 - py) / 1.3);
+            const w = near * near;
+            const sum = (votes.get(t) ?? 0) + w;
+            votes.set(t, sum);
+            if (sum > best + 1e-9) {
+              best = sum;
+              pick = t;
+            }
+          }
+      }
+      setTerrain(out, x, y, pick);
+    }
+}
 const WET = [Terrain.Water, Terrain.Deep];
 
 function expandMap(base: MapDef): MapDef {
@@ -592,11 +654,7 @@ function expandMap(base: MapDef): MapDef {
       const original = createWorld(base.size, base.size);
       if (base.id === "proving-grounds") createClassicTerrain(original);
       else base.paint(new Painter(original, base.seed, base.players === 4));
-      for (let y = 0; y < p.w.height; y++) {
-        for (let x = 0; x < p.w.width; x++) {
-          setTerrain(p.w, x, y, terrainAt(original, x >> 1, y >> 1));
-        }
-      }
+      upscale(original, p.w, base.seed, base.players === 4 ? 4 : 2);
       for (const [i, points] of expansion.routes.entries()) {
         const route = points.map(double);
         p.stroke(route, 4.6, Terrain.Rough, 0.2, [G]);
