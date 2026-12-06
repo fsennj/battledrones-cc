@@ -16,6 +16,9 @@ import type { GroundGfx } from "../three/ground-gfx";
 import type { Box } from "../framing";
 import { FlashClock, JUICE } from "../juice";
 
+/** Heavy ground vehicles that kick up a twin-track dust wake (Fx.treadDust). */
+const TREAD: Partial<Record<UnitKind, boolean>> = { harvester: true, mastodon: true, lancer: true, mortar: true, "flak-crawler": true };
+
 interface UnitView {
   kind: "unit";
   m: ModelInstance;
@@ -407,15 +410,25 @@ export class EntityRenderer {
    * A hit landed on a visible entity: units flash white, buildings a brief
    * warm glow. Throttled per entity so sustained fire flickers, not strobes.
    */
-  hitFlash(id: number): void {
+  hitFlash(id: number, attackerId?: number): void {
     const v = this.views.get(id);
     if (!v || !v.visible) return;
     // wall-clock timing: a flash still ends if the game is paused mid-blink
     const now = performance.now();
     if (v.kind === "unit") {
       this.flashes.hit(id, now);
+      const a = attackerId !== undefined ? this.world.units.get(attackerId) : undefined;
+      const from = a ? { x: a.x, y: a.y } : undefined;
+      const p = { x: v.gx, y: v.gy, h: v.bh + 0.28 };
       // sparks off the armour where it was struck (half the hits — machine-gun fire is relentless)
-      if (Math.random() < 0.5) this.fx.hitSpark({ x: v.gx, y: v.gy, h: v.bh + 0.28 });
+      if (Math.random() < 0.5) this.fx.hitSpark(p, undefined, from);
+      else if (from && Math.random() < 0.4) {
+        // the round skids off the plate: sparks skitter on along its line
+        const dx = v.gx - from.x;
+        const dy = v.gy - from.y;
+        const d = Math.hypot(dx, dy) || 1;
+        this.fx.ricochet(p, dx / d, dy / d);
+      }
       return;
     }
     // (a remembered building out of sight keeps its last-seen look)
@@ -885,7 +898,8 @@ export class EntityRenderer {
       v.dustT -= dtMs;
       if (v.dustT <= 0) {
         v.dustT = 90 + Math.random() * 80;
-        this.fx.dust(gx - Math.sin(v.face) * 0.25, gy + Math.cos(v.face) * 0.25);
+        if (TREAD[u.kind]) this.fx.treadDust(gx, gy, v.face, moved > 0.011);
+        else this.fx.dust(gx - Math.sin(v.face) * 0.25, gy + Math.cos(v.face) * 0.25);
       }
     }
     // hover tanks stir a faint spray over water

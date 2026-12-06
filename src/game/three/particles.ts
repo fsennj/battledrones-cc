@@ -83,6 +83,9 @@ export interface EmitCfg {
   easeOut?: boolean;
 }
 
+/** Scratch colour for decoding tints without allocating per particle. */
+const scratch = new THREE.Color();
+
 const VERT = /* glsl */ `
 attribute vec3 iPos;
 attribute vec4 iColor;
@@ -270,10 +273,11 @@ export class Particles {
   constructor() {
     const atlas = particleAtlas();
     // (caps sized for the layered FX: a big death burns fire + smoke + sparks + debris + rings
-    // at once, and a fight is many of them. 1.6× the first budget; still three draw calls.)
-    this.ground = new Pool(800, atlas, false, 3.5); // (under the ground marks, order 4)
-    this.norm = new Pool(3600, atlas, false, 5);
-    this.add = new Pool(4800, atlas, true, 6);
+    // at once, and a fight is many of them. 2× the first budget for the staged impacts;
+    // still three draw calls.)
+    this.ground = new Pool(1600, atlas, false, 3.5); // (under the ground marks, order 4)
+    this.norm = new Pool(7200, atlas, false, 5);
+    this.add = new Pool(9600, atlas, true, 6);
     this.group.add(this.ground.mesh, this.norm.mesh, this.add.mesh);
   }
 
@@ -334,6 +338,42 @@ export class Particles {
       p.fadeFast = cfg.fadeFast ?? false;
       p.easeOut = cfg.easeOut ?? false;
       pool.add(p);
+    }
+  }
+
+  /**
+   * A bullet impact, staged as it lands: a burn of light at the hit point, a
+   * shock ring snapped flat on the ground under it (`ground` = the terrain
+   * height there), and a couple of embers that rise and drift down. `tint` is
+   * the round's colour, `scale` sizes the burst (1 ≈ a rifle round). As the
+   * light pool fills the later stages drop first — the core flash always fires.
+   */
+  impactBurst(x: number, y: number, h: number, ground: number, tint: number, scale = 1): void {
+    scratch.setHex(tint);
+    const r = scratch.r;
+    const g = scratch.g;
+    const b = scratch.b;
+    // core: one hot sprite that cools to the round's tint as it goes
+    this.spawn(
+      { x, y: h, z: y, life: 90, tex: TEX.glow, size0: 0.2 * scale + 0.08, size1: 0.36 * scale + 0.12, alpha0: 1, alpha1: 0.15, r: 1, g: 0.95, b: 0.85, r1: r, g1: g, b1: b },
+      true
+    );
+    if (this.addLoad > 0.8) return;
+    // the ring: the shock cell, flat on the ground, running out and fading
+    this.spawn({ x, y: ground + 0.04, z: y, life: 170, tex: TEX.shock, flat: true, size0: 0.35 * scale + 0.12, size1: 1.3 * scale + 0.3, alpha0: 0.5, alpha1: 0, r, g, b, easeOut: true });
+    if (this.addLoad > 0.9) return;
+    // embers: two hot grains thrown up, arcing over and out
+    for (let i = 0; i < 2; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = (0.4 + Math.random() * 0.7) * scale;
+      this.spawn(
+        {
+          x, y: h, z: y, vx: Math.cos(a) * sp, vy: 1.2 + Math.random() * 1.1, vz: -Math.sin(a) * sp, drag: 0.4, gravity: -4.5,
+          life: 380 + Math.random() * 260, tex: TEX.spark, size0: 0.09 * scale + 0.04, size1: 0.02, alpha0: 1, alpha1: 0,
+          r, g, b, r1: 1, g1: 0.42, b1: 0.12
+        },
+        true
+      );
     }
   }
 

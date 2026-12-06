@@ -71,7 +71,7 @@ export class CombatJuice {
   /** Handle this tick's sim events (called after GameScene.handleFx). */
   events(list: readonly FxEvent[]): void {
     for (const ev of list) {
-      if (ev.type === "hit") this.host.entities.hitFlash(ev.id);
+      if (ev.type === "hit") this.host.entities.hitFlash(ev.id, ev.attackerId);
       else if (ev.type === "death") this.death(ev);
       else if (ev.type === "deposit") this.deposit(ev);
     }
