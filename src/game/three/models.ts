@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { BuildingKind, Faction, UnitKind } from "../../sim/types";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { ModelBuilder, type Section, type Vec3 } from "./builder";
 import { GANTRY_STAGES, GOLIATH_RIG, gantryStage, goliathStatic } from "./goliath";
 import { botStatic, botHeight, J, squadStatic, type BotKind } from "./infantry";
@@ -572,10 +573,13 @@ const UNIT_MODELS: Record<UnitKind, UnitBuilder> = {
   },
 
   // the map draws the Goliath as a posed rig (goliath.ts); this is it standing at rest, every part baked into one
-  goliath: (t) => ({
-    hull: goliathStatic(teamFaction(t)),
-    mount: [0, 0, 0], muzzle: [0, 2.1, -0.5], rotors: [], height: GOLIATH_RIG.height
-  }),
+  goliath: (t) => {
+    // the walker keeps its rigged silhouette; the armour plates are fitted to its own skin
+    const hull = goliathStatic(teamFaction(t));
+    const b = partB();
+    mechDress(t, skinOf(`u/goliath/${teamFaction(t)}`, hull), b);
+    return { hull: dress(hull, b.build()), mount: [0, 0, 0], muzzle: [0, 2.1, -0.5], rotors: [], height: GOLIATH_RIG.height };
+  },
 
   // robot infantry: the map draws each squad as an animated rig (infantry.ts); this is the squad at ease
   trooper: (t) => squadModel("trooper", t),
@@ -1143,6 +1147,15 @@ function uplinkModel(): ModelDef {
     b.box(0.32, 0.05, 0.11, [Math.cos(a) * 0.95, 0.15, Math.sin(a) * 0.95], i % 2 ? HAZ : HAZ_D, { rot: [0, -a - Math.PI / 2, 0] });
   }
   b.drum(0.4, 0.3, 0.32, 8, [0, 0.32, 0], GM, { bevel: 0.03 });
+  // anchor bolts round the pad and cooling fins on the drum
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2;
+    b.cyl(0.045, 0.05, 0.04, 6, [Math.cos(a) * 1.0, 0.16, Math.sin(a) * 1.0], GM_L);
+  }
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2 + Math.PI / 8;
+    b.box(0.02, 0.2, 0.12, [Math.cos(a) * 0.36, 0.32, Math.sin(a) * 0.36], GM_D, { rot: [0, -a, 0] });
+  }
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
     light(b, [Math.cos(a) * 0.7, 0.18, Math.sin(a) * 0.7], 0.06);
@@ -1167,6 +1180,11 @@ function crateModel(): ModelDef {
   b.box(0.5, 0.012, 0.08, [0, 0.414, 0], HAZ);
   b.box(0.08, 0.012, 0.5, [0, 0.414, 0], HAZ);
   b.cyl(0.05, 0.06, 0.05, 6, [0, 0.43, 0], AMBER, { glow: 1 });
+  // corner castings, a latch bar on the front and ribs on the lid
+  for (const x of [-0.25, 0.25]) for (const z of [-0.25, 0.25]) b.box(0.08, 0.4, 0.08, [x, 0.2, z], GM_D);
+  b.box(0.16, 0.05, 0.03, [0, 0.32, 0.26], GM_L);
+  b.box(0.03, 0.03, 0.5, [0.16, 0.414, 0], HAZ_D);
+  b.box(0.03, 0.03, 0.5, [-0.16, 0.414, 0], HAZ_D);
   return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0.4, 0], rotors: [], height: 0.5 };
 }
 
@@ -1205,7 +1223,11 @@ function podModel(t: Team): ModelDef {
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * Math.PI * 2;
     b.box(0.02, 0.16, 0.12, [Math.cos(a) * 0.22, 0.7, Math.sin(a) * 0.22], GM_L, { rot: [0, -a, 0] });
+    // strakes down the body and a stabiliser fin at the base
+    b.box(0.016, 0.3, 0.05, [Math.cos(a) * 0.215, 0.42, Math.sin(a) * 0.215], GM_D, { rot: [0, -a, 0] });
+    b.box(0.012, 0.14, 0.16, [Math.cos(a) * 0.26, 0.2, Math.sin(a) * 0.26], t.dark, { rot: [0, -a, 0] });
   }
+  b.cyl(0.212, 0.212, 0.03, 10, [0, 0.3, 0], AMBER, { glow: 0.8 });
   return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0.4, 0], rotors: [], height: 0.8 };
 }
 
@@ -1336,6 +1358,284 @@ function scrapPileGeo(seed: number, t: Team): THREE.BufferGeometry {
   return b.build();
 }
 
+// ------------------------------------------------ detail on shipped art ---
+
+/**
+ * The Blender models (assets/models/*.glb) replace the procedural hull of every
+ * unit and building, so the extra armour, lamps, rails and stowage this file
+ * adds are fitted to the skin of the model that really draws: every piece is
+ * ray-cast against the hull's own geometry and sits on the surface it hits,
+ * never floating over it. One probe build per kind and side (cached with the
+ * model), a few dozen boxes per model.
+ */
+interface Skin {
+  box: THREE.Box3;
+  /** Skin height at (x, z), cast from above. */
+  top(x: number, z: number): number | null;
+  /** Skin height at (x, z), cast from below. */
+  bottom(x: number, z: number): number | null;
+  /** Skin depth at (x, y), cast from the front (-Z). */
+  front(x: number, y: number): number | null;
+  /** Skin depth at (x, y), cast from the rear (+Z). */
+  back(x: number, y: number): number | null;
+  /** Skin width at (y, z), cast from the side sx (-1 west, +1 east). */
+  side(y: number, z: number, sx: number): number | null;
+}
+
+const skins = new Map<string, Skin>();
+
+/** Ray-casts against a part's own geometry; built once per part and cached. */
+function skinOf(key: string, geo: THREE.BufferGeometry): Skin {
+  const hit = skins.get(key);
+  if (hit) return hit;
+  geo.computeBoundingBox();
+  const box = geo.boundingBox!.clone();
+  const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+  mesh.updateMatrixWorld(true);
+  const ray = new THREE.Raycaster();
+  const far = Math.max(2, box.max.x - box.min.x, box.max.z - box.min.z);
+  const cast = (ox: number, oy: number, oz: number, dx: number, dy: number, dz: number): THREE.Vector3 | null => {
+    ray.set(new THREE.Vector3(ox, oy, oz), new THREE.Vector3(dx, dy, dz).normalize());
+    return ray.intersectObject(mesh, false)[0]?.point ?? null;
+  };
+  const s: Skin = {
+    box,
+    top: (x, z) => cast(x, box.max.y + far, z, 0, -1, 0)?.y ?? null,
+    bottom: (x, z) => cast(x, box.min.y - far, z, 0, 1, 0)?.y ?? null,
+    front: (x, y) => cast(x, y, box.min.z - far, 0, 0, 1)?.z ?? null,
+    back: (x, y) => cast(x, y, box.max.z + far, 0, 0, -1)?.z ?? null,
+    side: (y, z, sx) => cast(sx * (Math.abs(box.max.x) + far), y, z, -sx, 0, 0)?.x ?? null
+  };
+  skins.set(key, s);
+  return s;
+}
+
+/** Merge added detail onto a shipped part: one geometry, the game's attributes. */
+function dress(part: THREE.BufferGeometry, extra: THREE.BufferGeometry): THREE.BufferGeometry {
+  const a = part.index ? part.toNonIndexed() : part.clone();
+  const b = extra.index ? extra.toNonIndexed() : extra.clone();
+  for (const g of [a, b]) {
+    for (const name of Object.keys(g.attributes))
+      if (name !== "position" && name !== "normal" && name !== "color" && name !== "glow") g.deleteAttribute(name);
+    if (!g.attributes.normal) g.computeVertexNormals();
+  }
+  const m = mergeGeometries([a, b])!;
+  m.computeBoundingBox();
+  m.computeBoundingSphere();
+  return m;
+}
+
+
+/** Shoulder caps, chest emblem, knee guards, lamps and vents on the Goliath's own hull. */
+function mechDress(t: Team, S: Skin, b: ModelBuilder): void {
+  const { W, H, L, y0, zc } = sizeOf(S.box);
+  // chest emblem, flush on the skin
+  const yc = y0 + H * 0.62;
+  const zf = S.front(0, yc);
+  if (zf !== null) {
+    b.block(W * 0.4, H * 0.1, 0.02, [0, yc, zf - 0.01], t.main, { bevel: 0.01 });
+    b.box(W * 0.44, 0.02, 0.02, [0, yc + H * 0.07, zf - 0.01], AMBER, { glow: 1 });
+  }
+  for (const sx of [-1, 1] as const) {
+    // shoulder caps carrying a stripe of team colour
+    const ys = S.top(sx * W * 0.42, zc);
+    if (ys !== null) {
+      b.block(W * 0.2, 0.06, L * 0.3, [sx * W * 0.42, ys + 0.03, zc], GM_D, { bevel: 0.02 });
+      b.box(W * 0.1, 0.02, L * 0.16, [sx * W * 0.42, ys + 0.065, zc], t.dark);
+    }
+    // hip plate and knee guard
+    const xh = S.side(y0 + H * 0.46, zc, sx);
+    if (xh !== null) b.block(0.03, H * 0.1, L * 0.22, [xh + sx * 0.012, y0 + H * 0.46, zc], GM_L, { bevel: 0.008 });
+    const zk = S.front(sx * W * 0.16, y0 + H * 0.3);
+    if (zk !== null) b.block(W * 0.14, H * 0.09, 0.03, [sx * W * 0.16, y0 + H * 0.3, zk - 0.014], GM_D, { bevel: 0.008 });
+    // head lamp and back vent
+    const yh = y0 + H * 0.92;
+    const zh = S.front(sx * W * 0.1, yh);
+    if (zh !== null) b.box(0.05, 0.02, 0.02, [sx * W * 0.1, yh, zh - 0.008], AMBER, { glow: 1 });
+    const zb = S.back(sx * W * 0.2, y0 + H * 0.72);
+    if (zb !== null) {
+      b.box(W * 0.14, H * 0.08, 0.02, [sx * W * 0.2, y0 + H * 0.72, zb + 0.01], EXHAUST);
+      b.box(W * 0.16, 0.014, 0.02, [sx * W * 0.2, y0 + H * 0.78, zb + 0.01], GM_D);
+    }
+  }
+}
+
+const TRACKED = new Set<UnitKind>(["juggernaut", "stinger", "mastodon", "lancer", "harvester", "mortar", "flak-crawler"]);
+const AIRBORNE = new Set<UnitKind>(["wasp", "raptor", "hornet", "condor"]);
+
+/** A hull's own measures: width, height, length, ground line, centre of depth. */
+function sizeOf(box: THREE.Box3) {
+  return {
+    W: box.max.x - box.min.x,
+    H: box.max.y - box.min.y,
+    L: box.max.z - box.min.z,
+    y0: box.min.y,
+    zc: (box.min.z + box.max.z) / 2
+  };
+}
+
+/**
+ * Flank armour, deck rails, lamps, exhausts, cleats and stowage on a shipped
+ * ground unit; the aircraft get a sensor, wingtip lights and an aerial.
+ */
+function unitDress(kind: UnitKind, t: Team, S: Skin, b: ModelBuilder): void {
+  const { W, H, L, y0, zc } = sizeOf(S.box);
+  if (AIRBORNE.has(kind)) {
+    // nose sensor, flush on the skin
+    const zn = S.front(0, y0 + H * 0.5);
+    if (zn !== null) {
+      b.block(0.05, 0.03, 0.02, [0, y0 + H * 0.5, zn - 0.008], GM_D, { bevel: 0.005 });
+      b.box(0.03, 0.016, 0.008, [0, y0 + H * 0.5, zn - 0.02], GLASS, { glow: 0.6 });
+    }
+    // wingtip lights and a wing rail on each side
+    for (const sx of [-1, 1] as const) {
+      const x = S.side(y0 + H * 0.55, zc, sx);
+      if (x !== null) b.sphere(0.013, [x + sx * 0.008, y0 + H * 0.55, zc], sx < 0 ? t.light : AMBER, { glow: 1, w: 6, h: 4 });
+      const y = S.top(sx * W * 0.3, zc - L * 0.05);
+      if (y !== null) b.box(0.02, 0.012, L * 0.4, [sx * W * 0.3, y + 0.006, zc - L * 0.05], GM_L);
+    }
+    // belly intake and a dorsal aerial
+    const yb = S.bottom(0, zc - L * 0.1);
+    if (yb !== null) b.box(W * 0.3, 0.02, L * 0.22, [0, yb + 0.006, zc - L * 0.1], GM_D);
+    const ya = S.top(0, zc + L * 0.25);
+    if (ya !== null) b.cyl(0.005, 0.006, 0.09, 4, [0, ya + 0.045, zc + L * 0.25], GM_L);
+    return;
+  }
+  // flank armour plates with a team panel, hugging the hull's own width
+  for (const sx of [-1, 1] as const) {
+    const zs = [0.26, 0.02, -0.22].map((f) => zc + f * L);
+    const xs = zs.map((z) => S.side(y0 + H * 0.45, z, sx)).filter((x): x is number => x !== null);
+    if (!xs.length) continue;
+    const x = (sx > 0 ? Math.min(...xs) : Math.max(...xs)) + sx * 0.004;
+    b.block(0.02, H * 0.3, L * 0.5, [x, y0 + H * 0.45, zc + L * 0.02], GM_D, { bevel: 0.006 });
+    b.box(0.008, H * 0.12, L * 0.14, [x + sx * 0.012, y0 + H * 0.5, zc + L * 0.1], t.main);
+  }
+  // deck rails following the deck's own height, and cleats on the belt line
+  for (const sx of [-1, 1] as const) {
+    const zs = [-0.26, -0.04, 0.22].map((f) => zc + f * L);
+    for (let i = 0; i + 1 < zs.length; i++) {
+      const za = zs[i]!;
+      const zb = zs[i + 1]!;
+      const ya = S.top(sx * W * 0.3, za);
+      const yb = S.top(sx * W * 0.3, zb);
+      if (ya === null || yb === null) continue;
+      b.box(0.018, 0.014, (zb - za) * 0.92, [sx * W * 0.3, (ya + yb) / 2 + 0.007, (za + zb) / 2], GM_L);
+    }
+    if (TRACKED.has(kind)) {
+      for (const f of [-0.3, -0.1, 0.12, 0.32]) {
+        const z = zc + f * L;
+        const x = S.side(y0 + H * 0.18, z, sx);
+        if (x !== null) b.box(0.012, H * 0.12, 0.022, [x + sx * 0.006, y0 + H * 0.18, z], f % 2 ? GM_D : TRACK);
+      }
+    }
+  }
+  // headlamps on the front, exhausts on the rear
+  for (const sx of [-1, 1] as const) {
+    const y = y0 + H * 0.5;
+    const zf = S.front(sx * W * 0.26, y);
+    if (zf !== null) {
+      b.block(0.05, 0.034, 0.018, [sx * W * 0.26, y, zf - 0.006], GM_D, { bevel: 0.005 });
+      b.box(0.032, 0.018, 0.008, [sx * W * 0.26, y, zf - 0.016], AMBER, { glow: 1 });
+    }
+    const zr = S.back(sx * W * 0.22, y0 + H * 0.42);
+    if (zr !== null) {
+      b.box(0.046, 0.046, 0.02, [sx * W * 0.22, y0 + H * 0.42, zr + 0.008], EXHAUST);
+      b.box(0.05, 0.012, 0.02, [sx * W * 0.22, y0 + H * 0.52, zr + 0.008], GM_D);
+    }
+  }
+  // stowage on the rear deck of the heavy hulls, and an aerial
+  if (TRACKED.has(kind)) {
+    const ys = S.top(-W * 0.28, zc + L * 0.26);
+    if (ys !== null) {
+      b.block(W * 0.2, 0.055, L * 0.16, [-W * 0.28, ys + 0.028, zc + L * 0.26], GM_D, { bevel: 0.008 });
+      b.box(W * 0.21, 0.008, L * 0.17, [-W * 0.28, ys + 0.058, zc + L * 0.26], GM_L);
+    }
+  }
+  const ya = S.top(W * 0.3, zc + L * 0.34);
+  if (ya !== null) {
+    b.cyl(0.005, 0.006, 0.12, 4, [W * 0.3, ya + 0.06, zc + L * 0.34], GM_L);
+    b.sphere(0.008, [W * 0.3, ya + 0.12, zc + L * 0.34], t.light, { glow: 0.8, w: 5, h: 4 });
+  }
+}
+
+/** Muzzle brake, optics and roof rails on a shipped turret. */
+function turretDress(t: Team, S: Skin, b: ModelBuilder): void {
+  const { W, H, L, y0, zc } = sizeOf(S.box);
+  const yBar = y0 + H * 0.55;
+  const zBar = S.front(0, yBar);
+  if (zBar !== null) b.block(0.05, 0.05, 0.07, [0, yBar, zBar - 0.03], GM_D, { bevel: 0.008 });
+  const zOp = S.front(W * 0.24, y0 + H * 0.75);
+  if (zOp !== null) b.box(0.03, 0.02, 0.012, [W * 0.24, y0 + H * 0.75, zOp - 0.006], GLASS, { glow: 0.55 });
+  for (const sx of [-1, 1] as const) {
+    const y = S.top(sx * W * 0.3, zc);
+    if (y !== null) b.box(0.016, 0.014, L * 0.46, [sx * W * 0.3, y + 0.007, zc], GM_L);
+    const yt = S.top(0, zc + L * 0.3);
+    if (yt !== null && sx < 0) b.drum(0.03, 0.026, 0.02, 6, [0, yt + 0.01, zc + L * 0.3], t.dark, { bevel: 0.004 });
+  }
+}
+
+/** Parapet, buttresses, seam bands, lamps and roof plant on a shipped building. */
+function bldDress(t: Team, S: Skin, b: ModelBuilder): void {
+  const { W, H, L, y0 } = sizeOf(S.box);
+  // a parapet following the roof's own height: team colour over the front, gunmetal behind
+  const n = 8;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + 0.2;
+    const x = Math.cos(a) * W * 0.4;
+    const z = Math.sin(a) * L * 0.4;
+    const y = S.top(x, z);
+    if (y !== null) b.box(W * 0.16, 0.03, L * 0.16, [x, y + 0.012, z], z < 0 ? t.dark : GM_D);
+  }
+  // team band across the front wall, flush on the skin
+  const yb = y0 + H * 0.3;
+  const zfb = S.front(0, yb);
+  if (zfb !== null) {
+    b.box(W * 0.52, H * 0.09, 0.014, [0, yb, zfb - 0.006], t.main);
+    b.box(W * 0.56, 0.016, 0.016, [0, yb + H * 0.06, zfb - 0.006], AMBER, { glow: 1 });
+  }
+  // corner buttresses from the ground to the roof
+  for (const sx of [-1, 1] as const)
+    for (const sz of [-1, 1] as const) {
+      const x = sx * W * 0.42;
+      const z = sz * L * 0.42;
+      const y = S.top(x, z);
+      if (y === null) continue;
+      b.block(0.055, y - y0, 0.055, [x, (y + y0) / 2, z], GM_L, { bevel: 0.008 });
+      b.sphere(0.014, [x, y + 0.03, z], AMBER, { glow: 0.9, w: 5, h: 4 });
+    }
+  // a seam band round the walls
+  for (const sx of [-1, 1] as const) {
+    const x = S.side(y0 + H * 0.42, 0, sx);
+    if (x !== null) b.box(0.01, H * 0.05, L * 0.72, [x + sx * 0.005, y0 + H * 0.42, 0], GM_L);
+  }
+  // lamps on the front, plant on the roof
+  for (const sx of [-1, 1] as const) {
+    const y = y0 + H * 0.66;
+    const zf = S.front(sx * W * 0.26, y);
+    if (zf !== null) b.box(0.06, 0.022, 0.012, [sx * W * 0.26, y, zf - 0.005], AMBER, { glow: 1 });
+  }
+  const spots: [number, number][] = [
+    [0, 0],
+    [W * 0.22, L * 0.18],
+    [-W * 0.2, -L * 0.2]
+  ];
+  for (let i = 0; i < spots.length; i++) {
+    const [x, z] = spots[i]!;
+    const y = S.top(x, z);
+    if (y === null) continue;
+    if (i === 0) {
+      b.drum(0.07, 0.06, 0.05, 8, [x, y + 0.025, z], GM_D, { bevel: 0.008 });
+      b.cyl(0.016, 0.016, 0.12, 5, [x, y + 0.1, z], GM_L);
+    } else if (i === 1) {
+      b.block(0.14, 0.05, 0.1, [x, y + 0.025, z], GM_D, { bevel: 0.006 });
+      b.box(0.15, 0.008, 0.11, [x, y + 0.052, z], t.main);
+    } else {
+      b.box(0.1, 0.03, 0.1, [x, y + 0.015, z], GM_L);
+      b.box(0.02, 0.06, 0.02, [x, y + 0.05, z], GM_D);
+    }
+  }
+}
+
 // -------------------------------------------------------------- library ---
 
 export interface ModelInstance {
@@ -1371,10 +1671,17 @@ export function unitDef(kind: UnitKind, f: Faction): ModelDef {
     // Use the Blender geometry at the same pivots as the procedural model.
     const paint = (geo: THREE.BufferGeometry) => (f === "blue" ? geo : recolor(geo, TEAMS.blue, TEAMS[f]));
     const rotor = g.rotor && paint(g.rotor);
+    const hull = paint(g.hull);
+    const turret = g.turret ? paint(g.turret) : d.turret;
+    // Fit the extra armour, lamps and rails onto the shipped model's own skin.
+    const hb = partB();
+    unitDress(kind, TEAMS[f], skinOf(`u/${f}/${kind}`, hull), hb);
+    const tb = partB();
+    if (turret) turretDress(TEAMS[f], skinOf(`ut/${f}/${kind}`, turret), tb);
     return {
       ...d,
-      hull: paint(g.hull),
-      turret: g.turret ? paint(g.turret) : d.turret,
+      hull: dress(hull, hb.build()),
+      turret: turret ? dress(turret, tb.build()) : d.turret,
       rotors: rotor ? d.rotors.map((r) => ({ ...r, geo: rotor })) : d.rotors,
       ramp: g.ramp && d.ramp ? { ...d.ramp, geo: paint(g.ramp) } : d.ramp,
     };
@@ -1384,6 +1691,7 @@ export function unitDef(kind: UnitKind, f: Faction): ModelDef {
 /** Drop a unit's cached models (and its scale) after its Blender model arrived. */
 export function invalidateUnit(kind: UnitKind): void {
   for (const k of [...cache.keys()]) if (k.endsWith(`/${kind}`) && k.startsWith("u/")) cache.delete(k);
+  for (const k of [...skins.keys()]) if (k.endsWith(`/${kind}`)) skins.delete(k);
   scales.delete(kind);
 }
 
@@ -1394,13 +1702,24 @@ export function buildingDef(kind: BuildingKind, f: Faction): ModelDef {
     if (!g) return d;
     // a Blender model replaces the building's shape; mount, muzzle and height stay as modelled in code
     const paint = (geo: THREE.BufferGeometry) => (f === "blue" ? geo : recolor(geo, TEAMS.blue, TEAMS[f]));
-    return { ...d, hull: paint(g.hull), turret: g.turret ? paint(g.turret) : d.turret };
+    const hull = paint(g.hull);
+    // the parapet, buttresses, bands and lamps of the procedural model, on the shipped skin
+    const hb = siteB();
+    bldDress(TEAMS[f], skinOf(`b/${f}/${kind}`, hull), hb);
+    const tb = siteB();
+    if (g.turret) turretDress(TEAMS[f], skinOf(`bt/${f}/${kind}`, g.turret), tb);
+    return {
+      ...d,
+      hull: dress(hull, hb.build()),
+      turret: g.turret ? dress(g.turret, tb.build()) : d.turret
+    };
   });
 }
 
 /** Drop a building's cached models after its Blender model arrived. */
 export function invalidateBuilding(kind: BuildingKind): void {
   for (const k of [...cache.keys()]) if (k.endsWith(`/${kind}`) && k.startsWith("b/")) cache.delete(k);
+  for (const k of [...skins.keys()]) if (k.endsWith(`/${kind}`)) skins.delete(k);
 }
 
 /** Drop the cached model of a unit or a building after its Blender model arrived. */
