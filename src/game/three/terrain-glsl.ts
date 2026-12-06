@@ -1,4 +1,5 @@
 import { POST } from "./post";
+import { SUN_DIR } from "./stage";
 import { terrainDetail, whiteTexel } from "./terrain-tex";
 import type * as THREE from "three";
 
@@ -193,7 +194,12 @@ const CLIFF_WALLS = /* glsl */ `
           vec3 stone = bdRockDetail(
             textureLod( uRock, rp.xz + vec2( 0.19, 0.53 ), bdRockLod( rdx * uRockK.x, rdy * uRockK.x ) ).rgb
           );
-          float rubble = texture2D( uDetail2, vFowW.xz * 0.5 + vec2( 0.13, 0.41 ) ).r;
+          // explicit gradients: inside the talus branch the implicit derivatives are undefined
+          float rubble = textureGrad(
+            uDetail2, vFowW.xz * 0.5 + vec2( 0.13, 0.41 ),
+            0.5 * vec2( dFdx( vFowW.x ), dFdx( vFowW.z ) ),
+            0.5 * vec2( dFdy( vFowW.x ), dFdy( vFowW.z ) )
+          ).r;
           diffuseColor.rgb = mix(
             diffuseColor.rgb,
             stone * vStone.rgb * ( 0.7 + 0.38 * rubble ) * ( 0.76 + 0.28 * vFowW.y ),
@@ -235,13 +241,18 @@ function swap(src: string, anchor: string, by: string): string {
  * material (the geometry then carries `aStone` and `aSteep`, see Terrain3D.stoneAt).
  */
 export function patchGround(
-  s: Shader, u: GroundUniforms, rock: RockUniforms | null = null, surface: SurfaceUniforms | null = null
+  s: Shader,
+  u: GroundUniforms,
+  rock: RockUniforms | null = null,
+  surface: SurfaceUniforms | null = null,
+  extra: Partial<SurfaceUniforms> = {}
 ): void {
-  Object.assign(s.uniforms, u, rock ?? {}, surface ?? {});
+  Object.assign(s.uniforms, u, rock ?? {}, surface ?? {}, extra);
   // the ground's own material detail (terrain-tex.ts): the patch carries it, so no uniform list grows
   s.uniforms.uDetail2 ??= { value: terrainDetail() };
   // …and the shore's wet band, which stays off (a full white mask) on a map that isn't given one
   s.uniforms.uShore ??= { value: whiteTexel() };
+  if (!s.uniforms.uShore.value) s.uniforms.uShore.value = whiteTexel();
   let attributes = "attribute float aContactShade;\nvarying float vContactShade;";
   let varyings = "vContactShade = aContactShade;";
   if (rock) {
@@ -407,6 +418,9 @@ export interface LiquidUniforms extends EdgeUniforms {
 /** Patch the water / lava / ice surface material (call from `fogged`'s `also`). */
 export function patchLiquid(s: Shader, u: LiquidUniforms): void {
   Object.assign(s.uniforms, u);
+  // the sun in WORLD space: directionalLights[0].direction is view space, and the glint's
+  // normal and view vectors here are world space — same constant as the stage's SUN_DIR
+  s.uniforms.uSunWorld ??= { value: SUN_DIR.clone() };
   s.vertexShader = s.vertexShader
     .replace("#include <common>", "#include <common>\nattribute float aDepth;\nvarying float vDepth;\nvarying vec2 vXZ;\nuniform float uWT;")
     .replace(
@@ -420,7 +434,7 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
   s.fragmentShader = s.fragmentShader
     .replace(FOG_LOOKUP, FOG_MIRRORED)
     .replace("#include <common>", "#include <common>\nvarying float vDepth;\nvarying vec2 vXZ;")
-    .replace("#include <fog_pars_fragment>", `#include <fog_pars_fragment>\n${EDGE_DECL}\nuniform vec3 uShallow; uniform vec3 uDeep; uniform vec3 uAbyss; uniform float uMode; uniform float uWT;`)
+    .replace("#include <fog_pars_fragment>", `#include <fog_pars_fragment>\n${EDGE_DECL}\nuniform vec3 uShallow; uniform vec3 uDeep; uniform vec3 uAbyss; uniform float uMode; uniform float uWT; uniform vec3 uSunWorld;`)
     .replace(
       "#include <color_fragment>",
       /* glsl */ `#include <color_fragment>
@@ -469,7 +483,7 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
         {
           // the sun's path: where the ripples face the sun, the water throws it back as points of
           // light, not a sheet — a sparkle mask breaks the glint into individual crests
-          vec3 sun = normalize( directionalLights[0].direction );
+          vec3 sun = normalize( uSunWorld );
           vec3 nrm = normalize( vec3( waterTilt.x * 3.2, 1.0, waterTilt.y * 3.2 ) );
           float glint = pow( max( dot( nrm, normalize( sun + view ) ), 0.0 ), 88.0 );
           float sparkle = smoothstep( 0.5, 0.92, texture2D( uTNoise, vXZ * 0.9 + vec2( uWT * 0.05, -uWT * 0.04 ) ).r );

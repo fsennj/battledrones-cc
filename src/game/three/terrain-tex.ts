@@ -318,7 +318,8 @@ export function shoreMask(world: World): THREE.DataTexture {
   const w = world.width;
   const h = world.height;
   const n = w * h;
-  const wet = (t: number): boolean => t === Terrain.Water || t === Terrain.Shallows || t === Terrain.Deep;
+  const wet = (t: number): boolean =>
+    t === Terrain.Water || t === Terrain.Shallows || t === Terrain.Deep || t === Terrain.Bridge;
   const d = new Int16Array(n).fill(99);
   const q = new Int32Array(n);
   let head = 0;

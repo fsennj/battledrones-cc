@@ -11,7 +11,7 @@ import { shoreDistance } from "./shore";
 import { patchCrag, patchGround, patchLiquid, type GroundUniforms, type LiquidUniforms, type RockUniforms, type SurfaceUniforms } from "./terrain-glsl";
 import { bridgeGeometry, type DeckSpan } from "./terrain-bridges";
 import { cragGeometry, crystalGeos, hash, scrapGeos, treeGeos, type CragSpot } from "./terrain-props";
-import { groundSurfaceMask, PaintedColors, terrainNoise, textureMean } from "./terrain-tex";
+import { groundSurfaceMask, PaintedColors, shoreMask, terrainNoise, textureMean } from "./terrain-tex";
 import { cloudTexture } from "./textures";
 
 /**
@@ -270,6 +270,7 @@ export class Terrain3D {
    */
   private stone: { walls: RockUniforms; crags: RockUniforms; tints: Float32Array } | null;
   private surface: SurfaceUniforms | null;
+  private shore: THREE.DataTexture;
 
   /**
    * `uncharted`: the map is played blind (mode.ts unchartedMatch), so its unexplored ground is shrouded
@@ -290,6 +291,8 @@ export class Terrain3D {
       uSurfaceDetail: { value: art.surface },
       uSurfaceMask: { value: groundSurfaceMask(world) }
     } : null;
+    // per-tile shore distance for the ground shader's wet band and flotsam line (terrain-tex.ts)
+    this.shore = shoreMask(world);
     this.buildGround(art, painted);
     this.buildWater();
     this.buildBridges();
@@ -455,7 +458,7 @@ export class Terrain3D {
     const walls = this.stone?.walls ?? null;
     const key = `ground:${walls ? "rock" : "flat"}:${this.surface ? "detail" : "paint"}`;
     const groundMat = <T extends THREE.Material>(m: T) =>
-      fogged(m, { key, also: (s) => patchGround(s, uniforms, walls, this.surface) });
+      fogged(m, { key, also: (s) => patchGround(s, uniforms, walls, this.surface, { uShore: { value: this.shore } }) });
     const size = art ? art.chunk / art.pxPerTile : Math.max(this.W, this.H); // tiles per chunk
     const px = art?.pxPerTile ?? 0; // the patch image's px per tile; only read by the baked meshes below
     // Quarters of a chunk, so the frustum can cull a huge battlefield in pieces. Only worth it
