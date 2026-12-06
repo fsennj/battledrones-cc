@@ -6,17 +6,22 @@ import { GroundGfx } from "./ground-gfx";
 import { SquadRig } from "./infantry";
 import { discMat, glowMat, modelMat, setFogLook, type FogLook } from "./materials";
 import { ScreenLayer } from "./screen";
-import { POST, PostFx } from "./post";
+import { POST, PostFx, setPostGrade } from "./post";
 
 /**
- * The WebGL stage: renderer, scene, sun and sky light per biome, the camera
- * rig, the 2D overlay and a full-screen flash. The sun's shadow frustum
- * follows the camera so shadows stay sharp wherever you look.
+ * The WebGL stage: renderer, scene, the sun and sky light per biome, the sky
+ * (a gradient dome: the biome's haze at the map's edge, the sun's glow, drifting
+ * streaks, faint stars), the camera rig, the 2D overlay and a full-screen flash.
+ * The sun's shadow frustum follows the camera so shadows stay sharp wherever
+ * you look.
  *
  * Light is mostly the sun, so models read with lit tops and shaded flanks
  * and their shadows ground them; a hemisphere light (sky above, the biome's
  * sunlit ground bouncing back up at the flanks) and a little studio
- * environment (reflections on metal and water) fill in.
+ * environment (reflections on metal and water) fill in. Colour goes through
+ * filmic (ACES) tone mapping, and every biome brings its own distance haze,
+ * sky gradient and screen grade, so the land recedes into weather instead of
+ * just getting smaller.
  */
 
 interface Look {
@@ -29,32 +34,200 @@ interface Look {
   sunI: number;
   exposure: number;
   reflection: number;
+  /** How dark a shadow's core is (1 = black): shaded flanks keep their colour at the cost of less punch. */
+  shade: number;
+  /** The PCF kernel's spread, in texels of a 2048 shadow map: the softness of a shadow's edge. */
+  penumbra: number;
+  /** The sky's band at the map's edge — also the colour distance haze fades the land into. */
+  haze: number;
+  /** Distance haze (FogExp2 density): how fast the far ground dissolves into `haze`. */
+  hazeK: number;
+  /** The glow the sun's side of the sky takes. */
+  sunGlow: number;
+  /** The haze streaks that drift over the sky's band, and how many stars show. */
+  cloud: number;
+  stars: number;
+  /** The screen grade: the sky's tint at the top, the ground's bounce at the bottom, the sun's wash from the upper-left. */
+  grade: [top: number, bottom: number, sunward: number];
   fog: FogLook;
 }
 
 const LOOKS: Record<Biome, Look> = {
   temperate: {
-    bg: 0x0b100c, sky: 0xbccfff, ground: 0x767764, hemi: 0.78, sun: 0xffeed0, sunI: 3.75, exposure: 1.0, reflection: 0.27,
+    bg: 0x0b100c, sky: 0xbccfff, ground: 0x767764, hemi: 0.66, sun: 0xffeed0, sunI: 4.05, exposure: 1.06, reflection: 0.27,
+    shade: 0.66, penumbra: 2.2, haze: 0x27384e, hazeK: 0.0034,
+    sunGlow: 0x9d7f5c, cloud: 0x1b2637, stars: 0.6, grade: [0x0d1826, 0x241a10, 0xb9906a],
     fog: { shroud: 0x0b1219, wisp: 0x1c2a35, memory: [0.86, 0.96, 1.12], cloud: [1, 0.92, 0.8] }
   },
   desert: {
-    bg: 0x15110b, sky: 0xc7ddff, ground: 0xb09060, hemi: 0.75, sun: 0xffe4b8, sunI: 3.9, exposure: 0.98, reflection: 0.22,
+    bg: 0x15110b, sky: 0xc7ddff, ground: 0xb09060, hemi: 0.62, sun: 0xffe4b8, sunI: 4.15, exposure: 1.05, reflection: 0.22,
+    shade: 0.7, penumbra: 2.2, haze: 0x4a3a28, hazeK: 0.0042,
+    sunGlow: 0xc79968, cloud: 0x392f24, stars: 0.42, grade: [0x1a1a22, 0x2a1c0e, 0xd8a86a],
     fog: { shroud: 0x16130f, wisp: 0x342e27, memory: [1.06, 0.97, 0.84], cloud: [1, 0.9, 0.78] }
   },
   arctic: {
-    bg: 0x10161e, sky: 0xbaccff, ground: 0xa8b4c4, hemi: 0.76, sun: 0xf7f4ff, sunI: 3.7, exposure: 0.95, reflection: 0.33,
+    bg: 0x10161e, sky: 0xbaccff, ground: 0xa8b4c4, hemi: 0.64, sun: 0xf7f4ff, sunI: 4.0, exposure: 1.06, reflection: 0.33,
+    shade: 0.6, penumbra: 2.4, haze: 0x54688a, hazeK: 0.0045,
+    sunGlow: 0xa9bcd6, cloud: 0x35445e, stars: 0.75, grade: [0x101c2e, 0x1b2433, 0xa9c4e8],
     fog: { shroud: 0x0c1420, wisp: 0x21334a, memory: [0.88, 0.97, 1.14], cloud: [1, 0.9, 0.72] }
   },
   volcanic: {
-    bg: 0x120b0a, sky: 0xb1b8da, ground: 0x805643, hemi: 0.78, sun: 0xffd2b0, sunI: 3.85, exposure: 1.05, reflection: 0.20,
+    bg: 0x120b0a, sky: 0xb1b8da, ground: 0x805643, hemi: 0.66, sun: 0xffd2b0, sunI: 4.1, exposure: 1.06, reflection: 0.2,
+    shade: 0.62, penumbra: 2.2, haze: 0x54301f, hazeK: 0.0050,
+    sunGlow: 0xd06a34, cloud: 0x291915, stars: 0.85, grade: [0x1c1016, 0x2c1408, 0xe08048],
     fog: { shroud: 0x141012, wisp: 0x302727, memory: [1.1, 0.94, 0.86], cloud: [1, 1, 1] }
   },
   // high noon over the reef: a white-gold sun, cool sea-glass bounce light, a night-ocean shroud
   tropical: {
-    bg: 0x05202b, sky: 0xc4ecff, ground: 0x9cc4b0, hemi: 0.74, sun: 0xfff6e2, sunI: 3.9, exposure: 0.95, reflection: 0.30,
+    bg: 0x05202b, sky: 0xc4ecff, ground: 0x9cc4b0, hemi: 0.62, sun: 0xfff6e2, sunI: 4.15, exposure: 1.04, reflection: 0.3,
+    shade: 0.66, penumbra: 2.2, haze: 0x2e6b78, hazeK: 0.0036,
+    sunGlow: 0xc7b183, cloud: 0x1f4b58, stars: 0.35, grade: [0x06222e, 0x123024, 0xe0c896],
     fog: { shroud: 0x061a20, wisp: 0x15363c, memory: [0.84, 1.0, 1.1], cloud: [1, 0.93, 0.8] }
   }
 };
+
+/**
+ * The sky: one inverted sphere, kept centred on the camera, drawn before
+ * everything with no depth test (so it is the background, and the terrain's
+ * skirt simply paints over it). Colours are display-space, like the fog's: the
+ * game's rig looks 40–74° down, so what shows is the sky's low band past the
+ * map's edge — the biome's haze there, the void under it, the sun's glow on the
+ * sun's side, stars where the void is deep, and a few streaks drifting through.
+ */
+class Sky {
+  readonly mesh: THREE.Mesh;
+  private geo = new THREE.SphereGeometry(100, 32, 16);
+  private u = {
+    uHaze: { value: new THREE.Color() },
+    uVoid: { value: new THREE.Color() },
+    uSunGlow: { value: new THREE.Color() },
+    uCloud: { value: new THREE.Color() },
+    uSunDir: { value: SUN_DIR.clone() },
+    uStars: { value: 0.6 },
+    uDetail: { value: 1 },
+    uExposure: { value: 1 },
+    uTime: { value: 0 },
+    uLinear: { value: POST ? 1 : 0 }
+  };
+
+  constructor() {
+    const mat = new THREE.ShaderMaterial({
+      uniforms: this.u,
+      vertexShader: /* glsl */ `
+        varying vec3 vDir;
+        void main() {
+          vDir = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+        }`,
+      fragmentShader: /* glsl */ `
+        varying vec3 vDir;
+        uniform vec3 uHaze, uVoid, uSunGlow, uCloud, uSunDir;
+        uniform float uStars, uDetail, uExposure, uTime, uLinear;
+
+        float hash21( vec2 p ) {
+          vec3 p3 = fract( vec3( p.xyx ) * 0.1031 );
+          p3 += dot( p3, p3.yzx + 33.33 );
+          return fract( ( p3.x + p3.y ) * p3.z );
+        }
+        float vnoise( vec2 p ) {
+          vec2 i = floor( p ), f = fract( p );
+          f = f * f * ( 3.0 - 2.0 * f );
+          return mix( mix( hash21( i ), hash21( i + vec2( 1.0, 0.0 ) ), f.x ),
+                      mix( hash21( i + vec2( 0.0, 1.0 ) ), hash21( i + vec2( 1.0, 1.0 ) ), f.x ), f.y );
+        }
+
+        void main() {
+          vec3 d = normalize( vDir );
+          float h = d.y;
+          // Only the sky's low band is ever on screen: the rig looks 40–74° down with a 15° view,
+          // so every ray leaves the camera below the horizon. That band is the biome's haze at the
+          // horizon over the void the map's skirt fades into — dark at the bottom of the frame,
+          // hazier toward the top, which is what the far ground dissolves into.
+          float band = exp( - max( 0.0, - h ) * 2.4 );
+          vec3 col = mix( uVoid, uHaze, band );
+          // the sun's side of the sky glows (the sun itself is 48° up, out of frame)
+          vec2 azv = vec2( d.x, d.z );
+          float al = length( azv );
+          vec2 az = al > 1e-4 ? azv / al : vec2( 0.0, 1.0 );
+          float side = max( 0.0, dot( az, normalize( uSunDir.xz ) ) );
+          col += uSunGlow * ( side * side * side ) * band;
+          if ( uDetail > 0.5 ) {
+            // stars in the deep void, thinned where the haze glows
+            vec2 sp = vec2( atan( d.z, d.x ), asin( clamp( h, -1.0, 1.0 ) ) ) * 46.0;
+            vec2 cell = floor( sp ), f = sp - cell;
+            float sd = hash21( cell );
+            vec2 c2 = vec2( hash21( cell + 1.7 ), hash21( cell + 3.3 ) );
+            float dot2 = ( 1.0 - smoothstep( 0.0, 0.07, length( f - c2 ) ) ) * step( 0.962, sd );
+            float tw = 0.65 + 0.35 * sin( uTime * 1.6 + sd * 62.0 );
+            col += vec3( 0.72, 0.8, 1.0 ) * ( dot2 * tw * uStars * ( 1.0 - band * 0.85 ) );
+            // streaks of haze drifting over the band, on the same ground-plane projection the
+            // shroud's wisps use, so the sky and the ground read as the same weather
+            vec2 cp = d.xz / max( 0.14, abs( d.y ) );
+            float n = vnoise( cp * 1.3 + vec2( uTime * 0.004, uTime * 0.0026 ) );
+            col = mix( col, uCloud, smoothstep( 0.5, 0.9, n ) * band * 0.45 );
+          }
+          if ( uLinear > 0.5 ) {
+            // post on: the colours are authored for the screen, so hand linear colour to
+            // OutputPass — its tone mapping is the shoulder here
+            gl_FragColor = sRGBTransferEOTF( vec4( col, 1.0 ) );
+          } else {
+            // plain: a filmic shoulder keeps the sky's glow inside 0..1 and follows the biome's
+            // exposure (look() pre-inverts the authored colours through it, see there)
+            col = vec3( 1.0 ) - exp( - max( col, vec3( 0.0 ) ) * ( uExposure * 1.4 ) );
+            gl_FragColor = vec4( col, 1.0 );
+          }
+        }`,
+      side: THREE.BackSide,
+      depthWrite: false,
+      depthTest: false,
+      toneMapped: false
+    });
+    this.mesh = new THREE.Mesh(this.geo, mat);
+    this.mesh.renderOrder = -1000; // the background: drawn first, everything paints over it
+    this.mesh.frustumCulled = false;
+  }
+
+  look(l: Look): void {
+    // Sky colours are authored as they should END UP on screen, in display space like the fog's
+    // (LinearSRGBColorSpace keeps a hex as written). The shader rolls them off with a shoulder,
+    // so on the plain path each colour is pre-inverted through it: the band at the map's edge
+    // then shows exactly `bg`/`haze` — what the terrain's skirt fades to, and what the haze fades
+    // the land to — no seam, and the shoulder is left to shape only the sun.
+    const k = l.exposure * 1.4;
+    const raw = (hex: number) => {
+      const c = new THREE.Color().setHex(hex, THREE.LinearSRGBColorSpace);
+      if (POST) return c; // with post the shoulder runs before OutputPass's tone mapping
+      const inv = (x: number) => -Math.log(1 - Math.min(0.995, x)) / k;
+      return new THREE.Color(inv(c.r), inv(c.g), inv(c.b));
+    };
+    // the sky's void is exactly what the terrain's skirt fades into, so the map's edge has no seam
+    this.u.uVoid.value.copy(raw(l.bg));
+    this.u.uHaze.value.copy(raw(l.haze));
+    this.u.uSunGlow.value.copy(raw(l.sunGlow));
+    this.u.uCloud.value.copy(raw(l.cloud));
+    this.u.uStars.value = l.stars;
+    this.u.uExposure.value = l.exposure;
+  }
+
+  /** Stars and drifting haze: the first thing to go when the frame runs short. */
+  detail(on: boolean): void {
+    this.u.uDetail.value = on ? 1 : 0;
+  }
+
+  time(t: number): void {
+    this.u.uTime.value = t;
+  }
+
+  /** Keep the dome around the camera: its band is a direction, not a place. */
+  placeAt(p: THREE.Vector3): void {
+    this.mesh.position.copy(p);
+  }
+
+  dispose(): void {
+    this.geo.dispose();
+    (this.mesh.material as THREE.Material).dispose();
+  }
+}
 
 /**
  * One of each look that may first turn up mid-battle, for precompile: a squad
@@ -116,11 +289,21 @@ function isSoftwareGl(r: THREE.WebGLRenderer): boolean {
   }
 }
 
+/** #rrggbb + alpha (0..1) as a css colour. */
+const rgba = (hex: number, a: number) =>
+  `rgba(${(hex >> 16) & 255},${(hex >> 8) & 255},${hex & 255},${a})`;
+
 /**
  * Direction the sunlight comes FROM: north-west (the painted art's upper-left
  * light), ~48° up — low enough that units cast a shadow you can see at phone size.
  */
 export const SUN_DIR = new THREE.Vector3(-0.62, 0.92, -0.55).normalize();
+
+/**
+ * The tone curve the game's plain path renders with, for the asset page (models.html) to match:
+ * a model judged under Neutral reads brighter and flatter than it does in the real frame.
+ */
+export const GAME_TONE = { mapping: THREE.ACESFilmicToneMapping, exposure: 1.05 };
 
 export class Stage {
   readonly renderer: THREE.WebGLRenderer;
@@ -129,9 +312,16 @@ export class Stage {
   readonly screen: ScreenLayer;
   readonly sun: THREE.DirectionalLight;
   readonly hemi: THREE.HemisphereLight;
+  readonly sky = new Sky();
+  /** The land's distance haze: the far ground dissolves into the sky's own band. */
+  private haze = new THREE.FogExp2(0x000000, 0.002);
   private flashEl: HTMLDivElement;
+  /** A still, cheap colour grade: the sky's tint above, the ground's bounce below, the sun's wash at the upper-left. */
+  private gradeEl: HTMLDivElement;
   private post: PostFx | null = null;
   private shadowHalf = 0;
+  /** The biome's shadow softness, in texels of a 2048 map (see `applyPenumbra`). */
+  private pen = 1.7;
   /** Adaptive resolution: the 3D view's current pixel ratio and the controller's state. */
   private ratio: number;
   private ema = 16;
@@ -147,13 +337,30 @@ export class Stage {
     this.ratio = dpr;
     r.setPixelRatio(dpr);
     r.outputColorSpace = THREE.SRGBColorSpace;
-    // Keep detail in lit snow, sand and metal highlights before the fog and HUD are composited.
-    r.toneMapping = THREE.NeutralToneMapping;
+    // Filmic: highlights roll off into white instead of clipping, shadows keep a little colour,
+    // and the whole frame gains the contrast the old near-neutral curve had none of.
+    r.toneMapping = THREE.ACESFilmicToneMapping;
+    // ACES spends saturation to buy its highlight roll-off; the compositor gives a little back.
+    // One full-screen filter in the compositor, no render pass, nothing per frame. (With post on,
+    // the grade is in OutputPass itself, so the canvas stays untouched and isn't filtered twice.)
+    if (!POST) r.domElement.style.filter = "saturate(1.08) contrast(1.04)";
     r.shadowMap.enabled = true;
+    // three r185 has no PCFSoft path (it compiles as the unfiltered BASIC one): PCF is the
+    // filtered one — 5 rotated Vogel-disk samples, 4 hardware taps each, spread by shadow.radius.
     r.shadowMap.type = THREE.PCFShadowMap;
     r.domElement.className = "view3d";
     parent.appendChild(r.domElement);
     this.renderer = r;
+    this.scene.fog = this.haze;
+    this.scene.add(this.sky.mesh);
+
+    // The grade rides over the 3D view, under the 2D overlay's labels; it costs one composited
+    // layer, no shader and no frame work. (?post=1 grades in OutputPass itself, see post.ts.)
+    this.gradeEl = document.createElement("div");
+    Object.assign(this.gradeEl.style, {
+      position: "absolute", inset: "0", pointerEvents: "none", display: POST ? "none" : "block"
+    });
+    parent.appendChild(this.gradeEl);
     this.screen = new ScreenLayer(parent, this.rig);
     if (POST) this.post = new PostFx(r, this.scene, this.rig.camera);
 
@@ -165,11 +372,16 @@ export class Stage {
     const coarse = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
     const size = coarse ? 1024 : 2048;
     sun.shadow.mapSize.set(size, size);
-    // soft edges for free: the same 5 PCF taps, spread over ~2 texels of the 1024 map (2.5 of the
-    // 2048: spread wider, five taps show as a crawling dither at 1x DPR)
-    sun.shadow.radius = 0;
-    sun.shadow.bias = -0.0004;
-    sun.shadow.normalBias = 0.03;
+    // soft edges, for free: the kernel's spread in texels of the shadow map (setBiome sets the
+    // biome's own value; the ladder's 1024 map gets proportionally fewer texels for the same
+    // world-space softness)
+    sun.shadow.radius = 2.2;
+    // bias in shadow-map depth units, normalBias in world units along the surface's normal:
+    // enough to float the sample off the ground it lies on (no acne on the terrain, and clear of
+    // the kernel's own spread), little enough that a tank's shadow still starts at its tracks
+    // (no peter-panning)
+    sun.shadow.bias = -0.00035;
+    sun.shadow.normalBias = 0.08;
     sun.shadow.camera.near = 1;
     sun.shadow.camera.far = 140;
     this.scene.add(sun, sun.target);
@@ -186,6 +398,8 @@ export class Stage {
       r.setPixelRatio(this.ratio);
       r.shadowMap.enabled = false;
       sun.castShadow = false;
+      this.sky.detail(false);
+      r.domElement.style.filter = "none"; // even a compositor filter is fill cost with no GPU
     }
 
     this.flashEl = document.createElement("div");
@@ -209,8 +423,22 @@ export class Stage {
     this.hemi.intensity = l.hemi;
     this.sun.color.setHex(l.sun);
     this.sun.intensity = l.sunI;
+    this.sun.shadow.intensity = l.shade;
+    this.pen = l.penumbra;
+    this.applyPenumbra();
     this.scene.environmentIntensity = l.reflection;
     this.renderer.toneMappingExposure = l.exposure;
+    this.haze.color.setHex(l.haze);
+    this.haze.density = l.hazeK;
+    this.sky.look(l);
+    setPostGrade(l.haze);
+    if (!POST) {
+      const [top, bottom, sunward] = l.grade;
+      this.gradeEl.style.background =
+        `radial-gradient(115% 78% at 24% -6%, ${rgba(sunward, 0.1)} 0%, rgba(0,0,0,0) 58%),` +
+        `linear-gradient(180deg, ${rgba(top, 0.16)} 0%, rgba(0,0,0,0) 46%),` +
+        `linear-gradient(0deg, ${rgba(bottom, 0.11)} 0%, rgba(0,0,0,0) 38%)`;
+    }
     setFogLook(l.fog);
   }
 
@@ -270,14 +498,25 @@ export class Stage {
     }
   }
 
-  /** One step cheaper, in order of what costs most for the least loss: pixels above 1×, the shadow map, shadows, then pixels again. */
+  /**
+   * The shadow's softness. `pen` is the penumbra in texels of a 2048 map; three scales the kernel
+   * by 1/mapSize in the shader, so world softness is constant when `radius` moves with mapSize
+   * (radius is a uniform — no recompile).
+   */
+  private applyPenumbra(): void {
+    this.sun.shadow.radius = this.pen * (this.sun.shadow.mapSize.x / 2048);
+  }
+
+  /** One step cheaper, in order of what costs most for the least loss: pixels above 1× (and the sky's stars), the shadow map, shadows, then pixels again. */
   private degrade(): void {
     const k = Math.min(0.85, Math.sqrt(30 / this.ema));
     const shadow = this.sun.shadow;
-    if (this.ratio > 1.01) this.setRatio(Math.max(1, this.ratio * k));
-    else if (this.renderer.shadowMap.enabled && shadow.mapSize.x > 1024) {
+    if (this.ratio > 1.01) {
+      this.setRatio(Math.max(1, this.ratio * k));
+      if (this.ratio <= 1.01) this.sky.detail(false); // at 1× the sky's noise is pure fill cost
+    } else if (this.renderer.shadowMap.enabled && shadow.mapSize.x > 1024) {
       shadow.mapSize.set(1024, 1024);
-      shadow.radius = 0;
+      this.applyPenumbra(); // fewer texels, so the soft edge keeps the same width in world units
       shadow.map?.dispose();
       shadow.map = null;
       this.shadowHalf = 0;
@@ -332,6 +571,9 @@ export class Stage {
 
   render(): void {
     this.fitShadow();
+    // the sky is a set of directions, not a place: keep its dome on the camera
+    this.sky.placeAt(this.rig.camera.position);
+    this.sky.time(performance.now() * 0.001);
     if (this.post) this.post.render();
     else this.renderer.render(this.scene, this.rig.camera);
   }
@@ -348,9 +590,11 @@ export class Stage {
   }
 
   destroy(): void {
+    this.sky.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
     this.screen.destroy();
+    this.gradeEl.remove();
     this.flashEl.remove();
   }
 }
