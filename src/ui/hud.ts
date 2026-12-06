@@ -42,6 +42,12 @@ import { dialogKeys } from "./dialog-keys";
  * colours (--gold, --blue, --green, --red, the side colours) keep carrying
  * their meaning. The duel overlay and the duel lobby style their own sheets
  * (src/versus/hud.css, src/versus/lobby.css).
+ *
+ * Lane W4 (2026-12-06) extended this layer with the centre reticle, the HQ
+ * damage vignette, the kill-feed slide, the mono numerals and the scoreboard
+ * stripes. It added exactly two decorative nodes (`.dmg-vig`, `.reticle`) to
+ * the markup this file builds — no existing id/class was renamed, moved or
+ * resized, and both are pointer-events:none.
  */
 const HUD_LOOK = `
 /* ---- tokens: gunmetal faces, a royal-blue accent for what you can touch,
@@ -65,6 +71,12 @@ const HUD_LOOK = `
   --hud-r: 11px;
   --hud-r-lg: 16px;
   --hud-label: 0.08em;
+  /* the one mono for every number the HUD shows (same stack style.css uses
+     for its readouts; JetBrains Mono when the reader has it, else the system
+     mono — the game ships Rajdhani for prose and loads no webfont for digits) */
+  --hud-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* the reticle's lock colour: idle blue, target-lock in the side's team colour */
+  --ret-col: #4c9dff;
 }
 
 /* ---- one panel language for every widget floating over the battlefield ---- */
@@ -185,7 +197,19 @@ const HUD_LOOK = `
     linear-gradient(var(--hud-blue), var(--hud-blue)) left top / 13px 2px,
     linear-gradient(var(--hud-blue), var(--hud-blue)) left top / 2px 13px,
     linear-gradient(var(--hud-blue), var(--hud-blue)) right bottom / 13px 2px,
-    linear-gradient(var(--hud-blue), var(--hud-blue)) right bottom / 2px 13px;
+    linear-gradient(var(--hud-blue), var(--hud-blue)) right bottom / 2px 13px,
+    /* compass ticks: the cardinals sit mid-edge (north amber, the rest steel),
+       the minor ticks a quarter in — the bezel reads as an instrument dial */
+    linear-gradient(var(--hud-amber), var(--hud-amber)) center top / 2px 7px,
+    linear-gradient(var(--hud-rim-hi), var(--hud-rim-hi)) center bottom / 2px 6px,
+    linear-gradient(var(--hud-rim-hi), var(--hud-rim-hi)) left center / 6px 2px,
+    linear-gradient(var(--hud-rim-hi), var(--hud-rim-hi)) right center / 6px 2px,
+    linear-gradient(var(--hud-rim), var(--hud-rim)) 25% top / 5px 1px,
+    linear-gradient(var(--hud-rim), var(--hud-rim)) 75% top / 5px 1px,
+    linear-gradient(var(--hud-rim), var(--hud-rim)) 25% bottom / 5px 1px,
+    linear-gradient(var(--hud-rim), var(--hud-rim)) 75% bottom / 5px 1px,
+    linear-gradient(var(--hud-rim), var(--hud-rim)) left 25% / 1px 5px,
+    linear-gradient(var(--hud-rim), var(--hud-rim)) left 75% / 1px 5px;
   background-repeat: no-repeat;
   opacity: 0.8;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 2px 7px rgba(0, 0, 0, 0.5);
@@ -552,6 +576,204 @@ const HUD_LOOK = `
   letter-spacing: 0.1em;
 }
 
+/* ---- lane W4: the reticle — screen-centre instrument reading selection state.
+   Idle: one breathing steel ring. Locked (unit/building selected, a placement
+   or calldown armed): four brackets and a dot in the selected side's team
+   colour. Decorative: pointer-events none, transform/opacity only. ---- */
+.reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.reticle.ret-idle,
+.reticle.ret-lock {
+  opacity: 1;
+}
+.reticle.ret-blue { --ret-col: #4c9dff; }
+.reticle.ret-red { --ret-col: #ff7a6a; }
+.reticle.ret-green { --ret-col: #4fd86a; }
+.reticle.ret-purple { --ret-col: #b685ff; }
+.reticle .ret-ring {
+  position: absolute;
+  inset: 26px;
+  border: 1.5px solid rgba(148, 180, 224, 0.42);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.reticle.ret-idle .ret-ring {
+  opacity: 1;
+  transform: scale(1);
+  animation: ret-breathe 3.4s ease-in-out infinite;
+}
+.reticle .ret-b {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ret-col);
+  opacity: 0;
+  transform: scale(1.5);
+  transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.2, 1.4, 0.4, 1);
+  filter: drop-shadow(0 0 6px var(--ret-col));
+}
+.reticle.ret-lock .ret-b {
+  opacity: 1;
+  transform: scale(1);
+}
+.reticle .ret-tl { left: 6px; top: 6px; border-right: 0; border-bottom: 0; border-top-left-radius: 6px; }
+.reticle .ret-tr { right: 6px; top: 6px; border-left: 0; border-bottom: 0; border-top-right-radius: 6px; }
+.reticle .ret-bl { left: 6px; bottom: 6px; border-right: 0; border-top: 0; border-bottom-left-radius: 6px; }
+.reticle .ret-br { right: 6px; bottom: 6px; border-left: 0; border-top: 0; border-bottom-right-radius: 6px; }
+.reticle .ret-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%;
+  background: var(--ret-col);
+  box-shadow: 0 0 8px var(--ret-col);
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.reticle.ret-lock .ret-dot { opacity: 0.9; }
+@keyframes ret-breathe {
+  50% { opacity: 0.45; transform: scale(0.9); }
+}
+
+/* ---- lane W4: damage vignette — a crimson pulse at the screen edge when the
+   player's HQ takes a hit (throttled in hud.ts). Pure paint: opacity only. ---- */
+.dmg-vig {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(255, 60, 40, 0) 52%, rgba(255, 64, 44, 0.18) 82%, rgba(255, 40, 30, 0.42) 100%);
+}
+.dmg-vig.hit {
+  animation: dmg-pulse 0.9s ease-out;
+}
+@keyframes dmg-pulse {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---- lane W4: the kill feed slides in from the ticker's left and its tone
+   stripe glows in the team's colour (radio captions glow in their own currentColor) ---- */
+.toast {
+  animation: hud-feed-in 0.26s cubic-bezier(0.2, 1, 0.35, 1);
+}
+.toast.good {
+  box-shadow: var(--hud-lift), var(--hud-bevel), -10px 0 22px -8px rgba(126, 242, 155, 0.65);
+}
+.toast.bad {
+  box-shadow: var(--hud-lift), var(--hud-bevel), -10px 0 22px -8px rgba(255, 106, 90, 0.65);
+}
+.toast.hint {
+  box-shadow: var(--hud-lift), var(--hud-bevel), -10px 0 22px -8px rgba(255, 199, 102, 0.55);
+}
+.toast.radio {
+  box-shadow: var(--hud-lift), var(--hud-bevel), -10px 0 22px -8px currentColor;
+}
+@keyframes hud-feed-in {
+  from { opacity: 0; transform: translateX(-18px); }
+}
+
+/* ---- lane W4: every number the HUD reads out is mono, tabular, and reads
+   like an instrument; the scrap counter ticks its way to the new value ---- */
+.res #scrap,
+.res .rate,
+.clock,
+.bb .cost,
+.bb .badge,
+.tab .tbadge,
+.wavepill .wc,
+.wavepill .wv,
+.wavepill .wt,
+.opspill .ov,
+.pw-meter b,
+.pw-tag,
+.selpanel .hp,
+#versus {
+  font-family: var(--hud-mono);
+  font-variant-numeric: tabular-nums;
+}
+#scrap {
+  display: inline-block;
+}
+#scrap.tick-up {
+  animation: scrap-tick-up 0.28s ease-out;
+}
+@keyframes scrap-tick-up {
+  30% { color: #fff; transform: translateY(-2px); text-shadow: 0 0 12px rgba(255, 199, 102, 0.85); }
+}
+
+/* ---- lane W4: one panel family, tightened — every floating panel carries a
+   true 1 px rim and the panel heads take the amber accent once ---- */
+.topbar .res,
+.topbar .clock,
+.pw-meter {
+  border: 1px solid var(--hud-rim);
+}
+.selpanel .pi {
+  outline: 1px solid rgba(255, 199, 102, 0.2);
+  outline-offset: 1px;
+}
+.card .ch b {
+  color: var(--hud-amber);
+}
+
+/* ---- lane W4: the scoreboard — a team stripe under each side's column head
+   in the side's own colour, and a small hull glyph marking every stat row
+   (inline SVG as a mask, so the amber token paints it) ---- */
+.aar-stats th.hb {
+  position: relative;
+}
+.aar-stats th.hb::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--hb-col, var(--hud-amber));
+  box-shadow: 0 0 8px var(--hb-col, var(--hud-amber));
+}
+.aar-stats th.hb:has(> i.blue) { --hb-col: var(--blue); }
+.aar-stats th.hb:has(> i.red) { --hb-col: var(--red); }
+.aar-stats th.hb:has(> i.green) { --hb-col: var(--side-green); }
+.aar-stats th.hb:has(> i.purple) { --hb-col: var(--side-purple); }
+.aar-stats td:first-child {
+  position: relative;
+  padding-left: 22px;
+}
+.aar-stats td:first-child::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  background: var(--hud-amber);
+  opacity: 0.5;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+
 /* ---- pointers on desktop, a visible ring for the keyboard, calm on request ---- */
 @media (hover: hover) {
   .bb:hover {
@@ -596,10 +818,28 @@ const HUD_LOOK = `
   .mapcard {
     transition: none;
   }
+  .toast,
   .toast.radio::before,
   .bb.ready,
   .pw.charging .pw-face {
     animation: none;
+  }
+  .reticle .ret-ring,
+  .reticle.ret-idle .ret-ring,
+  .reticle,
+  .reticle .ret-b,
+  .reticle .ret-dot,
+  #scrap.tick-up {
+    animation: none;
+  }
+  .reticle,
+  .reticle .ret-ring,
+  .reticle .ret-b,
+  .reticle .ret-dot {
+    transition: none;
+  }
+  .dmg-vig.hit {
+    animation-duration: 1ms;
   }
 }
 `;
@@ -878,6 +1118,7 @@ const icon = (kind: string, f: Faction = PLAYER) => iconUrl(kind, f);
 export function createHud(api: HudApi): Hud {
   const root = document.getElementById("hud")!;
   root.innerHTML = `
+    <div class="dmg-vig" id="dmg-vig" aria-hidden="true"></div>
     <div class="topbar">
       <div class="res" id="res"><span class="gear">⚙</span><span id="scrap">0</span><span class="rate" id="rate"></span></div>
       <div class="clock" id="clock">0:00</div>
@@ -892,6 +1133,11 @@ export function createHud(api: HudApi): Hud {
     <div id="toasts" class="toasts"></div>
     <div id="banner" class="banner" hidden></div>
     <div class="minimap-wrap"><canvas id="minimap"></canvas></div>
+    <div class="reticle ret-idle" id="reticle" aria-hidden="true">
+      <span class="ret-ring"></span>
+      <span class="ret-b ret-tl"></span><span class="ret-b ret-tr"></span><span class="ret-b ret-bl"></span><span class="ret-b ret-br"></span>
+      <span class="ret-dot"></span>
+    </div>
     <div class="zoombtns">
       <button id="zoom-in" class="zb" aria-label="Zoom in" title="Zoom in (+)">+</button>
       <button id="zoom-out" class="zb" aria-label="Zoom out" title="Zoom out (−)">−</button>
@@ -924,6 +1170,9 @@ export function createHud(api: HudApi): Hud {
   const toastsEl = $("#toasts");
   const bannerEl = $("#banner");
   const minimap = $<HTMLCanvasElement>("#minimap");
+  // lane W4: the centre reticle and the HQ damage vignette (decorative, hud.ts-owned nodes)
+  const reticleEl = $("#reticle");
+  const vigEl = $("#dmg-vig");
   minimap.width = MINIMAP_PX;
   minimap.height = MINIMAP_PX;
   const mctx = minimap.getContext("2d")!;
@@ -1694,9 +1943,75 @@ export function createHud(api: HudApi): Hud {
   minimap.addEventListener("pointerup", () => (miniDown = false));
 
   let lastMinimapAt = 0;
-  let lastScrap = -1;
+  /** Scrap tick-up (lane W4): the shown number runs up to a new high; a spend snaps. */
+  let shownScrap = -1;
+  let lastTrueScrap = -1;
+  let scrapRising = false;
   let lastClock = "";
   const incomeWindow: { t: number; v: number }[] = [];
+  // lane W4: reticle state cache, and the HQ's last HP for the damage vignette
+  let retKey = "";
+  let hqHp = -1;
+  let lastVigAt = -1e4;
+  // lane W4: honors the reader's motion preference for the JS-driven count-up
+  const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /**
+   * The centre reticle (lane W4): a breathing idle ring; when something is
+   * selected, a placement or a calldown is armed, it locks to four brackets in
+   * the selected side's team colour. Class-swap only, and only on change.
+   */
+  function updateReticle(): void {
+    const ctrl = api.ctrl;
+    let key = "idle";
+    if (ctrl.selectedUnits.size > 0) {
+      let side: Faction = PLAYER;
+      for (const id of ctrl.selectedUnits) {
+        const u = w.units.get(id);
+        if (u) {
+          side = u.faction;
+          break;
+        }
+      }
+      key = side;
+    } else if (ctrl.selectedBuilding !== null) {
+      key = w.buildings.get(ctrl.selectedBuilding)?.faction ?? PLAYER;
+    } else if (ctrl.placing || api.targetChip?.()) {
+      key = PLAYER;
+    }
+    if (key === retKey) return;
+    retKey = key;
+    reticleEl.className = key === "idle" ? "reticle ret-idle" : `reticle ret-lock ret-${key}`;
+  }
+
+  /**
+   * The damage vignette (lane W4): a crimson edge pulse when the player's HQ
+   * loses HP, throttled to one pulse per second so a burst of hits reads as one.
+   */
+  function updateHqVignette(): void {
+    if (api.ctrl.spectator) {
+      hqHp = -1; // a spectator's screen: no personal HQ to defend
+      return;
+    }
+    let hp = -1;
+    for (const b of w.buildings.values())
+      if (b.faction === PLAYER && b.kind === "hq") {
+        hp = b.hp;
+        break;
+      }
+    // a hit reads as a drop since the last frame; the killing blow counts too
+    // (the building is gone the frame after, so pulse before clearing the cache)
+    if (hqHp >= 0 && (hp < hqHp - 0.01 || hp < 0)) {
+      const now = performance.now();
+      if (now - lastVigAt > 900) {
+        lastVigAt = now;
+        vigEl.classList.remove("hit");
+        void vigEl.offsetWidth; // restart the pulse
+        vigEl.classList.add("hit");
+      }
+    }
+    hqHp = hp;
+  }
 
   let lastFrame = performance.now();
   function update(dtMs?: number): void {
@@ -1723,9 +2038,40 @@ export function createHud(api: HudApi): Hud {
     // (a sound duel: orders still on their way count as applied, controller.ts BuildView)
     const view = api.ctrl.view();
     const scrap = Math.floor(view.scrap);
-    if (scrap !== lastScrap) {
-      lastScrap = scrap;
+    // tick-up (lane W4): a gain makes the number count up (flashing once per
+    // run, restartable after it settles); a spend snaps to the true balance at
+    // once, so the counter never shows more than you can pay for while a build
+    // button already went dark, and never freezes mid-count. Reduced motion: snap.
+    if (shownScrap < 0) {
+      shownScrap = lastTrueScrap = scrap; // opening balance: paint it now, ticks run on deltas
       scrapEl.textContent = String(scrap);
+    } else if (scrap !== lastTrueScrap) {
+      if (scrap < lastTrueScrap) {
+        // a spend (in the true balance): stop any run, snap, arm the next flash
+        lastTrueScrap = scrap;
+        scrapRising = false;
+        shownScrap = scrap;
+        scrapEl.textContent = String(scrap);
+        scrapEl.classList.remove("tick-up");
+      } else if (reduceQuery.matches) {
+        lastTrueScrap = scrap;
+        shownScrap = scrap;
+        scrapEl.textContent = String(scrap);
+      } else {
+        lastTrueScrap = scrap;
+        if (!scrapRising) {
+          scrapRising = true; // a new rising run: (re)start the flash, even after the last one settled
+          scrapEl.classList.remove("tick-up");
+          void scrapEl.offsetWidth;
+          scrapEl.classList.add("tick-up");
+        }
+      }
+    }
+    if (scrapRising && shownScrap !== scrap) {
+      const step = Math.max(1, Math.ceil((scrap - shownScrap) * 0.18));
+      shownScrap = Math.min(scrap, shownScrap + step);
+      scrapEl.textContent = String(shownScrap);
+      if (shownScrap === scrap) scrapRising = false;
     }
     const secs = api.matchSeconds();
     const clock = `${Math.floor(secs / 60)}:${String(Math.floor(secs % 60)).padStart(2, "0")}`;
@@ -1822,6 +2168,8 @@ export function createHud(api: HudApi): Hud {
     }
     renderChips(chips);
     renderSelection();
+    updateReticle();
+    updateHqVignette();
     // an anchored Goliath selected (or one selected finishing digging in): the
     // squads it trains are on the Infantry tab
     const trainers = ctrl.spectator ? "" : ctrl.goliathsSelected().filter((g) => g.goliath!.mode === "anchored").map((g) => g.id).join(",");
