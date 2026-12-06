@@ -195,3 +195,148 @@
 }
 .duel-go + .duel-status { text-align: center; }
 .duel-err { margin: 12px 0 4px; font-size: 17px; font-weight: 800; color: #ffb3a8; }
+
+/* ========================================================== look layer ===
+   The duel lobby dressed in the family the HUD's look layer defines (the
+   --hud-* tokens come from the sheet src/ui/hud.ts appends to <head>; the
+   game's colours keep carrying their meaning). Visual only: no class, id or
+   `data-act`/`data-m` hook the lobby's own script queries is touched, and no
+   box this sheet's layout depends on changes size. */
+
+/* the sheet: a machined slab, not a flat card */
+.duelsheet {
+  background: linear-gradient(180deg, #18202e, #0d131e 55%, #0b1017);
+  border-color: var(--hud-rim-hi);
+  box-shadow: 0 -12px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+.duelsheet h2 {
+  letter-spacing: 0.04em;
+}
+.duelsheet h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+}
+
+/* the practice badge and the noise warning: lit frames */
+.duel-practice {
+  background: rgba(255, 199, 102, 0.12);
+  box-shadow: 0 0 12px rgba(255, 199, 102, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.duel-noise {
+  background: linear-gradient(180deg, rgba(255, 196, 0, 0.2), rgba(255, 196, 0, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 18px rgba(255, 196, 0, 0.18);
+}
+
+/* the status line ("Connecting…"): a lit instrument line, the tone of the top bar */
+.duel-status {
+  letter-spacing: 0.02em;
+  color: #cfdcf0;
+}
+
+/* host / join: two machined keys */
+.duel-role {
+  background: linear-gradient(180deg, #24395c, #12213a);
+  border-color: var(--hud-rim-hi);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.duel-role b {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 20px;
+}
+.duel-role small {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+/* the link meter: a recessed instrument, its bars segmented */
+.duel-meter {
+  background: linear-gradient(180deg, #0b121c, #070c14);
+  border-color: var(--hud-rim);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(148, 180, 224, 0.1);
+}
+.dm-l {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+  color: #a9b8d0;
+}
+.dm-v,
+.dm-rtt {
+  letter-spacing: 0.04em;
+}
+.dm-bar {
+  background: #0a121e;
+  box-shadow: inset 0 0 0 1px rgba(148, 180, 224, 0.16), inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.dm-bar i {
+  background-image: var(--hud-tick);
+  box-shadow: 0 0 10px rgba(126, 242, 155, 0.25);
+}
+.dm-bar.poor i {
+  box-shadow: 0 0 10px rgba(255, 122, 106, 0.4);
+}
+.dm-bar.fair i {
+  box-shadow: 0 0 10px rgba(255, 214, 110, 0.4);
+}
+.dm-bar.good i {
+  box-shadow: 0 0 10px rgba(126, 242, 155, 0.45);
+}
+
+/* the hint and the warning: a tone stripe, so the box reads at a glance */
+.duel-hint,
+.duel-warn {
+  border-left: 3px solid var(--hud-blue);
+}
+.duel-hint {
+  background: linear-gradient(180deg, rgba(76, 157, 255, 0.16), rgba(76, 157, 255, 0.06));
+}
+.duel-warn {
+  border-left-color: var(--hud-crimson);
+  background: linear-gradient(180deg, rgba(255, 122, 106, 0.18), rgba(255, 122, 106, 0.06));
+}
+
+/* the invite: a paper-white QR tile, a mono field for the link */
+.duel-qr {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+.duel-invite-url {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(148, 180, 224, 0.18);
+}
+
+/* paired: the match line, the map line, the mutator chips */
+.duel-paired {
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 14px rgba(126, 242, 155, 0.35);
+}
+.duel-map b {
+  letter-spacing: 0.02em;
+}
+.duel-mut {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  border-color: var(--hud-rim);
+  letter-spacing: 0.03em;
+}
+.duel-cards .op-card.picked {
+  box-shadow: 0 0 0 1px var(--gold), 0 10px 26px rgba(255, 214, 110, 0.22);
+}
+.duel-go {
+  letter-spacing: 0.14em;
+}
+
+@media (hover: hover) {
+  .duel-role:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duel-role {
+    transition: none;
+  }
+}
