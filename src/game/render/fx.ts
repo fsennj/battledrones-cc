@@ -39,6 +39,8 @@ interface Flier {
   glow?: number;
   /** Distance flown since the last glow puff (tiles). */
   gacc?: number;
+  /** Does this flier carry a team-tinted tail (counts against TAIL_MAX)? */
+  tail?: boolean;
   onHit?: () => void;
 }
 
@@ -166,6 +168,28 @@ const TRACER_TINT = 0xffd9a0;
 
 const tracerGeo = new THREE.BoxGeometry(0.035, 0.035, 1);
 let tracerMat: THREE.MeshBasicMaterial | null = null;
+/** A tracer's tail: a thin streak of team light dragging behind the bright core. */
+const tracerTailGeo = new THREE.BoxGeometry(0.022, 0.022, 2.4).translate(0, 0, -1.7);
+const tracerTailMats = new Map<number, THREE.MeshBasicMaterial>();
+function tracerTailMat(tint: number): THREE.MeshBasicMaterial {
+  let m = tracerTailMats.get(tint);
+  if (!m) tracerTailMats.set(tint, (m = glowMat(tint, 0.75)));
+  return m;
+}
+/** A shockwave ring: a thin additive torus skimming the ground — a blast front particles can't draw. */
+const waveGeo = new THREE.TorusGeometry(1, 0.05, 6, 48).rotateX(Math.PI / 2);
+const WAVE_MAX = 4;
+/** Tracer tails on show at once (each is one draw call of its own): a burst of rifles thins to cores. */
+const TAIL_MAX = 4;
+/** One ring in flight. */
+interface Wave {
+  m: THREE.Mesh;
+  mat: THREE.MeshBasicMaterial;
+  t: number;
+  dur: number;
+  r1: number;
+  live: boolean;
+}
 let missileGeo: THREE.BufferGeometry | null = null;
 let shellGeo: THREE.BufferGeometry | null = null;
 const beamGeo = new THREE.CylinderGeometry(1, 1, 1, 8, 1, true);
@@ -222,6 +246,12 @@ export class Fx {
    */
   shellFrom: ((sourceId: number) => P3 | null) | null = null;
   private fliers: Flier[] = [];
+  /** The pooled shockwave rings (created on first use, at most WAVE_MAX). */
+  private waves: Wave[] = [];
+  /** Tracer tails on show. */
+  private tails = 0;
+  /** Which tread threw the last dust puff of a heavy vehicle's wake. */
+  private treadSide = 0;
   private shells = new Map<number, THREE.Mesh>();
   private rubbles: THREE.Object3D[] = [];
   private dustCfg: EmitCfg;
@@ -273,25 +303,26 @@ export class Fx {
     const flash = (scale: number, tint = 0xffd27a) => this.muzzle(from, scale, tint, dir);
     const squad = this.squads?.shooters(ev.sourceId, fx);
     if (squad) {
-      this.volley(ev, squad, from, to);
+      this.volley(ev, squad, from, to, faction);
       return;
     }
     switch (fx) {
       case "cannon":
         flash(0.5);
         this.emit(GUNSMOKE, from, 1);
-        this.tracer(from, to, 1, () => this.impact(to, 0.35, ev.air, dir), TRACER_TINT);
+        this.tracer(from, to, 1, () => this.impact(to, 0.35, ev.air, dir), TRACER_TINT, FX_TINT[faction]);
         this.sound("cannon", from.x, from.y, 0.8);
         break;
       case "heavy-cannon":
         flash(0.95);
         this.emit({ ...GUNSMOKE, size: [0.22, 0.3] }, from, 2);
-        this.tracer(from, to, 1.8, () => this.impact(to, 0.7, ev.air, dir), TRACER_TINT);
+        this.shockwave(from.x, from.y, 1.1, 300, 0xffd27a);
+        this.tracer(from, to, 1.8, () => this.impact(to, 0.7, ev.air, dir), TRACER_TINT, FX_TINT[faction]);
         this.sound("heavy", from.x, from.y);
         break;
       case "mg":
         flash(0.34);
-        this.tracer(from, to, 0.6, () => this.hitPuff(to, ev.air, dir, 0.55), TRACER_TINT);
+        this.tracer(from, to, 0.6, () => this.hitPuff(to, ev.air, dir, 0.55), TRACER_TINT, FX_TINT[faction]);
         this.sound("mg", from.x, from.y, 0.6);
         break;
       case "flak": {
@@ -345,7 +376,7 @@ export class Fx {
         break;
       case "rifle":
         flash(0.24);
-        this.tracer(from, to, 0.45, () => this.hitPuff(to, ev.air, dir, 0.45), TRACER_TINT);
+        this.tracer(from, to, 0.45, () => this.hitPuff(to, ev.air, dir, 0.45), TRACER_TINT, FX_TINT[faction]);
         this.sound("rifle", from.x, from.y, 0.55);
         break;
       case "snipe":
@@ -359,7 +390,7 @@ export class Fx {
    * beat apart (it kicks as its shot leaves) — a crackle of rifle tracers,
    * a ripple of shoulder rockets with backblast, or one rail-rifle streak.
    */
-  private volley(ev: ShotEvent, robots: number[], from: P3, to: P3): void {
+  private volley(ev: ShotEvent, robots: number[], from: P3, to: P3, faction: Faction): void {
     const id = ev.sourceId;
     const spread = ev.fx === "snipe" ? 0 : ev.fx === "rockets" ? 0.18 : 0.3;
     robots.forEach((i, k) => {
@@ -371,7 +402,7 @@ export class Fx {
         const dir = dirOf(m, t);
         if (ev.fx === "rifle") {
           this.muzzle(m, 0.2, 0xffd27a, dir);
-          this.tracer(m, t, 0.42, k < 2 ? () => this.hitPuff(t, ev.air, dir, 0.4) : undefined, TRACER_TINT);
+          this.tracer(m, t, 0.42, k < 2 ? () => this.hitPuff(t, ev.air, dir, 0.4) : undefined, TRACER_TINT, FX_TINT[faction]);
           if (k === 0) this.sound("rifle", m.x, m.y, 0.55);
         } else if (ev.fx === "rockets") {
           // the launcher's backblast puffs out behind the robot
@@ -468,18 +499,40 @@ export class Fx {
         },
         true
       );
+    if (scale >= 0.7 && pt.load < 0.6) {
+      // a heavy gun: recoil smoke drifts back over the barrel and a few hot grains run out with the shot
+      const bx = dir ? -dir.x : 0;
+      const by = dir ? -dir.y : 0;
+      pt.spawn({
+        x: p.x + bx * scale * 0.18, y: p.h + 0.04, z: p.y + by * scale * 0.18, vx: bx * 0.4, vy: 0.3, vz: by * 0.4, drag: 0.6,
+        life: 300, tex: TEX.puff, size0: 0.12 * scale + 0.05, size1: 0.34 * scale + 0.12, alpha0: 0.28, alpha1: 0, r: 0.75, g: 0.73, b: 0.7
+      });
+      if (dir && pt.addLoad < 0.7) this.sparksFan(p, dir.x, dir.y, 2, tint);
+    }
   }
 
-  private tracer(from: P3, to: P3, scale: number, onHit?: () => void, glow?: number): void {
+  private tracer(from: P3, to: P3, scale: number, onHit?: () => void, glow?: number, tail?: number): void {
     const d = Math.hypot(to.x - from.x, to.y - from.y, to.h - from.h);
-    const m = new THREE.Mesh(tracerGeo, tracerMat!);
+    const core = new THREE.Mesh(tracerGeo, tracerMat!);
+    core.renderOrder = 7;
+    let m: THREE.Object3D = core;
+    let hasTail = false;
+    if (tail !== undefined && this.tails < TAIL_MAX) {
+      // a bright core with a team-tinted tail running out behind it: the round reads as a streak
+      const g = new THREE.Group();
+      const t = new THREE.Mesh(tracerTailGeo, tracerTailMat(tail));
+      t.renderOrder = 6;
+      g.add(t, core);
+      m = g;
+      hasTail = true;
+      this.tails++;
+    }
     // zoomed out, a true-to-scale tracer is thinner than a pixel: keep it legible
     const wpp = this.v.rig.worldPerPx(from.x, from.y, from.h);
     const w = Math.max(0.035 * scale, TRACER_MIN_W * wpp) / 0.035;
     m.scale.set(w, w, Math.max(0.32 * scale, TRACER_MIN_L * wpp));
-    m.renderOrder = 7;
     this.v.scene.add(m);
-    this.fliers.push({ obj: m, a: from, b: to, c: null, t: 0, dur: Math.min(180, Math.max(50, d * 22)), trail: false, acc: 0, glow, gacc: 0, onHit });
+    this.fliers.push({ obj: m, a: from, b: to, c: null, t: 0, dur: Math.min(180, Math.max(50, d * 22)), trail: false, acc: 0, glow, gacc: 0, tail: hasTail, onHit });
     this.place(m, from, to);
   }
 
@@ -593,7 +646,8 @@ export class Fx {
       this.splash(p.x, p.y, 1);
       return;
     }
-    this.emit(HIT_CORE, p, 1);
+    // staged: core flash, a shock ring on the ground below, embers arcing out
+    this.v.particles.impactBurst(p.x, p.y, p.h, air ? p.h : this.v.terrain.surfaceAt(p.x, p.y), 0xffe2b0, 0.55 + 0.45 * k);
     this.sparksFan(p, dir.x, dir.y, Math.max(1, Math.round(2 * k)));
     if (!air && this.v.particles.load < 0.7) this.dust(p.x, p.y);
   }
@@ -650,6 +704,18 @@ export class Fx {
       const d = Math.hypot(dx, dy) || 1;
       this.sparksFan(p, dx / d, dy / d, 3, tint);
     } else this.sparks(p, 3, tint ? [tint] : undefined);
+  }
+
+  /**
+   * A round skids off armour without biting: a hard white wink, a skittering
+   * fan of sparks running on along its line, a small metal ping. Fires on a
+   * share of armour hits, where `dir` is the round's own direction of travel.
+   */
+  ricochet(p: P3, dirx: number, diry: number): void {
+    if (this.v.particles.addLoad > 0.85) return;
+    this.flash(p, 0.26, 0xfff3d0, 0.9);
+    this.sparksFan(p, dirx, diry, 4);
+    this.sound("clank", p.x, p.y, 0.22);
   }
 
   // --------------------------------------------------------- explosions ---
@@ -760,6 +826,34 @@ export class Fx {
     );
   }
 
+  /**
+   * A shockwave rolling out over the ground: a thin light ring skimming the
+   * terrain, running out and fading — the solid blast front the particle
+   * shock can only hint at. Four pooled rings; the fifth blast keeps its
+   * particle shock alone.
+   */
+  shockwave(x: number, y: number, r1: number, dur = 420, tint = 0xffdcb0, lift = 0.05): void {
+    if (!this.v.rig.onScreen(x, y)) return;
+    let w = this.waves.find((q) => !q.live);
+    if (!w && this.waves.length < WAVE_MAX) {
+      const mat = glowMat(0xffffff, 1);
+      const m = new THREE.Mesh(waveGeo, mat);
+      m.visible = false;
+      m.renderOrder = 5;
+      this.v.scene.add(m);
+      this.waves.push((w = { m, mat, t: 0, dur: 0, r1: 1, live: false }));
+    }
+    if (!w) return;
+    tmpC.setHex(tint);
+    w.mat.color.copy(tmpC);
+    w.t = 0;
+    w.dur = dur;
+    w.r1 = r1;
+    w.live = true;
+    w.m.visible = true;
+    w.m.position.set(x, this.v.terrain.surfaceAt(x, y) + lift, y);
+  }
+
   /** A slow pillar of dark smoke over a big blast (buildings, orbital strikes). */
   plume(x: number, y: number, h: number, size: number, n: number): void {
     this.v.particles.emit(
@@ -782,6 +876,7 @@ export class Fx {
       }
       this.emit({ ...DEBRIS, speed: [1.2, 3.4], size: [0.14, 0.28] }, { ...at, h: at.h + 0.4 }, 16);
       this.shock(at.x, at.y, size * 0.9, 0xffe0b0, 0.6, 420);
+      this.shockwave(at.x, at.y, size * 1.7, 500, 0xffe0b0);
       this.v.tweens.after(250, () => this.plume(at.x, at.y, at.h + 0.3, 0.8 + size * 0.25, 3 + Math.round(size * 2)));
       // the fire catches the rest of it: secondary blasts out at the edges, embers raining down,
       // and a second blast front rolling over the dust the first one threw out
@@ -814,6 +909,8 @@ export class Fx {
       this.sparks(c, big ? 8 : 4);
       this.sound("explosion", at.x, at.y, 0.9);
       if (big) {
+        // the heavy hull's death throws a ring out over the ground as it goes
+        this.shockwave(at.x, at.y, 1.5, 380, 0xffd9a0);
         // a heavy hull keeps going: its fuel and its rack cook off a beat later, a stride out
         for (let i = 0; i < 2; i++) {
           const a = Math.random() * Math.PI * 2;
@@ -877,6 +974,22 @@ export class Fx {
   dust(x: number, y: number, n = 1): void {
     const wet = !this.lava && this.liquid(x, y);
     this.v.particles.emit(wet ? SPRAY : this.dustCfg, x, y, this.v.terrain.surfaceAt(x, y) + 0.05, n);
+  }
+
+  /**
+   * Tread dust off a heavy vehicle: puffs laid at the outer track ends
+   * astern, alternating sides, so its wake reads as two tracks; a fast one
+   * throws both tracks at once.
+   */
+  treadDust(x: number, y: number, face: number, fast: boolean): void {
+    // astern of the hull (-sin, +cos of its facing), the pair offset across the tracks
+    const bx = -Math.sin(face) * 0.45;
+    const by = Math.cos(face) * 0.45;
+    const px = Math.cos(face);
+    const py = Math.sin(face);
+    const side = (this.treadSide ^= 1) ? 0.3 : -0.3;
+    this.dust(x + bx + px * side, y + by + py * side);
+    if (fast) this.dust(x + bx - px * side, y + by - py * side);
   }
 
   /** Dirt thrown outward along the ground (a landing, a blast); spray or fire off water or lava. */
@@ -1002,6 +1115,7 @@ export class Fx {
   slam(x: number, y: number, size: number): void {
     const h = this.v.terrain.surfaceAt(x, y);
     this.shock(x, y, size, 0xffe6c0, 0.55, 520);
+    this.shockwave(x, y, size * 1.2, 480, 0xffe6c0);
     for (let i = 0; i < 10; i++) {
       const a = (i / 10) * Math.PI * 2 + Math.random() * 0.4;
       const r = size * (0.25 + Math.random() * 0.25);
@@ -1022,6 +1136,9 @@ export class Fx {
     this.emit({ ...SPARKS, speed: [1, 3.4] }, at, 12);
     this.emit(DEBRIS, at, 9);
     this.shock(at.x, at.y, 1.5, 0xffd9a0, 0.4, 380);
+    this.shockwave(at.x, at.y, 2.8, 560, 0xffcf9a);
+    // the reactor going is bright enough to bleach the screen for a beat
+    this.v.stage.flash(150, 255, 216, 150);
     this.v.tweens.after(200, () => this.secondaryBlast({ x: at.x - 0.45, y: at.y + 0.1, h: at.h + 0.25 }, 0.5));
     this.v.tweens.after(390, () => this.secondaryBlast({ x: at.x + 0.45, y: at.y - 0.1, h: at.h + 0.2 }, 0.45));
     this.sound("explosion", at.x, at.y, 0.9);
@@ -1107,10 +1224,24 @@ export class Fx {
       f.obj.position.copy(pos);
       if (k >= 1) {
         this.v.scene.remove(f.obj);
+        if (f.tail) this.tails--;
         f.onHit?.();
       } else this.fliers[n++] = f;
     }
     this.fliers.length = n;
+    for (const w of this.waves) {
+      if (!w.live) continue;
+      w.t += dtMs;
+      const k = Math.min(1, w.t / w.dur);
+      // the front races out at first and dies as it widens
+      const r = 0.2 + (w.r1 - 0.2) * (1 - (1 - k) * (1 - k) * (1 - k));
+      w.m.scale.set(r, 1, r);
+      w.mat.opacity = 0.85 * (1 - k) * (1 - k);
+      if (k >= 1) {
+        w.live = false;
+        w.m.visible = false;
+      }
+    }
   }
 
   /** Draw the sim's slow projectiles (shells arc, bombs fall). */
@@ -1172,7 +1303,10 @@ export class Fx {
     for (const f of this.fliers) this.v.scene.remove(f.obj);
     for (const m of this.shells.values()) this.v.scene.remove(m);
     for (const r of this.rubbles) this.v.scene.remove(r);
+    for (const w of this.waves) this.v.scene.remove(w.m);
     this.fliers = [];
     this.shells.clear();
+    this.waves = [];
+    this.tails = 0;
   }
 }
