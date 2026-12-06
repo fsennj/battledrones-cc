@@ -1,5 +1,5 @@
 import { POST } from "./post";
-import { SUN_DIR } from "./stage";
+import { SKY_FAR, SUN_DIR } from "./stage";
 import { terrainDetail, whiteTexel } from "./terrain-tex";
 import type * as THREE from "three";
 
@@ -76,12 +76,30 @@ vec3 bdGrade( vec3 c ) {
 const FOG_LOOKUP = "fowAt( fp )";
 const FOG_MIRRORED = "fowAt( bdMirror( fp ) )";
 
+/**
+ * The sky's horizon layers, shared by reference with stage.ts SKY_FAR: the fade colour gains
+ * the same lighter horizon band and sun-side glow the dome shows on the fade's own ray, so
+ * the land dissolves into the sky's colour, not a flat haze. Declared by both ground and liquid.
+ */
+const FAR_FADE_DECL = /* glsl */ `
+uniform vec3 uFarLift;
+uniform vec3 uFarGlow;
+uniform vec3 uFarSun;
+`;
+
 /** After everything, fog included: fade into the sky colour toward the skirt's end. */
 const FAR_FADE = /* glsl */ `
   {
     float k = smoothstep( 0.0, uSkirt, bdOutside( vFowW.xz ) );
     ${POST ? "gl_FragColor = sRGBTransferOETF( gl_FragColor ); // (post: this mix is display-space)" : ""}
-    gl_FragColor.rgb = mix( gl_FragColor.rgb, uFarColor, k );
+    // the fade colour is the sky's own colour on this ray: haze, plus the horizon lift and the
+    // sun's side glow (SKY_FAR, matched to stage.ts Sky) so sky and land meet with no seam
+    vec3 ray = normalize( vFowW - cameraPosition );
+    vec3 far = uFarColor
+      + uFarLift * exp( - abs( ray.y ) * 14.0 )
+      + uFarGlow * pow( max( 0.0, dot( normalize( ray.xz ), normalize( uFarSun.xz ) ) ), 3.0 )
+        * exp( - max( 0.0, - ray.y ) * 2.4 );
+    gl_FragColor.rgb = mix( gl_FragColor.rgb, far, k );
     ${POST ? "gl_FragColor = sRGBTransferEOTF( gl_FragColor );" : ""}
   }
   #include <premultiplied_alpha_fragment>
@@ -253,6 +271,10 @@ export function patchGround(
   // …and the shore's wet band, which stays off (a full white mask) on a map that isn't given one
   s.uniforms.uShore ??= { value: whiteTexel() };
   if (!s.uniforms.uShore.value) s.uniforms.uShore.value = whiteTexel();
+  // the sky's horizon layers for the far fade, shared by reference (stage.ts SKY_FAR)
+  s.uniforms.uFarLift ??= { value: SKY_FAR.lift };
+  s.uniforms.uFarGlow ??= { value: SKY_FAR.glow };
+  s.uniforms.uFarSun ??= { value: SUN_DIR.clone() };
   let attributes = "attribute float aContactShade;\nvarying float vContactShade;";
   let varyings = "vContactShade = aContactShade;";
   if (rock) {
@@ -266,7 +288,7 @@ export function patchGround(
     .replace(FOG_LOOKUP, FOG_MIRRORED)
     .replace(
       "#include <fog_pars_fragment>",
-      `#include <fog_pars_fragment>\n${EDGE_DECL}\n${rock ? `${ROCK_DECL}\nvarying vec4 vStone;\nvarying float vSteep;` : ""}
+      `#include <fog_pars_fragment>\n${EDGE_DECL}\n${FAR_FADE_DECL}\n${rock ? `${ROCK_DECL}\nvarying vec4 vStone;\nvarying float vSteep;` : ""}
       ${surface ? "uniform sampler2D uSurfaceDetail;\nuniform sampler2D uSurfaceMask;" : ""}
       uniform sampler2D uShore;
       uniform sampler2D uDetail2;
@@ -421,6 +443,10 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
   // the sun in WORLD space: directionalLights[0].direction is view space, and the glint's
   // normal and view vectors here are world space — same constant as the stage's SUN_DIR
   s.uniforms.uSunWorld ??= { value: SUN_DIR.clone() };
+  // the sky's horizon layers for the far fade, shared by reference (stage.ts SKY_FAR)
+  s.uniforms.uFarLift ??= { value: SKY_FAR.lift };
+  s.uniforms.uFarGlow ??= { value: SKY_FAR.glow };
+  s.uniforms.uFarSun ??= { value: SUN_DIR.clone() };
   s.vertexShader = s.vertexShader
     .replace("#include <common>", "#include <common>\nattribute float aDepth;\nvarying float vDepth;\nvarying vec2 vXZ;\nuniform float uWT;")
     .replace(
@@ -434,7 +460,7 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
   s.fragmentShader = s.fragmentShader
     .replace(FOG_LOOKUP, FOG_MIRRORED)
     .replace("#include <common>", "#include <common>\nvarying float vDepth;\nvarying vec2 vXZ;")
-    .replace("#include <fog_pars_fragment>", `#include <fog_pars_fragment>\n${EDGE_DECL}\nuniform vec3 uShallow; uniform vec3 uDeep; uniform vec3 uAbyss; uniform float uMode; uniform float uWT; uniform vec3 uSunWorld;`)
+    .replace("#include <fog_pars_fragment>", `#include <fog_pars_fragment>\n${EDGE_DECL}\n${FAR_FADE_DECL}\nuniform vec3 uShallow; uniform vec3 uDeep; uniform vec3 uAbyss; uniform float uMode; uniform float uWT; uniform vec3 uSunWorld;`)
     .replace(
       "#include <color_fragment>",
       /* glsl */ `#include <color_fragment>
@@ -516,8 +542,22 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
         float caustic = ( core + ( 1.0 - smoothstep( 0.014, 0.105, web ) ) * 0.55 ) * ( 0.55 + 0.45 * close );
         float shelf = smoothstep( 0.018, 0.085, vDepth ) * ( 1.0 - smoothstep( 0.16, 0.38, vDepth ) );
         wc += ( mix( uShallow, vec3( 0.31, 0.6, 0.44 ), 0.24 ) + vec3( 0.2, 0.16, 0.05 ) * core ) * ( caustic * shelf * 0.5 );
+        // the sun's mirror: a faint warm band on the water along the sun's world azimuth (the same
+        // uSunWorld pattern as the glint), widening with distance from the camera, lit unevenly by
+        // the broad ripple noise — the sun's path on the sea, world-space, no extra passes
+        {
+          vec2 toF = vXZ - cameraPosition.xz;
+          float dist = length( toF );
+          float az = dot( toF / max( dist, 1e-3 ), normalize( uSunWorld.xz ) );
+          float mirror = smoothstep( 0.7, 0.985, az ) * smoothstep( 4.0, 18.0, dist );
+          wc += vec3( 1.0, 0.88, 0.66 ) * mirror * ( 0.55 + 0.45 * n ) * dk * 0.055;
+        }
         wc = mix( wc, vec3( 0.84, 0.91, 0.92 ), foam );
         alpha = max( alpha, foam * 0.76 );
+        // shimmer skittering along the foam's edge: small sun sparkles, in broken light
+        float shim = smoothstep( 0.6, 0.93, texture2D( uTNoise, vXZ * 1.7 - vec2( uWT * 0.07, uWT * 0.05 ) ).g );
+        wc += vec3( 1.0, 0.97, 0.88 ) * foam * shim * 0.3 * close;
+        alpha = max( alpha, foam * shim * 0.18 );
       } else if ( uMode > 1.5 ) {
         // icy sea: a solid shelf over the shallows breaking up into drifting floes over the deep
         vec2 wq = texture2D( uTNoise, vXZ * 0.031 + 0.5 ).rg - 0.5;

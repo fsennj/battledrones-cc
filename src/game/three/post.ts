@@ -22,7 +22,13 @@ const grade = {
   uCon: { value: 1.05 },
   // the HUD already paints its own CSS vignette over the whole frame (style.css `#hud::after`),
   // so this is only the filmic edge on top of it, not the frame's corner darkening
-  uVig: { value: 0.12 }
+  uVig: { value: 0.13 },
+  /** The film grain's amplitude: very low on purpose — the frame breathes like film, it does not fizz. */
+  uGrain: { value: 0.022 },
+  /** The chromatic aberration at the frame's edges (radial: zero at the centre, a few pixels at the corners). */
+  uCA: { value: 0.006 },
+  /** The frame counter that walks the grain around, so it animates. */
+  uTime: { value: 0 }
 };
 
 /**
@@ -37,17 +43,36 @@ export function setPostGrade(tintHex: number, strength = 0.16): void {
   grade.uTint.value.setRGB(1, 1, 1).lerp(tint, strength);
 }
 
-/** The grade, appended to OutputPass's own shader (display-space-free: it runs on tone-mapped colour). */
+/**
+ * The grade, appended to OutputPass's own shader (display-space-free: it runs on tone-mapped colour).
+ * It is inserted between the pass's pars includes and `main`, so it can call `ACESFilmicToneMapping`
+ * (always defined by the tonemapping pars) when it re-tonemaps the chromatic-aberration samples:
+ * a mild radial R/B walk at the frame's edges only, then tint, contrast, a soft vignette, and a
+ * gentle animated film grain heaviest in the mid tones.
+ */
 const GRADE = /* glsl */ `
   uniform vec3 uTint;
-  uniform float uSat, uCon, uVig;
+  uniform float uSat, uCon, uVig, uGrain, uCA, uTime;
   vec3 bdGrade( vec3 c, vec2 uv ) {
+    vec2 q = uv - 0.5;
+    float edge = dot( q, q );
+    // chromatic aberration, frame edges only: R and B walk apart radially. The tDiffuse samples
+    // are pre-tone-map, so each passes through the same curve the pass applies (highlights do not
+    // blow out into bright fringes); inside uCA*edge ~ 0 the branch is skipped entirely.
+    float ca = uCA * edge;
+    if ( ca > 2e-4 ) {
+      vec2 o = q * ca;
+      c.r = ACESFilmicToneMapping( texture2D( tDiffuse, uv + o ).rgb ).r;
+      c.b = ACESFilmicToneMapping( texture2D( tDiffuse, uv - o ).rgb ).b;
+    }
     float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );
     c = mix( vec3( l ), c, uSat );
     c = ( c - 0.5 ) * uCon + 0.5;
     c *= uTint;
-    vec2 q = uv - 0.5;
-    c *= 1.0 - uVig * 2.0 * dot( q, q );
+    c *= 1.0 - uVig * 2.0 * edge;
+    // film grain: hashed per pixel, stepped by the golden angle each frame, heaviest in the mid tones
+    float g = fract( sin( dot( uv, vec2( 12.9898, 78.233 ) ) + uTime * 2.399963 ) * 43758.5453 );
+    c += ( g - 0.5 ) * uGrain * ( 1.0 - abs( l - 0.5 ) * 1.7 );
     return max( c, vec3( 0.0 ) );
   }
 `;
@@ -61,10 +86,12 @@ export class PostFx {
     this.composer.addPass(new RenderPass(scene, camera));
     this.composer.addPass(new SMAAPass()); // linear: must run before OutputPass
     const out = new OutputPass();
-    // the grade rides the pass that was already there: declare it, then apply it after the
-    // tone mapping, before the encode, so it reads as film and not as a washed-out overlay
+    // the grade rides the pass that was already there: it is inserted after the pass's pars
+    // includes (so its chromatic-aberration samples can call the tone curve they declare),
+    // then applied after the tone mapping, before the encode, so it reads as film and not as
+    // a washed-out overlay
     out.material.fragmentShader = out.material.fragmentShader
-      .replace("uniform sampler2D tDiffuse;", "uniform sampler2D tDiffuse;\n" + GRADE)
+      .replace("varying vec2 vUv;", GRADE + "\nvarying vec2 vUv;")
       .replace("// color space", "gl_FragColor.rgb = bdGrade( gl_FragColor.rgb, vUv );\n\n\t\t\t// color space");
     Object.assign(out.material.uniforms, grade);
     this.composer.addPass(out);
@@ -76,6 +103,7 @@ export class PostFx {
   }
 
   render(): void {
+    grade.uTime.value = (grade.uTime.value + 1) % 1024; // walks the grain; 1024 frames is plenty of decorrelation
     this.composer.render();
   }
 }
