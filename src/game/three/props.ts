@@ -60,7 +60,8 @@ function mergeColored(parts: { geo: THREE.BufferGeometry; color: THREE.Color; sh
       if (a[i]! > hi) hi = a[i]!;
     }
     const [kLo, kHi] = p.shadeByY ?? [0.82, 1.08];
-    for (let i = 0; i < a.length; i += 3) {
+    // iterate per triangle (9 floats), not per vertex: per-vertex steps read past the end
+    for (let i = 0; i + 9 <= a.length; i += 9) {
       // facet shading: flat-shaded faces read the triangle's mean height
       const fy = (a[i + 1]! + a[i + 4]! + a[i + 7]!) / 3;
       const k = kLo + (kHi - kLo) * ((fy - lo) / Math.max(1e-4, hi - lo));
