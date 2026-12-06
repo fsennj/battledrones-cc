@@ -28,6 +28,593 @@ import { SIDE_NAME, iconUrl } from "../game/side-style";
 import { sidesOf } from "../sim/sides";
 import { dialogKeys } from "./dialog-keys";
 
+/* ---------------------------------------------------------------- look ---- */
+/**
+ * The HUD's look layer: one machined panel system over the chrome this file
+ * builds (top bar, minimap, ticker, dock, build bar, pause, end screen, menu).
+ *
+ * It is a string, not a .css file, on purpose: this look pass may not touch
+ * `src/ui/style.css` or `index.html`, so the sheet is appended to `<head>` when
+ * this module loads — after style.css, so its rules win the ties, and every one
+ * of them targets a class or id that already exists here. Nothing in it adds,
+ * renames, moves or sizes a hook: no selector below is a JS query target, no
+ * box metric that `src/ui/layout.ts` measures changes, and the game's own
+ * colours (--gold, --blue, --green, --red, the side colours) keep carrying
+ * their meaning. The duel overlay and the duel lobby style their own sheets
+ * (src/versus/hud.css, src/versus/lobby.css).
+ */
+const HUD_LOOK = `
+/* ---- tokens: gunmetal faces, a royal-blue accent for what you can touch,
+       amber for values, crimson for damage; the game's own tokens stay ---- */
+:root {
+  --hud-face: linear-gradient(180deg, rgba(31, 41, 58, 0.9), rgba(16, 22, 32, 0.94) 52%, rgba(9, 13, 20, 0.96));
+  --hud-slab: linear-gradient(180deg, rgba(19, 27, 40, 0.96), rgba(8, 12, 19, 0.98));
+  --hud-metal: linear-gradient(180deg, #1b2431, #0c121b);
+  --hud-rim: rgba(148, 180, 224, 0.3);
+  --hud-rim-hi: rgba(174, 205, 250, 0.58);
+  --hud-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+  --hud-lift: 0 2px 5px rgba(0, 0, 0, 0.5), 0 12px 26px rgba(0, 0, 0, 0.42);
+  --hud-blur: blur(10px) saturate(1.3);
+  --hud-blue: #5aa2ff;
+  --hud-blue-lo: #163254;
+  --hud-amber: #ffc766;
+  --hud-crimson: #ff6a5a;
+  --hud-tick: repeating-linear-gradient(90deg, rgba(4, 8, 14, 0.5) 0 1px, rgba(0, 0, 0, 0) 1px 7px);
+  --hud-tick-45: repeating-linear-gradient(45deg, rgba(4, 8, 14, 0.45) 0 2px, rgba(0, 0, 0, 0) 2px 8px);
+  --hud-r-sm: 8px;
+  --hud-r: 11px;
+  --hud-r-lg: 16px;
+  --hud-label: 0.08em;
+}
+
+/* ---- one panel language for every widget floating over the battlefield ---- */
+.topbar .res,
+.topbar .clock,
+.versus,
+.wavepill,
+.objpill,
+.chip,
+.selpanel,
+.minimap-wrap,
+.pw-meter,
+.card,
+.toast {
+  background: var(--hud-face);
+  border-color: var(--hud-rim);
+  box-shadow: var(--hud-lift), var(--hud-bevel);
+  backdrop-filter: var(--hud-blur);
+  -webkit-backdrop-filter: var(--hud-blur);
+}
+.res,
+.clock,
+.versus,
+.wavepill,
+.opspill,
+.objpill {
+  border-radius: var(--hud-r);
+}
+/* the op goal pill keeps its gold frame: it is the one top-bar widget that means
+   "your objective", so only its face and lift join the family */
+.opspill {
+  background: linear-gradient(180deg, rgba(46, 38, 22, 0.9), rgba(14, 18, 26, 0.96));
+  box-shadow: var(--hud-lift), var(--hud-bevel);
+  backdrop-filter: var(--hud-blur);
+  -webkit-backdrop-filter: var(--hud-blur);
+}
+
+/* ---- top bar: the scrap line is the number you watch, so it reads first ---- */
+.res {
+  color: var(--hud-amber);
+  text-shadow: 0 0 14px rgba(255, 199, 102, 0.3);
+}
+.res .gear {
+  color: #d8b26c;
+  opacity: 0.9;
+}
+.res .rate {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 199, 102, 0.12);
+  border: 1px solid rgba(255, 199, 102, 0.24);
+  color: var(--hud-amber);
+  font-weight: 700;
+}
+.clock {
+  color: #a7b6cf;
+  letter-spacing: var(--hud-label);
+}
+.wavepill .wv,
+.opspill .ol,
+.objpill .ol {
+  color: #a9c6ee;
+}
+.wavepill .wc,
+.opspill .ov {
+  text-shadow: 0 0 12px rgba(255, 214, 110, 0.35);
+}
+#versus {
+  border-color: var(--hud-rim-hi);
+}
+/* objective framing: the pips sit in a recessed well, so a row of them reads as
+   one instrument and a held Uplink's colour carries */
+.objpill .pips {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(4, 8, 14, 0.55);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(148, 180, 224, 0.16);
+}
+.objpill .pip {
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+}
+.objpill .pip.blue {
+  box-shadow: 0 0 8px rgba(79, 163, 255, 0.55);
+}
+.objpill .pip.red {
+  box-shadow: 0 0 8px rgba(255, 90, 74, 0.55);
+}
+
+/* ---- the round controls: a machined face, lit from above ---- */
+.round,
+.zb {
+  background: radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 46%), var(--hud-metal);
+  border-color: var(--hud-rim-hi);
+  box-shadow: var(--hud-lift), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.round:active,
+.zb:active {
+  background: radial-gradient(circle at 50% 30%, #2c4468, #182538);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* ---- minimap: an instrument in a bezel with corner brackets ---- */
+.minimap-wrap {
+  border-radius: var(--hud-r-lg);
+  border-color: var(--hud-rim-hi);
+  background: linear-gradient(180deg, #1a2432, #080c13);
+}
+#minimap {
+  border-radius: 8px;
+}
+.minimap-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 13px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--hud-blue), var(--hud-blue)) left top / 13px 2px,
+    linear-gradient(var(--hud-blue), var(--hud-blue)) left top / 2px 13px,
+    linear-gradient(var(--hud-blue), var(--hud-blue)) right bottom / 13px 2px,
+    linear-gradient(var(--hud-blue), var(--hud-blue)) right bottom / 2px 13px;
+  background-repeat: no-repeat;
+  opacity: 0.8;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 2px 7px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- the chip row: one toolbar, lit when a call is armed, red when it hurts ---- */
+.chip {
+  border-radius: var(--hud-r);
+}
+.chip:active {
+  background: linear-gradient(180deg, #2a4368, #16253c);
+}
+.chip.active {
+  background: linear-gradient(180deg, #2f6cb2, var(--hud-blue-lo));
+  border-color: var(--hud-blue);
+  color: #fff;
+  box-shadow: var(--hud-lift), 0 0 14px rgba(90, 162, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.chip.warn {
+  background: linear-gradient(180deg, rgba(255, 106, 90, 0.24), rgba(255, 106, 90, 0.08));
+  border-color: rgba(255, 106, 90, 0.6);
+  color: #ffb3a6;
+}
+
+/* ---- the selection panel: portrait in a frame, type hierarchy, lit pips ---- */
+.selpanel {
+  border-radius: var(--hud-r-lg);
+}
+.selpanel .pi {
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 62%);
+  box-shadow: inset 0 0 0 1px rgba(148, 180, 224, 0.22);
+}
+.selpanel .pt > b {
+  letter-spacing: 0.01em;
+}
+.selpanel .hp {
+  color: #8ff0ab;
+  text-shadow: 0 0 10px rgba(126, 242, 155, 0.28);
+}
+.selpanel .hint {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8090a9;
+}
+.selpanel .gmode {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 199, 102, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 199, 102, 0.28);
+}
+.selpanel .gw {
+  border-color: var(--hud-rim);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.selpanel .gw.on {
+  box-shadow: 0 0 10px rgba(79, 220, 134, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.selpanel .gw.boot {
+  box-shadow: 0 0 12px rgba(255, 214, 110, 0.6);
+}
+.selpanel .qi,
+.selpanel .seat {
+  border-color: var(--hud-rim);
+  background: #10192a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.qi .qp {
+  background: linear-gradient(0deg, rgba(110, 176, 255, 0.62), rgba(110, 176, 255, 0.26)), var(--hud-tick);
+  box-shadow: 0 0 8px rgba(110, 176, 255, 0.4);
+}
+.selpanel .cargo .seat.empty {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ---- build bar: the dock slab, a lit seam on top, tabs as a segmented switch ---- */
+.buildbar {
+  position: relative;
+  background: linear-gradient(180deg, rgba(21, 29, 43, 0.95), rgba(7, 10, 16, 0.98));
+  border-color: var(--hud-rim);
+  box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.buildbar::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--hud-blue), transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.tab {
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border-color: rgba(148, 180, 224, 0.18);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+}
+.tab.on {
+  background: linear-gradient(180deg, #2f6cb2, var(--hud-blue-lo));
+  border-color: var(--hud-blue);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(90, 162, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.tab.on::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--hud-amber);
+  box-shadow: 0 0 10px rgba(255, 199, 102, 0.8);
+}
+.bb {
+  border-radius: 7px;
+  border-color: rgba(148, 180, 224, 0.42);
+  background: radial-gradient(ellipse at 50% 6%, #3b4d61, #1b242e 62%, #12181f);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -2px 6px rgba(0, 0, 0, 0.4), 0 3px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.bb .nm {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.bb .cost {
+  color: var(--hud-amber);
+  text-shadow: 0 1px 2px #000, 0 0 10px rgba(255, 199, 102, 0.35);
+}
+.bb.poor .cost {
+  color: var(--hud-crimson);
+  text-shadow: 0 1px 2px #000;
+}
+.bb .prog {
+  background: linear-gradient(0deg, rgba(126, 242, 155, 0.42), rgba(126, 242, 155, 0.16)), var(--hud-tick);
+  border-top-color: rgba(126, 242, 155, 0.85);
+  box-shadow: 0 0 10px rgba(126, 242, 155, 0.35);
+}
+.bb.ready {
+  box-shadow: 0 0 0 1px #37d67a inset, 0 0 14px rgba(55, 214, 122, 0.55);
+}
+
+/* ---- the ticker (kill feed, callouts, radio captions): a tone stripe on the left ---- */
+.toast {
+  border-radius: var(--hud-r);
+  border-left: 3px solid var(--hud-blue);
+  letter-spacing: 0.01em;
+}
+.toast.good {
+  border-left-color: var(--green);
+}
+.toast.bad {
+  border-left-color: var(--hud-crimson);
+}
+.toast.hint {
+  border-left-color: var(--hud-amber);
+}
+.toast.radio {
+  border-left: 3px solid currentColor;
+  background: linear-gradient(180deg, rgba(20, 28, 44, 0.92), rgba(8, 12, 20, 0.95));
+}
+
+/* ---- the banner: framed, with a lit seam in its own tone ---- */
+.banner {
+  border-radius: var(--hud-r-lg);
+  border-color: var(--hud-rim-hi);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(var(--tone), 0.35), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(var(--tone), 0.95), transparent);
+  pointer-events: none;
+}
+.banner b {
+  letter-spacing: 0.1em;
+}
+
+/* ---- the build info card ---- */
+.card {
+  border-radius: var(--hud-r-lg);
+  background: var(--hud-slab);
+  border-color: var(--hud-rim-hi);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.card .ch {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hud-rim);
+}
+.card .ch b {
+  letter-spacing: 0.02em;
+}
+
+/* ---- the calldown block: the energy meter as a segmented cell ---- */
+.pw-meter {
+  position: relative;
+  border-color: var(--hud-rim);
+  box-shadow: var(--hud-lift), inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.pw-meter::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 8px;
+  background: var(--hud-tick);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.pw-face {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* ---- screens (pause, end, the game's dialogs): the panel is a machined slab ---- */
+.screen {
+  background: radial-gradient(ellipse at 50% 32%, rgba(6, 10, 18, 0.62), rgba(2, 4, 8, 0.88));
+}
+.panel {
+  background: linear-gradient(180deg, #18202e, #0d131e 62%, #0b1017);
+  border-color: var(--hud-rim-hi);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+.panel h1 {
+  letter-spacing: 0.12em;
+}
+.panel .time {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+}
+.help {
+  border-radius: 12px;
+}
+.help h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+}
+
+/* ---- buttons: lit, with a real press ---- */
+.cta {
+  background: linear-gradient(180deg, #6db3ff, #2f7de0 55%, #2a6ec6);
+  border-radius: var(--hud-r);
+  box-shadow: 0 4px 16px rgba(47, 125, 224, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.cta:active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow: 0 2px 8px rgba(47, 125, 224, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.cta.alt {
+  background: linear-gradient(180deg, #1f2d47, #141d2e);
+  border-color: var(--hud-rim);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.cta.warn {
+  background: linear-gradient(180deg, #4a2424, #2f1616);
+  color: #ff9c8c;
+}
+.cta.big {
+  box-shadow: 0 8px 30px rgba(47, 125, 224, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 8px rgba(0, 0, 0, 0.22);
+}
+.cta.small {
+  border-radius: 9px;
+}
+.p-duel .cta,
+.p-ask {
+  letter-spacing: 0.02em;
+}
+
+/* ---- loading: the deployment screen carries the brand ---- */
+#loading {
+  background: radial-gradient(ellipse at 50% 40%, #0d1523, #05080e 70%);
+}
+.loadbox {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9fb0c9;
+}
+.loadtrack {
+  background: #10192a;
+  box-shadow: inset 0 0 0 1px rgba(148, 180, 224, 0.2), inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+#loadbar {
+  position: relative;
+  background: linear-gradient(90deg, #3d86f0, #6ec8ff 55%, #7ef29b);
+  box-shadow: 0 0 12px rgba(110, 200, 255, 0.55);
+}
+#loadbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hud-tick-45);
+  opacity: 0.45;
+}
+
+/* ---- the menu: the panel lifts off the key art, the key art gets a vignette ---- */
+.keyart::after {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 44%, rgba(3, 5, 9, 0.55) 100%),
+    linear-gradient(90deg, rgba(4, 6, 10, var(--cover-edge)) 4%, rgba(4, 6, 10, var(--cover-mid)) 44%, rgba(4, 6, 10, 0.86) 100%),
+    linear-gradient(180deg, transparent 24%, rgba(4, 6, 10, var(--cover-base)));
+}
+@media (orientation: portrait), (max-width: 640px) {
+  .keyart::after {
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(0, 0, 0, 0) 40%, rgba(3, 5, 9, 0.5) 100%),
+      linear-gradient(180deg, rgba(4, 6, 10, var(--cover-edge)) 0%, rgba(4, 6, 10, var(--cover-mid)) 34%, rgba(4, 6, 10, 0.95) 90%);
+  }
+}
+.menu-inner {
+  background: var(--hud-slab);
+  border-color: var(--hud-rim-hi);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.menu-label {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9fb0c9;
+}
+.menu-art-link {
+  background: var(--hud-face);
+}
+.seg {
+  background: rgba(8, 13, 22, 0.85);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(148, 180, 224, 0.14);
+}
+.seg button {
+  border-radius: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.seg button.on {
+  background: linear-gradient(180deg, #2f6cb2, var(--hud-blue-lo));
+  box-shadow: 0 0 12px rgba(90, 162, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.mapcard {
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+.mapcard img {
+  border-radius: 9px;
+}
+.mapcard.on {
+  box-shadow: 0 10px 26px rgba(255, 214, 110, 0.3), 0 0 0 1px rgba(255, 214, 110, 0.5);
+}
+
+/* ---- the after-action report: each block is a panel, its head a caption ---- */
+.aar-tip,
+.aar-readout {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.aar .aar-head h1 {
+  letter-spacing: 0.1em;
+}
+
+/* ---- pointers on desktop, a visible ring for the keyboard, calm on request ---- */
+@media (hover: hover) {
+  .bb:hover {
+    border-color: var(--hud-rim-hi);
+    transform: translateY(-2px);
+  }
+  .bb:hover .ic {
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.8)) brightness(1.08);
+  }
+  .round:hover,
+  .zb:hover,
+  .chip:hover {
+    border-color: var(--hud-rim-hi);
+  }
+  .cta:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 6px 22px rgba(47, 125, 224, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  .cta.alt:hover {
+    background: #24365a;
+    border-color: var(--hud-rim-hi);
+    color: #fff;
+    filter: none;
+  }
+  .cta.warn:hover {
+    background: linear-gradient(180deg, #5b2b2b, #3a1b1b);
+    filter: none;
+  }
+  .menu-links button:hover,
+  .mapcard:hover {
+    border-color: var(--gold);
+  }
+}
+#hud :is(button, a, input, summary, [tabindex]):focus-visible,
+.screen :is(button, a, input, summary):focus-visible {
+  outline: 2px solid var(--hud-amber);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .bb,
+  .mapcard {
+    transition: none;
+  }
+  .toast.radio::before,
+  .bb.ready,
+  .pw.charging .pw-face {
+    animation: none;
+  }
+}
+`;
+
+/** Appends the look layer once, after style.css, so its rules win the ties. */
+function mountHudLook(): void {
+  if (document.getElementById("hud-look")) return;
+  const sheet = document.createElement("style");
+  sheet.id = "hud-look";
+  sheet.textContent = HUD_LOOK;
+  document.head.appendChild(sheet);
+}
+
+if (typeof document !== "undefined") mountHudLook();
+
 export interface HudApi {
   world: World;
   ctrl: Controller;
