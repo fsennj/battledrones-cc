@@ -8,7 +8,12 @@ import * as THREE from "three";
  * (the sim's y), y up.
  */
 
-export const FOV = 12;
+/**
+ * Vertical field of view. `distance` is derived from it, so the ground keeps the
+ * same CSS-px-per-tile scale at any FOV: widening it only trades the old telephoto
+ * flatness for real perspective — near units read big, the far edge recedes.
+ */
+export const FOV = 15;
 /** Pitch (degrees below the horizon) zoomed all the way out / all the way in. */
 const PITCH_FAR = 74;
 const PITCH_NEAR = 40;
