@@ -87,21 +87,82 @@ const LOOKS: Record<Biome, Look> = {
 };
 
 /**
- * The sky: one inverted sphere, kept centred on the camera, drawn before
- * everything with no depth test (so it is the background, and the terrain's
- * skirt simply paints over it). Colours are display-space, like the fog's: the
- * game's rig looks 40–74° down, so what shows is the sky's low band past the
- * map's edge — the biome's haze there, the void under it, the sun's glow on the
- * sun's side, stars where the void is deep, and a few streaks drifting through.
+ * The sky's horizon colours, in display space, shared by reference with the terrain's
+ * skirt fade (`FAR_FADE` in terrain-glsl.ts): the land past the map's edge fades into
+ * the haze plus the same horizon lift and sun-side glow the dome shows on that ray,
+ * so sky and land meet without a seam. `Stage.setBiome` writes them through `Sky.look`.
+ */
+export const SKY_FAR = {
+  /** The additive horizon haze band (matches the dome's `uHaze * 0.22 * exp(-|h|*14)`). */
+  lift: new THREE.Color(0, 0, 0),
+  /** The additive sun-side glow (matches the dome's `uSunGlow * side^3 * band`). */
+  glow: new THREE.Color(0, 0, 0)
+};
+
+/**
+ * The cloud strips' texture: soft, wide streaks on a transparent canvas. Tiny (256×64),
+ * deterministic, made once — the strips are billboards of this, tinted per biome.
+ */
+function cloudStripTex(): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 64;
+  const g = c.getContext("2d")!;
+  let s = 0x2f6e23;
+  const rnd = () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  for (let i = 0; i < 6; i++) {
+    const w = 60 + rnd() * 150;
+    const h = 3 + rnd() * 6;
+    const a = 0.1 + rnd() * 0.22;
+    g.save();
+    g.translate(rnd() * 256, 6 + rnd() * 52);
+    g.scale(1, h / w);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, w / 2);
+    gr.addColorStop(0, `rgba(255,255,255,${a.toFixed(3)})`);
+    gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr;
+    g.beginPath();
+    g.arc(0, 0, w / 2, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/**
+ * The sky: one inverted sphere plus a few drifting cloud strips, kept centred on the
+ * camera, drawn before everything with no depth test (so it is the background, and the
+ * terrain's skirt simply paints over it). Colours are display-space, like the fog's: the
+ * game's rig looks 40–74° down, so what shows is the sky's low band past the map's edge —
+ * the biome's haze there over the void, a lighter band hugging the horizon, the sun's
+ * glow on the sun's side, the sun's disc and a moonlit fill for the night skies, stars
+ * fading in where that band is dark, and streaks drifting through.
  */
 class Sky {
+  /** The dome and the cloud strips, moved as one (the band is a direction, not a place). */
+  readonly group = new THREE.Group();
   readonly mesh: THREE.Mesh;
   private geo = new THREE.SphereGeometry(100, 32, 16);
+  private stripGeo = new THREE.PlaneGeometry(96, 11);
+  private cloudMat = new THREE.MeshBasicMaterial({
+    map: cloudStripTex(),
+    transparent: true,
+    opacity: 0.3,
+    depthWrite: false,
+    toneMapped: false,
+    side: THREE.DoubleSide
+  });
+  private clouds: THREE.Mesh[] = [];
+  private cloudBase = [-64, 24, 78];
+  private cloudSpeed = [0.16, 0.1, 0.22];
   private u = {
     uHaze: { value: new THREE.Color() },
     uVoid: { value: new THREE.Color() },
     uSunGlow: { value: new THREE.Color() },
     uCloud: { value: new THREE.Color() },
+    uMoon: { value: new THREE.Color() },
     uSunDir: { value: SUN_DIR.clone() },
     uStars: { value: 0.6 },
     uDetail: { value: 1 },
@@ -121,7 +182,7 @@ class Sky {
         }`,
       fragmentShader: /* glsl */ `
         varying vec3 vDir;
-        uniform vec3 uHaze, uVoid, uSunGlow, uCloud, uSunDir;
+        uniform vec3 uHaze, uVoid, uSunGlow, uCloud, uMoon, uSunDir;
         uniform float uStars, uDetail, uExposure, uTime, uLinear;
 
         float hash21( vec2 p ) {
@@ -145,21 +206,36 @@ class Sky {
           // hazier toward the top, which is what the far ground dissolves into.
           float band = exp( - max( 0.0, - h ) * 2.4 );
           vec3 col = mix( uVoid, uHaze, band );
-          // the sun's side of the sky glows (the sun itself is 48° up, out of frame)
+          // the layered gradient: a lighter haze band hugging the horizon; the skirt's far fade
+          // adds the same lift on the same ray (SKY_FAR.lift), so sky and land meet seamless
+          col += uHaze * ( 0.22 * exp( - abs( h ) * 14.0 ) );
+          // the sun's side of the sky glows (the sun itself is 48° up, out of frame at play pitch)
           vec2 azv = vec2( d.x, d.z );
           float al = length( azv );
           vec2 az = al > 1e-4 ? azv / al : vec2( 0.0, 1.0 );
-          float side = max( 0.0, dot( az, normalize( uSunDir.xz ) ) );
+          vec2 sunAz = normalize( uSunDir.xz );
+          float side = max( 0.0, dot( az, sunAz ) );
           col += uSunGlow * ( side * side * side ) * band;
+          // the sun's disc with its own glow, tracking the sun's light (SUN_DIR): off-frame at
+          // play pitch, there for anything that looks up
+          float sdot = dot( d, normalize( uSunDir ) );
+          col += uSunGlow * pow( max( 0.0, sdot ), 40.0 ) * 1.6;
+          col += vec3( 1.0, 0.97, 0.9 ) * ( smoothstep( 0.9994, 0.9997, sdot ) * 2.2 );
+          // moonlit ambience for the game's night skies: a cool fill from the anti-sun side,
+          // scaled by the biome's star count (a dark sky is where the moon's light shows)
+          float mSide = max( 0.0, dot( az, - sunAz ) );
+          col += uMoon * ( mSide * mSide ) * band * uStars * 0.3;
           if ( uDetail > 0.5 ) {
-            // stars in the deep void, thinned where the haze glows
+            // stars in the deep void, and fading in near the horizon where it is dark — thinned
+            // where the sky glows (the sun's side, the moon's side)
             vec2 sp = vec2( atan( d.z, d.x ), asin( clamp( h, -1.0, 1.0 ) ) ) * 46.0;
             vec2 cell = floor( sp ), f = sp - cell;
             float sd = hash21( cell );
             vec2 c2 = vec2( hash21( cell + 1.7 ), hash21( cell + 3.3 ) );
             float dot2 = ( 1.0 - smoothstep( 0.0, 0.07, length( f - c2 ) ) ) * step( 0.962, sd );
             float tw = 0.65 + 0.35 * sin( uTime * 1.6 + sd * 62.0 );
-            col += vec3( 0.72, 0.8, 1.0 ) * ( dot2 * tw * uStars * ( 1.0 - band * 0.85 ) );
+            float dark = 1.0 - min( 1.0, ( side * side * side ) * 2.0 + mSide * mSide * 0.5 );
+            col += vec3( 0.72, 0.8, 1.0 ) * ( dot2 * tw * uStars * dark * ( 0.35 + 0.65 * ( 1.0 - band ) ) );
             // streaks of haze drifting over the band, on the same ground-plane projection the
             // shroud's wisps use, so the sky and the ground read as the same weather
             vec2 cp = d.xz / max( 0.14, abs( d.y ) );
@@ -185,6 +261,19 @@ class Sky {
     this.mesh = new THREE.Mesh(this.geo, mat);
     this.mesh.renderOrder = -1000; // the background: drawn first, everything paints over it
     this.mesh.frustumCulled = false;
+    this.group.add(this.mesh);
+    // three drifting cloud strips: billboards of the canvas streak texture riding the sky's low
+    // band, parented to the dome's group so they follow the camera. Transparent, so they draw
+    // after the opaque world and the terrain occludes them by depth; fog-tinted by the biome.
+    this.cloudBase.forEach((base, i) => {
+      const m = new THREE.Mesh(this.stripGeo, this.cloudMat);
+      m.position.set(base, -6 - i * 1.6, -50 - i * 14);
+      m.lookAt(0, 0, 0); // the group sits at the camera: face its centre
+      m.renderOrder = -900;
+      m.frustumCulled = false;
+      this.clouds.push(m);
+      this.group.add(m);
+    });
   }
 
   look(l: Look): void {
@@ -205,26 +294,42 @@ class Sky {
     this.u.uHaze.value.copy(raw(l.haze));
     this.u.uSunGlow.value.copy(raw(l.sunGlow));
     this.u.uCloud.value.copy(raw(l.cloud));
+    this.u.uMoon.value.copy(raw(l.sky)).multiplyScalar(0.45); // a cool moonlit fill, on the night palette
     this.u.uStars.value = l.stars;
     this.u.uExposure.value = l.exposure;
+    // the cloud strips take the biome's haze colour as authored (the material is untonemapped)
+    this.cloudMat.color.setHex(l.cloud, THREE.LinearSRGBColorSpace);
+    // and the terrain's skirt fade gets the sky's own horizon layers, by reference (SKY_FAR)
+    SKY_FAR.lift.copy(new THREE.Color().setHex(l.haze, THREE.LinearSRGBColorSpace)).multiplyScalar(0.22);
+    SKY_FAR.glow.setHex(l.sunGlow, THREE.LinearSRGBColorSpace);
   }
 
-  /** Stars and drifting haze: the first thing to go when the frame runs short. */
+  /** Stars, drifting haze and the cloud strips: the first thing to go when the frame runs short. */
   detail(on: boolean): void {
     this.u.uDetail.value = on ? 1 : 0;
+    for (const m of this.clouds) m.visible = on;
   }
 
   time(t: number): void {
     this.u.uTime.value = t;
+    // the strips creep west-to-east and wrap, so the sky's weather drifts
+    this.clouds.forEach((m, i) => {
+      const base = this.cloudBase[i] ?? 0;
+      const speed = this.cloudSpeed[i] ?? 0.15;
+      m.position.x = ((base + t * speed + 130) % 260) - 130;
+    });
   }
 
   /** Keep the dome around the camera: its band is a direction, not a place. */
   placeAt(p: THREE.Vector3): void {
-    this.mesh.position.copy(p);
+    this.group.position.copy(p);
   }
 
   dispose(): void {
     this.geo.dispose();
+    this.stripGeo.dispose();
+    this.cloudMat.map?.dispose();
+    this.cloudMat.dispose();
     (this.mesh.material as THREE.Material).dispose();
   }
 }
@@ -352,7 +457,7 @@ export class Stage {
     parent.appendChild(r.domElement);
     this.renderer = r;
     this.scene.fog = this.haze;
-    this.scene.add(this.sky.mesh);
+    this.scene.add(this.sky.group);
 
     // The grade rides over the 3D view, under the 2D overlay's labels; it costs one composited
     // layer, no shader and no frame work. (?post=1 grades in OutputPass itself, see post.ts.)
