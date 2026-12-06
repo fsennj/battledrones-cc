@@ -10,6 +10,7 @@ import { CRAWLER_LEGS, buildingDef, instance, unitDef, unitScale, type ModelDef,
 import { AIR_H, HOVER_H, type P3, type View } from "../three/view";
 import { Ease } from "../three/tween";
 import type { Fx } from "./fx";
+import { FX_TINT } from "./fx";
 import { CARRY_CLEAR, GantryView, GoliathView, type GoliathHost } from "./goliath";
 import type { GroundGfx } from "../three/ground-gfx";
 import type { Box } from "../framing";
@@ -26,6 +27,8 @@ interface UnitView {
   lastFired: number;
   phase: number;
   dustT: number;
+  /** Next engine-exhaust glow (ms). */
+  exhaustT: number;
   /** Rendered ground position (tiles) and body position/height. */
   gx: number;
   gy: number;
@@ -69,6 +72,8 @@ interface CondorView {
   ramp: number;
   low: number;
   washT: number;
+  /** Next downwash light disc (ms). */
+  washGlowT: number;
   /** It just dropped its squads (or took one aboard): it holds low with the ramp down while they jump clear (ms). */
   hold: number;
   /** The bay lights spilling out of the open ramp onto the ground (a child of the root). */
@@ -409,6 +414,8 @@ export class EntityRenderer {
     const now = performance.now();
     if (v.kind === "unit") {
       this.flashes.hit(id, now);
+      // sparks off the armour where it was struck (half the hits — machine-gun fire is relentless)
+      if (Math.random() < 0.5) this.fx.hitSpark({ x: v.gx, y: v.gy, h: v.bh + 0.28 });
       return;
     }
     // (a remembered building out of sight keeps its last-seen look)
@@ -682,7 +689,7 @@ export class EntityRenderer {
     m.root.scale.setScalar(scale);
     const v: UnitView = {
       kind: "unit", m, air: stats.domain === "air", hover: !!stats.hover,
-      face: u.facing, aim: u.aim, recoil: 0, lastFired: u.firedTick, phase: (u.id * 1.37) % (Math.PI * 2), dustT: 0,
+      face: u.facing, aim: u.aim, recoil: 0, lastFired: u.firedTick, phase: (u.id * 1.37) % (Math.PI * 2), dustT: 0, exhaustT: 0,
       gx: u.x, gy: u.y, bh: 0, pitch: 0, roll: 0, bank: 0, visible: true, variant: "normal",
       // units that arrive ranked (Last Stand waves) don't pop their chevrons
       rank: u.rank, chevronPop: 1, top: m.def.height * scale, scale,
@@ -697,7 +704,7 @@ export class EntityRenderer {
       pool.renderOrder = 3;
       pool.visible = false;
       m.root.add(pool);
-      v.condor = { bay, riders: new Map(), ramp: 0, low: 0, washT: 0, hold: 0, pool, poolMat, lift: 0 };
+      v.condor = { bay, riders: new Map(), ramp: 0, low: 0, washT: 0, washGlowT: 0, hold: 0, pool, poolMat, lift: 0 };
     }
     // units roll out of the factory with a quick pop-in
     if (this.world.tick > 1) {
@@ -722,7 +729,7 @@ export class EntityRenderer {
     this.group.add(rig.root);
     const v: UnitView = {
       kind: "unit", m, air: false, hover: false,
-      face: u.facing, aim: u.facing, recoil: 0, lastFired: u.firedTick, phase: 0, dustT: 0,
+      face: u.facing, aim: u.facing, recoil: 0, lastFired: u.firedTick, phase: 0, dustT: 0, exhaustT: 0,
       gx: u.x, gy: u.y, bh: this.v.terrain.groundAt(u.x, u.y), pitch: 0, roll: 0, bank: 0, visible: true, variant: "normal",
       rank: u.rank, chevronPop: 1, top: def.height, scale: 1, squad: rig, condor: null, goliath: null, sx: u.x, sy: u.y
     };
@@ -756,7 +763,7 @@ export class EntityRenderer {
     this.group.add(gv.root);
     const v: UnitView = {
       kind: "unit", m, air: false, hover: false,
-      face: gv.face, aim: u.aim, recoil: 0, lastFired: u.firedTick, phase: 0, dustT: 0,
+      face: gv.face, aim: u.aim, recoil: 0, lastFired: u.firedTick, phase: 0, dustT: 0, exhaustT: 0,
       gx: gv.gx, gy: gv.gy, bh: gv.bh, pitch: 0, roll: 0, bank: 0, visible: true, variant: "normal",
       rank: u.rank, chevronPop: 1, top: gv.top, scale: gv.root.scale.x, squad: null, condor: null, goliath: gv, sx: u.x, sy: u.y
     };
@@ -883,6 +890,17 @@ export class EntityRenderer {
     }
     // hover tanks stir a faint spray over water
     if (v.hover && moved > 0.006 && t.heightAt(gx, gy) < -0.1 && Math.random() < 0.3) this.fx.dust(gx, gy);
+    // a running engine breathes a glow astern, in its team colour: a column of own
+    // units reads at a glance as two colours of exhaust (the light pool decides the rate)
+    if (visible) {
+      v.exhaustT -= dtMs;
+      if (v.exhaustT <= 0 && (v.air || moved > 0.004)) {
+        v.exhaustT = (v.air ? 260 : 200) + Math.random() * 140;
+        const bx = -Math.sin(v.face);
+        const by = Math.cos(v.face);
+        this.fx.exhaust({ x: gx + bx * 0.26, y: gy + by * 0.26, h: v.bh + (v.air ? -0.06 : 0.08) }, bx, by, FX_TINT[u.faction], v.air ? 1.15 : 1);
+      }
+    }
   }
 
   /** Veterancy: a promotion pops the new chevron in. */
@@ -1033,6 +1051,12 @@ export class EntityRenderer {
         const a = Math.random() * Math.PI * 2;
         this.fx.kick(gx + Math.cos(a) * 0.55, gy + Math.sin(a) * 0.55, 1);
         this.fx.kick(gx - Math.cos(a) * 0.55, gy - Math.sin(a) * 0.55, 1);
+      }
+      // the wash's faint disc of light sweeping over the dirt, a few times a second
+      c.washGlowT -= dtMs;
+      if (c.washGlowT <= 0) {
+        c.washGlowT = 260 + Math.random() * 120;
+        this.fx.downwash(gx, gy, c.low);
       }
     }
     // riders: a seated rig per squad aboard (a squad that just climbed in takes its seat as it lands).

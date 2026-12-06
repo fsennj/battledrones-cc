@@ -269,9 +269,11 @@ export class Particles {
 
   constructor() {
     const atlas = particleAtlas();
-    this.ground = new Pool(500, atlas, false, 3.5); // (under the ground marks, order 4)
-    this.norm = new Pool(2400, atlas, false, 5);
-    this.add = new Pool(3000, atlas, true, 6);
+    // (caps sized for the layered FX: a big death burns fire + smoke + sparks + debris + rings
+    // at once, and a fight is many of them. 1.6× the first budget; still three draw calls.)
+    this.ground = new Pool(800, atlas, false, 3.5); // (under the ground marks, order 4)
+    this.norm = new Pool(3600, atlas, false, 5);
+    this.add = new Pool(4800, atlas, true, 6);
     this.group.add(this.ground.mesh, this.norm.mesh, this.add.mesh);
   }
 
@@ -348,6 +350,14 @@ export class Particles {
   /** How full the smoke-and-matter pool is (0–1): optional puffs (missile trails) thin out as it fills, so they never crowd out longer smoke. */
   get load(): number {
     return this.norm.count / this.norm.cap;
+  }
+
+  /**
+   * How full the additive (light) pool is (0–1): glow trails, exhaust plumes and other
+   * optional light decay as it fills, so a big fight keeps its flashes and fireballs.
+   */
+  get addLoad(): number {
+    return this.add.count / this.add.cap;
   }
 
   clear(): void {

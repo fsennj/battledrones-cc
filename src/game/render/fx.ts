@@ -35,10 +35,20 @@ interface Flier {
   trail: boolean;
   /** Distance flown since the last trail puff (tiles). */
   acc: number;
+  /** Set to lay a glowing light streak along the path (the tracer's own glow): its tint. */
+  glow?: number;
+  /** Distance flown since the last glow puff (tiles). */
+  gacc?: number;
   onHit?: () => void;
 }
 
 const LASER_TINT: Record<Faction, number> = { blue: 0x7fd4ff, red: 0xff6a4a, green: 0x8affa6, purple: 0xd6a4ff };
+/**
+ * Team colours for FX that belong to a unit (its exhaust, its hits): the teams'
+ * paint (models.ts TEAMS), lifted a little so a glow reads on gunmetal.
+ * LASER_TINT is brighter and washed out on purpose (a beam); this one sits on the hull.
+ */
+export const FX_TINT: Record<Faction, number> = { blue: 0x3f7fff, red: 0xff4438, green: 0x2fce62, purple: 0xa763ff };
 const DUST_TINT: Record<Biome, number> = {
   temperate: 0x8a7453, desert: 0xd8b77a, arctic: 0xf2f6ff, volcanic: 0x5d5752, tropical: 0xe6dcc4
 };
@@ -132,6 +142,27 @@ const WELD: EmitCfg = {
   tex: TEX.spark, additive: true, life: [180, 420], speed: [0.6, 2.2], up: [0.2, 1.6], size: [0.1, 0.16], grow: [0.2, 0.3],
   alpha: [1, 0], tints: [0xffffff, 0xfff4d0], end: 0xffa040, gravity: -7
 };
+/**
+ * A flier's own glow: a hot little light laid along its path every stretch flown, tinted per
+ * flier (amber for a tracer, orange for a rocket motor), so a shot reads as a burning streak
+ * at camera distance (where the box itself is a few pixels) and the streak hangs in the air
+ * a moment after the round has passed.
+ */
+const GLOW_TRAIL = {
+  tex: TEX.glow, life: 125, size0: 0.06, size1: 0.16, alpha0: 0.45, alpha1: 0, r1: 1, g1: 0.55, b1: 0.2
+};
+/** Rotor wash spread flat over the ground: a wide, faint disc of light, gone in a blink. */
+const WASH_RING: EmitCfg = {
+  tex: TEX.shock, additive: true, flat: true, life: [240, 320], size: [0.9, 1.2], grow: [1.9, 2.3],
+  alpha: [0.12, 0], tints: [0xe4d6bb], easeOut: true
+};
+/** A small light at a hit point: the round's burn mark, winking out inside the dust. */
+const HIT_CORE: EmitCfg = {
+  tex: TEX.glow, additive: true, life: [90, 150], speed: [0, 0.05], size: [0.12, 0.18], grow: [1.3, 1.8],
+  alpha: [0.85, 0], tints: [0xfff2d0, 0xffdc8a], end: 0xff7a1e
+};
+/** Ballistic tracers burn amber; lasers are drawn as beams in the shooter's colour. */
+const TRACER_TINT = 0xffd9a0;
 
 const tracerGeo = new THREE.BoxGeometry(0.035, 0.035, 1);
 let tracerMat: THREE.MeshBasicMaterial | null = null;
@@ -141,6 +172,13 @@ const beamGeo = new THREE.CylinderGeometry(1, 1, 1, 8, 1, true);
 const up = new THREE.Vector3(0, 1, 0);
 const tmpV = new THREE.Vector3();
 const tmpC = new THREE.Color();
+/** A shot's horizontal direction, as a unit pair (for muzzle tongues, ricochet fans). */
+function dirOf(from: P3, to: P3): { x: number; y: number } {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const d = Math.hypot(dx, dy);
+  return d > 1e-4 ? { x: dx / d, y: dy / d } : { x: 0, y: 0 };
+}
 /** Tracers stay at least this many CSS px thick and long, so they still read zoomed out. */
 const TRACER_MIN_W = 1.7;
 const TRACER_MIN_L = 13;
@@ -231,7 +269,8 @@ export class Fx {
   /** A weapon fired from `from` toward `to` (tiles + height). `faction` colours lasers. */
   shot(ev: ShotEvent, from: P3, to: P3, faction: Faction): void {
     const fx: WeaponFx = ev.fx;
-    const flash = (scale: number, tint = 0xffd27a) => this.muzzle(from, scale, tint);
+    const dir = dirOf(from, to);
+    const flash = (scale: number, tint = 0xffd27a) => this.muzzle(from, scale, tint, dir);
     const squad = this.squads?.shooters(ev.sourceId, fx);
     if (squad) {
       this.volley(ev, squad, from, to);
@@ -241,18 +280,18 @@ export class Fx {
       case "cannon":
         flash(0.5);
         this.emit(GUNSMOKE, from, 1);
-        this.tracer(from, to, 1, () => this.impact(to, 0.35, ev.air));
+        this.tracer(from, to, 1, () => this.impact(to, 0.35, ev.air, dir), TRACER_TINT);
         this.sound("cannon", from.x, from.y, 0.8);
         break;
       case "heavy-cannon":
         flash(0.95);
         this.emit({ ...GUNSMOKE, size: [0.22, 0.3] }, from, 2);
-        this.tracer(from, to, 1.8, () => this.impact(to, 0.7, ev.air));
+        this.tracer(from, to, 1.8, () => this.impact(to, 0.7, ev.air, dir), TRACER_TINT);
         this.sound("heavy", from.x, from.y);
         break;
       case "mg":
         flash(0.34);
-        this.tracer(from, to, 0.6);
+        this.tracer(from, to, 0.6, () => this.hitPuff(to, ev.air, dir, 0.55), TRACER_TINT);
         this.sound("mg", from.x, from.y, 0.6);
         break;
       case "flak": {
@@ -261,8 +300,10 @@ export class Fx {
           const p = { x: to.x + (Math.random() - 0.5) * 0.45, y: to.y + (Math.random() - 0.5) * 0.45, h: to.h + (Math.random() - 0.3) * 0.4 };
           this.flash(p, 0.55, 0xffb35a);
           this.emit({ ...this.smoke, size: [0.22, 0.28], life: [600, 1000] }, p, 1);
-          this.emit(SPARKS, p, 3);
-        });
+          this.emit(SPARKS, p, 4);
+          // the burst's hot centre, winking out inside the smoke
+          this.emit(HIT_CORE, p, 1);
+        }, TRACER_TINT);
         this.sound("flak", from.x, from.y, 0.7);
         break;
       }
@@ -272,13 +313,13 @@ export class Fx {
           const ny = to.x - from.x;
           const len = Math.hypot(nx, ny) || 1;
           const o = { x: from.x + (nx / len) * 0.11 * side, y: from.y + (ny / len) * 0.11 * side, h: from.h };
-          this.missile(o, to, 240 + side * 30, false, () => this.impact(to, 0.45, ev.air));
+          this.missile(o, to, 240 + side * 30, false, () => this.impact(to, 0.45, ev.air, dir));
         }
         this.flash(from, 0.35, 0xffc070, 0.7);
         this.sound("rocket", from.x, from.y, 0.7);
         break;
       case "missile":
-        this.missile(from, to, 420, true, () => this.impact(to, 0.5, ev.air));
+        this.missile(from, to, 420, true, () => this.impact(to, 0.5, ev.air, dir));
         this.flash(from, 0.3, 0xffc070, 0.7);
         this.sound("missile", from.x, from.y, 0.7);
         break;
@@ -286,12 +327,17 @@ export class Fx {
         this.beam(from, to, LASER_TINT[faction], 5, 200);
         this.flash(from, 0.42, LASER_TINT[faction]);
         this.flash(to, 0.6, LASER_TINT[faction]);
-        this.emit(SPARKS, to, 3);
+        // the burn point: a fan of sparks skittering on along the shot's line, and where
+        // it strikes ground a puff of dust off the ground
+        this.sparksFan(to, dir.x, dir.y, 4, LASER_TINT[faction]);
+        if (!ev.air) this.dust(to.x, to.y);
         this.sound("laser", from.x, from.y, 0.7);
         break;
       case "shell":
         flash(0.85);
         this.emit({ ...GUNSMOKE, size: [0.22, 0.3] }, from, 3);
+        // the muzzle blast stirs the dust under a big gun
+        if (!ev.fromAir) this.kick(from.x, from.y, 1);
         this.sound("shell", from.x, from.y);
         break;
       case "bomb":
@@ -299,7 +345,7 @@ export class Fx {
         break;
       case "rifle":
         flash(0.24);
-        this.tracer(from, to, 0.45);
+        this.tracer(from, to, 0.45, () => this.hitPuff(to, ev.air, dir, 0.45), TRACER_TINT);
         this.sound("rifle", from.x, from.y, 0.55);
         break;
       case "snipe":
@@ -322,18 +368,16 @@ export class Fx {
         const m = this.squads?.fire(id, i) ?? (k === 0 ? from : null);
         if (!m) return;
         const t = { x: to.x + (Math.random() - 0.5) * spread, y: to.y + (Math.random() - 0.5) * spread, h: to.h + (Math.random() - 0.4) * spread * 0.5 };
+        const dir = dirOf(m, t);
         if (ev.fx === "rifle") {
-          this.muzzle(m, 0.2, 0xffd27a);
-          this.tracer(m, t, 0.42, k < 2 ? () => this.emit({ ...SPARKS, size: [0.12, 0.18] }, t, 2) : undefined);
+          this.muzzle(m, 0.2, 0xffd27a, dir);
+          this.tracer(m, t, 0.42, k < 2 ? () => this.hitPuff(t, ev.air, dir, 0.4) : undefined, TRACER_TINT);
           if (k === 0) this.sound("rifle", m.x, m.y, 0.55);
         } else if (ev.fx === "rockets") {
           // the launcher's backblast puffs out behind the robot
-          const dx = t.x - m.x;
-          const dy = t.y - m.y;
-          const d = Math.hypot(dx, dy) || 1;
-          this.emit({ ...GUNSMOKE, size: [0.12, 0.17] }, { x: m.x - (dx / d) * 0.24, y: m.y - (dy / d) * 0.24, h: m.h }, 2);
+          this.emit({ ...GUNSMOKE, size: [0.12, 0.17] }, { x: m.x - dir.x * 0.24, y: m.y - dir.y * 0.24, h: m.h }, 2);
           this.flash(m, 0.3, 0xffc070, 0.75);
-          this.missile(m, t, 280, false, () => this.impact(t, 0.42, ev.air));
+          this.missile(m, t, 280, false, () => this.impact(t, 0.42, ev.air, dir));
           this.sound("rocket", m.x, m.y, 0.55);
         } else this.rail(m, t);
       };
@@ -344,10 +388,12 @@ export class Fx {
 
   /** The Sniper's rail shot: one instant, white-hot streak, a glowing wake along it and a crack. */
   private rail(from: P3, to: P3): void {
+    const dir = dirOf(from, to);
     this.beam(from, to, 0xffc65a, 3.2, 300);
-    this.muzzle(from, 0.36, 0xfff0c8);
+    this.muzzle(from, 0.36, 0xfff0c8, dir);
     this.flash(to, 0.45, 0xffe2a0);
-    this.emit(SPARKS, to, 5);
+    this.sparksFan(to, dir.x, dir.y, 6, 0xfff0c8);
+    if (Math.hypot(to.x - from.x, to.y - from.y) > 1.5) this.kick(to.x, to.y, 1);
     const n = Math.max(2, Math.round(Math.hypot(to.x - from.x, to.y - from.y) * 1.6));
     for (let i = 1; i < n; i++) {
       const k = i / n;
@@ -356,19 +402,22 @@ export class Fx {
     this.sound("snipe", from.x, from.y, 0.8);
   }
 
-  /** A robot goes down: a spray of sparks and a clank where it lands. */
+  /** A robot goes down: a small pop of light, a spray of sparks, a puff of dust, a clank where it lands. */
   robotDown(p: P3): void {
     this.emit({ ...SPARKS, size: [0.13, 0.2], speed: [0.6, 2.2], up: [0.6, 1.8] }, p, 6);
     this.emit({ ...DEBRIS, size: [0.07, 0.11], speed: [0.4, 1.4], up: [1, 2] }, p, 2);
+    this.emit(HIT_CORE, p, 1);
     this.flash(p, 0.32, 0xffd27a, 0.7);
+    this.dust(p.x, p.y);
     this.sound("clank", p.x, p.y, 0.5);
   }
 
   /** A Mastodon grinds through a squad: sparks and scrap kicked out from under its tracks. */
   crush(x: number, y: number): void {
     const p = { x, y, h: this.v.terrain.surfaceAt(x, y) + 0.08 };
-    this.emit({ ...SPARKS, speed: [0.8, 2.6], up: [0.4, 1.6] }, p, 7);
+    this.emit({ ...SPARKS, speed: [0.8, 2.6], up: [0.4, 1.6] }, p, 8);
     this.emit({ ...DEBRIS, size: [0.08, 0.13], speed: [0.8, 2], up: [1.2, 2.4] }, p, 3);
+    this.flash(p, 0.4, 0xffd27a, 0.8);
     this.kick(x, y, 1);
     this.sound("crush", x, y, 0.75);
   }
@@ -394,18 +443,34 @@ export class Fx {
     );
   }
 
-  /** A muzzle flash: a ragged burst over a small bloom, gone in a few frames. */
-  private muzzle(p: P3, scale: number, tint: number): void {
+  /**
+   * A muzzle flash: a ragged burst over a small bloom, gone in a few frames.
+   * With the shot's direction, a third sprite throws a tongue of fire down the
+   * barrel's line and runs out along it — the flash points where the shot goes.
+   */
+  private muzzle(p: P3, scale: number, tint: number, dir?: { x: number; y: number }): void {
     tmpC.setHex(tint);
+    const r = tmpC.r;
+    const g = tmpC.g;
+    const b = tmpC.b;
     const pt = this.v.particles;
     pt.spawn(
-      { x: p.x, y: p.h, z: p.y, life: 75, tex: TEX.flare, size0: scale * 1.05, size1: scale * 1.35, alpha0: 1, alpha1: 0.2, r: tmpC.r, g: tmpC.g, b: tmpC.b, rot: Math.random() * Math.PI * 2 },
+      { x: p.x, y: p.h, z: p.y, life: 75, tex: TEX.flare, size0: scale * 1.05, size1: scale * 1.35, alpha0: 1, alpha1: 0.2, r, g, b, rot: Math.random() * Math.PI * 2 },
       true
     );
-    pt.spawn({ x: p.x, y: p.h, z: p.y, life: 110, tex: TEX.glow, size0: scale * 0.8, size1: scale * 1.2, alpha0: 0.7, alpha1: 0, r: tmpC.r, g: tmpC.g, b: tmpC.b }, true);
+    pt.spawn({ x: p.x, y: p.h, z: p.y, life: 110, tex: TEX.glow, size0: scale * 0.8, size1: scale * 1.2, alpha0: 0.7, alpha1: 0, r, g, b }, true);
+    if (dir && (dir.x || dir.y))
+      pt.spawn(
+        {
+          x: p.x + dir.x * scale * 0.2, y: p.h, z: p.y + dir.y * scale * 0.2, vx: dir.x * scale * 1.6, vz: dir.y * scale * 1.6, drag: 0.2,
+          life: 95, tex: TEX.flare, size0: scale * 0.55, size1: scale * 1.1, alpha0: 0.85, alpha1: 0, r, g, b,
+          rot: Math.atan2(-dir.y, dir.x), easeOut: true
+        },
+        true
+      );
   }
 
-  private tracer(from: P3, to: P3, scale: number, onHit?: () => void): void {
+  private tracer(from: P3, to: P3, scale: number, onHit?: () => void, glow?: number): void {
     const d = Math.hypot(to.x - from.x, to.y - from.y, to.h - from.h);
     const m = new THREE.Mesh(tracerGeo, tracerMat!);
     // zoomed out, a true-to-scale tracer is thinner than a pixel: keep it legible
@@ -414,7 +479,7 @@ export class Fx {
     m.scale.set(w, w, Math.max(0.32 * scale, TRACER_MIN_L * wpp));
     m.renderOrder = 7;
     this.v.scene.add(m);
-    this.fliers.push({ obj: m, a: from, b: to, c: null, t: 0, dur: Math.min(180, Math.max(50, d * 22)), trail: false, acc: 0, onHit });
+    this.fliers.push({ obj: m, a: from, b: to, c: null, t: 0, dur: Math.min(180, Math.max(50, d * 22)), trail: false, acc: 0, glow, gacc: 0, onHit });
     this.place(m, from, to);
   }
 
@@ -431,7 +496,8 @@ export class Fx {
         h: Math.max(from.h, to.h) + 0.6
       };
     } else c = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2, h: Math.max(from.h, to.h) + 0.25 };
-    this.fliers.push({ obj: m, a: from, b: to, c, t: 0, dur, trail: true, acc: 0, onHit });
+    // its smoke trail (in update) plus a burning streak of light along the path
+    this.fliers.push({ obj: m, a: from, b: to, c, t: 0, dur, trail: true, acc: 0, glow: 0xffb347, gacc: 0, onHit });
     this.place(m, from, to);
   }
 
@@ -492,25 +558,126 @@ export class Fx {
     this.emit(tints ? { ...SPARKS, tints, end: tints[0], gravity: -2 } : SPARKS, p, n);
   }
 
-  // --------------------------------------------------------- explosions ---
-
-  private impact(p: P3, size: number, air: boolean): void {
-    this.emit(SPARKS, p, Math.round(3 + size * 4));
-    if (size > 0.4) this.boom(p, size * 0.6, air, false, 1, 0.7);
-    else {
-      this.flash(p, size * 1.2, 0xffc26a);
-      this.muzzle(p, size * 1.3, 0xffe2b0);
+  /**
+   * A fan of sparks off a strike, skittering on along the shot's line `dir`
+   * (a ricochet reading where the round came from) instead of spraying evenly.
+   * Optional tint for energy weapons.
+   */
+  sparksFan(p: P3, dirx: number, diry: number, n: number, tint?: number): void {
+    const pt = this.v.particles;
+    const base = Math.atan2(-diry, dirx);
+    for (let i = 0; i < n; i++) {
+      const a = base + (Math.random() - 0.5) * 1.5;
+      const sp = 1.6 + Math.random() * 3.4;
+      if (tint !== undefined) tmpC.setHex(tint);
+      else tmpC.setHex(i % 3 === 0 ? 0xffffff : 0xfff0c0);
+      pt.spawn(
+        {
+          x: p.x, y: p.h, z: p.y, vx: Math.cos(a) * sp, vy: 0.5 + Math.random() * 2.2, vz: -Math.sin(a) * sp, drag: 0.25, gravity: -7.5,
+          life: 170 + Math.random() * 300, tex: TEX.spark, size0: 0.18 + Math.random() * 0.08, size1: 0.05, alpha0: 1, alpha1: 0,
+          r: tmpC.r, g: tmpC.g, b: tmpC.b, r1: 1, g1: 0.54, b1: 0.16
+        },
+        true
+      );
     }
-    if (!air && size > 0.3) this.dust(p.x, p.y);
   }
 
   /**
-   * A layered blast: a brief white-hot flash, a fireball of ragged flame
-   * that cools from yellow to red and burns out fast as it swells (so it
-   * hands over to the smoke instead of lingering as a muddy ball), a hot
-   * core glowing inside the smoke a moment longer, a column of sun-lit
-   * smoke that outlives it all, and on the ground a shock ring, a skirt of
-   * kicked-up dust and a scorch mark (spray and no scorch on water).
+   * A light hit — a machine-gun or rifle round landing: a small burn of light, a
+   * short fan of sparks running on along the shot's line and, on the ground, a
+   * puff of dust. Small-calibre fire is relentless, so it stays to a few
+   * particles and drops the dust in a crowded fight.
+   */
+  hitPuff(p: P3, air: boolean, dir: { x: number; y: number }, k = 1): void {
+    if (!air && this.liquid(p.x, p.y)) {
+      this.splash(p.x, p.y, 1);
+      return;
+    }
+    this.emit(HIT_CORE, p, 1);
+    this.sparksFan(p, dir.x, dir.y, Math.max(1, Math.round(2 * k)));
+    if (!air && this.v.particles.load < 0.7) this.dust(p.x, p.y);
+  }
+
+  // ------------------------------------------------------------- per unit ---
+
+  /**
+   * A unit's running engine: a glow in its team colour behind it, drifting back
+   * the way it came (`bx`, `by` point astern, as a unit vector), so a column of
+   * own units reads as two colours of exhaust. Skipped when the light pool is
+   * full: a fight keeps its flashes.
+   */
+  exhaust(p: P3, bx: number, by: number, tint: number, scale = 1): void {
+    const pt = this.v.particles;
+    if (pt.addLoad > 0.75) return;
+    tmpC.setHex(tint);
+    pt.spawn(
+      {
+        x: p.x, y: p.h, z: p.y, vx: bx * 0.22, vy: 0.06, vz: by * 0.22, drag: 0.3, life: 150 + Math.random() * 120,
+        tex: TEX.glow, size0: 0.07 * scale + 0.02, size1: 0.15 * scale + 0.03, alpha0: 0.4, alpha1: 0,
+        r: tmpC.r, g: tmpC.g, b: tmpC.b, r1: 1, g1: 0.55, b1: 0.22
+      },
+      true
+    );
+  }
+
+  /**
+   * Rotor downwash over the ground: dust blown out in a ring under the fans and
+   * a wide, faint disc of light sweeping out over the dirt — what makes a
+   * low-hovering aircraft feel like it weighs something.
+   */
+  downwash(x: number, y: number, k = 1): void {
+    const n = k > 0.8 ? 2 : 1;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 0.4 + Math.random() * 0.35;
+      this.kick(x + Math.cos(a) * r, y + Math.sin(a) * r, 1);
+    }
+    if (this.v.particles.addLoad > 0.7) return;
+    this.emit(WASH_RING, { x, y, h: this.v.terrain.surfaceAt(x, y) + 0.05 }, 1);
+  }
+
+  /**
+   * A hit landing on a hull: sparks off the armour where it struck, a wink of
+   * light, and (with the attacker's point) a fan of sparks running on along the
+   * shot's line. Cheap by design — it fires on every hit.
+   */
+  hitSpark(p: P3, tint?: number, from?: { x: number; y: number }): void {
+    if (this.v.particles.addLoad > 0.85) return;
+    this.flash(p, 0.22, tint ?? 0xffe2b0, 0.75);
+    if (from) {
+      const dx = p.x - from.x;
+      const dy = p.y - from.y;
+      const d = Math.hypot(dx, dy) || 1;
+      this.sparksFan(p, dx / d, dy / d, 3, tint);
+    } else this.sparks(p, 3, tint ? [tint] : undefined);
+  }
+
+  // --------------------------------------------------------- explosions ---
+
+  private impact(p: P3, size: number, air: boolean, dir?: { x: number; y: number }): void {
+    if (dir) this.sparksFan(p, dir.x, dir.y, Math.round(2 + size * 4));
+    else this.emit(SPARKS, p, Math.round(3 + size * 4));
+    if (size > 0.4) this.boom(p, size * 0.6, air, false, 1, 0.7);
+    else {
+      this.flash(p, size * 1.2, 0xffc26a);
+      this.muzzle(p, size * 1.3, 0xffe2b0, dir);
+    }
+    // a round that strikes the ground kicks up dust where it lands; a fat one throws dirt out too
+    if (!air && size > 0.25) {
+      this.dust(p.x, p.y);
+      if (size > 0.5) this.kick(p.x, p.y, 2);
+    }
+  }
+
+  /**
+   * A layered blast, in stages: a white-hot flash, then a fireball of ragged
+   * flame that cools from yellow to red and burns out fast as it swells (so it
+   * hands over to the smoke instead of lingering as a muddy ball), the blast
+   * front racing out along the ground, dirt kicked out in a skirt, embers
+   * tossed up — and a column of sun-lit smoke that outlives it all, over a
+   * scorch mark (spray and no scorch on water). The stages are a few tens of
+   * milliseconds apart, which is what makes a death read as an event instead
+   * of a pop: the eye catches the flash, then the fire, then the ring.
    * `flashK`/`flashA` size the bloom: small deaths keep it modest so the
    * fight underneath stays readable; building deaths keep the full flare.
    */
@@ -518,41 +685,67 @@ export class Fx {
     const pt = this.v.particles;
     // big blasts overlap many additive puffs: dim each so the fireball stays orange, not white
     const k = size > 1 ? 1 / Math.sqrt(size) : 1;
+    const n = (a: number, b: number) => Math.round(a + size * b);
+    // stage 1 (0 ms): the flash — a bloom of light, and a hard white core in it.
     this.flash(p, size * flashK, 0xffc870, flashA * k);
     tmpC.setHex(0xfff2d0);
     pt.spawn({ x: p.x, y: p.h + 0.1, z: p.y, life: 110, tex: TEX.glow, size0: size * 0.65, size1: size * 1.12, alpha0: 0.78 * k * Math.min(1, flashA + 0.1), alpha1: 0, r: tmpC.r, g: tmpC.g, b: tmpC.b }, true);
-    const n = (a: number, b: number) => Math.round(a + size * b);
-    // smoke first, so the fire draws over it
+    // the smoke goes up at once, so the fire (spawned later) draws over it
     pt.emit(
       { ...this.smoke, size: [0.32 * size + 0.18, 0.45 * size + 0.22], life: [1100 + size * 300, 1900 + size * 500], up: [0.4, 0.75 + size * 0.2], speed: [0.1, 0.25 + size * 0.2] },
       p.x, p.y, p.h + 0.15, n(1.5, 2.5)
     );
-    // the fireball's body: opaque flame (reads on snow and sand alike), loosely clustered so it
-    // billows rather than merging into one disc, that burns out fast into the smoke behind it
-    pt.emit(
-      {
-        tex: TEX.fire, life: [280 + size * 40, 460 + size * 90], speed: [0.2 * size, 0.9 * size + 0.2], up: [0.3, 0.9], drag: 0.12,
-        size: [0.3 * size + 0.1, 0.55 * size + 0.16], grow: [1.5, 2.3], easeOut: true, spin: 1.6, spread: 0.14 * size,
-        alpha: [1, 0], fadeFast: true, tints: [0xffdc8a, 0xffc060, 0xffa848], end: 0xc4400e
-      },
-      p.x, p.y, p.h + 0.1, n(2, 3)
-    );
-    // its hot core, still glowing inside the smoke a moment after the flames are spent
-    pt.emit(
-      {
-        tex: TEX.fire, additive: true, life: [300, 480 + size * 90], speed: [0.05 * size, 0.25 * size], up: [0.2, 0.5], drag: 0.2,
-        size: [0.36 * size + 0.1, 0.5 * size + 0.12], grow: [1.2, 1.5], easeOut: true, spin: 1.6,
-        alpha: [0.65 * k, 0], tints: [0xffa040, 0xffb347], end: 0xa82c08
-      },
-      p.x, p.y, p.h + 0.1, n(1, 2)
-    );
-    if (size >= 0.9) this.emit(EMBERS, p, n(-1, 3));
-    if (!air && size >= 0.5) {
+    const tw = this.v.tweens;
+    // stage 2 (+45 ms): the fireball's body — opaque flame (reads on snow and sand alike),
+    // loosely clustered so it billows rather than merging into one disc, that burns out fast
+    // into the smoke behind it; and its hot core, glowing on inside the smoke a moment longer
+    tw.after(45, () => {
+      pt.emit(
+        {
+          tex: TEX.fire, life: [280 + size * 40, 460 + size * 90], speed: [0.2 * size, 0.9 * size + 0.2], up: [0.3, 0.9], drag: 0.12,
+          size: [0.3 * size + 0.1, 0.55 * size + 0.16], grow: [1.5, 2.3], easeOut: true, spin: 1.6, spread: 0.14 * size,
+          alpha: [1, 0], fadeFast: true, tints: [0xffdc8a, 0xffc060, 0xffa848], end: 0xc4400e
+        },
+        p.x, p.y, p.h + 0.1, n(2, 3)
+      );
+      pt.emit(
+        {
+          tex: TEX.fire, additive: true, life: [300, 480 + size * 90], speed: [0.05 * size, 0.25 * size], up: [0.2, 0.5], drag: 0.2,
+          size: [0.36 * size + 0.1, 0.5 * size + 0.12], grow: [1.2, 1.5], easeOut: true, spin: 1.6,
+          alpha: [0.65 * k, 0], tints: [0xffa040, 0xffb347], end: 0xa82c08
+        },
+        p.x, p.y, p.h + 0.1, n(1, 2)
+      );
+    });
+    // stage 3 (+95 ms): the blast front out along the ground, the skirt of dirt, embers on the way up
+    tw.after(95, () => {
+      if (size >= 0.9) this.emit(EMBERS, p, n(-1, 3));
+      if (air || size < 0.5) return;
       const water = !this.lava && this.liquid(p.x, p.y);
       this.shock(p.x, p.y, size, water ? 0xc4ecff : 0xffd9a0, water ? 0.46 : 0.32, water ? 460 : 300);
       if (size >= 0.6) this.kick(p.x, p.y, n(1, 3));
-    }
-    if (decal && !air) this.decal(p.x, p.y, size);
+    });
+    // stage 4 (+190 ms): what is left of it on the ground
+    if (decal && !air) tw.after(190, () => this.decal(p.x, p.y, size));
+  }
+
+  /**
+   * A secondary blast a beat after the main one — a fuel tank or a rack of
+   * ammunition going, a few strides out: its own small fireball, sparks and
+   * embers, and a fresh bloom. What turns one big death into an event.
+   */
+  secondaryBlast(p: P3, size = 0.5): void {
+    this.flash(p, size * 1.7, 0xffb347, 0.8);
+    this.v.particles.emit(
+      {
+        tex: TEX.fire, life: [220, 380], speed: [0.2, 0.6], up: [0.3, 0.7], drag: 0.15, size: [0.2 * size + 0.12, 0.3 * size + 0.18],
+        grow: [1.5, 2.1], easeOut: true, spin: 2, alpha: [0.95, 0], fadeFast: true, tints: [0xffdc8a, 0xffb347], end: 0xc4400e
+      },
+      p.x, p.y, p.h, 2
+    );
+    this.sparks(p, 4);
+    this.emit(EMBERS, p, 1);
+    if (size >= 0.5) this.emit({ ...DEBRIS, size: [0.08, 0.14], speed: [0.6, 1.8], up: [1.2, 2.6] }, p, 2);
   }
 
   /** A blast front racing out along the ground. */
@@ -580,6 +773,8 @@ export class Fx {
 
   explosion(ev: Extract<FxEvent, { type: "explosion" }>, at: P3): void {
     if (ev.kind === "building") {
+      // a building comes down in a chain: blasts walking across the footprint, each with its own
+      // fireball, then the fire cooking off a second later, the whole thing under one dark plume
       const size = ev.size;
       for (let i = 0; i < 3 + size * 2; i++) {
         const o = { x: at.x + (Math.random() - 0.5) * size * 0.8, y: at.y + (Math.random() - 0.5) * size * 0.8, h: at.h + Math.random() * 0.5 };
@@ -588,26 +783,58 @@ export class Fx {
       this.emit({ ...DEBRIS, speed: [1.2, 3.4], size: [0.14, 0.28] }, { ...at, h: at.h + 0.4 }, 16);
       this.shock(at.x, at.y, size * 0.9, 0xffe0b0, 0.6, 420);
       this.v.tweens.after(250, () => this.plume(at.x, at.y, at.h + 0.3, 0.8 + size * 0.25, 3 + Math.round(size * 2)));
+      // the fire catches the rest of it: secondary blasts out at the edges, embers raining down,
+      // and a second blast front rolling over the dust the first one threw out
+      this.v.tweens.after(430, () => {
+        for (let i = 0; i < 2 + Math.round(size); i++) {
+          const a = Math.random() * Math.PI * 2;
+          const r = size * (0.3 + Math.random() * 0.45);
+          this.v.tweens.after(i * 130, () =>
+            this.secondaryBlast({ x: at.x + Math.cos(a) * r, y: at.y + Math.sin(a) * r, h: this.v.terrain.surfaceAt(at.x + Math.cos(a) * r, at.y + Math.sin(a) * r) + 0.2 }, 0.55)
+          );
+        }
+      });
+      this.v.tweens.after(560, () => this.shock(at.x, at.y, size * 1.5, 0xffcf9a, 0.4, 620));
+      this.v.tweens.after(180, () => this.emit({ ...EMBERS, life: [900, 1600] }, { ...at, h: at.h + 1.2 }, 6 + Math.round(size * 4)));
+      for (let i = 0; i < 5; i++) this.dust(at.x + (Math.random() - 0.5) * size * 2, at.y + (Math.random() - 0.5) * size * 2);
       // camera shake is decided by render/juice-view.ts (on-screen deaths only)
       this.sound("bigExplosion", at.x, at.y);
     } else if (ev.kind === "unit" && !ev.air && this.squads?.diedAt(ev.x, ev.y)) {
       // a robot squad wiped out: its last robots topple in sparks (render/entities.ts), no fireball
-      this.emit({ ...SPARKS, speed: [0.8, 2.6] }, { ...at, h: at.h + 0.1 }, 6);
+      this.emit({ ...SPARKS, speed: [0.8, 2.6] }, { ...at, h: at.h + 0.1 }, 7);
       this.flash(at, 0.5, 0xffd27a, 0.6);
+      this.dust(at.x, at.y);
     } else if (ev.kind === "unit") {
       // small hulls pop smaller; Mastodons and Hornets keep their big fireball. A ground
       // unit's wreck appears where it died: the blast erupts out of it, not hidden inside it
+      const big = ev.size >= 1;
       const c = ev.air ? at : { x: at.x, y: at.y, h: at.h + 0.22 };
-      this.boom(c, ev.size >= 1 ? 0.8 + ev.size : 0.5 + ev.size * 0.85, ev.air, true, 0.9, 0.85);
-      this.emit(DEBRIS, c, 7);
-      this.emit(SPARKS, c, 5);
+      this.boom(c, big ? 0.8 + ev.size : 0.55 + ev.size * 0.9, ev.air, true, 0.95, 0.85);
+      this.emit(DEBRIS, c, big ? 11 : 5);
+      this.sparks(c, big ? 8 : 4);
       this.sound("explosion", at.x, at.y, 0.9);
+      if (big) {
+        // a heavy hull keeps going: its fuel and its rack cook off a beat later, a stride out
+        for (let i = 0; i < 2; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const r = 0.18 + Math.random() * 0.3;
+          const p = { x: c.x + Math.cos(a) * r, y: c.y + Math.sin(a) * r, h: c.h };
+          this.v.tweens.after(170 + i * 190, () => this.secondaryBlast(p, 0.4 + Math.random() * 0.25));
+        }
+        if (!ev.air) this.v.tweens.after(150, () => this.emit({ ...EMBERS, life: [800, 1400] }, { ...c, h: c.h + 0.5 }, 5));
+      }
+      if (!ev.air) {
+        // the dust ring the wreck rolls out over the ground it fell on
+        this.kick(at.x, at.y, big ? 4 : 2);
+        for (let i = 0; i < (big ? 3 : 1); i++) this.dust(at.x + (Math.random() - 0.5) * 0.8, at.y + (Math.random() - 0.5) * 0.8);
+      }
       // the wreck falls to the ground and burns out there (over water or lava it sinks: render/wrecks.ts splashes it)
       if (ev.air && !this.liquid(at.x, at.y))
         this.v.tweens.after(300, () => this.boom({ x: at.x, y: at.y, h: this.v.terrain.surfaceAt(at.x, at.y) + 0.3 }, 0.6, false, true));
     } else {
       this.boom(at, 0.5 + ev.size * 0.7, false, true, 1.1, 0.8);
-      this.emit(DEBRIS, at, 3);
+      this.emit(DEBRIS, at, 4);
+      this.dust(at.x, at.y, 2);
       this.sound("explosion", at.x, at.y, 0.7);
     }
   }
@@ -670,6 +897,11 @@ export class Fx {
   /** Shards of metal or rock tossed up. */
   debris(p: P3, n: number): void {
     this.emit(DEBRIS, p, n);
+  }
+
+  /** Glowing embers tossed up off a wreck, drifting down as they cool (a hull bursting on impact). */
+  embers(p: P3, n: number): void {
+    this.emit(EMBERS, p, n);
   }
 
   /**
@@ -780,14 +1012,18 @@ export class Fx {
   }
 
   /**
-   * A Goliath's death blast: its reactor going (a fireball no bigger than a
-   * Mastodon's, sparks and shards out of its chest at `at`) — the fall is
-   * the show, not the blast (render/goliath.ts topples it).
+   * A Goliath's death blast, in stages: the reactor going (a fireball no bigger
+   * than a Mastodon's, sparks and shards out of its chest at `at`), the shock
+   * front off its hull, then its mortar pods cooking off over the shoulders a
+   * beat later — the fall is the show, not the blast (render/goliath.ts topples it).
    */
   goliathBlast(at: P3): void {
-    this.boom(at, 1.2, false, false, 1, 0.85);
-    this.emit({ ...SPARKS, speed: [1, 3.4] }, at, 10);
-    this.emit(DEBRIS, at, 8);
+    this.boom(at, 1.3, false, false, 1.1, 0.95);
+    this.emit({ ...SPARKS, speed: [1, 3.4] }, at, 12);
+    this.emit(DEBRIS, at, 9);
+    this.shock(at.x, at.y, 1.5, 0xffd9a0, 0.4, 380);
+    this.v.tweens.after(200, () => this.secondaryBlast({ x: at.x - 0.45, y: at.y + 0.1, h: at.h + 0.25 }, 0.5));
+    this.v.tweens.after(390, () => this.secondaryBlast({ x: at.x + 0.45, y: at.y - 0.1, h: at.h + 0.2 }, 0.45));
     this.sound("explosion", at.x, at.y, 0.9);
   }
 
@@ -818,6 +1054,9 @@ export class Fx {
     const step = this.trailStep();
     for (const f of this.fliers) {
       f.t += dtMs;
+      const ox2 = f.obj.position.x;
+      const oy2 = f.obj.position.y;
+      const oz2 = f.obj.position.z;
       const k = Math.min(1, f.t / f.dur);
       let x: number;
       let y: number;
@@ -849,6 +1088,21 @@ export class Fx {
           pt.emit(TRAIL, ox + (pos.x - ox) * s, oz + (pos.z - oz) * s, oy + (pos.y - oy) * s, 1);
         }
         pt.emit(EXHAUST, x, y, h, 1);
+      }
+      if (f.glow !== undefined && dtMs > 0 && pt.addLoad < 0.8) {
+        // the round's own light, laid along the path every stretch flown: a burning streak
+        // that hangs in the air a moment after the round has passed
+        f.gacc = (f.gacc ?? 0) + moved;
+        const gstep = f.trail ? 0.34 : 0.45;
+        while (f.gacc >= gstep) {
+          f.gacc -= gstep;
+          const s = moved > 0 ? Math.max(0, 1 - f.gacc / moved) : 1;
+          tmpC.setHex(f.glow);
+          pt.spawn(
+            { x: ox2 + (pos.x - ox2) * s, y: oy2 + (pos.y - oy2) * s, z: oz2 + (pos.z - oz2) * s, ...GLOW_TRAIL, r: tmpC.r, g: tmpC.g, b: tmpC.b },
+            true
+          );
+        }
       }
       f.obj.position.copy(pos);
       if (k >= 1) {

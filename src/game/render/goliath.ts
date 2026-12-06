@@ -689,6 +689,12 @@ export class GoliathView {
   /** It was destroyed: begin the topple (call updateFall every frame until it says it's done). */
   startFall(): void {
     if (this.fall) return;
+    // the reactor lets go: a bloom through the chest, sparks off the joints — the legs give next
+    if (this.visible) {
+      const c = p3(this.rig.point("torso", [0, 0.5, 0.1], tmp));
+      this.host.fx.flash(c, 1.15, 0xffd9a0, 0.95);
+      this.host.fx.sparks(c, 10);
+    }
     // it falls across the screen (east or west, a little toward the camera), where a fall reads best:
     // over the edge of a foot, about the axis square to that way (taken into its own turned space)
     const sign = Math.random() < 0.5 ? -1 : 1;
@@ -739,6 +745,8 @@ export class GoliathView {
       const p = p3(this.rig.point(j, [(Math.random() - 0.5) * 0.4, 0.3, (Math.random() - 0.5) * 0.4], tmp));
       fx.sparks(p, 5);
       fx.flash(p, 0.5, 0xffb347, 0.7);
+      // every third hit is a rack cooking off inside the hull: a fireball out of the plating
+      if (Math.random() < 0.34) fx.secondaryBlast(p, 0.4);
     }
     // then over it goes, round a foot's edge, faster and faster
     const fk = clamp01((f.t - STAGGER_MS) / FALL_MS);
@@ -785,7 +793,12 @@ export class GoliathView {
     const fx = this.host.fx;
     const p = this.rig.point("torso", [0, 0.4, 0], tmp);
     fx.slam(p.x, p.z, 2.6);
+    // the hull bursts on impact: fire between the plates, embers raining, and the fuel
+    // going a beat later, well out from where it fell
+    fx.flash({ x: p.x, y: p.z, h: this.host.v.terrain.surfaceAt(p.x, p.z) + 0.4 }, 1.9, 0xffc870, 0.9);
+    fx.embers({ x: p.x, y: p.z, h: this.host.v.terrain.surfaceAt(p.x, p.z) + 0.6 }, 8);
     this.host.v.tweens.after(120, () => fx.plume(p.x, p.z, this.host.v.terrain.surfaceAt(p.x, p.z) + 0.4, 1.3, 5));
+    this.host.v.tweens.after(260, () => fx.secondaryBlast({ x: p.x + 0.9, y: p.z - 0.5, h: this.host.v.terrain.surfaceAt(p.x + 0.9, p.z - 0.5) + 0.2 }, 0.6));
     fx.sound("topple", p.x, p.z);
     setVariant(this.rig.root, "burnt");
     const rig = this.host.v.rig;
