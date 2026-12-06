@@ -1,4 +1,5 @@
 import { POST } from "./post";
+import { terrainDetail, whiteTexel } from "./terrain-tex";
 import type * as THREE from "three";
 
 /**
@@ -50,6 +51,23 @@ vec3 bdDim( vec3 c, float od ) {
   float k = smoothstep( 0.0, 0.55, od );
   float l = dot( c, vec3( 0.3, 0.55, 0.15 ) );
   return mix( c, vec3( l ), k * 0.6 ) * ( 1.0 - k * 0.5 );
+}
+`;
+
+/**
+ * The paint as a graded print: a vibrance lift and a gentle contrast curve, done in gamma
+ * space — where the artist painted and where the eye reads colour. The painted maps are
+ * mid-tone and the light on the battlefield is cool and dim, so at gameplay zoom the ground
+ * flattens toward grey; this puts the colour and the separation back without inventing hues.
+ * (Its own block: the ground's declarations need the fog-of-war uniforms, the crags' don't.)
+ */
+const GRADE_DECL = /* glsl */ `
+vec3 bdGrade( vec3 c ) {
+  vec3 g = pow( max( c, vec3( 0.0 ) ), vec3( 0.4545 ) );
+  float l = dot( g, vec3( 0.2126, 0.7152, 0.0722 ) );
+  g = mix( vec3( l ), g, 1.10 );
+  g = clamp( ( g - 0.5 ) * 1.06 + 0.495, 0.0, 1.0 );
+  return pow( g, vec3( 2.2 ) );
 }
 `;
 
@@ -124,6 +142,11 @@ export interface GroundUniforms extends EdgeUniforms {
 export interface SurfaceUniforms {
   uSurfaceDetail: { value: THREE.Texture };
   uSurfaceMask: { value: THREE.DataTexture };
+  /**
+   * Shore distance per tile, 0 at the water and 1 a tile inland (terrain-tex.ts: shoreMask).
+   * Optional: without it the ground simply has no wet band, so nothing needs wiring.
+   */
+  uShore?: { value: THREE.Texture | null };
 }
 
 /**
@@ -161,7 +184,45 @@ const CLIFF_WALLS = /* glsl */ `
             diffuseColor.rgb = mix( diffuseColor.rgb, bdRockDetail( t ) * vStone.rgb * foot, wall );
           }
         }
+        // the talus at a cliff's foot: its own stone, spread over the slope in a top-down projection
+        // and broken up by the grit, so the wall's foot blends into the ground instead of ending on a crease
+        float talus =
+          smoothstep( 0.16, 0.5, vSteep ) * ( 1.0 - smoothstep( 0.55, 0.86, vSteep ) ) * smoothstep( 0.25, 0.6, vStone.a );
+        if ( talus > 0.004 ) {
+          vec3 rp = vFowW * uRockK.x;
+          vec3 stone = bdRockDetail(
+            textureLod( uRock, rp.xz + vec2( 0.19, 0.53 ), bdRockLod( rdx * uRockK.x, rdy * uRockK.x ) ).rgb
+          );
+          float rubble = texture2D( uDetail2, vFowW.xz * 0.5 + vec2( 0.13, 0.41 ) ).r;
+          diffuseColor.rgb = mix(
+            diffuseColor.rgb,
+            stone * vStone.rgb * ( 0.7 + 0.38 * rubble ) * ( 0.76 + 0.28 * vFowW.y ),
+            talus * ( 0.4 + 0.32 * rubble )
+          );
+        }
       }`;
+
+/**
+ * Roads (ground shader, with the surface mask): the painted road ends on a hard tile edge, so its rim
+ * becomes gravel, its asphalt scuffs along the wear streaks, and the aggregate polishes where traffic runs.
+ * `mdt` is the material detail, `dClose` how much close-up detail this pixel carries.
+ */
+const ROAD_WEAR = /* glsl */ `
+        {
+          vec4 sw = texture2D( uSurfaceMask, bdMirror( wp ) / ( uFowSize - 2.0 ) );
+          float road = sw.b;
+          // the painted road ends on a hard tile edge; a thin shoulder of its own gravel, patchily
+          // laid, breaks that edge up without drawing the road's outline in
+          float rim = smoothstep( 0.22, 0.5, road ) * ( 1.0 - smoothstep( 0.5, 0.78, road ) );
+          vec3 gravel = mix( diffuseColor.rgb, vec3( 0.38, 0.36, 0.33 ), 0.55 ) * ( 0.8 + 0.5 * mdt.r );
+          diffuseColor.rgb = mix( diffuseColor.rgb, gravel, rim * ( 0.2 + 0.24 * mdt.g ) * dClose );
+          // worn pale scuffs along the wear streaks (the paint is gone there), the road's tone flattened
+          float scuff = smoothstep( 0.6, 0.92, mdt.g );
+          float rl = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
+          diffuseColor.rgb = mix( diffuseColor.rgb, mix( diffuseColor.rgb, vec3( rl * 1.12 ), 0.38 ), scuff * road * dClose );
+          // the road's own sheen: fine streaks of crushed, polished aggregate
+          diffuseColor.rgb *= 1.0 + ( mdt.g - 0.5 ) * 0.1 * road;
+        }`;
 
 /** Replace a shader chunk, or throw if it's gone (a three.js update renamed it): the patch would silently do nothing. */
 function swap(src: string, anchor: string, by: string): string {
@@ -177,6 +238,10 @@ export function patchGround(
   s: Shader, u: GroundUniforms, rock: RockUniforms | null = null, surface: SurfaceUniforms | null = null
 ): void {
   Object.assign(s.uniforms, u, rock ?? {}, surface ?? {});
+  // the ground's own material detail (terrain-tex.ts): the patch carries it, so no uniform list grows
+  s.uniforms.uDetail2 ??= { value: terrainDetail() };
+  // …and the shore's wet band, which stays off (a full white mask) on a map that isn't given one
+  s.uniforms.uShore ??= { value: whiteTexel() };
   let attributes = "attribute float aContactShade;\nvarying float vContactShade;";
   let varyings = "vContactShade = aContactShade;";
   if (rock) {
@@ -192,10 +257,13 @@ export function patchGround(
       "#include <fog_pars_fragment>",
       `#include <fog_pars_fragment>\n${EDGE_DECL}\n${rock ? `${ROCK_DECL}\nvarying vec4 vStone;\nvarying float vSteep;` : ""}
       ${surface ? "uniform sampler2D uSurfaceDetail;\nuniform sampler2D uSurfaceMask;" : ""}
+      uniform sampler2D uShore;
+      uniform sampler2D uDetail2;
       uniform vec3 uDetail;
       uniform vec4 uGroundGrade;
       uniform vec3 uFarGround;
-      varying float vContactShade;`
+      varying float vContactShade;
+      ${GRADE_DECL}`
     )
     .replace(
       "#include <map_fragment>",
@@ -259,7 +327,41 @@ export function patchGround(
         float g0 = texture2D( uTNoise, gp ).r;
         float g1 = texture2D( uTNoise, gp + vec2( 0.0045, 0.0035 ) ).r;
         diffuseColor.rgb *= 1.0 + ( g0 - 0.5 ) * uDetail.x + ( g1 - g0 ) * uDetail.y * closeDetail;
+        {
+          // The ground's own material, two tiles a repeat: grit that catches the light, stone joints
+          // between the slabs, a broad tonal blotch — so the paint reads as a surface, not a print.
+          vec4 mdt = texture2D( uDetail2, wp * 0.5 + vec2( 0.13, 0.41 ) );
+          float dClose = closeDetail * ( 1.0 - smoothstep( 0.0, 0.6, od ) );
+          // broad tonal blotch: the ground is not one flat colour anywhere
+          diffuseColor.rgb *= 0.88 + 0.24 * mdt.a;
+          // grit, embossed the same way as the paint, so it has a lit and a shaded side
+          float gritLit = texture2D( uDetail2, wp * 0.5 + vec2( 0.1316, 0.4112 ) ).r - mdt.r;
+          diffuseColor.rgb *= 1.0 + ( ( mdt.r - 0.5 ) * 0.17 + gritLit * 3.2 ) * dClose;
+          // pebbles, dry seed and chaff at four times the density: what the ground is actually made of,
+          // and what a close camera sees. Lit on the north-west, shadowed to the south-east.
+          float peb = texture2D( uDetail2, wp * 2.0 + vec2( 0.71, 0.29 ) ).r;
+          float pebLit = texture2D( uDetail2, wp * 2.0 + vec2( 0.7116, 0.2912 ) ).r - peb;
+          float speck = smoothstep( 0.74, 0.96, peb );
+          diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * vec3( 1.34, 1.24, 1.04 ), speck * 0.6 * dClose );
+          diffuseColor.rgb *= 1.0 + pebLit * 2.6 * dClose;
+          // the joints between the slabs of rock the ground is broken into
+          float seam = 1.0 - smoothstep( 0.0, 0.03, mdt.b );
+          diffuseColor.rgb *= 1.0 - seam * 0.26 * dClose;
+          // wet ground at the water line: darker and denser where the water has been, and a line of
+          // flotsam — pale grit and shells — at the last wave's reach. (uShore defaults to a white
+          // texel where no shore mask is wired, and then this is simply nothing.)
+          float sdd = texture2D( uShore, bdMirror( wp ) / ( uFowSize - 2.0 ) ).r;
+          float dry = smoothstep( -0.02, 0.03, vFowW.y );
+          float wet = ( 1.0 - smoothstep( 0.02, 0.24, sdd ) ) * dry;
+          diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * vec3( 0.66, 0.64, 0.6 ), wet * 0.7 );
+          float drift = smoothstep( 0.05, 0.11, sdd ) * ( 1.0 - smoothstep( 0.13, 0.22, sdd ) )
+            * smoothstep( 0.3, 0.7, mdt.b ) * dry;
+          diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.46, 0.44, 0.4 ) * ( 0.75 + 0.5 * mdt.r ), drift * 0.6 );
+          ${surface ? ROAD_WEAR : ""}
+        }
         diffuseColor.rgb *= 1.0 - vContactShade;
+        // the graded print (the skirt's mirrored paint is already the map's own, dimmed by bdDim)
+        diffuseColor.rgb = mix( diffuseColor.rgb, bdGrade( diffuseColor.rgb ), 1.0 - smoothstep( 1.0, uNear, od ) );
         diffuseColor.rgb = bdDim( diffuseColor.rgb, od );
       }`
     )
@@ -273,7 +375,7 @@ export function patchGround(
  */
 export function patchCrag(s: Shader, rock: RockUniforms): void {
   Object.assign(s.uniforms, rock);
-  const f = swap(s.fragmentShader, "#include <fog_pars_fragment>", `#include <fog_pars_fragment>\n${ROCK_DECL}`);
+  const f = swap(s.fragmentShader, "#include <fog_pars_fragment>", `#include <fog_pars_fragment>\n${GRADE_DECL}${ROCK_DECL}`);
   s.fragmentShader = swap(
     f,
     "#include <color_fragment>",
@@ -286,6 +388,8 @@ export function patchCrag(s: Shader, rock: RockUniforms): void {
         vec3 p = vFowW * uRockK.x;
         vec2 uv = a.x > max( a.y, a.z ) ? p.zy : a.z > a.y ? p.xy + vec2( 0.37, 0.0 ) : p.xz + vec2( 0.19, 0.53 );
         diffuseColor.rgb *= bdRockDetail( textureLod( uRock, uv, bdRockLod( rdx, rdy ) ).rgb );
+        // graded like the ground it stands on, so the two stay one image
+        diffuseColor.rgb = bdGrade( diffuseColor.rgb );
       }`
   );
 }
@@ -361,6 +465,19 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
         vec3 view = normalize( cameraPosition - vFowW );
         float reflection = pow( 1.0 - clamp( dot( view, normalize( vec3( waterTilt.x, 1.0, waterTilt.y ) ) ), 0.0, 1.0 ), 4.0 );
         wc = mix( wc, vec3( 0.42, 0.63, 0.76 ), min( 0.48, reflection * 0.65 ) * dk );
+        #if NUM_DIR_LIGHTS > 0
+        {
+          // the sun's path: where the ripples face the sun, the water throws it back as points of
+          // light, not a sheet — a sparkle mask breaks the glint into individual crests
+          vec3 sun = normalize( directionalLights[0].direction );
+          vec3 nrm = normalize( vec3( waterTilt.x * 3.2, 1.0, waterTilt.y * 3.2 ) );
+          float glint = pow( max( dot( nrm, normalize( sun + view ) ), 0.0 ), 88.0 );
+          float sparkle = smoothstep( 0.5, 0.92, texture2D( uTNoise, vXZ * 0.9 + vec2( uWT * 0.05, -uWT * 0.04 ) ).r );
+          wc += vec3( 1.0, 0.93, 0.76 ) * glint * ( 0.3 + 1.7 * sparkle * close ) * dk;
+        }
+        #endif
+        // sand under the clear water: the shallows warm over the bank, the deep stays cold
+        wc *= 1.0 + vec3( 0.24, 0.1, -0.14 ) * ( 1.0 - smoothstep( 0.0, 0.09, vDepth ) ) * 0.7;
 
         // Foam collects in broken bands near shores and at the edge of a reef.
         float surfaceNoise = texture2D( uTNoise, vXZ * 0.34 + vec2( uWT * 0.013, -uWT * 0.009 ) ).r;
@@ -375,13 +492,16 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
           * ( 0.52 + 0.48 * sin( crossSwell ) );
         foam = max( foam, crest * ( 0.32 + lace * 0.35 ) );
 
-        // Two interleaved patterns of light over the submerged bank and shallows.
+        // Two interleaved patterns of light over the submerged bank and shallows: a net of ribs,
+        // each with a bright core and a soft halo, the way ripples focus the sun on the sand.
         vec2 bent = vXZ * 0.26 + waterTilt * 0.26 + vec2( uWT * 0.006, -uWT * 0.004 );
         float c1 = texture2D( uTNoise, bent ).b;
         float c2 = texture2D( uTNoise, bent.yx * 1.35 + vec2( 0.29, 0.64 ) ).b;
-        float caustic = ( 1.0 - smoothstep( 0.014, 0.105, min( c1, c2 ) ) ) * ( 0.55 + 0.45 * close );
+        float web = min( c1, c2 );
+        float core = 1.0 - smoothstep( 0.008, 0.05, web );
+        float caustic = ( core + ( 1.0 - smoothstep( 0.014, 0.105, web ) ) * 0.55 ) * ( 0.55 + 0.45 * close );
         float shelf = smoothstep( 0.018, 0.085, vDepth ) * ( 1.0 - smoothstep( 0.16, 0.38, vDepth ) );
-        wc += mix( uShallow, vec3( 0.31, 0.60, 0.44 ), 0.24 ) * ( caustic * shelf * 0.50 );
+        wc += ( mix( uShallow, vec3( 0.31, 0.6, 0.44 ), 0.24 ) + vec3( 0.2, 0.16, 0.05 ) * core ) * ( caustic * shelf * 0.5 );
         wc = mix( wc, vec3( 0.84, 0.91, 0.92 ), foam );
         alpha = max( alpha, foam * 0.76 );
       } else if ( uMode > 1.5 ) {

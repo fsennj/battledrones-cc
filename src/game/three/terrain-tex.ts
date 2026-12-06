@@ -13,6 +13,10 @@ import { prng } from "./terrain-props";
  *   cellular pattern — the distance to the nearest cell border — that the
  *   liquids threshold into crisp ice floes and lava crust plates; A is a
  *   random value per cell (which floes exist, how hot a plate glows).
+ * - **Material detail**: a 512² tileable RGBA texture for the ground — fine
+ *   grain, wind wear, stone joints and a broad tonal blotch — so the painted
+ *   map reads as a material (pebbles, scree, worn asphalt, wet sand) instead
+ *   of a print, at every zoom it is seen close up.
  * - **Painted colours**: a few texels per tile read back from the painted
  *   terrain chunks, so crags and boulders take their colour from the art
  *   they stand on, and the open ground past the map's edge the colour of
@@ -24,6 +28,8 @@ import { prng } from "./terrain-props";
 const S = 256;
 /** Cells per side of the cellular pattern (32 px each). */
 const CELLS = 8;
+/** Edge length of the material-detail texture (a power of two, so it mips cleanly). */
+const DS = 512;
 
 /** Tileable fractal value noise into one channel of `out` (0..1). */
 function fractal(out: Uint8Array, ch: number, seed: number): void {
@@ -143,6 +149,133 @@ export function terrainNoise(): THREE.DataTexture {
   return tex;
 }
 
+// ------------------------------------------------------------ detail map --
+
+/**
+ * Tileable fractal value noise written into one channel of a `size`² RGBA
+ * texture (0..1, stretched to the full range). `ax`/`ay` stretch the lattice,
+ * so a small `ay` gives streaks that run east–west — the shape wind and
+ * traffic wear leaves.
+ */
+function fbm(out: Uint8Array, size: number, ch: number, seed: number, octaves: number[], ax = 1, ay = 1): void {
+  const rnd = prng(seed);
+  const acc = new Float32Array(size * size);
+  for (let k = 0; k < octaves.length; k++) {
+    const nx = Math.max(1, Math.round(octaves[k]! * ax));
+    const ny = Math.max(1, Math.round(octaves[k]! * ay));
+    const g = new Float32Array(nx * ny);
+    for (let i = 0; i < g.length; i++) g[i] = rnd();
+    const w = Math.pow(0.55, k);
+    // (the x weights are the same on every row)
+    const ix0 = new Int32Array(size);
+    const sx = new Float32Array(size);
+    for (let x = 0; x < size; x++) {
+      const f = (x / size) * nx;
+      const i = Math.floor(f);
+      const t = f - i;
+      ix0[x] = i % nx;
+      sx[x] = t * t * (3 - 2 * t);
+    }
+    for (let y = 0; y < size; y++) {
+      const fy = (y / size) * ny;
+      const j = Math.floor(fy);
+      const ty = fy - j;
+      const sy = ty * ty * (3 - 2 * ty);
+      const r0 = (j % ny) * nx;
+      const r1 = ((j + 1) % ny) * nx;
+      for (let x = 0; x < size; x++) {
+        const a = ix0[x]!;
+        const b = (a + 1) % nx;
+        const tx = sx[x]!;
+        const top = g[r0 + a]! + (g[r0 + b]! - g[r0 + a]!) * tx;
+        const bot = g[r1 + a]! + (g[r1 + b]! - g[r1 + a]!) * tx;
+        acc[y * size + x]! += w * (top + (bot - top) * sy);
+      }
+    }
+  }
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const v of acc) {
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+  }
+  const span = hi - lo || 1;
+  for (let i = 0; i < acc.length; i++) out[i * 4 + ch] = Math.round(((acc[i]! - lo) / span) * 255);
+}
+
+/**
+ * Tileable cellular joints into one channel: the distance to the nearest cell
+ * border, raised to `sharp` so the seams stay thin and the plate faces flat.
+ */
+function joints(out: Uint8Array, size: number, ch: number, seed: number, cells: number, sharp: number): void {
+  const rnd = prng(seed);
+  const cs = size / cells;
+  const P = cells + 2;
+  const qx = new Float32Array(P * P);
+  const qy = new Float32Array(P * P);
+  const bx = new Float32Array(cells * cells);
+  const by = new Float32Array(cells * cells);
+  for (let j = 0; j < cells; j++)
+    for (let i = 0; i < cells; i++) {
+      bx[j * cells + i] = (i + 0.15 + rnd() * 0.7) * cs;
+      by[j * cells + i] = (j + 0.15 + rnd() * 0.7) * cs;
+    }
+  // the points of a wrapped ring of cells, so every cell sees its 3×3 neighbours
+  for (let j = 0; j < P; j++)
+    for (let i = 0; i < P; i++) {
+      const si = (i - 1 + cells) % cells;
+      const sj = (j - 1 + cells) % cells;
+      qx[j * P + i] = bx[sj * cells + si]! + (i - 1 - si) * cs;
+      qy[j * P + i] = by[sj * cells + si]! + (j - 1 - sj) * cs;
+    }
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const ci = Math.floor(x / cs) + 1;
+      const cj = Math.floor(y / cs) + 1;
+      let f1 = Infinity;
+      let f2 = Infinity;
+      for (let j = cj - 1; j <= cj + 1; j++)
+        for (let i = ci - 1; i <= ci + 1; i++) {
+          const k = j * P + i;
+          const dx = qx[k]! - x - 0.5;
+          const dy = qy[k]! - y - 0.5;
+          const d = dx * dx + dy * dy;
+          if (d < f1) {
+            f2 = f1;
+            f1 = d;
+          } else if (d < f2) f2 = d;
+        }
+      const v = Math.min(1, (Math.sqrt(f2) - Math.sqrt(f1)) / cs);
+      out[(y * size + x) * 4 + ch] = Math.round(Math.pow(v, sharp) * 255);
+    }
+}
+
+let detail: THREE.DataTexture | null = null;
+
+/**
+ * The ground's material detail: R fine grain (pebbles and grit), G wear
+ * streaks (what traffic and wind scrape flat), B stone joints (the seams
+ * between slabs of rock), A a broad tonal blotch. One repeat spans two
+ * tiles; the ground shader turns these into grit, gravel, scree, worn
+ * asphalt and wet sand.
+ */
+export function terrainDetail(): THREE.DataTexture {
+  if (detail) return detail;
+  const data = new Uint8Array(DS * DS * 4);
+  fbm(data, DS, 0, 71, [16, 40, 88, 176]);
+  fbm(data, DS, 1, 83, [6, 12, 24, 48], 1, 0.22);
+  joints(data, DS, 2, 97, 26, 2.4);
+  fbm(data, DS, 3, 113, [3, 6, 11]);
+  const tex = new THREE.DataTexture(data, DS, DS, THREE.RGBAFormat);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps = true;
+  tex.needsUpdate = true;
+  detail = tex;
+  return tex;
+}
+
 /** Material weights and the baked HQ aprons, sampled at tile centres. */
 export function groundSurfaceMask(world: World): THREE.DataTexture {
   // Use the map's original starts, including empty pads in modes such as Nomads.
@@ -175,8 +308,73 @@ export function groundSurfaceMask(world: World): THREE.DataTexture {
   return tex;
 }
 
-/** A loaded texture's average colour (linear), from its image drawn onto a 2D canvas; null if it can't be read. */
-export function textureMean(tex: THREE.Texture): THREE.Color | null {
+/**
+ * How near the open water each tile is, in tiles, saturating at 3 (0 = water,
+ * 1 = at the shore): the ground shader's wet band and its line of flotsam
+ * follow the shore itself, not a fixed height, so they stay a thin line at the
+ * water's edge instead of painting every contour the heightfield has.
+ */
+export function shoreMask(world: World): THREE.DataTexture {
+  const w = world.width;
+  const h = world.height;
+  const n = w * h;
+  const wet = (t: number): boolean => t === Terrain.Water || t === Terrain.Shallows || t === Terrain.Deep;
+  const d = new Int16Array(n).fill(99);
+  const q = new Int32Array(n);
+  let head = 0;
+  let tail = 0;
+  for (let i = 0; i < n; i++)
+    if (wet(world.terrain[i]!)) {
+      d[i] = 0;
+      q[tail++] = i;
+    }
+  // (a breadth-first wave out from every wet tile at once, so the distance is the true shore distance)
+  while (head < tail) {
+    const i = q[head++]!;
+    const di = d[i]!;
+    if (di >= 3) continue;
+    const x = i % w;
+    const y = (i - x) / w;
+    if (x > 0) {
+      const j = i - 1;
+      if (d[j]! > di + 1) { d[j] = di + 1; q[tail++] = j; }
+    }
+    if (x < w - 1) {
+      const j = i + 1;
+      if (d[j]! > di + 1) { d[j] = di + 1; q[tail++] = j; }
+    }
+    if (y > 0) {
+      const j = i - w;
+      if (d[j]! > di + 1) { d[j] = di + 1; q[tail++] = j; }
+    }
+    if (y < h - 1) {
+      const j = i + w;
+      if (d[j]! > di + 1) { d[j] = di + 1; q[tail++] = j; }
+    }
+  }
+  const data = new Uint8Array(n);
+  for (let i = 0; i < n; i++) data[i] = Math.round(Math.min(1, d[i]! / 3) * 255);
+  const tex = new THREE.DataTexture(data, w, h, THREE.RedFormat);
+  tex.magFilter = tex.minFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+let white: THREE.DataTexture | null = null;
+
+/**
+ * A 1×1 white texel, tileable: the stand-in for an optional mask a shader expects and this
+ * map has not been given (a full mask means "all of it", which is what the shader's own
+ * default must be — a black one would switch the effect on over the whole map).
+ */
+export function whiteTexel(): THREE.DataTexture {
+  const tex = (white ??= new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1, THREE.RGBAFormat));
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/** A loaded texture's average colour (linear), from its image drawn onto a 2D canvas; null if it can't be read. */export function textureMean(tex: THREE.Texture): THREE.Color | null {
   try {
     const img = tex.image as (CanvasImageSource & { width: number; height: number }) | undefined;
     if (!img || !img.width) return null;
