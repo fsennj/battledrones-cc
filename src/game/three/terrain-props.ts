@@ -177,6 +177,9 @@ export function cragGeometry(spots: CragSpot[], biome: Biome, textured = false):
     base.setHSL(hsl.h, Math.min(1, hsl.s * 1.1), Math.min(maxL, Math.max(minL, hsl.l * 1.7)));
     const l = base.r * 0.3 + base.g * 0.6 + base.b * 0.1;
     grey.setRGB(l * 1.3, l * 1.3, l * 1.3);
+    // the two stone tones the facets alternate between: sun-warm and cool shadow faces
+    const warm = base.clone().lerp(new THREE.Color(0x8a6f52), 0.5);
+    const cool = base.clone().lerp(new THREE.Color(0x565e6b), 0.5);
     for (const [part, [sx, sy, sz, cut, ox, oz]] of parts.entries()) {
       const p = (part === 0 && sp.kind === 1) || column
         ? outcropShape(rnd, sx, sy, sz, cut, column)
@@ -195,13 +198,16 @@ export function cragGeometry(spots: CragSpot[], biome: Biome, textured = false):
         const k = Math.min(1, Math.max(0, fy / Math.max(0.01, top)));
         // dark at the foot (contact shadow), lighter toward the weathered top, and each facet a little different
         const facet = 0.91 + rnd() * 0.18;
+        const tone = rnd() < 0.5 ? warm : cool;
         let shade = (0.48 + 0.82 * Math.pow(k, 0.82)) * facet;
         if (strata > 0) shade *= 0.92 + 0.08 * Math.sin((sp.h + fy * sp.s + _a.x * 0.06) / strata * Math.PI);
-        c.copy(base).multiplyScalar(shade * (0.94 + part * 0.03));
+        c.copy(base).lerp(tone, 0.14).multiplyScalar(shade * (0.94 + part * 0.03));
         // snow lies only on the flat of the cap, a dusting that thickens toward the top
         if (snow && _n.y > 0.63 && k > 0.64) c.lerp(snowCol, Math.min(0.54, (k - 0.55) * _n.y) * facet);
         else if (jungle && _n.y > 0.67 && k > 0.65) c.lerp(jungleCol, Math.min(0.53, (k - 0.46) * _n.y) * facet);
         else if (biome === "temperate" && _n.y > 0.53 && k > 0.69) c.lerp(mossCol, 0.19 * facet);
+        // a moss ring at the foot: the stone grows out of the turf, it doesn't sit on it
+        else if (biome === "temperate" && k < 0.26 && _n.y < 0.3) c.lerp(mossCol, 0.16 * facet);
         else if (biome === "volcanic" && _n.y < 0.45 && k < 0.49) c.lerp(ashCol, 0.18 * facet);
         else if (_n.y > 0.75 && k > 0.6) c.lerp(grey, 0.12);
         for (const v of TRI) {
@@ -277,10 +283,23 @@ function palm(b: ModelBuilder, v: number, tropical: boolean): void {
   tuft(b, 0.064, foot, 0x625239, [1, 0.83, 1]);
 }
 
+/** A ring of flat moss pads at a trunk's foot (the temperate/alpine woods). */
+function mossRing(b: ModelBuilder, v: number, r: number, hex: number): void {
+  for (let i = 0; i < 5; i++) {
+    const a = (i * Math.PI * 2) / 5 + v * 1.7;
+    const q = 0.85 + hash(v * 13 + i, 71) * 0.4;
+    tuft(b, 0.05 * q, [Math.cos(a) * r, 0.011, Math.sin(a) * r], hex, [1.2, 0.28, 1.1]);
+  }
+}
+
 function conifer(b: ModelBuilder, v: number, snow: boolean): void {
   const height = 0.88 + v * 0.04;
   branch(b, [0, 0, 0], [0.035, height * 0.7, 0], 0.064, 0.024, snow ? 0x534538 : 0x695542);
   const greens = snow ? [0x2e4840, 0x3a5144, 0x4a604c] : [0x314e38, 0x45603e, 0x5c7046];
+  // a shaded inner canopy under the skirts, so the tree reads layered, not hollow
+  tuft(b, 0.15, [0.07, height * 0.33, -0.05], greens[0]!, [1.1, 0.5, 1.05]);
+  tuft(b, 0.11, [-0.06, height * 0.52, 0.05], greens[0]!, [1.05, 0.48, 1.1]);
+  if (!snow) mossRing(b, v, 0.14, 0x4c5f36);
   for (let level = 0; level < 3; level++) {
     const r = 0.32 - level * 0.071;
     const y = height * (0.25 + level * 0.22);
@@ -323,6 +342,9 @@ function broadleaf(b: ModelBuilder, v: number, tropical: boolean): void {
   }
   const colors = tropical ? [0x304f3d, 0x42694a, 0x5c814b, 0x708c52] : [0x465a39, 0x566b3e, 0x6c7c49, 0x7f874e];
   const lobes = tropical ? 4 : 3;
+  // shaded under-foliage first, so the crown layers over it
+  tuft(b, 0.16, [0.1, trunk + 0.02, -0.06], colors[0]!, [1.15, 0.5, 1.05]);
+  tuft(b, 0.13, [-0.09, trunk + 0.055, 0.08], colors[0]!, [1.1, 0.5, 1.1]);
   for (let i = 0; i < lobes; i++) {
     const a = i * Math.PI * 2 / lobes + v;
     const q = hash(v + 17, i);
@@ -332,6 +354,7 @@ function broadleaf(b: ModelBuilder, v: number, tropical: boolean): void {
     tuft(b, 0.219 + q * 0.038, at, colors[i]!, [1.12, tropical ? 0.53 : 0.79, 0.97]);
   }
   tuft(b, 0.23, [0.032, trunk + 0.255, -0.025], colors[2]!, [1.12, tropical ? 0.57 : 0.77, 1.09]);
+  if (!tropical) mossRing(b, v, 0.17, 0x4f6136);
 }
 
 export function treeGeos(biome: Biome): THREE.BufferGeometry[] {

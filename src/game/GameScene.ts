@@ -48,6 +48,7 @@ import { mountCineToggle, type CineToggle } from "../ui/cinecam";
 import { fitCamera, homeBox, hudPlayArea, startBox, type Box } from "./framing";
 import { Stage } from "./three/stage";
 import { Terrain3D, type TerrainArt } from "./three/terrain";
+import { installWorldProps } from "./three/props";
 import { Particles } from "./three/particles";
 import { GroundGfx } from "./three/ground-gfx";
 import { Tweens } from "./three/tween";
@@ -249,6 +250,7 @@ export class GameScene {
     this.stage.setBiome(this.world.biome);
     this.terrain = new Terrain3D(this.world, PLAYER, art, { uncharted });
     this.stage.scene.add(this.terrain.group);
+    installWorldProps(this.terrain.group, this.world, this.terrain);
     const particles = new Particles();
     this.stage.scene.add(particles.group);
     const heightAt = (x: number, y: number) => this.terrain.surfaceAt(x, y);
