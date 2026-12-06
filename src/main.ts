@@ -20,6 +20,7 @@ import { appUpdate, mountUpdatePill } from "./ui/update";
 import { scrollCue } from "./ui/hscroll";
 import { showReplayPicker } from "./ui/replay-picker";
 import { openMapPreview } from "./ui/map-preview";
+import { decorateMenu } from "./ui/menu-art";
 // (types only: the sound duel's code is a lazily loaded chunk, reached through loadDuel() alone)
 import type * as DuelLobby from "./versus/lobby";
 import type { VersusFeed } from "./versus/feed";
@@ -414,6 +415,8 @@ function showMenu(linkedMap?: string | null): void {
     </div>
   `;
   hud.appendChild(menu);
+  // look lane W5: hero title split, drone strip, panel buttons, footer — inline styles only (ui/menu-art.ts)
+  decorateMenu(menu);
   const matchSettings = menu.querySelector<HTMLElement>("#match-settings")!;
   const moreOptions = menu.querySelector<HTMLElement>("#more-options")!;
   const settingsToggle = menu.querySelector<HTMLButtonElement>("#match-settings-toggle")!;

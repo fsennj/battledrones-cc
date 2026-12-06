@@ -19,6 +19,8 @@ import { FfaGuest } from "./guest";
 import { FfaHost } from "./host";
 import { SEATS, SEAT_SIDE, ffaInviteUrl, type SeatView } from "./protocol";
 import "./lobby.css";
+// look lane W5: the sheet's art pass — seat panels, ready pills, map card, status pulse (ui/lobby-art.ts)
+import { attachMapCard, themePicks, themeSeats, themeSheet, themeStatus } from "../ui/lobby-art";
 
 declare const __FFA_HASH__: string | undefined;
 /** The build a friend's page must match (vite.config.ts): the sim and this code. */
@@ -197,6 +199,8 @@ export function showHostLobby(o: HostLobbyOptions): void {
     <p class="sh-note">Seats nobody has joined when you start go to AI commanders. The battle runs on this page: keep it open and in front until it's over.</p>
     <p class="duel-err ffa-err" id="ffa-err" hidden></p>
     <div class="sh-actions"><button class="cta alt" id="ffa-cancel">Cancel</button><button class="cta" id="ffa-start">${startLabel()}</button></div>`;
+  themeSheet(sheet);
+  attachMapCard(sheet, o.map);
   const seatsEl = sheet.querySelector<HTMLElement>("#ffa-seats")!;
   const picksEl = sheet.querySelector<HTMLElement>("#ffa-picks")!;
   const errEl = sheet.querySelector<HTMLElement>("#ffa-err")!;
@@ -208,9 +212,13 @@ export function showHostLobby(o: HostLobbyOptions): void {
     if (html !== shown) {
       shown = html;
       seatsEl.innerHTML = html;
+      themeSeats(seatsEl);
     }
     const picks = pickChips(host.pick);
-    if (picksEl.innerHTML !== picks) picksEl.innerHTML = picks;
+    if (picksEl.innerHTML !== picks) {
+      picksEl.innerHTML = picks;
+      themePicks(picksEl);
+    }
     startBtn.textContent = startLabel();
     errEl.hidden = !error;
     errEl.textContent = error ?? "";
@@ -296,6 +304,7 @@ export function showJoin(o: LobbyHooks & { code: string; seat: number }): void {
       <button class="cta big" id="ffa-join">⚔️ Join the battle</button>
     </div>
     <div class="sh-actions"><button class="cta alt" id="ffa-menu">Menu</button></div>`;
+  themeSheet(sheet);
   const body = sheet.querySelector<HTMLElement>("#ffa-body")!;
   sheet.querySelector("#ffa-menu")!.addEventListener("click", close);
 
@@ -318,6 +327,7 @@ export function showJoin(o: LobbyHooks & { code: string; seat: number }): void {
       draw(`<p class="duel-status">${
         g.hostFinishing ? "The host is still on the last battle's report: waiting for their Rematch…" : g.socket.state === "open" ? "Waiting for the host…" : "Connecting…"
       }</p>`);
+      themeStatus(body);
       return;
     }
     const lobby = g.lobby!;
@@ -328,6 +338,10 @@ export function showJoin(o: LobbyHooks & { code: string; seat: number }): void {
       <p class="ffa-lbl">Your opener</p>
       <div class="seg ffa-picks">${pickChips(mine?.pick ?? null)}</div>
       <p class="duel-status">Waiting for the host to start…</p>`);
+    themeSheet(sheet);
+    themeSeats(body);
+    themePicks(body);
+    attachMapCard(sheet, lobby.map);
   };
   body.addEventListener("click", (e) => {
     const id = (e.target as HTMLElement).closest<HTMLElement>("[data-pick]")?.dataset.pick as OpenerId | undefined;
