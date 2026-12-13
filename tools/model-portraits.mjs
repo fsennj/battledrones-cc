@@ -18,7 +18,7 @@ const UNITS = [
   "harvester", "scout", "stinger", "flak-crawler", "mortar", "mastodon", "lancer",
   "wasp", "raptor", "hornet", "mender", "trooper", "rocket-squad", "sniper", "condor", "goliath"
 ];
-const BUILDINGS = ["hq", "fab-plant", "airpad", "tech-lab", "depot", "turret", "sam-site", "radar", "assembly-bay", "gantry"];
+const BUILDINGS = ["hq", "fab-plant", "airpad", "tech-lab", "depot", "turret", "sam-site", "radar", "assembly-bay", "gantry", "supply-zone"];
 const OBJECTIVES = ["uplink", "supply-crate"];
 
 /** A ¾ showroom view: close to the game camera (47–62°), nose up and to the right, so long hulls lie along the diagonal. */

@@ -439,8 +439,9 @@ describe("the command codec", () => {
     expect(COMMAND_TYPES.length).toBe(20);
     expect(new Set(UNIT_KINDS)).toEqual(new Set(Object.keys(UNITS)));
     expect(UNIT_KINDS.length).toBe(Object.keys(UNITS).length);
-    expect(new Set(BUILDING_KINDS)).toEqual(new Set(Object.keys(BUILDINGS)));
-    expect(BUILDING_KINDS.length).toBe(Object.keys(BUILDINGS).length);
+    const duelBuildings = Object.keys(BUILDINGS).filter(kind => kind !== "supply-zone");
+    expect(new Set(BUILDING_KINDS)).toEqual(new Set(duelBuildings));
+    expect(BUILDING_KINDS.length).toBe(duelBuildings.length);
     expect([...POWER_KINDS]).toEqual([...SIM_POWER_KINDS]);
     // the fields are wide enough: type 5 bits, unitKind 5, buildingKind 4, power 2
     expect(COMMAND_TYPES.length).toBeLessThanOrEqual(32);
