@@ -1,0 +1,134 @@
+{
+  "li-tlf": {
+    "page": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/",
+    "url": "https://feuerwehr-schaan.li/wp-content/uploads/Schaan1_TLF_1-750x500.webp",
+    "alt": "Schaan 1 · Scania 124C Tanklöschfahrzeug",
+    "credit": "Feuerwehr Schaan"
+  },
+  "li-rw": {
+    "page": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/",
+    "url": "https://feuerwehr-schaan.li/wp-content/uploads/freiwillige-feuerwehr-schaan-rw-2-1-750x417.webp",
+    "alt": "Schaan 2 · Atego Rüstwagen",
+    "credit": "Feuerwehr Schaan"
+  },
+  "li-volvo": {
+    "page": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/",
+    "url": "https://feuerwehr-schaan.li/wp-content/uploads/freiwillige-feuerwehr-schaan-wlf-3-1-750x417.webp",
+    "alt": "Schaan 3 · Volvo FL-320 Wechsellader",
+    "credit": "Feuerwehr Schaan"
+  },
+  "li-sprinter": {
+    "page": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/",
+    "url": "https://feuerwehr-schaan.li/wp-content/uploads/Schaan4_1-750x500.webp",
+    "alt": "Schaan 4 · Sprinter 316 CDI",
+    "credit": "Feuerwehr Schaan"
+  },
+  "li-peugeot": {
+    "page": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/",
+    "url": "https://feuerwehr-schaan.li/wp-content/uploads/MTF_5_1-750x500.webp",
+    "alt": "Schaan 5 · Peugeot e-Traveller",
+    "credit": "Feuerwehr Schaan"
+  },
+  "li-defender": {
+    "page": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/",
+    "url": "https://feuerwehr-schaan.li/wp-content/uploads/Schaan6_1-750x500.webp",
+    "alt": "Schaan 6 · Defender 110 Zugfahrzeug",
+    "credit": "Feuerwehr Schaan"
+  },
+  "li-renault": {
+    "page": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/",
+    "url": "https://feuerwehr-schaan.li/wp-content/uploads/Schaan7_1-e1763735929283-750x497.webp",
+    "alt": "Schaan 7 · Renault D12 Wechsellader",
+    "credit": "Feuerwehr Schaan"
+  },
+  "li-t4": {
+    "page": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/",
+    "url": "https://feuerwehr-schaan.li/wp-content/uploads/Schaan8_1-e1763736446210-750x477.webp",
+    "alt": "Schaan 8 · VW T4 Swiss-Profi",
+    "credit": "Feuerwehr Schaan"
+  },
+  "li-jeep": {
+    "page": "https://feuerwehr-triesenberg.li/ueber-die-fw-tbg/",
+    "url": "https://feuerwehr-triesenberg.li/wp-content/themes/fwtb-theme/assets/images/fz3-jeep.webp",
+    "alt": "Triesenberg · Gelände-Pick-up",
+    "credit": "Feuerwehr Triesenberg"
+  },
+  "li-atemwagen": {
+    "page": "https://feuerwehr-triesenberg.li/ueber-die-fw-tbg/",
+    "url": "https://feuerwehr-triesenberg.li/wp-content/themes/fwtb-theme/assets/images/fz4-bus.webp",
+    "alt": "Triesenberg · Atemschutz-Bus",
+    "credit": "Feuerwehr Triesenberg"
+  },
+  "li-bergtlf": {
+    "page": "https://feuerwehr-triesenberg.li/ueber-die-fw-tbg/",
+    "url": "https://feuerwehr-triesenberg.li/wp-content/themes/fwtb-theme/assets/images/fz1-tlf.webp",
+    "alt": "Triesenberg · Tanklöschfahrzeug",
+    "credit": "Feuerwehr Triesenberg"
+  },
+  "li-sanbus": {
+    "page": "https://www.svlu.li/de/fahrzeuge-raeumlichkeiten",
+    "url": "https://www.svlu.li/sites/default/files/styles/teaser_medium/public/media/images/213B0982_edit.jpg?h=683be4cd&itok=lGpkbQdx",
+    "alt": "Samariter Unterland · Sanitätsdienstfahrzeug",
+    "credit": "Samariter Liechtensteiner Unterland"
+  },
+  "li-nef": {
+    "page": "https://stiftung-ap3.li/",
+    "url": "https://stiftung-ap3.li/wp-content/uploads/brizy/imgs/NEF1-scaled-500x375x0x0x500x375x1706784065.jpg",
+    "alt": "Balzers · AP3-Notarzteinsatzfahrzeug",
+    "credit": "Stiftung AP3 Luftrettung Liechtenstein"
+  },
+  "li-ec135": {
+    "page": "https://stiftung-ap3.li/",
+    "url": "https://stiftung-ap3.li/wp-content/uploads/brizy/imgs/Windtraining-Luzisteig-Gonzen-Jan-2024-3-560x374x31x0x499x374x1706096529.jpg",
+    "alt": "Christoph Liechtenstein · EC135",
+    "credit": "Stiftung AP3 Luftrettung Liechtenstein"
+  },
+  "li-bergretter": {
+    "page": "https://www.bergrettung.li/",
+    "url": "https://www.bergrettung.li/.imaging/mte/default-theme/resize-w300/dam/Images/20251213sg_bergrettungliechtenstein024.jpg/jcr:content/20251213sg_bergrettungliechtenstein024.jpg",
+    "alt": "Bergretterin · Seilrettung",
+    "credit": "Bergrettung Liechtenstein"
+  },
+  "li-gebirgstrage": {
+    "page": "https://www.tyromont.com/gebirgstrage-steelight/",
+    "url": "https://www.tyromont.com/content/products/65/gebirgstrage-steelight.webp",
+    "alt": "Einrad-Gebirgstrage von Tyromont als Bauartvergleich",
+    "credit": "Tyromont"
+  },
+  "li-materialbus": {
+    "page": "https://www.svlu.li/de/fahrzeuge-raeumlichkeiten",
+    "url": "https://www.svlu.li/sites/default/files/styles/teaser_medium/public/media/images/Samariter-Unterland_9762-adw.jpg?itok=qjzZ8DQ0",
+    "alt": "Materialtransporter des Samaritervereins · geöffneter Heckraum",
+    "credit": "Samariterverein Liechtensteiner Unterland"
+  },
+  "li-haspel": {
+    "page": "https://feuerwehr-schaan.li/feuerwehr/depot/",
+    "url": "https://feuerwehr-schaan.li/wp-content/uploads/Depot_2.webp",
+    "alt": "Schlauchhaspel im Feuerwehrdepot im Gerätevergleich",
+    "credit": "Feuerwehr Schaan"
+  },
+  "li-depot": {
+    "page": "https://feuerwehr-schaan.li/feuerwehr/depot/",
+    "url": "https://feuerwehr-schaan.li/wp-content/uploads/freiwillige-feuerwehr-schaan-zentrale.webp",
+    "alt": "Feuerwehrdepot Schaan als Architekturvorbild",
+    "credit": "Feuerwehr Schaan"
+  },
+  "li-atemschutz": {
+    "page": "https://feuerwehr-triesenberg.li/ueber-die-fw-tbg/",
+    "url": "https://feuerwehr-triesenberg.li/wp-content/themes/fwtb-theme/assets/images/mannschaft.png",
+    "alt": "Einsatzkleidung des Triesenberger Teams als Bekleidungsreferenz",
+    "credit": "Feuerwehr Triesenberg"
+  },
+  "li-flugretter": {
+    "page": "https://stiftung-ap3.li/",
+    "url": "https://stiftung-ap3.li/wp-content/uploads/brizy/imgs/bergrettung-666x374x83x0x499x374x1706096034.jpg",
+    "alt": "Flugrettung der AP3 als Rollenreferenz",
+    "credit": "AP3 Luftrettung"
+  },
+  "li-skiretter": {
+    "page": "https://www.bergrettung.li/",
+    "url": "https://www.bergrettung.li/.imaging/mte/default-theme/resize-w300/dam/Images/20251213sg_bergrettungliechtenstein024.jpg/jcr:content/20251213sg_bergrettungliechtenstein024.jpg",
+    "alt": "Winterbekleidung der Bergrettung als Rollenreferenz",
+    "credit": "Bergrettung Liechtenstein"
+  }
+}

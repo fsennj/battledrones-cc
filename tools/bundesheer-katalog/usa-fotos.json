@@ -1,0 +1,38 @@
+{
+  "us-stryker": {
+    "page": "https://commons.wikimedia.org/wiki/File:Soldiers_load_their_rucks_into_M1126_Stryker_(9562448).jpg",
+    "alt": "M1126 Stryker ICV",
+    "credit": "Ryan Reed · U.S. Army National Guard · Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Soldiers_load_their_rucks_into_M1126_Stryker_(9562448).jpg"
+  },
+  "us-osprey": {
+    "page": "https://commons.wikimedia.org/wiki/File:MV-22B_Osprey_in_flight.jpg",
+    "alt": "MV-22B Osprey",
+    "credit": "Kelvin Edwards · U.S. Navy · Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/MV-22B_Osprey_in_flight.jpg"
+  },
+  "us-a10": {
+    "page": "https://commons.wikimedia.org/wiki/File:A-10C_arrives_in_Davis-Monthan.jpg",
+    "alt": "A-10C Thunderbolt II",
+    "credit": "Alesia Goosic · U.S. Air Force · Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/A-10C_arrives_in_Davis-Monthan.jpg"
+  },
+  "us-ambulance": {
+    "page": "https://commons.wikimedia.org/wiki/File:Army_Guard_set_to_receive_upgraded_tactical_ambulances_121017-A-UV705-019.jpg",
+    "alt": "M997A3 HMMWV Ambulance",
+    "credit": "Jon Soucy · U.S. Army National Guard · Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Army_Guard_set_to_receive_upgraded_tactical_ambulances_121017-A-UV705-019.jpg"
+  },
+  "us-globemaster": {
+    "page": "https://commons.wikimedia.org/wiki/File:2019_Fort_Worth_Alliance_Air_Show_150_(Boeing_C-17_Globemaster_III).jpg",
+    "alt": "C-17A Globemaster III",
+    "credit": "Michael Barera · CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/2019_Fort_Worth_Alliance_Air_Show_150_(Boeing_C-17_Globemaster_III).jpg"
+  },
+  "us-f16": {
+    "page": "https://commons.wikimedia.org/wiki/File:F-16_June_2008.jpg",
+    "alt": "F-16C Fighting Falcon",
+    "credit": "Andy Dunaway · U.S. Air Force · Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/F-16_June_2008.jpg"
+  }
+}

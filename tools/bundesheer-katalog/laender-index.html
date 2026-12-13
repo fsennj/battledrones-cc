@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Länderkatalog · Battle Drones</title>
+<style>
+:root{color-scheme:dark;font-family:"Segoe UI",sans-serif;background:#17211f;color:#f0f3ef}
+body{max-width:70rem;margin:auto;padding:clamp(1rem,4vw,3.5rem)}
+header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;border-bottom:1px solid #54645e}
+h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:650;letter-spacing:-.045em;margin:0 0 1rem}
+nav{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap;margin:1.5rem 0}
+label{display:grid;gap:.25rem}select,input{font:inherit;border:1px solid #63766c;color:inherit;background:#25352e;padding:.5rem .7rem;border-radius:.3rem}
+ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:0 1.2rem;list-style:none;margin:0;padding:0}
+a{color:#ebeee8;text-decoration:none;display:flex;align-items:center;gap:.8rem;border-top:1px solid #40514a;padding:.85rem .3rem}
+a:hover,a:focus-visible{color:#ffcc86;background:#27352f}a small{width:1.8rem;color:#d6ad77;font-size:.74rem}
+output{margin-left:auto;align-self:center;color:#c2cdc7}[hidden]{display:none}
+</style>
+<header><h1 data-en="Country catalogues">Länderkataloge</h1><label><span data-en="Language">Sprache</span><select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></label></header>
+<nav><label><span data-en="Search countries">Land suchen</span><input id="query" type="search" autocomplete="off"></label><label><span data-en="Region">Region</span><select id="region"><option value="" data-en="All countries">Alle Länder</option><option value="eu" data-en="European Union">Europäische Union</option><option value="other" data-en="Other European countries">Übriges Europa</option><option value="world" data-en="Outside Europe">Außerhalb Europas</option></select></label><output aria-live="polite" id="count"></output></nav>
+<ul id="list"><!--COUNTRY_LINKS--></ul>
+<script>
+const language=document.querySelector("#lang"), region=document.querySelector("#region"), query=document.querySelector("#query"), list=document.querySelector("#list");
+const entries=[...list.children], text=[...document.querySelectorAll("span[data-en],h1[data-en],option[data-en]")];
+for(const el of text)el.dataset.de=el.textContent;
+language.value=new URLSearchParams(location.search).get("lang")==="en"?"en":"de";
+function normal(value){return value.normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase();}
+function update(){
+  const lang=language.value;document.documentElement.lang=lang;document.title=lang==="en"?"Country catalogues · Battle Drones":"Länderkataloge · Battle Drones";
+  for(const el of text)el.textContent=el.dataset[lang];
+  const search=normal(query.value.trim()),matches=[];
+  for(const item of entries){
+    const a=item.firstElementChild;
+    a.href=a.dataset.file+"?lang="+lang;
+    item.hidden=Boolean(region.value && region.value!==item.dataset.region)||!normal(item.dataset.de+" "+item.dataset.en+" "+item.dataset.code).includes(search);
+    if(!item.hidden)matches.push(item);
+  }
+  for(const item of matches.sort((a,b)=>a.dataset[lang].localeCompare(b.dataset[lang],lang)))list.append(item);
+  document.querySelector("#count").textContent=lang==="en"?matches.length+" of "+entries.length+" countries":matches.length+" von "+entries.length+" Ländern";
+}
+language.onchange=region.onchange=query.oninput=update;update();
+</script>
+</html>

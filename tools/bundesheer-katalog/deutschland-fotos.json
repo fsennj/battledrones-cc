@@ -1,0 +1,79 @@
+{
+  "bw-h145-sar": {
+    "url": "https://www.bundeswehr.de/resource/image/162150/landscape_ratio16x9/3200/1800/1eb76184c81ded77ceab34e279698dd/65EB52D17A0081E7098B2B8D935A4594/bild-sar-luh-teaser.jpg",
+    "alt": "H145 des deutschen Such- und Rettungsdienstes"
+  },
+  "bw-boxer-san": {
+    "url": "https://www.bundeswehr.de/resource/image/5203460/landscape_ratio16x9/3200/1800/ec24b56988a10bf3876dfefd5bf445db/00BB0ADA25B7FEE293FF1D58ED314407/teaser.jpg",
+    "page": "https://www.bundeswehr.de/de/auftrag/verteidigung/einsatz-efp-boxer-sanitaet-litauen-5203738",
+    "alt": "Boxer der Bundeswehr im Sanitätsdienst"
+  },
+  "bw-wolf": {
+    "url": "https://www.bundeswehr.de/resource/image/98886/landscape_ratio16x9/3200/1800/4fac7ea959112333122562c1cec11dd/9E430F221D1949003FAB3857DA7D8031/teaserbild-wolf.jpg",
+    "alt": "teaserbild wolf"
+  },
+  "bw-lf1000": {
+    "url": "https://www.bundeswehr.de/resource/image/140978/landscape_ratio16x9/3200/1800/fe619798eaff35210ad24b191c48b27d/7AD8D0F2D0EFC48EEE8DD451C77A931E/bergung-eines-piloten.jpg",
+    "alt": "bergung eines piloten"
+  },
+  "bw-z6": {
+    "url": "https://www.bundeswehr.de/resource/image/250704/landscape_ratio16x9/3200/1800/41f2c81302566caabed581105bcdb77c/7BE762B52AF2ADA63EADE50789055DDE/flugfeldloeschfahrzeug-z6-sprueht-wasser-aus-frontwerfer.jpg",
+    "alt": "flugfeldloeschfahrzeug z6 sprueht wasser aus frontwerfer"
+  },
+  "bw-z8": {
+    "url": "https://www.bundeswehr.de/resource/image/251114/landscape_ratio16x9/3200/1800/9e8334c9aa3d4b8814f3a4f835ccadde/28036FB16C10DD7474F150BECEA1015B/flugfeldloeschfahrzeug-z8-auf-flugplatz-vor-a400m.jpg",
+    "alt": "flugfeldloeschfahrzeug z8 auf flugplatz vor a400m"
+  },
+  "bw-a400m": {
+    "url": "https://www.bundeswehr.de/resource/image/102224/landscape_ratio16x9/3200/1800/67a0cce61908161f7e047ba3c459c797/CCCE64E312FB66F2438723EC326A15FE/airbus-a400m-fliegt-am-himmel.jpg",
+    "alt": "airbus a400m fliegt am himmel"
+  },
+  "bw-eurofighter": {
+    "url": "https://www.bundeswehr.de/resource/image/114196/landscape_ratio16x9/3200/1800/7aeef85b8877b8b9f7204fd970dfff02/E1C9F70BB20F117A66D51594E2678D43/eurofighter-im-uebungsflug.jpg",
+    "alt": "eurofighter im uebungsflug"
+  },
+  "bw-motorboot3": {
+    "url": "https://www.bundeswehr.de/resource/image/222214/landscape_ratio16x9/3200/1800/ea88e3efca6b11dcbf32fe32f4f8a51f/670F68B0C6138995024E8FB1E2A79A40/motorboot-3-auf-dem-wasser.jpg",
+    "alt": "motorboot 3 auf dem wasser"
+  },
+  "bw-sachsen": {
+    "url": "https://www.bundeswehr.de/resource/image/142744/landscape_ratio16x9/800/450/26c606841f017277bb25c49a62a7e3c5/5F9BC1AB23E3BBFBB1F350E907593D45/korvette-erfurt-mit-sea-lynx.jpg",
+    "page": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/sachsen-klasse-f124-fregatte",
+    "alt": "Totale eines grauen Kriegsschiffs auf offenem Meer, darüber ein Hubschrauber im Schwebeflug."
+  },
+  "bw-elbe": {
+    "url": "https://www.bundeswehr.de/resource/image/5084970/landscape_ratio16x9/800/450/3b4809dfee8a9815048d5b8b37f50834/982AB1C03BDB909375B78750031DF559/u-boot-tender-main.jpg",
+    "page": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/elbe-klasse-404",
+    "alt": "Luftaufnahme eines grauen Schiffes; direkt neben ihm liegt ein aufgetauchtes U-Boot."
+  },
+  "bw-berlin": {
+    "url": "https://www.bundeswehr.de/resource/image/1439332/landscape_ratio16x9/800/450/9f32173b80eafa20ffba6b091534c5b4/C18E82BD6C7CB22CD11AA4DD9C8E2BC2/einsatzgruppenversorger-egv-berlin-auf-dem-meer.jpg",
+    "page": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/berlin-klasse-egv-702",
+    "alt": "Ein graues Schiff im Sonnenschein auf dem Meer"
+  },
+  "bw-braunschweig": {
+    "url": "https://www.bundeswehr.de/resource/image/147142/landscape_ratio16x9/800/450/62b094e87d86e7afa98b0200832b7a7f/2E0E273EA907E515500053A955337302/20150218-bild-fregatte-brandenburg-beim-eav-piz.jpg",
+    "page": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/korvette-k130",
+    "alt": "Totale eines grauen Kriegsschiffs auf dem offenen Meer"
+  },
+  "bw-u31": {
+    "url": "https://www.bundeswehr.de/resource/image/169920/landscape_ratio16x9/800/450/b77b35154b71ea931b481740a92182e6/A75216C6A4D92C1901AEF8AC874CCB7D/u-boot-u-34-der-klasse-212a-in-der-ostsee.jpg",
+    "page": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/korvette-k130",
+    "alt": "Ein U-Boot der Klasse 212A fährt aufgetaucht an der Wasseroberfläche"
+  },
+  "bw-gorch": {
+    "url": "https://www.bundeswehr.de/resource/image/5100502/landscape_ratio16x9/800/450/9d2f68a370f395fc248d0befb42af21f/103ADCAD49B9B7E3DDEE99DBC505CC60/segelschulschiff-gorch-fock.jpg",
+    "page": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/elbe-klasse-404",
+    "alt": "Ein großes Segelschiff komplett in weiß segelt über das blaue Meer."
+  },
+  "bw-boxer-transport": {
+    "url": "https://www.bundeswehr.de/resource/image/99546/landscape_ratio16x9/800/450/f96da6bc4f76d114db4f9d97bc14be2b/7C8DFEAC701EFFB976C40FAD33259347/gtk-boxer-uebungsplatz.jpg",
+    "page": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/gtk-boxer",
+    "alt": "Zwei Soldaten sind auf einem GTK Boxer zu sehen, der ein Manöver fährt"
+  },
+  "bw-jaeger": {
+    "url": "https://www.bundeswehr.de/resource/image/104426/landscape_ratio16x9/800/450/a8e250ff6f6b1d5ab81504474c592d28/AD792FC1F5738D2A331B998E1300117B/soldat-mit-funkgeraet-im-wald.jpg",
+    "page": "https://www.bundeswehr.de/de/die-uniformen-der-bundeswehr-eine-kleine-auswahl-101994",
+    "alt": "Ein Soldat im Wald am Funkgerät."
+  }
+}

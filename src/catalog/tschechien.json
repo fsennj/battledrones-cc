@@ -1,0 +1,636 @@
+[
+  {
+    "id": "t72",
+    "name": "T-72M4 CZ",
+    "nameEn": "T-72M4 CZ",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.78,
+      9.8,
+      2.55
+    ],
+    "description": "Flacher, gerundeter Turm mit gestaffelten Stirnblöcken und sechs großen Laufrollen.",
+    "descriptionEn": "Low rounded turret with stepped cheek blocks and six large road wheels.",
+    "source": "https://www.army.cz/assets/files/9368/Katalog_kolov__a_p_sov__techniky.pdf"
+  },
+  {
+    "id": "leo",
+    "name": "Leopard 2A4",
+    "nameEn": "Leopard 2A4",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.75,
+      9.67,
+      2.79
+    ],
+    "description": "Sieben Laufrollen, kantige Turmstirn und ein weit über das Motorheck reichender Turmkorb.",
+    "descriptionEn": "Seven road wheels, slab turret cheeks and a bustle extending over the engine deck.",
+    "source": "https://acr.mo.gov.cz/informacni-servis/zpravodajstvi/bahna-2025%3A-tradice-sily-a-modernizace-ceske-armady-pod-sirym-nebem-259020/"
+  },
+  {
+    "id": "bvp",
+    "name": "BVP-2",
+    "nameEn": "BVP-2",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.15,
+      6.74,
+      2.45
+    ],
+    "description": "Keilförmiger Bug, kleiner Turm und zwei getrennte Türen im steilen Heck.",
+    "descriptionEn": "Wedge bow, compact turret and two separate doors in the steep stern.",
+    "source": "https://www.army.cz/assets/files/9368/Katalog_kolov__a_p_sov__techniky.pdf"
+  },
+  {
+    "id": "vt72",
+    "name": "VT-72M4 CZ",
+    "nameEn": "VT-72M4 CZ",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.66,
+      8.42,
+      2.64
+    ],
+    "description": "Bergefahrzeug mit seitlich abgelegtem Kran, breitem Räumschild und flachem Arbeitsdeck.",
+    "descriptionEn": "Recovery vehicle with a side-stowed crane, broad dozer blade and low working deck.",
+    "source": "https://acr.mo.gov.cz/technika-a-vyzbroj/tanky/-vyprostovaci-tank-vt-72-89954/"
+  },
+  {
+    "id": "pandur",
+    "name": "Pandur II KBVP",
+    "nameEn": "Pandur II KBVP",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.67,
+      7.51,
+      2.83
+    ],
+    "description": "Vier Achsen, schräger Bug und kompakter, seitlich gegliederter Dachaufsatz.",
+    "descriptionEn": "Four axles, sloping bow and a compact roof station with separate side housings.",
+    "source": "https://www.army.cz/assets/files/9368/Katalog_kolov__a_p_sov__techniky.pdf"
+  },
+  {
+    "id": "kovs",
+    "name": "Pandur II KOVS",
+    "nameEn": "Pandur II KOVS",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.67,
+      7.51,
+      3.84
+    ],
+    "description": "Erhöhte Funkkabine mit getrennten Seitenkästen und einem sichtbar gestuften Mastkorb. Die Modellhöhe umfasst den dargestellten Mast.",
+    "descriptionEn": "Raised radio cabin, separate side lockers and a stepped mast cage. The model height includes the mast as displayed.",
+    "source": "https://urosksoj.army.cz/sites/urosksoj/files/2024-03/V%C3%BDro%C4%8Dn%C3%AD%20zpr%C3%A1va%202023%20%C3%9A%C5%99%20OSK%20SOJ%2025.%203.%202024.pdf"
+  },
+  {
+    "id": "dana",
+    "name": "ShKH vz. 77 DANA",
+    "nameEn": "ShKH vz. 77 DANA",
+    "category": "Radfahrzeuge",
+    "size": [
+      3,
+      11.16,
+      3.55
+    ],
+    "description": "Geteilte Frontkabine, großes mittiges Turmgehäuse und vier weit auseinanderliegende Achsen.",
+    "descriptionEn": "Split front cab, large central turret housing and four widely spaced axles.",
+    "source": "https://www.army.cz/assets/files/9368/Katalog_kolov__a_p_sov__techniky.pdf"
+  },
+  {
+    "id": "t810",
+    "name": "Tatra 810 6×6",
+    "nameEn": "Tatra 810 6×6",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.55,
+      7.49,
+      3.32
+    ],
+    "description": "Hohe Frontlenkerkabine, drei Achsen und ein Planendach mit sichtbaren Spriegeln.",
+    "descriptionEn": "Tall forward cab, three axles and a canvas roof stretched over raised bows.",
+    "source": "https://acr.army.cz/assets/multimedia-a-knihovna/casopisy/a-report/ar7_2021.pdf"
+  },
+  {
+    "id": "t815",
+    "name": "Tatra 815-7 PRAM 8×8",
+    "nameEn": "Tatra 815-7 PRAM 8×8",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.55,
+      10.24,
+      3.39
+    ],
+    "description": "Vierachsiger Tatra Force mit Doppelkabine, hohem Planendach und schmalem hinteren Ladebord.",
+    "descriptionEn": "Four-axle Tatra Force with a double cab, tall canvas cover and a rear tail lift.",
+    "source": "https://acr.mo.gov.cz/technika-a-vyzbroj/poz/vbv/tatra-815-7-pram-212255/"
+  },
+  {
+    "id": "cisterna",
+    "name": "Tatra 815-7 · Cisterna",
+    "nameEn": "Tatra 815-7 · Cisterna",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.55,
+      9.5,
+      3.15
+    ],
+    "description": "CAPL-16M1 mit kurzem Fahrerhaus, ovalem Tank und hohem, geradlinigem Heckschrank.",
+    "descriptionEn": "CAPL-16M1 with a short cab, oval tank and tall rectangular rear cabinet.",
+    "source": "https://alog.mo.gov.cz/aktuality/nove-cisterny-pro-letecke-zakladny"
+  },
+  {
+    "id": "praga",
+    "name": "Praga V3S · historisch",
+    "nameEn": "Praga V3S · historic",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.32,
+      6.91,
+      2.95
+    ],
+    "description": "Kurze hervorstehende Motorhaube, geteilte Frontscheibe und schmale Tandem-Hinterachsen.",
+    "descriptionEn": "Short projecting bonnet, split windscreen and narrow tandem rear axles.",
+    "source": "https://www.army.cz/assets/files/9368/Katalog_kolov__a_p_sov__techniky.pdf"
+  },
+  {
+    "id": "hilux",
+    "name": "Toyota Hilux",
+    "nameEn": "Toyota Hilux",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.86,
+      5.33,
+      1.84
+    ],
+    "description": "Doppelkabine mit seitlich geschlossenem Hardtop über der Ladefläche.",
+    "descriptionEn": "Double cab and a hardtop over the load bed with closed side panels.",
+    "source": "https://acr.army.cz/assets/multimedia-a-knihovna/casopisy/a-report/ar7_2021.pdf"
+  },
+  {
+    "id": "defender",
+    "name": "Land Rover Defender 110",
+    "nameEn": "Land Rover Defender 110",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.79,
+      4.6,
+      2.1
+    ],
+    "description": "Klassischer fünftüriger Hardtop mit schwarzem Frontstoßfänger, Rundscheinwerfern, Dachkorb und Heckreserverad.",
+    "descriptionEn": "Classic five-door hardtop with a black bumper, round headlights, roof basket and rear-mounted spare.",
+    "source": "https://spojar.mo.gov.cz/clanky/land-rover-defender"
+  },
+  {
+    "id": "iveco",
+    "name": "Iveco LMV",
+    "nameEn": "Iveco LMV",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.05,
+      4.79,
+      2.87
+    ],
+    "description": "Sandfarbene Kabine mit Frontschutz, hochgeführtem Luftstutzen und ausgestelltem Dachaufbau. Die Höhe umfasst den angenäherten Aufbau.",
+    "descriptionEn": "Sand-coloured cab, grille guard, raised intake and tall roof unit. Overall height includes the approximate roof unit.",
+    "source": "https://www.army.cz/assets/files/9368/Katalog_kolov__a_p_sov__techniky.pdf"
+  },
+  {
+    "id": "gripenc",
+    "name": "Saab JAS 39C Gripen",
+    "nameEn": "Saab JAS 39C Gripen",
+    "category": "Flugzeuge",
+    "size": [
+      8.4,
+      14.1,
+      4.5
+    ],
+    "description": "Einzelhaube vor den Entenflügeln, Delta-Tragfläche und ein einzelner runder Auslass.",
+    "descriptionEn": "Single-seat canopy ahead of the canards, delta wing and a single round exhaust.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "gripend",
+    "name": "Saab JAS 39D Gripen",
+    "nameEn": "Saab JAS 39D Gripen",
+    "category": "Flugzeuge",
+    "size": [
+      8.4,
+      14.8,
+      4.5
+    ],
+    "description": "Der gestreckte Vorderkörper trägt eine lange Tandemhaube mit zweitem Sitz.",
+    "descriptionEn": "Stretched forward fuselage with a long framed canopy over two tandem seats.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "alca",
+    "name": "Aero L-159A ALCA",
+    "nameEn": "Aero L-159A ALCA",
+    "category": "Flugzeuge",
+    "size": [
+      9.54,
+      12.72,
+      4.87
+    ],
+    "description": "Einsitziger Aero-Jet mit langer Nase, seitlichen Einläufen und Tanks an den Flügelspitzen.",
+    "descriptionEn": "Single-seat Aero jet with a long nose, side intakes and wingtip tanks.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "alcat",
+    "name": "Aero L-159T2",
+    "nameEn": "Aero L-159T2",
+    "category": "Flugzeuge",
+    "size": [
+      9.54,
+      12.72,
+      4.87
+    ],
+    "description": "Zwei gestaffelte Sitzplätze unter der langen Haube kennzeichnen den Trainer.",
+    "descriptionEn": "Two stepped seats under a long canopy distinguish the trainer.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "albatros",
+    "name": "Aero L-39C Albatros · historisch",
+    "nameEn": "Aero L-39C Albatros · historic",
+    "category": "Flugzeuge",
+    "size": [
+      9.46,
+      12.13,
+      4.77
+    ],
+    "description": "Rundlicher Bug, zweiteilige Tandemhaube, hoch liegende Einläufe und schlanke Randtanks.",
+    "descriptionEn": "Rounded nose, divided tandem canopy, high side intakes and slender tip tanks.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "l410",
+    "name": "Let L-410 UVP-E",
+    "nameEn": "Let L-410 UVP-E",
+    "category": "Flugzeuge",
+    "size": [
+      19.98,
+      14.42,
+      5.83
+    ],
+    "description": "Kantiger Rumpf mit Fensterreihe, hoch angesetztem Flügel und zwei Propellergondeln.",
+    "descriptionEn": "Boxy cabin with a row of windows, high wing and two propeller nacelles.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "c295",
+    "name": "Airbus CASA C-295M",
+    "nameEn": "Airbus CASA C-295M",
+    "category": "Flugzeuge",
+    "size": [
+      25.81,
+      24.5,
+      8.66
+    ],
+    "description": "Transporthochdecker mit zwei Sechsblattpropellern und hochgezogenem Rampenheck.",
+    "descriptionEn": "High-wing transport with two six-blade propellers and an upswept ramp tail.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "zlin",
+    "name": "Zlín Z-142C AF",
+    "nameEn": "Zlín Z-142C AF",
+    "category": "Flugzeuge",
+    "size": [
+      9.16,
+      7.33,
+      2.75
+    ],
+    "description": "Breite Haube für zwei Sitze nebeneinander, flacher Tiefdecker und ein Zweiblattpropeller.",
+    "descriptionEn": "Broad side-by-side canopy, low wing and a two-blade nose propeller.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "venom",
+    "name": "Bell UH-1Y Venom",
+    "nameEn": "Bell UH-1Y Venom",
+    "category": "Hubschrauber",
+    "size": [
+      14.88,
+      17.78,
+      4.5
+    ],
+    "description": "Breite Schiebetüren, Kufenfahrwerk und Vierblattrotor über den zwei Triebwerksverkleidungen.",
+    "descriptionEn": "Broad sliding doors, skid gear and four rotor blades above twin engine housings.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "viper",
+    "name": "Bell AH-1Z Viper",
+    "nameEn": "Bell AH-1Z Viper",
+    "category": "Hubschrauber",
+    "size": [
+      14.63,
+      17.8,
+      4.37
+    ],
+    "description": "Schmaler Rumpf mit gestuftem Tandemcockpit, kurzen Stummelflügeln und Kufen.",
+    "descriptionEn": "Narrow fuselage with stepped tandem glazing, short stub wings and skids.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "mi171",
+    "name": "Mil Mi-171Š",
+    "nameEn": "Mil Mi-171Š",
+    "category": "Hubschrauber",
+    "size": [
+      21.3,
+      25.35,
+      5.65
+    ],
+    "description": "Bauchiger Frachtraum, runde Kabinenfenster, Seitentanks und fünf Hauptrotorblätter.",
+    "descriptionEn": "Deep cargo cabin with round windows, side tanks and five main rotor blades.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "sokol",
+    "name": "PZL W-3A Sokół",
+    "nameEn": "PZL W-3A Sokół",
+    "category": "Hubschrauber",
+    "size": [
+      15.7,
+      18.79,
+      5.14
+    ],
+    "description": "Rot-weiße Rettungslackierung mit roten Triebwerksverkleidungen und farbigen Heckauslegerbändern.",
+    "descriptionEn": "Red-and-white rescue livery with red engine fairings and bands on the tail boom.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "hind",
+    "name": "Mil Mi-24V · historisch",
+    "nameEn": "Mil Mi-24V · historic",
+    "category": "Hubschrauber",
+    "size": [
+      17.3,
+      21.35,
+      6.48
+    ],
+    "description": "Zwei einzeln gewölbte Cockpithauben vor der breiten Kabine und abwärts geneigte Stummelflügel.",
+    "descriptionEn": "Two separate bubble canopies ahead of a broad cabin and downturned stub wings.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "pesak",
+    "name": "Infanterist · vz. 95",
+    "nameEn": "Infantry soldier · vz. 95",
+    "category": "Figuren",
+    "size": [
+      0.6,
+      0.4,
+      1.78
+    ],
+    "description": "Grün-braune Felduniform mit Helmüberzug, Koppel und Packtaschen.",
+    "descriptionEn": "Green and brown field dress with covered helmet, belt and pouches.",
+    "source": "https://doarmady.mo.gov.cz/o-armade/armypedia/vystroj/odev-vz-95"
+  },
+  {
+    "id": "vysadkar",
+    "name": "Fallschirmjäger · výsadkář",
+    "nameEn": "Paratrooper · výsadkář",
+    "category": "Figuren",
+    "size": [
+      0.6,
+      0.4,
+      1.79
+    ],
+    "description": "Helm, dorsal getragenes Sprunggepäck und helle Gurte auf dem Feldanzug.",
+    "descriptionEn": "Helmet, back-mounted pack and light-coloured webbing over a field uniform.",
+    "source": "https://doarmady.mo.gov.cz/o-armade/armypedia/vystroj/barety"
+  },
+  {
+    "id": "straz",
+    "name": "Prager Burgwache · Hradní stráž",
+    "nameEn": "Prague Castle Guard · Hradní stráž",
+    "category": "Figuren",
+    "size": [
+      0.54,
+      0.38,
+      1.83
+    ],
+    "description": "Hellblaue Paradejacke, dunklere Hose, Schirmmütze und goldene Schulterschnur.",
+    "descriptionEn": "Pale blue dress jacket, dark trousers, peaked cap and gold shoulder cord.",
+    "source": "https://www.hrad.cz/en/president-of-the-cr/military-office-of-the-president-of-the-republic-and-castle-guard"
+  },
+  {
+    "id": "zdrav",
+    "name": "Sanitäterin",
+    "nameEn": "Field medic",
+    "category": "Figuren",
+    "size": [
+      0.6,
+      0.46,
+      1.72
+    ],
+    "description": "Unbedeckter Kopf, Feldanzug, Handschuhe und kompakte Sanitätstasche.",
+    "descriptionEn": "Bare head, field uniform, gloves and a compact medical pouch.",
+    "source": "https://doarmady.mo.gov.cz/o-armade/armypedia/vystroj/odev-vz-95"
+  },
+  {
+    "id": "pilot",
+    "name": "Jetpilot",
+    "nameEn": "Jet pilot",
+    "category": "Figuren",
+    "size": [
+      0.59,
+      0.42,
+      1.81
+    ],
+    "description": "Bodenporträt mit olivgrüner Fliegerkombination und hell eingefassten Brustabzeichen.",
+    "descriptionEn": "Ground portrait in an olive flight suit with light-edged chest patches.",
+    "source": "https://maa-cze.mo.gov.cz/sites/maa-cze/files/2024-03/Technicky_bulletin%202_2024.pdf"
+  },
+  {
+    "id": "technik",
+    "name": "Flugplatzmechaniker",
+    "nameEn": "Airfield mechanic",
+    "category": "Figuren",
+    "size": [
+      0.6,
+      0.4,
+      1.76
+    ],
+    "description": "Dunkle Arbeitslatzhose, grüne kurze Ärmel und Handschuhe.",
+    "descriptionEn": "Dark bib overalls, short green sleeves and work gloves.",
+    "source": "https://www.vhu.cz/muzea/zakladni-informace-o-lm-kbely/"
+  },
+  {
+    "id": "kasarna",
+    "name": "Böhmische Kaserne",
+    "nameEn": "Bohemian barracks",
+    "category": "Gebäude",
+    "size": [
+      31,
+      12,
+      8.7
+    ],
+    "description": "Fiktiver Entwurf. Zwei Fensterreihen, verputzte Giebelwand und durchlaufendes Ziegeldach.",
+    "descriptionEn": "Fictional design. Two window rows, a rendered gable wall and a continuous tiled roof.",
+    "source": "https://www.vhu.cz/en/english-summary/visitor-regulations-for-the-museums-and-memorials-of-the-military-history-institute-prague/"
+  },
+  {
+    "id": "jizdarna",
+    "name": "Garnisonsreithalle",
+    "nameEn": "Garrison riding hall",
+    "category": "Gebäude",
+    "size": [
+      34,
+      18,
+      8.6
+    ],
+    "description": "Fiktiver Entwurf nach einer Garnisonsfassade. Zwei Reihen rechteckiger Fenster und ein flach geneigtes Walmdach.",
+    "descriptionEn": "Fictional design after a garrison façade. Two rows of rectangular windows and a shallow hipped roof.",
+    "source": "https://www.vhu.cz/en/english-summary/visitor-regulations-for-the-museums-and-memorials-of-the-military-history-institute-prague/"
+  },
+  {
+    "id": "hangar",
+    "name": "Böhmischer Flugzeughangar",
+    "nameEn": "Bohemian aircraft hangar",
+    "category": "Gebäude",
+    "size": [
+      24,
+      32,
+      12
+    ],
+    "description": "Fiktiver Entwurf. Durchgehende offene Bogenschale mit tief gestaffelten Rippen bis zum Boden.",
+    "descriptionEn": "Fictional design. Open arched shell with repeated ribs running down to the floor.",
+    "source": "https://www.vhu.cz/muzea/zakladni-informace-o-lm-kbely/"
+  },
+  {
+    "id": "garaz",
+    "name": "Fahrzeughalle",
+    "nameEn": "Motor pool garage",
+    "category": "Gebäude",
+    "size": [
+      22,
+      17,
+      8
+    ],
+    "description": "Fiktiver Entwurf. Helle Industriehalle mit zwei hohen, grün verglasten Sektionaltoren.",
+    "descriptionEn": "Fictional design. Pale industrial hall with two tall green sectional doors and glazed upper panels.",
+    "source": "https://www.vhu.cz/en/english-summary/visitor-regulations-for-the-museums-and-memorials-of-the-military-history-institute-prague/"
+  },
+  {
+    "id": "dilna",
+    "name": "Garnisonswerkstatt",
+    "nameEn": "Garrison workshop",
+    "category": "Gebäude",
+    "size": [
+      18,
+      13,
+      7.5
+    ],
+    "description": "Fiktiver Entwurf. Blechverkleidete Werkstatt mit hoher Toreinfahrt, Personaltür und seitlicher Überdachung.",
+    "descriptionEn": "Fictional design. Metal-clad workshop with a tall entrance, personnel door and a side canopy.",
+    "source": "https://www.unihal.com/servisni-hala-macala-car"
+  },
+  {
+    "id": "ostraha",
+    "name": "Wachhaus",
+    "nameEn": "Gate lodge",
+    "category": "Gebäude",
+    "size": [
+      8,
+      6,
+      3.7
+    ],
+    "description": "Fiktives eingeschossiges Wachhaus mit flachem Dach, paarigen Seitenfenstern und separatem Wachhäuschen.",
+    "descriptionEn": "Fictional single-storey gate lodge with a flat roof, paired side windows and a separate sentry box.",
+    "source": "https://commons.wikimedia.org/wiki/File:Prosečnice,_vrátnice_sanatoria.jpg"
+  },
+  {
+    "id": "osetrovna",
+    "name": "Reviergebäude",
+    "nameEn": "Garrison infirmary",
+    "category": "Gebäude",
+    "size": [
+      28,
+      14,
+      13
+    ],
+    "description": "Fiktiver Entwurf. Dreigeschossiger rosafarbener Putzbau mit heller Eckgliederung und Walmdach.",
+    "descriptionEn": "Fictional design. Three-storey pink rendered block with pale corner detailing and a hipped roof.",
+    "source": "https://www.vhu.cz/en/english-summary/visitor-regulations-for-the-museums-and-memorials-of-the-military-history-institute-prague/"
+  },
+  {
+    "id": "sklad",
+    "name": "Magazin am Ladehof",
+    "nameEn": "Loading-yard storehouse",
+    "category": "Gebäude",
+    "size": [
+      14,
+      23,
+      8
+    ],
+    "description": "Fiktiver Entwurf. Helle Metallhaut mit hohen Fensterbändern und flachem Dachabschluss.",
+    "descriptionEn": "Fictional design. Pale metal cladding with high window bands and a flat roof edge.",
+    "source": "https://www.vhu.cz/en/english-summary/visitor-regulations-for-the-museums-and-memorials-of-the-military-history-institute-prague/"
+  },
+  {
+    "id": "caroline",
+    "name": "Caroline · Brünner Dampftramway",
+    "nameEn": "Caroline · Brno steam tram",
+    "category": "Bahnen",
+    "size": [
+      2.55,
+      6.985,
+      3.8
+    ],
+    "description": "Dreiachsige Brünner Kastenlok Nr. 10 mit acht Dachstützen, offenem Kesselbereich und hohem Schornstein.",
+    "descriptionEn": "Three-axle Brno box locomotive No. 10 with eight roof posts, an exposed boiler and a tall chimney.",
+    "source": "https://expozicemhd.cz/exponaty/zeleznice/parni-lokomotiva-caroline/",
+    "exhibit": "caroline"
+  },
+  {
+    "id": "t3",
+    "name": "Tatra T3 · Brünner Straßenbahn",
+    "nameEn": "Tatra T3 · Brno tram",
+    "category": "Bahnen",
+    "size": [
+      2.5,
+      14,
+      4.9
+    ],
+    "description": "Brünner Museumswagen 1525 mit rot-cremefarbener Front, geteiltem Fensterband und ausgefahrenem Dachstromabnehmer.",
+    "descriptionEn": "Brno heritage car 1525 with a red-and-cream nose, divided glazing and raised pantograph.",
+    "source": "https://www.dpmb.cz/sites/default/files/downloads/2022/05/salina_2019_08.pdf",
+    "exhibit": "t3"
+  },
+  {
+    "id": "t87",
+    "name": "Tatra 87",
+    "nameEn": "Tatra 87",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.67,
+      4.74,
+      1.5
+    ],
+    "description": "Stromlinienkarosserie mit drittem mittleren Scheinwerfer, verkleideten Hinterrädern und senkrechter Heckflosse.",
+    "descriptionEn": "A streamlined body with a third central headlamp, skirted rear wheels and a vertical tail fin.",
+    "source": "https://www.tatramuseum.cz/",
+    "exhibit": "t87"
+  },
+  {
+    "id": "blanik",
+    "name": "LET L-13 Blaník",
+    "nameEn": "LET L-13 Blaník",
+    "category": "Flugzeuge",
+    "size": [
+      16.2,
+      8.4,
+      2.1
+    ],
+    "description": "Lange leicht vorgepfeilte Flügel, schlanker Metallrumpf, Tandemhaube und ein einzelnes Hauptrad.",
+    "descriptionEn": "Slightly forward-swept long wings, slim metal fuselage, tandem canopy and a single main wheel.",
+    "source": "https://museo.fau.mil.uy/aeronave/fichas/let_l-13",
+    "exhibit": "blanik"
+  }
+]

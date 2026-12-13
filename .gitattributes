@@ -1,0 +1,9 @@
+*-Designstudien.html -text -diff linguist-generated=true
+Laenderkatalog.html -text
+public/katalogstand-2026-12-13.html -text -diff linguist-generated=true
+*.glb binary
+*.blend binary
+# Preserve bytes of text assets covered by asset-snapshot-sha256.txt.
+public/assets/licenses/rajdhani-OFL.txt -text
+public/assets/maps/*/meta.json -text
+public/assets/sprites/*.json -text

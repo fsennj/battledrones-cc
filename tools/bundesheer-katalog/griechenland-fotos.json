@@ -1,0 +1,129 @@
+{
+  "gr-hydra": {
+    "page": "https://commons.wikimedia.org/wiki/File:F452_HS_Hydra_01.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/F452_HS_Hydra_01.jpg",
+    "credit": "Dave Taskis · Public Domain",
+    "alt": "HS Hydra F 452 · Portsmouth, 2005"
+  },
+  "gr-papanikolis": {
+    "page": "https://commons.wikimedia.org/wiki/File:S-120_Papanikolis_1.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/S-120_Papanikolis_1.jpg",
+    "credit": "GDK · CC BY-SA 3.0",
+    "alt": "HS Papanikolis S 120 · Kiel"
+  },
+  "gr-prometheus": {
+    "page": "https://commons.wikimedia.org/wiki/File:Prometheus_A374.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Prometheus_A374.jpg",
+    "credit": "Eugenio Castillo · CC BY-SA 3.0",
+    "alt": "HS Prometheus A 374 · Málaga"
+  },
+  "gr-olympias": {
+    "page": "https://commons.wikimedia.org/wiki/File:The_trireme_Olympias_on_23_February_2019.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/The_trireme_Olympias_on_23_February_2019.jpg/960px-The_trireme_Olympias_on_23_February_2019.jpg",
+    "credit": "George E. Koronaios · CC BY-SA 4.0",
+    "alt": "Olympias · Paleo Faliro, 2019"
+  },
+  "gr-rafale": {
+    "page": "https://www.dvidshub.net/image/8682223/us-f-35s-join-nato-allies-ramstein-flag-cutting-edge-air-force-integration-training",
+    "url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2410/8682223/1000w_q95.jpg",
+    "credit": "TSgt Emili Koonce · U.S. Air Force · Public Domain",
+    "alt": "Hellenic Air Force Rafale F3R · 2024"
+  },
+  "gr-f16": {
+    "page": "https://www.dvidshub.net/image/1737127/greece-us-reinforce-proven-partnership-through-airpower",
+    "url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1501/1737127/1000w_q95.jpg",
+    "credit": "SSgt Joe W. McFadden · U.S. Air Force · Public Domain",
+    "alt": "Hellenic Air Force F-16 · Souda 2015"
+  },
+  "gr-mirage": {
+    "page": "https://commons.wikimedia.org/wiki/File:HAF_Mirage_2000-5_(2).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/HAF_Mirage_2000-5_%282%29.jpg",
+    "credit": "stg_gr1 · CC BY 2.0",
+    "alt": "Hellenic Air Force Mirage 2000-5 · Tanagra 2008"
+  },
+  "gr-hercules": {
+    "page": "https://www.dvidshub.net/image/10059746/2d-cavalry-regiment-joins-greek-allies-oxi-day-parade-thessaloniki",
+    "url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2610/10059746/1000w_q95.jpg",
+    "credit": "Capt. Katherine Bustos · U.S. Army Reserve · Public Domain",
+    "alt": "Hellenic Air Force C-130 · Thessaloniki 2026"
+  },
+  "gr-cl415": {
+    "page": "https://commons.wikimedia.org/wiki/File:HAF_Canadair_CL-415.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/HAF_Canadair_CL-415.jpg",
+    "credit": "stg_gr1 · CC BY 2.0",
+    "alt": "Canadair CL-415 2053 · Tanagra 2008"
+  },
+  "gr-texan": {
+    "page": "https://commons.wikimedia.org/wiki/File:HAF_T-6A_Texan_II.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/HAF_T-6A_Texan_II.jpg",
+    "credit": "stg_gr1 · CC BY 2.0",
+    "alt": "Hellenic Air Force T-6A Texan II · Tanagra 2008"
+  },
+  "gr-superpuma": {
+    "page": "https://commons.wikimedia.org/wiki/File:Greek_AS-332C-1_Super_Puma_(SAR).JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Greek_AS-332C-1_Super_Puma_%28SAR%29.JPG",
+    "credit": "Georgios Pazios (Alaniaris) · Attribution",
+    "alt": "Hellenic Air Force AS332 C1 Super Puma · 2005"
+  },
+  "gr-chinook": {
+    "page": "https://www.dvidshub.net/image/8933014/173rd-paratroopers-conduct-air-assault-training-greece",
+    "url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2503/8933014/1000w_q95.jpg",
+    "credit": "1st Lt. Ellington Ward · U.S. Army · Public Domain",
+    "alt": "Hellenic Army CH-47D · Xanthi 2025"
+  },
+  "gr-leo2hel": {
+    "page": "https://stelexi.army.gr/opika-sustimata/leo-2hel/",
+    "url": "https://stelexi.army.gr/wp-content/uploads/2022/10/1535096983leo2hel_2_new_530_352.jpg",
+    "credit": "Γενικό Επιτελείο Στρατού · Hellenic Army General Staff",
+    "alt": "Leopard 2 HEL"
+  },
+  "gr-m113": {
+    "page": "https://stelexi.army.gr/opika-sustimata/tth-ochima-metaforas-prosopikou-m113-a1-a1e-a2/",
+    "url": "https://stelexi.army.gr/wp-content/uploads/2022/10/1621493257m113_1.jpg",
+    "credit": "Γενικό Επιτελείο Στρατού · Hellenic Army General Staff",
+    "alt": "M113 · personnel carrier"
+  },
+  "gr-leonidas": {
+    "page": "https://stelexi.army.gr/opika-sustimata/tth-ochima-metaforas-prosopikou-g-127-leonidas/",
+    "url": "https://stelexi.army.gr/wp-content/uploads/2022/10/1621493380g-127_1.jpg",
+    "credit": "Γενικό Επιτελείο Στρατού · Hellenic Army General Staff",
+    "alt": "G-127 Leonidas"
+  },
+  "gr-m578": {
+    "page": "https://stelexi.army.gr/opika-sustimata/m578/",
+    "url": "https://stelexi.army.gr/wp-content/uploads/2022/10/1621499708m578_1.jpg",
+    "credit": "Γενικό Επιτελείο Στρατού · Hellenic Army General Staff",
+    "alt": "M578 · recovery vehicle"
+  },
+  "gr-vbl": {
+    "page": "https://stelexi.army.gr/opika-sustimata/elafry-tth-ochima-anagnoriseos-vbl/",
+    "url": "https://stelexi.army.gr/wp-content/uploads/2022/10/1621495607vbl.jpg",
+    "credit": "Γενικό Επιτελείο Στρατού · Hellenic Army General Staff",
+    "alt": "Panhard VBL"
+  },
+  "gr-gd240": {
+    "page": "https://stelexi.army.gr/organosi/stoicheia-organosis-genikou-epiteleiou-stratou/b-klados/b7-diefthynsi-stratonomias/exoplismos/",
+    "url": "https://stelexi.army.gr/wp-content/uploads/2022/10/5.ms_240_gd_1_0.jpg",
+    "credit": "Γενικό Επιτελείο Στρατού · Hellenic Army General Staff",
+    "alt": "Mercedes-Benz 240 GD · Military Police"
+  },
+  "gr-steyr680": {
+    "page": "https://stelexi.army.gr/opika-sustimata/ochima-avtodynamou-psyxeos-steyr-680-m3/",
+    "url": "https://stelexi.army.gr/wp-content/uploads/2022/10/1535439226st_680_m3_b_530_398.jpg",
+    "credit": "Γενικό Επιτελείο Στρατού · Hellenic Army General Staff",
+    "alt": "Steyr 680 M3 · refrigerated truck"
+  },
+  "gr-steyrkipper": {
+    "page": "https://stelexi.army.gr/opika-sustimata/anatrepomeno-ochima-steyr-6ch6-26s28-k-35/",
+    "url": "https://stelexi.army.gr/wp-content/uploads/2022/10/1535358564steyer6x6.jpg",
+    "credit": "Γενικό Επιτελείο Στρατού · Hellenic Army General Staff",
+    "alt": "Steyr 26S28 K 35 · three-axle tipper"
+  },
+  "gr-evzone": {
+    "page": "https://commons.wikimedia.org/wiki/File:Evzone_ceremonial_clothing.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Evzone_ceremonial_clothing.jpg",
+    "credit": "Jebulon · CC0 · Wikimedia Commons",
+    "alt": "Evzone in weißer Festuniform",
+    "altEn": "Evzone in white ceremonial uniform"
+  }
+}

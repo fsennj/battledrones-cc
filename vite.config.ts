@@ -100,7 +100,7 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,woff,woff2}"],
         // the battle viewer's check ahead (game/replay-check.worker.ts) carries a copy of the sim, 50 KB
         // gzipped and new with every sim change: fetched only when a replay needs checking
-        globIgnores: ["**/replay-check.worker-*.js"],
+        globIgnores: ["**/replay-check.worker-*.js", "katalogstand-2026-12-13.html"],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {

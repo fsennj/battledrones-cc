@@ -1,0 +1,44 @@
+{
+  "it-ariete": {
+    "page": "https://commons.wikimedia.org/wiki/File%3AItalian_Army_-_Cavalry_School_Ariete_main_battle_tank_during_an_exercise.jpg",
+    "credit": "www.esercito.difesa.it · CC BY 2.5",
+    "alt": "C1 Ariete",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Italian_Army_-_Cavalry_School_Ariete_main_battle_tank_during_an_exercise.jpg"
+  },
+  "it-freccia": {
+    "page": "https://commons.wikimedia.org/wiki/File%3AItalian_Army_-_Mechanized_Brigade_%22Pinerolo%22_Freccia_IFV.jpg",
+    "credit": "www.esercito.difesa.it · CC BY 2.5",
+    "alt": "VBM Freccia",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Italian_Army_-_Mechanized_Brigade_%22Pinerolo%22_Freccia_IFV.jpg"
+  },
+  "it-centauro": {
+    "page": "https://commons.wikimedia.org/wiki/File%3ACentauro01.JPEG",
+    "credit": "PH2 Jeffery Russell · Public domain",
+    "alt": "B1 Centauro",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Centauro01.JPEG"
+  },
+  "it-alpino": {
+    "page": "https://commons.wikimedia.org/wiki/File%3ACappello_Alpino.JPG",
+    "credit": "Xavier Caré · CC BY-SA 3.0",
+    "alt": "Alpino",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Cappello_Alpino.JPG"
+  },
+  "it-mb339": {
+    "page": "https://commons.wikimedia.org/wiki/File%3AFrecce_Tricolori%2C_Aermacchi_MB-339_PAN%2C_display_before_the_2019_Italian_Grand_Prix%2C_Monza%2C_8th_September.jpg",
+    "credit": "Interceptor73 · CC BY 2.0",
+    "alt": "MB-339PAN · Frecce Tricolori",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Frecce_Tricolori%2C_Aermacchi_MB-339_PAN%2C_display_before_the_2019_Italian_Grand_Prix%2C_Monza%2C_8th_September.jpg"
+  },
+  "it-f2000": {
+    "page": "https://commons.wikimedia.org/wiki/File%3ACSX_7352_36-55_Eurofighter_F-2000A_Typhoon_Italian_Air_Force_RAF_Fairford_12.7.23_%2853072786433%29.jpg",
+    "credit": "Colin Cooke Photo · CC BY-SA 2.0",
+    "alt": "F-2000A Typhoon",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/CSX_7352_36-55_Eurofighter_F-2000A_Typhoon_Italian_Air_Force_RAF_Fairford_12.7.23_(53072786433).jpg"
+  },
+  "it-c27": {
+    "page": "https://commons.wikimedia.org/wiki/File%3ACSX62127_Aeronautica_Militare_Alenia_C-27J_Spartan_%287976311733%29.jpg",
+    "credit": "Kurush Pawar · CC BY-SA 2.0",
+    "alt": "C-27J Spartan",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/CSX62127_Aeronautica_Militare_Alenia_C-27J_Spartan_(7976311733).jpg"
+  }
+}

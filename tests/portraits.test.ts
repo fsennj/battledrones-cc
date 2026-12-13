@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { BUILDING_KINDS, UNIT_KINDS } from "../src/game/assets";
 
 const OBJECTIVES = ["uplink", "supply-crate"];
+const CATALOGUE_BUILDINGS = ["supply-zone"];
 const blue = Object.keys(import.meta.glob("../public/assets/icons/*.webp")).map((p) => p.slice(p.lastIndexOf("/") + 1, -5));
 const red = Object.keys(import.meta.glob("../public/assets/icons/red/*.webp")).map((p) => p.slice(p.lastIndexOf("/") + 1, -5));
 const script = Object.values(
@@ -42,12 +43,12 @@ describe("HUD portraits", () => {
   });
 
   it("exist for every unit, building and objective, 256 px square", () => {
-    expect(blue.sort()).toEqual([...UNIT_KINDS, ...BUILDING_KINDS, ...OBJECTIVES].sort());
+    expect(blue.sort()).toEqual([...UNIT_KINDS, ...BUILDING_KINDS, ...OBJECTIVES, ...CATALOGUE_BUILDINGS].sort());
     for (const k of blue) expect(webpSize(`public/assets/icons/${k}.webp`), k).toEqual([256, 256]);
   });
 
   it("exist in red for every unit and building (the objectives belong to no side)", () => {
-    expect(red.sort()).toEqual([...UNIT_KINDS, ...BUILDING_KINDS].sort());
+    expect(red.sort()).toEqual([...UNIT_KINDS, ...BUILDING_KINDS, ...CATALOGUE_BUILDINGS].sort());
     for (const k of red) expect(webpSize(`public/assets/icons/red/${k}.webp`), k).toEqual([256, 256]);
   });
 });

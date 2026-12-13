@@ -1,3 +1,6 @@
+import {additionalCountries} from "./catalog/ausbau";
+import { animationName, catalogLanguage, displayStudy, groupName, installCatalogLanguage, tr } from "./catalog/catalog-language";
+import { localizeGameCards } from "./catalog/game-cards-de";
 // Standalone 3D models page (models.html): every unit's card (unit-info.ts)
 // beside its in-game model, which you can turn and zoom and play through its
 // animations: the same models (three/models.ts) and rigs (three/infantry.ts,
@@ -8,6 +11,10 @@
 // copied into its own 2D canvas: a page of sixteen WebGL contexts would hit
 // the browser's limit (and phones run out sooner).
 import * as THREE from "three";
+import { studies as STUDIES } from "./catalog/studies";
+import { installCountryGallery } from "./catalog/country-gallery";
+import { createReferences, referenceLabels } from "./catalog/scale-reference";
+import { visibleModelBounds } from "./catalog/model-bounds";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GantryView, type GoliathHost } from "./game/render/goliath";
@@ -39,6 +46,8 @@ interface Model {
   dispose?(): void;
   /** Belongs to no side: no Blue/Red buttons. */
   neutral?: boolean;
+  scaleNote?: string;
+  metresPerUnit?: number;
 }
 
 const BOTS: BotKind[] = ["trooper", "rocket-squad", "sniper", "engineer"];
@@ -698,9 +707,26 @@ function padTextures(): [THREE.CanvasTexture, THREE.CanvasTexture] {
   y.fillRect(0, 0, 128, 128);
   return [grid, new THREE.CanvasTexture(a)];
 }
+installCatalogLanguage();
 const [GRID, FADE] = padTextures();
 
 const dpr = Math.min(2, window.devicePixelRatio || 1);
+let comparison=true;
+try { comparison=localStorage.getItem("battledrones.catalog.scale")!=="solo"; } catch { /* Storage is optional. */ }
+const modeSwitch=document.querySelector<HTMLElement>("#model-scale-mode")!;
+modeSwitch.setAttribute("aria-label",tr("Darstellung der 3D-Modelle","3D model display"));
+function setComparison(on:boolean):void {
+  comparison=on;
+  for(const b of modeSwitch.querySelectorAll<HTMLButtonElement>("button"))
+    b.setAttribute("aria-pressed",String((b.dataset.mode==="compare")===on));
+  try { localStorage.setItem("battledrones.catalog.scale",on?"compare":"solo"); } catch { /* The page still remembers the choice. */ }
+  window.dispatchEvent(new Event("catalog-scale"));
+}
+modeSwitch.addEventListener("click",event=>{
+  const b=(event.target as HTMLElement).closest<HTMLButtonElement>("button");
+  if(b)setComparison(b.dataset.mode==="compare");
+});
+setComparison(comparison);
 
 /** One unit's viewer: its canvas, camera and controls, its model on a pad, and the animation playing. */
 class Viewer {
@@ -714,17 +740,41 @@ class Viewer {
   private t = 0;
   private grid = GRID.clone();
   private padR = 1.5;
+  private refs?:THREE.Group;
+  private modelBox=new THREE.Box3();
+  private pad=new THREE.Mesh(new THREE.CircleGeometry(1,64).rotateX(-Math.PI/2),
+    new THREE.MeshStandardMaterial({map:this.grid,alphaMap:FADE,transparent:true,depthWrite:false,roughness:.95}));
+  private composition=new THREE.Sphere();
+  private framePoints:THREE.Vector3[]=[];
+  private initialAspect=0;
+  private scaleCaption:HTMLElement;
   visible = false;
 
-  constructor(readonly kind: UnitKind | SiteKind, readonly canvas: HTMLCanvasElement, private ui: HTMLElement, private faction: Faction = "blue") {
+  constructor(
+    private make: (faction: Faction, glows: Glows) => Model,
+    readonly canvas: HTMLCanvasElement,
+    private ui: HTMLElement,
+    private faction: Faction = "blue"
+  ) {
     this.ctx = canvas.getContext("2d")!;
     this.group.add(this.glows.group);
+    this.pad.receiveShadow=true;
+    this.pad.renderOrder=-1;
+    this.group.add(this.pad);
+    this.scaleCaption=document.createElement("p");
+    this.scaleCaption.className="scale-caption";
+    ui.before(this.scaleCaption);
     this.controls = new OrbitControls(this.camera, canvas);
-    Object.assign(this.controls, { enableDamping: true, enablePan: false, autoRotate: true, autoRotateSpeed: 1.6 });
+    Object.assign(this.controls, { enableDamping: true, enablePan: true, autoRotate: !comparison, autoRotateSpeed: 1.6 });
     this.controls.maxPolarAngle = THREE.MathUtils.degToRad(86);
     this.controls.addEventListener("start", () => this.spin(false));
     this.build();
     this.frame();
+    window.addEventListener("catalog-scale",()=>{
+      if(comparison)this.controls.autoRotate=false;
+      this.frame();
+      this.renderUi();
+    });
     this.renderUi();
   }
 
@@ -734,7 +784,7 @@ class Viewer {
       this.model.dispose?.();
       this.glows.clear();
     }
-    this.model = makeModel(this.kind, this.faction, this.glows);
+    this.model = this.make(this.faction, this.glows);
     this.group.add(this.model.root);
     if (!this.model.anims.includes(this.anim)) this.play(this.model.anims[0]!);
   }
@@ -748,25 +798,58 @@ class Viewer {
   private frame(): void {
     this.model.step(this.model.anims[0]!, 0, 0);
     const root = this.model.root;
-    root.updateMatrixWorld(true);
-    root.traverse((o) => (o as THREE.SkinnedMesh).isSkinnedMesh && (o as THREE.SkinnedMesh).computeBoundingBox());
-    const box = new THREE.Box3().setFromObject(root, true);
+    const box = visibleModelBounds(root, this.modelBox);
+    if(box.isEmpty())box.setFromObject(root);
+    const unit=this.model.metresPerUnit ?? 4;
+    const size=box.getSize(new THREE.Vector3()).multiplyScalar(unit);
+    const dims=[size.x,size.z,size.y].map(n=>n.toLocaleString(catalogLanguage === "de" ? "de-AT" : "en-GB",{maximumFractionDigits:2})).join(" × ");
+    const basis=this.model.scaleNote ?? tr("Fiktiver Spielmaßstab · 1 Spielfeld = 4 m (Katalogannahme).","Fictional game scale. The catalog assumes 4 m per tile.");
+    this.scaleCaption.textContent=tr("Modell B × T × H: ","Model W × D × H: ")+dims+" m. "+basis+(comparison?" "+tr(referenceLabels,"House 10 × 8 × 7.2 m · car 4.5 m long · person 1.75 m tall")+".":"");
+    const frames=[box.clone()];
+    if(this.refs)this.group.remove(this.refs);
+    this.refs=undefined;
+    if(comparison){
+      this.refs=createReferences(box,unit);
+      this.group.add(this.refs);
+      for(const ref of this.refs.children)frames.push(new THREE.Box3().setFromObject(ref));
+      box.expandByObject(this.refs);
+    }
+    this.framePoints=[];
+    for(const part of frames)for(const x of [part.min.x,part.max.x])
+      for(const y of [Math.min(part.min.y,0),part.max.y])for(const z of [part.min.z,part.max.z])
+        this.framePoints.push(new THREE.Vector3(x,y,z));
     box.expandByPoint(v3.set(box.min.x, 0, box.min.z));
-    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const sphere = box.getBoundingSphere(this.composition);
     const r = Math.max(0.45, sphere.radius);
     this.padR = Math.max(1.4, Math.max(box.max.x - box.min.x, box.max.z - box.min.z) * 1.15, r * 1.5);
-    const pad = new THREE.Mesh(
-      new THREE.CircleGeometry(this.padR, 64).rotateX(-Math.PI / 2),
-      new THREE.MeshStandardMaterial({ map: this.grid, alphaMap: FADE, transparent: true, depthWrite: false, roughness: 0.95 })
-    );
-    this.grid.repeat.set(this.padR * 4, this.padR * 4);
-    pad.receiveShadow = true;
-    pad.renderOrder = -1;
-    this.group.add(pad);
-    const d = r / Math.sin(THREE.MathUtils.degToRad(this.camera.fov / 2)) * 1.05;
+    this.pad.position.set(sphere.center.x,-.002/unit,sphere.center.z);
+    this.pad.scale.setScalar(this.padR);
+    this.grid.repeat.setScalar(this.padR*unit);
+    this.fitCamera(this.canvas.clientWidth/Math.max(1,this.canvas.clientHeight) || 1);
+  }
+
+  private fitCamera(aspect:number):void {
+    this.initialAspect=aspect;
+    const sphere=this.composition;
+    const vf=THREE.MathUtils.degToRad(this.camera.fov/2);
+    const hf=Math.atan(Math.tan(vf)*aspect);
+    const direction=new THREE.Vector3(.39,.56,-.92).normalize();
+    const right=new THREE.Vector3().crossVectors(this.camera.up,direction).normalize();
+    const up=new THREE.Vector3().crossVectors(direction,right);
+    let distance=.15;
+    for(const corner of this.framePoints){
+      const delta=v3.copy(corner).sub(sphere.center);
+      const depth=delta.dot(direction);
+      distance=Math.max(distance,depth+Math.abs(delta.dot(right))/Math.tan(hf),
+        depth+Math.abs(delta.dot(up))/Math.tan(vf));
+    }
+    const d=distance*1.15;
     this.controls.target.copy(sphere.center);
-    this.camera.position.copy(sphere.center).addScaledVector(v3.set(0.8, 0.72, -0.9).normalize(), d);
-    this.controls.minDistance = d * 0.35;
+    this.camera.position.copy(sphere.center).addScaledVector(direction,d);
+    this.camera.near=Math.min(.05,d/1000);
+    this.camera.far=Math.max(200,d*6);
+    this.camera.updateProjectionMatrix();
+    this.controls.minDistance = Math.min(d*.20,2);
     this.controls.maxDistance = d * 2.5;
     this.controls.update();
   }
@@ -780,24 +863,27 @@ class Viewer {
     const b = (label: string, pressed: boolean, act: string, cls = "") =>
       `<button type="button" data-act="${act}" aria-pressed="${pressed}"${cls ? ` class="${cls}"` : ""}>${label}</button>`;
     this.ui.innerHTML =
-      this.model.anims.map((a) => b(a, a === this.anim, `anim:${a}`)).join("") +
+      this.model.anims.map((a) => b(animationName(a), a === this.anim, `anim:${a}`)).join("") +
       `<span class="sep"></span>` +
       (this.model.neutral
         ? ""
-        : b("Blue", this.faction === "blue", "faction:blue") +
-          b("Red", this.faction === "red", "faction:red", "red") +
+        : b(tr("Blau","Blue"), this.faction === "blue", "faction:blue") +
+          b(tr("Rot","Red"), this.faction === "red", "faction:red", "red") +
           // (the two sides a four-player map adds)
-          b("Green", this.faction === "green", "faction:green", "green") +
-          b("Purple", this.faction === "purple", "faction:purple", "purple")) +
-      b("↻ Spin", this.controls.autoRotate, "spin");
+          b(tr("Grün","Green"), this.faction === "green", "faction:green", "green") +
+          b(tr("Violett","Purple"), this.faction === "purple", "faction:purple", "purple")) +
+      b(tr("↻ Drehen","↻ Spin"), this.controls.autoRotate, "spin")+
+      b(comparison?tr("Nur Modell","Model only"):tr("Größenvergleich","Scale comparison"), false, "scale");
   }
 
   click(act: string): void {
     const [what, arg] = act.split(":");
     if (what === "anim") this.play(arg!);
+    if (what === "scale") setComparison(!comparison);
     if (what === "faction" && arg !== this.faction) {
       this.faction = arg as Faction;
       this.build();
+      this.frame();
     }
     if (what === "spin") this.spin(!this.controls.autoRotate);
     this.renderUi();
@@ -807,8 +893,10 @@ class Viewer {
     this.t += dt;
     const [vx, vz] = this.model.step(this.anim, this.t, dt);
     // the ground goes by under it (two grid squares to a tile)
-    this.grid.offset.x = (this.grid.offset.x + vx * dt * 2) % 1;
-    this.grid.offset.y = (this.grid.offset.y - vz * dt * 2) % 1;
+    if(!comparison){
+      this.grid.offset.x = (this.grid.offset.x + vx * dt * 2) % 1;
+      this.grid.offset.y = (this.grid.offset.y - vz * dt * 2) % 1;
+    }
     this.glows.update(dt);
     this.controls.update(dt);
 
@@ -820,6 +908,7 @@ class Viewer {
     }
     if (this.camera.aspect !== w / h) {
       this.camera.aspect = w / h;
+      if(Math.abs(this.initialAspect-this.camera.aspect)>.1)this.fitCamera(this.camera.aspect);
       this.camera.updateProjectionMatrix();
     }
     const size = r.getDrawingBufferSize(buf);
@@ -831,11 +920,11 @@ class Viewer {
       s.left = s.bottom = -half;
       s.right = s.top = half;
       s.near = 0.5;
-      s.far = 40;
+      s.far = Math.max(40,half*7);
       s.updateProjectionMatrix();
     }
-    sun.position.copy(SUN_DIR).multiplyScalar(15);
-    sun.target.position.set(0, 0, 0);
+    sun.position.copy(SUN_DIR).multiplyScalar(Math.max(15,half*2.3)).add(this.composition.center);
+    sun.target.position.copy(this.composition.center);
     sun.target.updateMatrixWorld();
     scene.add(this.group);
     r.render(scene, this.camera);
@@ -847,28 +936,89 @@ class Viewer {
 
 // ------------------------------------------------------------- the page ---
 
-/** The page's two tabs: units and buildings, each its nav, groups and rows of card and viewer. */
+function studyUrl(kind: string): string {
+  return import.meta.env.BASE_URL + "assets/xr/" + STUDIES[kind]!.file;
+}
+
+async function loadStudy(kind: string): Promise<Model> {
+  const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
+  let root: THREE.Group;
+  if (kind === "achenseeschiff") root = (await import("./xr/achensee-ship")).passengerShip();
+  else if (kind === "achenseebahn" || kind === "zillertalbahn") {
+    root = (await import("./catalog/rail-models")).catalogRailModel(kind === "achenseebahn" ? "achensee" : "zillertal");
+  } else if (kind === "alpen-jeep" || kind === "uebungs-kettenwagen") {
+    const { createTirolJeep, createTirolTrackedVehicle } = await import("./xr/tirol-road-vehicles");
+    root = kind === "alpen-jeep" ? createTirolJeep() : createTirolTrackedVehicle();
+  } else root = (await new GLTFLoader().loadAsync(studyUrl(kind))).scene;
+  let scaleNote=tr("Exportmaß des GLB · 1 Einheit = 1 m.","GLB export scale. One unit equals 1 m.");
+  let metresPerUnit=1;
+  const title=STUDIES[kind]!.name;
+  if(["alpen-jeep","uebungs-kettenwagen","alpen-transporter","geschuetzter-transporter"].includes(kind)){
+    const {fitMetricObject}=await import("./xr/tirol-metric-vehicles");
+    fitMetricObject(root,title,1);
+    scaleNote=tr("Entwurfsmaße der Fahrzeuge auf der Tirol-Karte.","Design dimensions of vehicles on the Tyrol map.");
+  }else if(kind==="alpine-logistikhalle" || kind==="fahrzeugwartungshalle"){
+    const dims=kind==="alpine-logistikhalle"?[14,8.2,28] as const:[14,7.5,24] as const;
+    root.scale.multiply(new THREE.Vector3(...dims).divide(new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3())));
+    scaleNote=tr("Entwurfsmaße der Hallen in Jenbach.","Design dimensions of the Jenbach halls.");
+  }else if(kind==="krafthaus-jenbach"){
+    const k=34/4.02;
+    root.scale.set(k,k*.77,k);
+    scaleNote=tr("Modellmaß der Jenbach-Mission.","Model dimensions from the Jenbach mission.");
+  }else if(kind==="achenseeschiff"){
+    scaleNote=tr("MS Tirol · 46,70 m lang, 9,70 m breit, 1,45 m Tiefgang laut Reederei. Höhe der Aufbauten geschätzt.","MS Tirol · operator dimensions: length 46.70 m, beam 9.70 m, draught 1.45 m. Superstructure height is estimated.");
+  }else if(kind==="achenseebahn"){
+    scaleNote=tr("1,00 m Spurweite. Lok 5,65 m, Wagen je 10,30 m über Puffer. Die Höhen sind geschätzt.",
+      "1.00 m gauge. Locomotive 5.65 m, coaches 10.30 m each over buffers. Heights are estimated.");
+  }else if(kind==="zillertalbahn"){
+    scaleNote=tr("Kurzer Wendezug mit 0,76 m Spurweite. LUPO 14,64 m, Mittelwagen 17,50 m und Steuerwagen 18,50 m über Kupplung.",
+      "Short push-pull train on 0.76 m gauge. LUPO 14.64 m, intermediate coach 17.50 m and driving trailer 18.50 m over couplers.");
+  }else if(kind.startsWith("stadt-")){
+    metresPerUnit=10;
+    scaleNote=tr("Stilisierte Architekturminiatur · angenommene 10 m pro Modelleinh. Die Originalmaße sind offen.","Stylised architecture model. Assumed scale of 10 m per unit. The real dimensions are unconfirmed.");
+  }
+  const box = visibleModelBounds(root);
+  const center = box.getCenter(new THREE.Vector3());
+  root.position.set(-center.x, -box.min.y, -center.z);
+  root.traverse(o => {
+    if (o instanceof THREE.Mesh) {
+      o.castShadow = true;
+      o.receiveShadow = true;
+    }
+  });
+  return {root,anims:["Stand"],step:()=>[0,0],neutral:true,metresPerUnit,scaleNote};
+}
+
+/** Each tab has a navigation strip and rows with a card beside its viewer. */
 const TABS = {
   units: { groups: GROUPS, name: (k: string) => UNITS[k as UnitKind].name, card: (k: string) => card(k as UnitKind, { portrait: false, id: false }) },
-  buildings: { groups: BUILDING_GROUPS, name: (k: string) => siteName(k as SiteKind), card: (k: string) => siteCard(k as SiteKind, { id: false }) }
+  buildings: { groups: BUILDING_GROUPS, name: (k: string) => siteName(k as SiteKind), card: (k: string) => siteCard(k as SiteKind, { id: false }) },
+  studies: {
+    groups: ([["AT", "Österreich"], ["DE", "Deutschland"], ["CH", "Schweiz"], ["CZ", "Tschechien"], ["SK", "Slowakei"], ["HU", "Ungarn"], ["SI", "Slowenien"], ["LI", "Liechtenstein"], ["HR", "Kroatien"], ["BA", "Bosnien und Herzegowina"], ["RS", "Serbien"], ["ME", "Montenegro"], ["AL", "Albanien"], ["GR", "Griechenland"], ["IT", "Italien"], ["FR", "Frankreich"], ["GB", "Großbritannien"], ["PL", "Polen"], ["US", "USA"], ["BD", "Battle Drones"]] as const)
+      .map(([code, title]) => ({ title: tr(title, ({AT:"Austria",DE:"Germany",CH:"Switzerland",CZ:"Czechia",SK:"Slovakia",HU:"Hungary",SI:"Slovenia",LI:"Liechtenstein",HR:"Croatia",BA:"Bosnia and Herzegovina",RS:"Serbia",ME:"Montenegro",AL:"Albania",GR:"Greece",IT:"Italy",FR:"France",GB:"United Kingdom",PL:"Poland",US:"United States",BD:"Battle Drones"})[code]), kinds: Object.keys(STUDIES).filter(k => STUDIES[k]!.country === code) }))
+      .concat(additionalCountries.map(code => ({ title: new Intl.DisplayNames([tr("de", "en")], {type:"region"}).of(code)!, kinds: Object.keys(STUDIES).filter(k => STUDIES[k]!.country === code) }))),
+    name: (k: string) => displayStudy(k).name,
+    card: (k: string) => `<article class="study-meta"><div class="head"><h3>${displayStudy(k).name}</h3></div>
+      <p>${displayStudy(k).description}</p>${STUDIES[k]!.source ? `<p><a href="${STUDIES[k]!.source}" target="_blank" rel="noopener">${displayStudy(k).sourceLabel ?? tr("Vorbild und Herkunft","Visual reference and source")}</a></p>` : ""}${STUDIES[k]!.file ? `<p><a href="${studyUrl(k)}" download>${tr("GLB herunterladen","Download GLB")}</a></p>` : ""}</article>`
+  }
 };
 type Tab = keyof typeof TABS;
 
 for (const [tab, t] of Object.entries(TABS) as [Tab, (typeof TABS)[Tab]][]) {
   const kinds = t.groups.flatMap((g) => g.kinds as string[]);
   document.querySelector(`#tab-${tab} nav`)!.innerHTML = kinds
-    .map((k) => `<a href="#${k}"><img src="./assets/icons/${k}.webp" alt="" />${t.name(k)}</a>`)
+    .map((k) => `<a href="#${k}">${tab === "studies" ? "" : `<img src="./assets/icons/${k}.webp" alt="" />`}${t.name(k)}</a>`)
     .join("");
   document.querySelector(`#tab-${tab} .rows`)!.innerHTML = t.groups
     .map(
       (g) =>
-        `<h2 class="group">${g.title}</h2>` +
+        `<h2 class="group">${groupName(g.title)}</h2>` +
         (g.kinds as string[])
           .map(
             (k) => `<section class="row" id="${k}">
               ${t.card(k)}
               <div class="viewer" data-kind="${k}">
-                ${renderer ? `<canvas aria-label="${t.name(k)} 3D model"></canvas><div class="hint">Drag to turn · pinch or ⌃-scroll to zoom</div>` : `<p class="nogl">This browser can't show 3D models (WebGL is off or unavailable).</p>`}
+                ${renderer ? `<canvas aria-label="${t.name(k)} ${tr("3D-Modell","3D model")}"></canvas><div class="hint">${tr("Ziehen zum Drehen · mit zwei Fingern oder Strg + Mausrad zoomen","Drag to turn · pinch or Ctrl-scroll to zoom")}</div>` : `<p class="nogl">${tr("Für die 3D-Ansicht bitte WebGL im Browser aktivieren.","Enable WebGL in this browser to view 3D models.")}</p>`}
                 <div class="controls"></div>
               </div>
             </section>`
@@ -879,10 +1029,20 @@ for (const [tab, t] of Object.entries(TABS) as [Tab, (typeof TABS)[Tab]][]) {
 }
 
 /** Show a tab: the one the link's anchor is on (#buildings, #turret…), scrolled to it. */
+if (catalogLanguage === "de") localizeGameCards();
+const showCountry = installCountryGallery();
 function showTab(hash: string): void {
+  const countryOpen = showCountry(hash);
+  document.querySelector('[data-tab="land-at"]')!.setAttribute("aria-selected", String(countryOpen));
+  if (countryOpen) {
+    for (const key of Object.keys(TABS)) document.querySelector(`[data-tab="${key}"]`)!.setAttribute("aria-selected", "false");
+    return;
+  }
   const id = hash.replace(/^#/, "");
   const target = id ? document.getElementById(id) : null;
-  const tab: Tab = id === "buildings" || target?.closest("#tab-buildings") ? "buildings" : "units";
+  let tab: Tab = "units";
+  if (id === "buildings" || target?.closest("#tab-buildings")) tab = "buildings";
+  if (id === "studies" || target?.closest("#tab-studies")) tab = "studies";
   for (const t of Object.keys(TABS) as Tab[]) {
     (document.getElementById(`tab-${t}`) as HTMLElement).hidden = t !== tab;
     document.querySelector(`[data-tab="${t}"]`)!.setAttribute("aria-selected", String(t === tab));
@@ -900,25 +1060,43 @@ showTab(location.hash);
 if (renderer) {
   const r = renderer;
   const viewers = new Map<Element, Viewer>();
+  const startedStudies = new WeakSet<Element>();
+  function addViewer(el: HTMLElement, make: (faction: Faction, glows: Glows) => Model): void {
+    const viewer = new Viewer(make, el.querySelector("canvas")!, el.querySelector(".controls")!);
+    viewers.set(el, viewer);
+    seen.observe(el);
+    el.querySelector(".controls")!.addEventListener("click", (e) => {
+      const act = (e.target as HTMLElement).closest("button")?.dataset.act;
+      if (act) viewer.click(act);
+    });
+    el.addEventListener("wheel", (e) => !e.ctrlKey && !e.metaKey && e.stopPropagation(), { capture: true });
+  }
   const seen = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
         const v = viewers.get(e.target);
-        if (v) v.visible = e.isIntersecting;
+        if (v) {
+          v.visible = e.isIntersecting;
+          continue;
+        }
+        const el = e.target as HTMLElement;
+        if (!e.isIntersecting || startedStudies.has(el)) continue;
+        startedStudies.add(el);
+        void loadStudy(el.dataset.kind!).then(model => {
+          seen.unobserve(el);
+          addViewer(el, () => model);
+        }).catch(() => {
+          seen.unobserve(el);
+          el.innerHTML = '<p class="nogl">'+tr('Das 3D-Modell konnte nicht geladen werden.','The 3D model could not be loaded.')+'</p>';
+        });
       }
     },
     { rootMargin: "100px" }
   );
   for (const el of document.querySelectorAll<HTMLElement>(".viewer")) {
-    const v = new Viewer(el.dataset.kind as UnitKind | SiteKind, el.querySelector("canvas")!, el.querySelector(".controls")!);
-    viewers.set(el, v);
-    seen.observe(el);
-    el.querySelector(".controls")!.addEventListener("click", (e) => {
-      const act = (e.target as HTMLElement).closest("button")?.dataset.act;
-      if (act) v.click(act);
-    });
-    // a plain scroll wheel scrolls the page past the model; ⌃/⌘-scroll (and a trackpad pinch) zooms
-    el.addEventListener("wheel", (e) => !e.ctrlKey && !e.metaKey && e.stopPropagation(), { capture: true });
+    const kind = el.dataset.kind!;
+    if (Object.hasOwn(STUDIES, kind)) seen.observe(el);
+    else addViewer(el, (f, glows) => makeModel(kind as UnitKind | SiteKind, f, glows));
   }
   let last = performance.now();
   const loop = (now: number) => {

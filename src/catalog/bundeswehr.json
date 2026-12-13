@@ -1,0 +1,371 @@
+[
+  {
+    "id": "boxer-transport",
+    "name": "GTK Boxer · Gruppentransport",
+    "nameEn": "GTK Boxer · troop carrier",
+    "category": "Radfahrzeuge",
+    "family": "boxer",
+    "size": [
+      3,
+      8.3,
+      2.68
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/gtk-boxer",
+    "description": "Niedriges Transportmodul mit vier Dachklappen und geschlossener Heckrampe. Vereinfachte Außenstudie.",
+    "descriptionEn": "Low troop module with four roof hatches and a closed rear ramp. Simplified exterior study."
+  },
+  {
+    "id": "c130j",
+    "name": "C-130J-30 Super Hercules",
+    "nameEn": "C-130J-30 Super Hercules",
+    "category": "Flugzeuge",
+    "family": "fourprop",
+    "size": [
+      40.41,
+      34.37,
+      11.84
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/luftsysteme-bundeswehr/c-130j",
+    "description": "Langrumpfversion mit vier Sechsblattpropellern, gerader Flügelvorderkante und tiefem Höhenleitwerk.",
+    "descriptionEn": "Stretched transport with four six-bladed propellers, a straight wing leading edge and a low tailplane."
+  },
+  {
+    "id": "ch53gs",
+    "name": "Sikorsky CH-53GS",
+    "nameEn": "Sikorsky CH-53GS",
+    "category": "Hubschrauber",
+    "family": "stallion",
+    "size": [
+      22,
+      27,
+      7.6
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/luftsysteme-bundeswehr/sikorsky-ch-53",
+    "description": "Großer Transporthubschrauber mit sechs Hauptrotorblättern, seitlichen Zusatztanks und Radfahrwerk. Richtmaße der Außenstudie.",
+    "descriptionEn": "Heavy transport helicopter with six main rotor blades, external side tanks and wheeled landing gear. Approximate exterior study."
+  },
+  {
+    "id": "jaeger",
+    "name": "Jäger · Heer",
+    "nameEn": "Light infantry soldier",
+    "category": "Figuren",
+    "family": "militia",
+    "size": [
+      0.59,
+      0.48,
+      1.8
+    ],
+    "source": "https://www.bundeswehr.de/de/selbstverstaendnis/uniformen-bundeswehr",
+    "description": "Freie Figur in Feldbekleidung mit Helm, Koppel und kleinem Gepäck.",
+    "descriptionEn": "Fictional figure in field dress with helmet, belt kit and compact pack."
+  },
+  {
+    "id": "gebirgsjaeger",
+    "name": "Gebirgsjäger · Marschausrüstung",
+    "nameEn": "Mountain infantry · marching kit",
+    "category": "Figuren",
+    "family": "alpine",
+    "size": [
+      0.72,
+      0.62,
+      1.82
+    ],
+    "source": "https://www.bundeswehr.de/de/selbstverstaendnis/uniformen-bundeswehr",
+    "description": "Großer Gebirgsrucksack mit Rolle und zwei Stöcken im Marschgriff.",
+    "descriptionEn": "Large alpine pack with a bedroll and a walking pole in each hand."
+  },
+  {
+    "id": "boxer-san",
+    "name": "GTK Boxer · Sanitätsfahrzeug",
+    "nameEn": "GTK Boxer · ambulance",
+    "category": "Radfahrzeuge",
+    "family": "boxer",
+    "size": [
+      3,
+      8.3,
+      2.98
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/gtk-boxer",
+    "description": "Hoher geschlossener Sanitätsaufbau, vier Achsen und große Schutzzeichen an Dach und Seiten.",
+    "descriptionEn": "Four axles and a tall medical module with roof and side markings."
+  },
+  {
+    "id": "boxer-fahrschule",
+    "name": "GTK Boxer · Fahrschulfahrzeug",
+    "nameEn": "GTK Boxer · driver trainer",
+    "category": "Radfahrzeuge",
+    "family": "boxer",
+    "size": [
+      3,
+      8.3,
+      3.55
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/gtk-boxer",
+    "description": "Die erhöhte verglaste Lehrerkabine hebt sich vom flachen Bug ab.",
+    "descriptionEn": "A raised glazed instructor cab stands above the low nose."
+  },
+  {
+    "id": "wolf",
+    "name": "Wolf 250 GD",
+    "nameEn": "Wolf 250 GD",
+    "category": "Radfahrzeuge",
+    "family": "wolf",
+    "size": [
+      1.81,
+      4.23,
+      1.96
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/lkw-gl-leicht-wolf",
+    "description": "Kurzer Geländewagen mit Stoffverdeck, kantigen Kotflügeln und Ersatzrad am Heck.",
+    "descriptionEn": "Short utility vehicle with a canvas hood, angular mudguards and rear spare wheel."
+  },
+  {
+    "id": "kat1",
+    "name": "MAN KAT I · 7-Tonner",
+    "nameEn": "MAN KAT I · 7-tonne truck",
+    "category": "Radfahrzeuge",
+    "family": "kat",
+    "size": [
+      2.5,
+      9.05,
+      3.1
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/lkw-mil-gl-kat-1",
+    "description": "Dreiachsiger Pritschenwagen mit Motorabteil hinter dem Fahrerhaus und offenen Planenbügeln.",
+    "descriptionEn": "Three-axle flatbed with the engine behind the cab and exposed canvas hoops."
+  },
+  {
+    "id": "lf1000",
+    "name": "Feuerlöschfahrzeug 1000 · Unimog",
+    "nameEn": "Unimog 1000 fire appliance",
+    "category": "Radfahrzeuge",
+    "family": "fire",
+    "size": [
+      2.32,
+      5.88,
+      2.85
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/feuerloeschfahrzeug-1000-unimog",
+    "description": "Vorne sitzt der Rettungskorb, hinter der kurzen Kabine der Gerätekoffer mit unterschiedlich breiten Rolltoren.",
+    "descriptionEn": "A front rescue basket and equipment body with asymmetric roller shutters distinguish this short appliance."
+  },
+  {
+    "id": "z6",
+    "name": "Flugfeldlöschfahrzeug Z6",
+    "nameEn": "Z6 airfield fire engine",
+    "category": "Radfahrzeuge",
+    "family": "fire",
+    "size": [
+      3.13,
+      10.85,
+      3.67
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/flugfeldloeschfahrzeug-z6",
+    "description": "Drei Achsen, breite Frontverglasung und niedriger Dachwerfer.",
+    "descriptionEn": "Three axles, a broad glazed cab and low roof monitor."
+  },
+  {
+    "id": "z8",
+    "name": "Flugfeldlöschfahrzeug Z8",
+    "nameEn": "Z8 airfield fire engine",
+    "category": "Radfahrzeuge",
+    "family": "fire",
+    "size": [
+      3,
+      12.13,
+      3.71
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/flugfeldloeschfahrzeug-z8",
+    "description": "Vier Achsen und ein langer Tankaufbau mit durchgehendem Dachsteg.",
+    "descriptionEn": "Four axles support a long tank body with a continuous roof walkway."
+  },
+  {
+    "id": "leopard-2a4",
+    "name": "Leopard 2A4 · historische Ausführung",
+    "nameEn": "Leopard 2A4 · historical configuration",
+    "category": "Kettenfahrzeuge",
+    "family": "tank",
+    "size": [
+      3.75,
+      9.67,
+      2.79
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/leopard-2",
+    "description": "Historische Außenstudie mit kantiger Turmfront, Staukorb und Seitenschürzen.",
+    "descriptionEn": "Historical exterior study with a squared turret front, stowage basket and side skirts."
+  },
+  {
+    "id": "bv206s",
+    "name": "Bv206S Hägglunds",
+    "nameEn": "Bv206S Hägglunds",
+    "category": "Kettenfahrzeuge",
+    "family": "tandem",
+    "size": [
+      2,
+      6.92,
+      2.23
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/bv-206-s-haegglunds",
+    "description": "Zwei kurze Kettenwagen mit sichtbarem Gelenk, flacher Kabine und Dachluken.",
+    "descriptionEn": "Two short tracked bodies joined by an exposed articulation, with a low cab and roof hatches."
+  },
+  {
+    "id": "a400m",
+    "name": "Airbus A400M Atlas",
+    "nameEn": "Airbus A400M Atlas",
+    "category": "Flugzeuge",
+    "family": "atlas",
+    "size": [
+      42.36,
+      45.1,
+      14.7
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/luftsysteme-bundeswehr/airbus-a400m",
+    "description": "Vier Achtblattpropeller, gepfeilter Hochdecker und hohes T-Leitwerk. Außenmaße laut Bundeswehr.",
+    "descriptionEn": "Four eight-bladed propellers, a swept high wing and a tall T-tail. Overall dimensions from the Bundeswehr."
+  },
+  {
+    "id": "eurofighter",
+    "name": "Eurofighter · Luftwaffe",
+    "nameEn": "Eurofighter · German Air Force",
+    "category": "Flugzeuge",
+    "family": "delta",
+    "size": [
+      10.95,
+      15.96,
+      5.28
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/luftsysteme-bundeswehr/eurofighter",
+    "description": "Deltaflügel mit Entenflügeln und deutscher Flächenkennung. Darstellung im Stand.",
+    "descriptionEn": "Delta wing, canards and German wing marking. Shown parked."
+  },
+  {
+    "id": "h145-sar",
+    "name": "H145 LUH SAR",
+    "nameEn": "H145 LUH SAR",
+    "category": "Hubschrauber",
+    "family": "sar",
+    "size": [
+      11,
+      13.64,
+      3.95
+    ],
+    "source": "https://www.bundeswehr.de/de/organisation/heer/faehigkeiten/der-neue-sar-hubschrauber",
+    "description": "Orange Türen, Kufen und ummantelter Heckrotor. Der Vierblattrotor steht in einer festen Parkposition.",
+    "descriptionEn": "Orange doors, skids and a shrouded tail rotor. The four-bladed main rotor is parked at a fixed angle."
+  },
+  {
+    "id": "motorboot3",
+    "name": "Motorboot 3",
+    "nameEn": "Motorboot 3 · engineer workboat",
+    "category": "Wasserfahrzeuge",
+    "family": "boat",
+    "size": [
+      3.26,
+      7,
+      2.8
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/motorboot3",
+    "description": "Breiter Schubbug mit zwei Fendern, abgesetzter Fahrstand und niedriges Arbeitsdeck.",
+    "descriptionEn": "Broad push bow with two fenders, a raised steering position and low working deck."
+  },
+  {
+    "id": "sanitaet",
+    "name": "Sanitäterin mit Tragetasche",
+    "nameEn": "Medic with trauma bag",
+    "category": "Figuren",
+    "family": "medic",
+    "size": [
+      0.6,
+      0.46,
+      1.76
+    ],
+    "source": "https://www.bundeswehr.de/de/selbstverstaendnis/uniformen-bundeswehr",
+    "description": "Freie Figur mit Oberarmabzeichen, Sanitätsrucksack und Tasche vor dem Körper.",
+    "descriptionEn": "Fictional figure with an upper-arm patch, medical pack and bag carried in front."
+  },
+  {
+    "id": "sar-pilot",
+    "name": "SAR-Pilot",
+    "nameEn": "SAR pilot",
+    "category": "Figuren",
+    "family": "pilot",
+    "size": [
+      0.6,
+      0.46,
+      1.8
+    ],
+    "source": "https://www.bundeswehr.de/de/organisation/heer/faehigkeiten/der-neue-sar-hubschrauber",
+    "description": "Flughelm mit Visier, Fliegerkombination und Rettungsweste.",
+    "descriptionEn": "Visored flight helmet, flight suit and survival vest."
+  },
+  {
+    "id": "feuerwehrkraft",
+    "name": "Flugplatzfeuerwehr · Atemschutz",
+    "nameEn": "Airfield firefighter",
+    "category": "Figuren",
+    "family": "engineer",
+    "size": [
+      0.62,
+      0.54,
+      1.82
+    ],
+    "source": "https://www.bundeswehr.de/de/organisation/infrastruktur-umweltschutz-und-dienstleistungen",
+    "description": "Freie Figur mit hellem Helm, Reflexbesatz und Atemschutzgerät.",
+    "descriptionEn": "Fictional firefighter in a light helmet and reflective clothing with a breathing apparatus."
+  },
+  {
+    "id": "rettungszelt",
+    "name": "Mobile Rettungsstation · Zelt",
+    "nameEn": "Mobile aid station · tent",
+    "category": "Gebäude",
+    "family": "tent",
+    "size": [
+      5.5,
+      8.2,
+      3.15
+    ],
+    "source": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/luftlanderettungsstation",
+    "description": "Freier Entwurf eines Sanitätszelts mit sichtbaren Gestängebögen, Sichtfenstern und geteilter Eingangsbahn.",
+    "descriptionEn": "Fictional medical tent with raised hoops, side windows and a split entrance flap."
+  },
+  {
+    "id": "sar-hangar",
+    "name": "Rettungsflieger-Hangar",
+    "nameEn": "Rescue flight hangar",
+    "category": "Gebäude",
+    "family": "hangar",
+    "size": [
+      31,
+      24,
+      9.8
+    ],
+    "source": "https://www.bundeswehr.de/de/organisation/heer/faehigkeiten/der-neue-sar-hubschrauber",
+    "description": "Freier Hangar für den Modellflugplatz. Das breite Schiebetor und der niedrigere Nebenflügel geben den Maßstab vor.",
+    "descriptionEn": "Fictional airfield hangar with a wide sliding door and a lower service wing."
+  },
+  {
+    "id": "unterkunft",
+    "name": "Kasernenunterkunft · Kompaniehaus",
+    "nameEn": "Barracks · company quarters",
+    "category": "Gebäude",
+    "family": "barracks",
+    "size": [
+      29,
+      14,
+      9.4
+    ],
+    "source": "https://www.bundeswehr.de/de/organisation/infrastruktur-umweltschutz-und-dienstleistungen",
+    "description": "Fiktiver zweigeschossiger Unterkunftsbau mit Fensterachsen und überdachtem Eingang.",
+    "descriptionEn": "Fictional two-storey accommodation block with regular window bays and a sheltered entrance."
+  },
+  {"id":"sachsen","name":"Fregatte Sachsen","nameEn":"Frigate Sachsen","category":"Wasserfahrzeuge","size":[17.4,143,44],"description":"Über der Brücke sitzt der kantige Sensorkopf. Zwei Abgasschächte staffeln das Deck zum Heckhangar ab.","descriptionEn":"A squared sensor head tops the bridge. Two exhaust stacks step down towards the stern hangar.","source":"https://www.bundeswehr.de/de/organisation/marine/ausruestung-und-technik","exhibit":"sachsen","family":"exhibit"},
+  {"id":"u31","name":"U 31 · Klasse 212 A","nameEn":"U 31 · Type 212A","category":"Wasserfahrzeuge","size":[6.8,56,13],"description":"Der kompakte dunkle Druckkörper verjüngt sich vor der offenen Schraube. Vier schräge Flossen bilden das X-Heck.","descriptionEn":"The compact dark hull tapers ahead of an exposed propeller. Four inclined planes form the X-shaped stern.","source":"https://www.bundeswehr.de/de/organisation/marine/ausruestung-und-technik","exhibit":"u31","family":"exhibit"},
+  {"id":"gorch","name":"Gorch Fock","nameEn":"Gorch Fock","category":"Wasserfahrzeuge","size":[20.6,89.3,50.5],"description":"Weiße Bark unter Segeln. Fünf gesetzte Rahsegel an Fock- und Großmast. 89,3 m Gesamtlänge, 12 m Rumpfbreite; die Breite über die Rahen ist angenähert.","descriptionEn":"White barque under sail with five square sails on each of the fore and main masts. Overall length 89.3 m, hull beam 12 m. The full yard span is approximate.","source":"https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/segelschulschiff-gorch-fock","exhibit":"gorch","family":"exhibit"},
+  {"id":"braunschweig","name":"Korvette Braunschweig","nameEn":"Corvette Braunschweig","category":"Wasserfahrzeuge","size":[13.3,89,27],"description":"Kompakte Brücke und niedrige Aufbauten lassen die Fläche des achteren Flugdecks frei.","descriptionEn":"A compact bridge and low superstructure leave the aft flight deck clear.","source":"https://www.bundeswehr.de/de/organisation/marine/ausruestung-und-technik","exhibit":"braunschweig","family":"exhibit"},
+  {"id":"berlin","name":"Berlin · Einsatzgruppenversorger","nameEn":"Berlin · replenishment ship","category":"Wasserfahrzeuge","size":[24,174,43],"description":"Brückendecks weit achtern und zwei hohe Versorgungsstationen über dem langen Arbeitsdeck.","descriptionEn":"The bridge decks sit well aft, behind two tall replenishment stations on the long working deck.","source":"https://www.bundeswehr.de/de/organisation/marine/ausruestung-und-technik","exhibit":"berlin","family":"exhibit"},
+  {"id":"frankenthal","name":"Frankenthal · Minenjagdboot","nameEn":"Frankenthal · minehunter","category":"Wasserfahrzeuge","size":[10.5,54.4,20],"description":"Die kurze Back, das hohe Ruderhaus und der Arbeitsrahmen am Heck unterscheiden das kleine Schiff von einer Fregatte.","descriptionEn":"A short foredeck, a tall wheelhouse and a handling frame above the stern give the small vessel its outline.","source":"https://www.bundeswehr.de/de/organisation/marine/ausruestung-und-technik","exhibit":"frankenthal","family":"exhibit"},
+  {"id":"elbe","name":"Tender Elbe","nameEn":"Tender Elbe","category":"Wasserfahrzeuge","size":[15.4,100.6,31],"description":"Vorgerücktes Deckshaus, Kran und Frachtausschnitte auf der achteren Arbeitshälfte.","descriptionEn":"The deckhouse stands forward of the crane and cargo spaces across the working afterdeck.","source":"https://www.bundeswehr.de/de/organisation/marine/ausruestung-und-technik","exhibit":"elbe","family":"exhibit"},
+  {"id":"buster","name":"Buster · Festrumpfschlauchboot","nameEn":"Buster · rigid inflatable boat","category":"Wasserfahrzeuge","size":[3.5,10.1,3.5],"description":"Dicker umlaufender Schlauchkragen, einzeln gepolsterte Reitsitze und offener Steuerstand.","descriptionEn":"A thick inflatable collar wraps around jockey seats and an open helm.","source":"https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/festrumpfschlauchboot-buster","exhibit":"buster","family":"exhibit"},
+  {"id":"rotersand","name":"Leuchtturm Roter Sand","nameEn":"Roter Sand lighthouse","category":"Gebäude","size":[14,14,31],"description":"Rot-weiße Ringfelder, drei auskragende Erker und eine umlaufende Laternengalerie über dem dunklen Sockel.","descriptionEn":"Red and white bands, three projecting bays and a lantern gallery above a dark base.","source":"https://www.denkmalschutz.de/denkmal/Leuchtturm-Roter-Sand.html","exhibit":"rotersand","family":"exhibit"}
+]
