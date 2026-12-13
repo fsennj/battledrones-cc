@@ -14,7 +14,8 @@ const compare = get<HTMLButtonElement>("compare");
 const status = get("status");
 const references = get("references");
 const stage = get("stage");
-const binaries: Record<string, string> = JSON.parse(get("models").textContent!);
+const modelData = get("models");
+const modelSources: Record<string, string> = JSON.parse(modelData.textContent!);
 const scene = new THREE.Scene();
 const subject = new THREE.Group();
 scene.add(subject);
@@ -165,8 +166,12 @@ async function show(keepCamera = false) {
   draw();
   try {
     if (!models.has(model.id)) {
-      const bytes = Uint8Array.from(atob(binaries[model.file]!), char => char.charCodeAt(0));
-      models.set(model.id, loader.parseAsync(bytes.buffer, "").then(gltf => {
+      const source = modelSources[model.file];
+      if (!source) throw new Error("Missing model source: " + model.file);
+      const load = modelData.dataset.source === "remote"
+        ? loader.loadAsync(source)
+        : loader.parseAsync(Uint8Array.from(atob(source), char => char.charCodeAt(0)).buffer, "");
+      models.set(model.id, load.then(gltf => {
         const root = gltf.scene;
         if (model.fit) {
           const size = new THREE.Box3().setFromObject(root, true).getSize(new THREE.Vector3());

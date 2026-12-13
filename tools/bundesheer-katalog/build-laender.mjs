@@ -1,6 +1,6 @@
 import {readFile,readdir,writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
-import {writeCatalogue} from "./standalone.mjs";
+import {catalogueOutput,writeCatalogue} from "./standalone.mjs";
 
 const root=new URL("../../",import.meta.url);
 const inventories=new URL("src/catalog/ausbau/",root);
@@ -62,4 +62,4 @@ const links=countries.sort((a,b)=>de.of(a).localeCompare(de.of(b),"de")).map(cod
   return `<li data-de="${name}" data-en="${nameEn}" data-code="${code}" data-region="${region}"><a href="${filename}" data-file="${filename}"><small>${code}</small><span data-en="${nameEn}">${name}</span></a></li>`;
 });
 const index=await readFile(new URL("./laender-index.html",import.meta.url),"utf8");
-await writeFile(new URL("Laenderkatalog.html",root),index.replace("<!--COUNTRY_LINKS-->",links.join("\n")));
+await writeFile(catalogueOutput("Laenderkatalog.html"),index.replace("<!--COUNTRY_LINKS-->",links.join("\n")));

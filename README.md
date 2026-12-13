@@ -2,6 +2,8 @@
 
 [XR-Modelle und Assets / XR models and assets](art/xr/README.md) · Modelle, Quellen und Offline-Kataloge / Models, sources and offline catalogues.
 
+[Länderkatalog in Chrome öffnen / Open the country catalogue in Chrome](https://battledrones-laenderkatalog.innotec-ster-5927.chatgpt.site/). Der Zugriff erfolgt mit einem freigeschalteten ChatGPT-Konto. Sign in with an authorized ChatGPT account.
+
 > **Battle Drones was created by [Simon Willison](https://github.com/simonw) ([simonw/battledrones](https://github.com/simonw/battledrones), Apache-2.0).**
 > The game, its simulation, balance, art, multiplayer and replays are his work. This repository
 > only adds a visual layer on top of his `v14`. To play or contribute to the original game, go to

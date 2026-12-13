@@ -4,6 +4,8 @@
 
 ## Deutsch
 
+Im [Online-Länderkatalog](https://battledrones-laenderkatalog.innotec-ster-5927.chatgpt.site/) kannst du 2.392 Modelle aus 53 Ländern in Chrome drehen, zoomen und im Maßstab vergleichen. Melde dich mit einem freigeschalteten ChatGPT-Konto an. Jedes ausgewählte Modell wird aus dem veröffentlichten [GitHub-Assetstand](https://github.com/fsennj/battledrones-cc/tree/a4d6039764630e108a4a5f8ffd51167f49cd725b/public/assets/xr) geladen.
+
 Dieser Branch enthält den Arbeitsstand der XR-Assets aus dem lokalen Projekt vom 13. Dezember 2026. Die GLBs lassen sich in Blender oder einem glTF-Betrachter öffnen. Der Offline-Länderkatalog dient zum Drehen, Messen und Vergleichen der Modelle.
 
 | Pfad | Verwendung |
@@ -22,6 +24,12 @@ Dieser Branch enthält den Arbeitsstand der XR-Assets aus dem lokalen Projekt vo
 
 ### Lokal ansehen und prüfen
 
+Für den Hosting-Build die vollständige GitHub-Commit-ID des veröffentlichten Modellstands verwenden. / To build the hosted edition, use the full GitHub commit ID of the published model snapshot.
+
+```sh
+node tools/bundesheer-katalog/build-online.mjs a4d6039764630e108a4a5f8ffd51167f49cd725b dist/laenderkatalog
+```
+
 Im Projektordner mit Node.js ausführen. Öffne anschließend `Bundesheer-Designstudien.html` oder `FI-Designstudien.html` direkt im Browser. Die GLBs werden beim Build in die HTML-Datei eingebettet. Der Katalog funktioniert für die Modellansicht offline.
 
 ```sh
@@ -33,6 +41,8 @@ node tools/bundesheer-katalog/build-laender.mjs FI
 Der [Qualitätsstandard](quality/KATALOG-QUALITAET.md) erklärt Einzelansichten, Bodenpunkt und Größenvergleich sowie den Unterschied zwischen technischem Test und Vorbildabnahme. Die datierten Sichtbefunde gelten für die jeweils geprüften Exporte. Die generierten Länder-HTMLs und die Bilder der privaten Salzburg-Vorschau bleiben außerhalb dieses Branches.
 
 ## English
+
+In the [online country catalogue](https://battledrones-laenderkatalog.innotec-ster-5927.chatgpt.site/?lang=en) you can rotate, zoom and compare the scale of 2,392 models from 53 countries in Chrome. Sign in with an authorized ChatGPT account. The selected model loads from the published [GitHub asset snapshot](https://github.com/fsennj/battledrones-cc/tree/a4d6039764630e108a4a5f8ffd51167f49cd725b/public/assets/xr).
 
 This branch contains the XR asset snapshot from the local project on 13 December 2026. Open GLBs in Blender or a glTF viewer. The offline catalogues let you rotate, measure and compare the models.
 
