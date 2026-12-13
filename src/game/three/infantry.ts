@@ -1,9 +1,8 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import type { Faction } from "../../sim/types";
 import { ModelBuilder, type Vec3 } from "./builder";
 import { modelMat } from "./materials";
-import { AMBER, BARREL, CONDOR_BAY, GM, GM_D, GM_L, TEAMS, WHITE } from "./models";
+import { AMBER, BARREL, CONDOR_BAY, GM, GM_D, GM_L, MODEL_PAINTS, WHITE, type ModelDef, type ModelPaint } from "./models";
 
 /**
  * Robot infantry: small articulated biped robots in the vehicles' painted
@@ -28,7 +27,7 @@ import { AMBER, BARREL, CONDOR_BAY, GM, GM_D, GM_L, TEAMS, WHITE } from "./model
  * here may touch an import at module load, only inside functions.)
  */
 
-type Team = (typeof TEAMS)[Faction];
+type Team = (typeof MODEL_PAINTS)[ModelPaint];
 export type BotKind = "trooper" | "rocket-squad" | "sniper";
 
 /** A robot's joints, one bone each, in this order. */
@@ -358,11 +357,11 @@ const PARTS: Record<BotKind, (t: Team) => Parts> = {
 };
 
 const partsCache = new Map<string, Parts>();
-function partsOf(kind: BotKind, f: Faction): Parts {
+function partsOf(kind: BotKind, f: ModelPaint): Parts {
   const key = `${kind}/${f}`;
   let p = partsCache.get(key);
   if (!p) {
-    p = PARTS[kind](TEAMS[f]);
+    p = PARTS[kind](MODEL_PAINTS[f]);
     partsCache.set(key, p);
   }
   return p;
@@ -370,7 +369,7 @@ function partsOf(kind: BotKind, f: Faction): Parts {
 
 /** A squad's robots as one rigidly skinned geometry (bone = robot × JOINTS + joint), shared per kind and side. */
 const squadGeos = new Map<string, THREE.BufferGeometry>();
-function squadGeo(kind: BotKind, f: Faction): THREE.BufferGeometry {
+function squadGeo(kind: BotKind, f: ModelPaint): THREE.BufferGeometry {
   const key = `${kind}/${f}`;
   let geo = squadGeos.get(key);
   if (geo) return geo;
@@ -396,6 +395,39 @@ function squadGeo(kind: BotKind, f: Faction): THREE.BufferGeometry {
   for (const g of list) g.dispose();
   squadGeos.set(key, geo);
   return geo;
+}
+
+/** Bind the authored hiking figure at rest to the same joints that move a squad on foot or on board. */
+export function hikingSquad(model: ModelDef, tilesPerMetre: number) {
+  const source = model.hull;
+  const s=SPECS.trooper;
+  const unit=s.hipY/.90;
+  const rest:THREE.Vector3[]=[];
+  for(let j=0;j<JOINTS;j++){
+    const pos=new THREE.Vector3(...restAt(s,j));
+    if(j!==J.root)pos.add(rest[parentOf(s,j)]!);
+    rest.push(pos);
+  }
+  const first=source.clone().scale(unit,unit,unit);
+  const pos=first.getAttribute("position");
+  const index=new Uint16Array(pos.count*4),weight=new Float32Array(pos.count*4);
+  let v=0;
+  for(const range of source.userData.rigRanges as {joint:keyof typeof J;count:number}[]){
+    const joint=J[range.joint],pivot=rest[joint]!;
+    for(let n=0;n<range.count;n++,v++){
+      pos.setXYZ(v,pos.getX(v)-pivot.x,pos.getY(v)-pivot.y,pos.getZ(v)-pivot.z);
+      index[v*4]=joint;weight[v*4]=1;
+    }
+  }
+  const members=Array.from({length:s.n},(_,i)=>{
+    const g=first.clone(),indices=index.slice();
+    for(let k=0;k<indices.length;k+=4)indices[k]=indices[k]!+i*JOINTS;
+    g.setAttribute("skinIndex",new THREE.Uint16BufferAttribute(indices,4));
+    g.setAttribute("skinWeight",new THREE.Float32BufferAttribute(weight,4));return g;
+  });
+  const geometry=mergeGeometries(members)!;geometry.name=source.name;
+  members.forEach(g=>g.dispose());first.dispose();
+  return { geometry, scale: tilesPerMetre / (s.size * unit), height: model.height * tilesPerMetre };
 }
 
 // ----------------------------------------------------------------- rig ---
@@ -507,7 +539,7 @@ export class SquadRig {
   private time = 0;
   private last: RigState = { dt: 0, speed: 0, aim: 0, pitch: 0, alive: 0 };
 
-  constructor(readonly kind: BotKind, readonly faction: Faction, seed = 0, alive?: number) {
+  constructor(readonly kind: BotKind, readonly paint: ModelPaint, seed = 0, alive?: number, skin?:ReturnType<typeof hikingSquad>) {
     const s = (this.spec = SPECS[kind]);
     const bones: THREE.Bone[] = [];
     for (let i = 0; i < s.n; i++) {
@@ -527,10 +559,10 @@ export class SquadRig {
       this.bots.push({
         b, slot, seat: null, phase: r * Math.PI * 2, rate: 0.94 + hash(seed + i * 7.3) * 0.12, seed: r,
         up: true, fallT: -1, fallX: 0, fallZ: 0, landed: false, recoil: 0, aim: 0, look: 0,
-        yaw: (hash(seed * 3.3 + i) - 0.5) * 0.7, scale: s.size * (0.96 + hash(seed * 5.1 + i * 1.7) * 0.08), pop: 1, trip: null, gone: false, px: 0, pz: 0
+        yaw: (hash(seed * 3.3 + i) - 0.5) * 0.7, scale: (skin?.scale ?? 1) * s.size * (0.96 + hash(seed * 5.1 + i * 1.7) * 0.08), pop: 1, trip: null, gone: false, px: 0, pz: 0
       });
     }
-    const mesh = new THREE.SkinnedMesh(squadGeo(kind, faction), modelMat("normal"));
+    const mesh = new THREE.SkinnedMesh(skin?.geometry ?? squadGeo(kind, paint), modelMat("normal"));
     mesh.bind(new THREE.Skeleton(bones, bones.map(() => new THREE.Matrix4())), ident);
     // a fixed bound round the formation (the bones never stray far): no per-frame recompute
     mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.15, 0), 0.75);
@@ -596,14 +628,14 @@ export class SquadRig {
   }
 
   /** Robots hop up into a Condor at `to` (this rig's space) and are gone. */
-  board(to: THREE.Vector3): void {
+  board(to: THREE.Vector3, arc = 0.25): void {
     this.bots.forEach((b, i) => {
       if (!b.up) {
         b.gone = true;
         return;
       }
       const p = b.b[J.root]!.position;
-      b.trip = { from: p.clone(), to: to.clone(), t: -i * 55, dur: 360, arc: 0.25, away: true, s0: 1 };
+      b.trip = { from: p.clone(), to: to.clone(), t: -i * 55, dur: 360, arc, away: true, s0: 1 };
     });
   }
 
@@ -960,7 +992,7 @@ export class SquadRig {
    * gallery, a half-built robot on the Assembly Bay's cradle).
    */
   bake(robots?: number[], joints?: number[]): THREE.BufferGeometry {
-    const parts = partsOf(this.kind, this.faction);
+    const parts = partsOf(this.kind, this.paint);
     this.root.updateMatrixWorld(true);
     const inv = this.root.matrixWorld.clone().invert();
     const list: THREE.BufferGeometry[] = [];
@@ -999,12 +1031,12 @@ function backOut(k: number): number {
 }
 
 /** A squad standing at ease in formation, baked into one plain geometry (the model gallery, unitDef). */
-export function squadStatic(kind: BotKind, f: Faction): THREE.BufferGeometry {
+export function squadStatic(kind: BotKind, f: ModelPaint): THREE.BufferGeometry {
   return new SquadRig(kind, f, 1).bake();
 }
 
 /** One robot standing at ease (or only some of its joints: a half-built one), in its own space. */
-export function botStatic(kind: BotKind, f: Faction, joints?: number[], seed = 2): THREE.BufferGeometry {
+export function botStatic(kind: BotKind, f: ModelPaint, joints?: number[], seed = 2): THREE.BufferGeometry {
   const rig = new SquadRig(kind, f, seed);
   const r = rig.bots[0]!.b[J.root]!;
   r.position.set(0, 0, 0);

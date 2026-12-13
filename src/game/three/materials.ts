@@ -121,14 +121,12 @@ const fragCode = (clouds: boolean) => /* glsl */ `
   }
 `;
 
-type Shader = THREE.WebGLProgramParametersWithUniforms;
-
 /** Patch a material so the fog of war (and optionally cloud shadows) darken it. */
 export function fogged<T extends THREE.Material>(
   m: T,
-  o: { clouds?: boolean; key?: string; also?: (s: Shader) => void } = {}
+  o: { clouds?: boolean; key?: string; also?: THREE.Material["onBeforeCompile"] } = {}
 ): T {
-  m.onBeforeCompile = (shader) => {
+  m.onBeforeCompile = (shader, renderer) => {
     Object.assign(shader.uniforms, fowUniforms);
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", `#include <common>\n${VERT_DECL}`)
@@ -136,7 +134,7 @@ export function fogged<T extends THREE.Material>(
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>\n${FRAG_DECL}`)
       .replace("#include <fog_fragment>", `#include <fog_fragment>\n${fragCode(o.clouds ?? true)}`);
-    o.also?.(shader);
+    o.also?.(shader, renderer);
   };
   m.customProgramCacheKey = () => `fow:${o.clouds ?? true}:${o.key ?? ""}`;
   return m;

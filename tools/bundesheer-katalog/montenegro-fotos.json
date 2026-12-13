@@ -1,0 +1,44 @@
+{
+  "me-heroj": {
+    "page": "https://portomontenegro.com/blog/attractions/the-submarine-heroj/",
+    "url": "https://portomontenegro.com/wp-content/uploads/2026/06/submarine_patio.jpg",
+    "alt": "P-821 Heroj im Museum in Tivat",
+    "credit": "Porto Montenegro"
+  },
+  "me-jltv": {
+    "page": "https://oshkoshdefense.com/tested-proven-ready-the-oshkosh-defense-jltv/",
+    "url": "https://oshkoshdefense.com/wp-content/uploads/2024/06/JLTV-NATO-GREEN-GROUP.jpg",
+    "alt": "Oshkosh JLTV · Herstelleraufnahme der Fahrzeugfamilie",
+    "credit": "Oshkosh Defense"
+  },
+  "me-bell505": {
+    "page": "https://news.bellflight.com/en-US/191655-bell-delivers-montenegro-air-force-s-first-bell-505/",
+    "url": "https://d21buns5ku92am.cloudfront.net/67992/images/364679-Montenegro_DeliveryCeremony_505-0c58d7-large-1600189794.JPG",
+    "alt": "Bell 505 bei der Übergabe in Montenegro",
+    "credit": "Bell"
+  },
+  "me-bell412epi": {
+    "page": "https://news.bellflight.com/en-US/219990-montenegro-air-force-spends-200-hours-battling-wildfires-using-bell-412-epi/",
+    "url": "https://d21buns5ku92am.cloudfront.net/67992/images/450065-_STV8451%2010-08-22_2022_08_10%2012_39_49-5c7f9c-medium-1667853401.jpg",
+    "alt": "Bell 412 EPI beim Löschwassertransport in Montenegro",
+    "credit": "Bell"
+  },
+  "me-vedro": {
+    "page": "https://news.bellflight.com/en-US/219990-montenegro-air-force-spends-200-hours-battling-wildfires-using-bell-412-epi/",
+    "url": "https://d21buns5ku92am.cloudfront.net/67992/images/450064-_STV5379%2010-08-22_2022_08_10%2013_01_49-3a9093-medium-1667853401.jpg",
+    "alt": "Löschwasserbehälter beim Einsatz in Montenegro",
+    "credit": "Bell"
+  },
+  "me-jadran": {
+    "page": "https://commons.wikimedia.org/wiki/File:Jadran_saling_ship.JPEG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Jadran_saling_ship.JPEG",
+    "alt": "Segelschulschiff Jadran bei Tivat",
+    "credit": "U.S. Navy · Wikimedia Commons"
+  },
+  "me-durmitor": {
+    "page": "https://commons.wikimedia.org/wiki/File:P-105_Durmitor.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/P-105_Durmitor.jpg",
+    "alt": "P-105 Durmitor, 2022",
+    "credit": "U.S. Embassy Podgorica · Wikimedia Commons"
+  }
+}

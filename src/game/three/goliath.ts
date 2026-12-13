@@ -1,9 +1,8 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import type { Faction } from "../../sim/types";
 import { ModelBuilder, type Vec3 } from "./builder";
 import { ik } from "./infantry";
-import { AMBER, BARREL, GM, GM_D, GM_L, HAZ, HAZ_D, TEAMS, TRACK, modelMesh } from "./models";
+import { AMBER, BARREL, GM, GM_D, GM_L, HAZ, HAZ_D, MODEL_PAINTS, TRACK, modelMesh, type ModelPaint } from "./models";
 
 /**
  * The Goliath: a giant two-legged walking mech in the vehicles' painted
@@ -35,7 +34,7 @@ import { AMBER, BARREL, GM, GM_D, GM_L, HAZ, HAZ_D, TEAMS, TRACK, modelMesh } fr
  * here may touch an import at module load, only inside functions.)
  */
 
-type Team = (typeof TEAMS)[Faction];
+type Team = (typeof MODEL_PAINTS)[ModelPaint];
 
 /** Proportions, model units. */
 export const GOLIATH_RIG = {
@@ -357,10 +356,10 @@ function buildParts(t: Team): Part[] {
   return out;
 }
 
-const partsCache = new Map<Faction, Part[]>();
-function partsOf(f: Faction): Part[] {
+const partsCache = new Map<ModelPaint, Part[]>();
+function partsOf(f: ModelPaint): Part[] {
   let p = partsCache.get(f);
-  if (!p) partsCache.set(f, (p = buildParts(TEAMS[f])));
+  if (!p) partsCache.set(f, (p = buildParts(MODEL_PAINTS[f])));
   return p;
 }
 
@@ -445,7 +444,7 @@ export class GoliathRig {
   private legs: [THREE.Group, THREE.Group, THREE.Group][];
   private spikes: [THREE.Group, THREE.Group, number, number][];
 
-  constructor(readonly faction: Faction, shadows = true) {
+  constructor(readonly paint: ModelPaint, shadows = true) {
     for (const name of JOINTS) {
       const g = new THREE.Group();
       const [parent, at] = AT[name];
@@ -460,7 +459,7 @@ export class GoliathRig {
     J.boom.rotation.order = "YZX";
     this.legs = [[J.thighL, J.shinL, J.footL], [J.thighR, J.shinR, J.footR]];
     this.spikes = [[J.spikeFL, J.rodFL, -1, -1], [J.spikeFR, J.rodFR, 1, -1], [J.spikeBL, J.rodBL, -1, 1], [J.spikeBR, J.rodBR, 1, 1]];
-    for (const p of partsOf(faction)) {
+    for (const p of partsOf(paint)) {
       const mesh = modelMesh(p.geo, shadows);
       J[p.joint].add(mesh);
       this.meshes.push({ mesh, part: p.part });
@@ -649,7 +648,7 @@ export class GoliathRig {
 
 /** The Goliath standing at rest, baked (or only some of its parts: a Gantry stage), cached per side. */
 const statics = new Map<string, THREE.BufferGeometry>();
-export function goliathStatic(f: Faction, parts?: readonly GoliathPart[]): THREE.BufferGeometry {
+export function goliathStatic(f: ModelPaint, parts?: readonly GoliathPart[]): THREE.BufferGeometry {
   const key = `${f}/${parts ? parts.join(",") : "all"}`;
   let g = statics.get(key);
   if (!g) statics.set(key, (g = new GoliathRig(f, false).bake(parts)));
@@ -657,6 +656,6 @@ export function goliathStatic(f: Faction, parts?: readonly GoliathPart[]): THREE
 }
 
 /** The half-built Goliath on the Gantry's cradle at stage `i` (0 Foundation … 3 Finishing). */
-export function gantryStage(f: Faction, i: number): THREE.BufferGeometry {
+export function gantryStage(f: ModelPaint, i: number): THREE.BufferGeometry {
   return goliathStatic(f, GANTRY_STAGES[i]!);
 }

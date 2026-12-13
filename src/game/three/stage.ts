@@ -126,9 +126,11 @@ export class Stage {
   readonly rig = new CameraRig();
   readonly screen: ScreenLayer;
   readonly sun: THREE.DirectionalLight;
+  readonly sunDirection = SUN_DIR.clone();
   readonly hemi: THREE.HemisphereLight;
   private flashEl: HTMLDivElement;
   private shadowHalf = 0;
+  private readonly pilotSky = new THREE.Color();
   /** Adaptive resolution: the 3D view's current pixel ratio and the controller's state. */
   private ratio: number;
   private ema = 16;
@@ -301,10 +303,10 @@ export class Stage {
   }
 
   /** Keep the sun's shadow box over what the camera sees. */
-  private fitShadow(): void {
+  private fitShadow(focus?: THREE.Vector3): void {
     const v = this.rig.viewRect();
-    const cx = (v.x0 + v.x1) / 2;
-    const cz = (v.y0 + v.y1) / 2;
+    const cx = focus?.x ?? (v.x0 + v.x1) / 2;
+    const cz = focus?.z ?? (v.y0 + v.y1) / 2;
     const half = Math.min(60, Math.max(v.x1 - v.x0, v.y1 - v.y0) / 2 + 3);
     // resize in steps (a new projection every frame would shimmer)
     if (Math.abs(half - this.shadowHalf) > this.shadowHalf * 0.12 || this.shadowHalf === 0) {
@@ -319,13 +321,17 @@ export class Stage {
     const sx = Math.round(cx / texel) * texel;
     const sz = Math.round(cz / texel) * texel;
     this.sun.target.position.set(sx, 0, sz);
-    this.sun.position.set(sx + SUN_DIR.x * 60, SUN_DIR.y * 60, sz + SUN_DIR.z * 60);
+    this.sun.position.set(sx, 0, sz).addScaledVector(this.sunDirection, 60);
     this.sun.target.updateMatrixWorld();
   }
 
-  render(): void {
-    this.fitShadow();
-    this.renderer.render(this.scene, this.rig.camera);
+  render(camera: THREE.Camera = this.rig.camera): void {
+    const pilot = camera !== this.rig.camera;
+    this.fitShadow(pilot ? camera.position : undefined);
+    const background = this.scene.background;
+    if (pilot) this.scene.background = this.pilotSky.copy(this.hemi.color).multiplyScalar(.64 * this.hemi.intensity);
+    try { this.renderer.render(this.scene, camera); }
+    finally { this.scene.background = background; }
   }
 
   /** A full-screen flash that fades over `ms`. */

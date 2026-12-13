@@ -1,0 +1,227 @@
+{
+  "studie-ice": [
+    27.6,
+    134,
+    44
+  ],
+  "studie-schooner": [
+    26.82,
+    114.5,
+    51.3
+  ],
+  "studie-sub": [
+    6.3,
+    76,
+    11
+  ],
+  "studie-hydrofoil": [
+    5,
+    27,
+    4.8
+  ],
+  "studie-research": [
+    14.56,
+    109.44,
+    30.6
+  ],
+  "studie-tank": [
+    3,
+    8.15,
+    2.72
+  ],
+  "studie-tractor": [
+    2.85,
+    7.23,
+    3.2
+  ],
+  "studie-minehaul": [
+    3.75,
+    8.33,
+    3.6
+  ],
+  "studie-tram": [
+    2.5,
+    14,
+    3.05
+  ],
+  "studie-metro": [
+    2.7,
+    19.2,
+    3.65
+  ],
+  "studie-electric": [
+    3.2,
+    16.4,
+    5.1
+  ],
+  "studie-tipper": [
+    2.42,
+    5.5,
+    2.55
+  ],
+  "studie-trijet": [
+    37.6,
+    47.9,
+    11.4
+  ],
+  "studie-airliner": [
+    27.8,
+    29.9,
+    10.3
+  ],
+  "studie-heavyjet": [
+    73.3,
+    69.1,
+    20.8
+  ],
+  "studie-trainer": [
+    9.3,
+    7.75,
+    2.7
+  ],
+  "studie-biplane": [
+    11.4,
+    8.2,
+    3.1
+  ],
+  "studie-mi2": [
+    11.019,
+    15.542,
+    3.75
+  ],
+  "studie-church": [
+    10,
+    10,
+    30
+  ],
+  "studie-keep": [
+    14,
+    14,
+    38
+  ],
+  "studie-timber": [
+    21,
+    24,
+    11.5
+  ],
+  "studie-lighttower": [
+    7,
+    7,
+    26
+  ],
+  "studie-signalbox": [
+    6.5,
+    8.6,
+    4.7
+  ],
+  "studie-slip": [
+    7.5,
+    10.5,
+    4.45
+  ],
+  "studie-sailor": [
+    0.612,
+    0.366,
+    1.77
+  ],
+  "studie-surveyor": [
+    0.734,
+    0.401,
+    1.8
+  ],
+  "studie-marshaller": [
+    0.797,
+    0.514,
+    1.8
+  ],
+  "studie-skier": [
+    0.754,
+    1.801,
+    1.83
+  ],
+  "studie-watercrew": [
+    0.68,
+    0.503,
+    1.76
+  ],
+  "studie-anchor": [
+    1.55,
+    0.45,
+    2.3
+  ],
+  "studie-windsock": [
+    2.6,
+    0.8,
+    4.8
+  ],
+  "studie-screen": [
+    1.55,
+    1.25,
+    1.9
+  ],
+  "studie-reel": [
+    0.86,
+    1.02,
+    1.05
+  ],
+  "studie-boarding": [
+    1.2,
+    3.1,
+    2.4
+  ],
+  "studie-buoy": [
+    1.7,
+    1.7,
+    3.5
+  ],
+  "krasin": [
+    21.6,
+    99.8,
+    39
+  ],
+  "kamaz": [
+    2.5,
+    8.58,
+    3.42
+  ],
+  "btr82": [
+    2.9,
+    7.58,
+    2.8
+  ],
+  "il76": [
+    50.5,
+    46.6,
+    14.76
+  ],
+  "mi8": [
+    19.401,
+    24.248,
+    5.65
+  ],
+  "halle": [
+    26,
+    19,
+    8.2
+  ],
+  "station": [
+    15,
+    9,
+    6.5
+  ],
+  "technik": [
+    0.726,
+    0.525,
+    1.78
+  ],
+  "personal": [
+    0.739,
+    0.534,
+    1.81
+  ],
+  "strom": [
+    1.38,
+    3.34,
+    1.54
+  ]
+}

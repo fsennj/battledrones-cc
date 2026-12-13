@@ -1,0 +1,272 @@
+{
+  "gb-challenger": {
+    "page": "https://www.infobae.com/america/mundo/2023/01/14/reino-unido-enviara-a-ucrania-tanques-challenger-2-y-nuevos-sistemas-de-artilleria/",
+    "url": "https://cloudfront-us-east-1.images.arcpublishing.com/infobae/PKYLJT4QJNABJGYUMNUMI5WVTU.jpg",
+    "credit": "www.infobae.com",
+    "alt": "Britischer Challenger 2 in Dreiviertelansicht",
+    "altEn": "British Challenger 2 Tank in Action",
+    "owner": ""
+  },
+  "gb-jackal": {
+    "page": "https://www.eliteukforces.info/uksf-gear/mwmik/",
+    "url": "https://www.eliteukforces.info/images/gear/jackal2.jpg",
+    "credit": "www.eliteukforces.info",
+    "alt": "Offener britischer Jackal 2",
+    "altEn": "Jackal 2 Armoured Patrol Vehicle",
+    "owner": ""
+  },
+  "gb-typhoon": {
+    "page": "https://commons.wikimedia.org/wiki/File%3ARAF_Typhoon_Aircraft_MOD_45155433.jpg",
+    "alt": "Typhoon FGR4",
+    "credit": "SAC Steve Buckley/MOD · OGL 1.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/RAF_Typhoon_Aircraft_MOD_45155433.jpg"
+  },
+  "gb-lightning": {
+    "page": "https://commons.wikimedia.org/wiki/File%3ARAF_F-35B.jpg",
+    "alt": "Lightning F-35B",
+    "credit": "SAC Tim Laurence RAF/MOD · OGL 2.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/RAF_F-35B.jpg"
+  },
+  "gb-guards": {
+    "page": "https://commons.wikimedia.org/wiki/File%3AGrenadier_Guardsman_wearing_their_Summer_Guard_Order_Red_Tunics._MOD_45159548.jpg",
+    "alt": "Grenadier Guards · Foot Guard",
+    "credit": "Sergeant Rupert Frere RLC/MOD · OGL 1.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Grenadier_Guardsman_wearing_their_Summer_Guard_Order_Red_Tunics._MOD_45159548.jpg"
+  },
+  "gb-boat": {
+    "page": "https://commons.wikimedia.org/wiki/File%3AHMS_Sutherland_-_Seaboats_MOD_45163854.jpg",
+    "alt": "Pacific 24 · Sea Boat",
+    "credit": "LPhot Sam Seeley/MOD · OGL 1.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/HMS_Sutherland_-_Seaboats_MOD_45163854.jpg"
+  },
+  "gb-merlin": {
+    "page": "https://www.forcesnews.com/epic-fury/merlin-helicopter-equipped-crowsnest-departs-rnas-culdrose-middle-east",
+    "url": "https://www.forcesnews.com/sites/default/files/07032026%20ASaC%20Merlin%20departs%20Culdrose%20for%20the%20Middle%20East%20CRED%20MOD.jpg",
+    "credit": "www.forcesnews.com",
+    "alt": "Merlin HM2 mit seitlichem Crowsnest-Radom",
+    "altEn": "Merlin HM2 with Crowsnest Prepares for Middle East Deployment",
+    "owner": ""
+  },
+  "gb-hawk": {
+    "page": "https://commons.wikimedia.org/wiki/File%3ARed_Arrows_swoop_in_to_RAF_Mildenhall_%289905583%29.jpg",
+    "alt": "Hawk T1 · Red Arrows",
+    "credit": "US Air Force / Karen Abeyasekere · Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Red_Arrows_swoop_in_to_RAF_Mildenhall_(9905583).jpg"
+  },
+  "gb-foxhound": {
+    "page": "https://warwheels.net/FoxhoundLPPVbryant.html",
+    "url": "https://warwheels.net/images/FoxhoundLPPVbryant%20%2841%29.JPG",
+    "credit": "warwheels.net",
+    "alt": "Britisches Patrouillenfahrzeug Foxhound",
+    "altEn": "Foxhound LPPV Armored Patrol Vehicle",
+    "owner": ""
+  },
+  "gb-chinook": {
+    "page": "https://rickinghamphotography.co.uk/gallery3/Aircraft-In-The-Wild/Boeing-Chinook/Confined-Area-Landings/4C7A7425",
+    "url": "https://rickinghamphotography.co.uk/gallery3/var/resizes/Aircraft-In-The-Wild/Boeing-Chinook/Confined-Area-Landings/4C7A7425.jpg?m=1634062276",
+    "credit": "rickinghamphotography.co.uk",
+    "alt": "RAF-Chinook ZD984 mit mehrfarbigem Heck",
+    "altEn": "RAF Chinook HC6A ZD984 in Confined-Area Landing",
+    "owner": ""
+  },
+  "gb-challenger3": {
+    "page": "https://euro-sd.com/2024/04/major-news/37723/latest-challenger-3-prototype/",
+    "url": "https://euro-sd.com/wp-content/uploads/2024/04/Chall-3-Telford-RBSL-scaled.jpg",
+    "credit": "euro-sd.com",
+    "owner": "",
+    "alt": "Fotoreferenz für Challenger 3 · Prototype.",
+    "altEn": "Photographic reference for Challenger 3 · Prototype."
+  },
+  "gb-warrior": {
+    "page": "https://www.militaryfactory.com/armor/detail.php?armor_id=27",
+    "url": "https://www.militaryfactory.com/armor/imgs/lrg/warrior_5.jpg",
+    "credit": "www.militaryfactory.com",
+    "owner": "",
+    "alt": "Fotoreferenz für FV510 Warrior.",
+    "altEn": "Photographic reference for FV510 Warrior."
+  },
+  "gb-ajax": {
+    "page": "https://euro-sd.com/2025/11/major-news/47974/ajax-programme-halted-again/",
+    "url": "https://euro-sd.com/wp-content/uploads/2025/11/Ajax-Crown-Copyright.jpg",
+    "credit": "euro-sd.com",
+    "owner": "",
+    "alt": "Fotoreferenz für Ajax.",
+    "altEn": "Photographic reference for Ajax."
+  },
+  "gb-coyote": {
+    "page": "https://commons.wikimedia.org/wiki/File%3ACoyote_Tactical_Support_Vehicle_%28TSV%29_MOD_45152541.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Coyote_Tactical_Support_Vehicle_%28TSV%29_MOD_45152541.jpg/1280px-Coyote_Tactical_Support_Vehicle_%28TSV%29_MOD_45152541.jpg",
+    "credit": "commons.wikimedia.org",
+    "owner": "",
+    "alt": "Fotoreferenz für Coyote TSV.",
+    "altEn": "Photographic reference for Coyote TSV."
+  },
+  "gb-mastiff": {
+    "page": "https://panzerbaer.de/helper/uk_ppv_6x6_mastiff-a.htm",
+    "url": "https://panzerbaer.de/helper/pix/uk_ppv_mastiff_2-002.jpg",
+    "credit": "panzerbaer.de",
+    "owner": "",
+    "alt": "Fotoreferenz für Mastiff PPV.",
+    "altEn": "Photographic reference for Mastiff PPV."
+  },
+  "gb-man": {
+    "page": "https://www.militarymart.co.uk/products/uk-registered-man-hx60-sv-6t-flat-plate-bowman-2010",
+    "url": "https://www.militarymart.co.uk/cdn/shop/files/rn-image_picker_lib_temp_2007264f-5721-4972-97d3-232a3c94ec0a.jpg?v=1757421586&width=1080",
+    "credit": "www.militarymart.co.uk",
+    "owner": "",
+    "alt": "Fotoreferenz für MAN SV · HX60.",
+    "altEn": "Photographic reference for MAN SV · HX60."
+  },
+  "gb-atlas": {
+    "page": "https://www.planespotters.net/photo/1244992/zm412-royal-air-force-airbus-atlas-c1-a400m-180",
+    "url": "https://cdn.plnspttrs.net/30764/zm412-royal-air-force-airbus-atlas-c1-a400m-180_PlanespottersNet_1244992_a012542e70_o.jpg",
+    "credit": "www.planespotters.net",
+    "owner": "",
+    "alt": "Fotoreferenz für Atlas C1 · A400M.",
+    "altEn": "Photographic reference for Atlas C1 · A400M."
+  },
+  "gb-globemaster": {
+    "page": "https://www.jetphotos.com/photo/10243078",
+    "url": "https://cdn.jetphotos.com/full/5/52769_1626983471.jpg",
+    "credit": "www.jetphotos.com",
+    "owner": "",
+    "alt": "Fotoreferenz für C-17A Globemaster III.",
+    "altEn": "Photographic reference for C-17A Globemaster III."
+  },
+  "gb-voyager": {
+    "page": "https://www.planespotters.net/photo/277337/zz330-royal-air-force-airbus-voyager-kc2-a330-243mrtt",
+    "url": "https://cdn.planespotters.net/21035/zz330-royal-air-force-airbus-voyager-kc2-a330-243mrtt_PlanespottersNet_277337_87ac900712_o.jpg",
+    "credit": "www.planespotters.net",
+    "owner": "",
+    "alt": "Fotoreferenz für Voyager KC2.",
+    "altEn": "Photographic reference for Voyager KC2."
+  },
+  "gb-wildcatarmy": {
+    "page": "https://defence-ua.com/news/britantsi_hochut_pozbutisja_vertolotiv_wildcat_ah1_najstarshomu_vsogo_14_rokiv_i_nevidomo_kudi_jih_pritknut-23492.html",
+    "url": "https://defence-ua.com/media/illustration/articles/5a86a45372686cc8.jpg",
+    "credit": "defence-ua.com",
+    "owner": "",
+    "alt": "Fotoreferenz für Wildcat AH1.",
+    "altEn": "Photographic reference for Wildcat AH1."
+  },
+  "gb-wildcat": {
+    "page": "https://www.snafu-solomon.com/2020/05/royal-navy-wildcat-hma-mk2-tests-new.html",
+    "url": "https://1.bp.blogspot.com/-5HWlugIwea4/XstkuZ0st-I/AAAAAAAB3WM/3STYbYjbdY4SxOZDKQaR2MiMCcpZLgB9ACLcBGAsYHQ/s640/b25lY21zOjIxYzdmMGM3LWFhZmYtNDY4Ny1iMGRhLTEyZjExYzAwNjdhMzpkYWIzZDI5MC0wMTc5LTQ0N2UtODFmNi0wOTNlMGQ5MWZmZmE%253D.jpg",
+    "credit": "www.snafu-solomon.com",
+    "owner": "",
+    "alt": "Fotoreferenz für Wildcat HMA2.",
+    "altEn": "Photographic reference for Wildcat HMA2."
+  },
+  "gb-apache": {
+    "page": "https://www.asdnews.com/news/defense/2022/01/24/british-army-flying-new-elite-attack-helicopters",
+    "url": "https://www.asdnews.com/NewsImages/b/71037/73185_O.jpg",
+    "credit": "www.asdnews.com",
+    "owner": "",
+    "alt": "Fotoreferenz für Apache AH-64E.",
+    "altEn": "Photographic reference for Apache AH-64E."
+  },
+  "gb-infantry": {
+    "page": "https://www.army.mod.uk/learn-and-explore/about-the-army/corps-regiments-and-units/infantry/royal-regiment-of-scotland/",
+    "url": "https://www.army.mod.uk/media/wpupbnuv/20250210-gbr-arf-stdt25-live-firing-trench-3-jpgicfvydl6mugznd1jybmadnsywfx_k2.jpg?format=webp&height=576&quality=70&v=1dc701167c59830&width=768",
+    "credit": "www.army.mod.uk",
+    "owner": "",
+    "alt": "Fotoreferenz für British Army · Infantry.",
+    "altEn": "Photographic reference for British Army · Infantry."
+  },
+  "gb-para": {
+    "page": "https://www.independent.co.uk/arts-entertainment/tv/reviews/the-paras-men-of-war-review-itv-paratroop-regiment-british-army-special-forces-a8719241.html",
+    "url": "https://static.independent.co.uk/s3fs-public/thumbnails/image/2019/01/09/13/paras-men-of-war.jpg?width=1200",
+    "credit": "www.independent.co.uk",
+    "owner": "",
+    "alt": "Fotoreferenz für Parachute Regiment · Paratrooper.",
+    "altEn": "Photographic reference for Parachute Regiment · Paratrooper."
+  },
+  "gb-marine": {
+    "page": "https://www.palantir.com/uk/defence/",
+    "url": "https://www.palantir.com/assets/xrfr7uokpv1b/4TxCPnews2j3Y4iLrAoON7/70a93e5f2e3558f33f5ec3636354c44f/per_management.jpg?quality=70&width=900",
+    "credit": "www.palantir.com",
+    "owner": "",
+    "alt": "Fotoreferenz für Royal Marines · Commando.",
+    "altEn": "Photographic reference for Royal Marines · Commando."
+  },
+  "gb-pilot": {
+    "page": "https://www.fastjetperformance.com/command-5fs",
+    "url": "https://cdn.prod.website-files.com/5f19ec7e8b5f6cb6ec12afda/668460da6e9d28a9c1be972e_CockpitJPG%20enhanced.jpg",
+    "credit": "www.fastjetperformance.com",
+    "owner": "",
+    "alt": "Fotoreferenz für RAF · Fast Jet Pilot.",
+    "altEn": "Photographic reference for RAF · Fast Jet Pilot."
+  },
+  "gb-nissen": {
+    "page": "https://pixels.com/featured/nissen-hut-construction-library-of-congressscience-photo-library.html",
+    "url": "https://images.pixels.com/images-medium-large-5/nissen-hut-construction-library-of-congressscience-photo-library.jpg",
+    "credit": "pixels.com",
+    "owner": "",
+    "alt": "Fotoreferenz für Nissen Hut.",
+    "altEn": "Photographic reference for Nissen Hut."
+  },
+  "gb-drill": {
+    "page": "https://www.geograph.org.uk/photo/6224844",
+    "url": "https://s0.geograph.org.uk/geophotos/06/22/48/6224844_79e5b335.jpg",
+    "credit": "www.geograph.org.uk",
+    "owner": "",
+    "alt": "Fotoreferenz für Territorial Drill Hall.",
+    "altEn": "Photographic reference for Territorial Drill Hall."
+  },
+  "gb-daring": {
+    "page": "https://www.artofit.org/image-gallery/1123437069523533145/hms-daring-d-32-type-45-guided-missile-destroyer-royal-navy/",
+    "url": "https://i.pinimg.com/originals/38/dc/54/38dc54807e0007f3e5d8e764bfe35820.jpg",
+    "credit": "www.artofit.org",
+    "owner": "",
+    "alt": "Fotoreferenz für HMS Daring · D32.",
+    "altEn": "Photographic reference for HMS Daring · D32."
+  },
+  "gb-astute": {
+    "page": "https://vistapointe.net/hms-astute-s119.html",
+    "url": "https://vistapointe.net/images/hms-astute-s119-6.jpg",
+    "credit": "vistapointe.net",
+    "owner": "",
+    "alt": "Fotoreferenz für HMS Astute · S119.",
+    "altEn": "Photographic reference for HMS Astute · S119."
+  },
+  "gb-shannon": {
+    "page": "https://www.autocar.co.uk/car-news/features/christmas-road-test-rnli-shannon-lifeboat-review",
+    "url": "https://www.autocar.co.uk/sites/autocar.co.uk/files/styles/gallery_slide/public/images/car-reviews/first-drives/legacy/shannon_2_credit_steve_lowe.jpg?itok=8Ua0TB0V",
+    "credit": "www.autocar.co.uk",
+    "owner": "",
+    "alt": "Fotoreferenz für RNLI · Shannon-Klasse.",
+    "altEn": "Photographic reference for RNLI · Shannon class."
+  },
+  "gb-bauhof": {
+    "page": "https://www.geograph.org.uk/photo/911913",
+    "url": "https://s0.geograph.org.uk/photos/91/19/911913_55025781.jpg",
+    "credit": "www.geograph.org.uk",
+    "owner": "",
+    "alt": "Fotoreferenz für Pennines · Bauhof.",
+    "altEn": "Photographic reference for Pennines · Municipal works yard."
+  },
+  "gb-fahrzeughalle": {
+    "page": "https://www.yorkshire.com/finghall/services/garages/p-a-blackburn-ltd",
+    "url": "https://yorkshire-2026-assets-uk.s3.eu-west-2.amazonaws.com/entities/finghall/p-a-blackburn-ltd-finghall-bb3cee6e.jpg",
+    "credit": "www.yorkshire.com",
+    "owner": "",
+    "alt": "Fotoreferenz für Pennines · Fahrzeughalle.",
+    "altEn": "Photographic reference for Pennines · Vehicle garage."
+  },
+  "gb-materiallager": {
+    "page": "https://www.penninefencing.co.uk/about/",
+    "url": "https://www.penninefencing.co.uk/site/assets/files/2985/pennine-fencing-and-landscaping-premises-side.0x390.jpg",
+    "credit": "www.penninefencing.co.uk",
+    "owner": "",
+    "alt": "Fotoreferenz für Pennines · Materiallager.",
+    "altEn": "Photographic reference for Pennines · Supply store."
+  },
+  "gb-pumpwerk": {
+    "page": "https://www.geograph.org.uk/photo/7308623",
+    "url": "https://s0.geograph.org.uk/geophotos/07/30/86/7308623_93c6baf9.jpg",
+    "credit": "www.geograph.org.uk",
+    "owner": "",
+    "alt": "Fotoreferenz für Pennines · Pumpwerk.",
+    "altEn": "Photographic reference for Pennines · Pumping station."
+  }
+}

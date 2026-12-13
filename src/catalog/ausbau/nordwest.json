@@ -1,0 +1,1082 @@
+[
+  {
+    "country": "BE",
+    "id": "pollux",
+    "name": "Pollux P902",
+    "nameEn": "Pollux P902",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      8.6,
+      52,
+      15.2
+    ],
+    "description": "Breit überstehendes Brückendach, seitliche Laufdecks, offenes Heck und die Kennung P902 nach der belgischen Pollux.",
+    "descriptionEn": "Broad bridge overhang, side walkways, open stern and P902 hull lettering after the Belgian Pollux.",
+    "source": "https://www.mil.be/fr/news/rescue-zeeland-2025-a-bord-du-patrouilleur-pollux/"
+  },
+  {
+    "country": "BE",
+    "id": "dingo",
+    "name": "Dingo 2 MPPV",
+    "nameEn": "Dingo 2 MPPV",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.39,
+      6.08,
+      2.86
+    ],
+    "description": "Der abgesetzte hintere Aufbau sitzt hinter der gepanzerten Kabine. Über den grobstolligen Reifen verlaufen getrennte Kotflügel.",
+    "descriptionEn": "A separate rear body sits behind the armoured cab. Individual mudguards cover the deep-tread wheels.",
+    "source": "https://www.posterazzi.com/the-dingo-2-mppv-of-the-belgian-army-on-rough-terrain-poster-print-item-varpstjae100206m/"
+  },
+  {
+    "country": "BE",
+    "id": "piranha",
+    "name": "Piranha IIIC",
+    "nameEn": "Piranha IIIC",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.66,
+      7.25,
+      2.6
+    ],
+    "description": "Vier Achsen, geneigter Bug und der höhere Aufbau auf dem Kabinendach folgen dem belgischen Piranha IIIC Fuselier.",
+    "descriptionEn": "Four axles, a sloping nose and the taller roof assembly follow the Belgian Piranha IIIC Fuselier.",
+    "source": "https://www.joint-forces.com/features/42627-piranha-iiic-aiv-in-belgian-service-pt2"
+  },
+  {
+    "country": "BE",
+    "id": "atlas",
+    "name": "Airbus A400M Atlas",
+    "nameEn": "Airbus A400M Atlas",
+    "category": "Flugzeuge",
+    "size": [
+      42.4,
+      45.1,
+      14.7
+    ],
+    "description": "Vier achtblättrige Propeller, T-Leitwerk und die langen Verkleidungen des Hauptfahrwerks.",
+    "descriptionEn": "Four eight-blade propellers, a T-tail and long main-gear fairings.",
+    "source": "https://aeroxplorer.com/viewphoto.php?id=46811"
+  },
+  {
+    "country": "BE",
+    "id": "falcon",
+    "name": "F-16AM Fighting Falcon",
+    "nameEn": "F-16AM Fighting Falcon",
+    "category": "Flugzeuge",
+    "size": [
+      9.96,
+      15.03,
+      5.09
+    ],
+    "description": "Breite ovale Einlauföffnung, Einzelhaube und abgestufte Leitwerksspitze mit belgischem Flaggenfeld.",
+    "descriptionEn": "Broad oval intake, single-seat canopy and swept fin cap with a Belgian flag panel.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABelgium_Air_Force_General_Dynamics_%28SABCA%29_F-16AM_Fighting_Falcon_%28401%29_Lofting-3.jpg"
+  },
+  {
+    "country": "BE",
+    "id": "nh90",
+    "name": "NH90 NFH",
+    "nameEn": "NH90 NFH",
+    "category": "Hubschrauber",
+    "size": [
+      16.3,
+      19.56,
+      5.31
+    ],
+    "description": "Heller Marinerumpf mit dunkel eingefasster Bugverglasung, seitlichen Eckscheiben und zurückgesetzten Kabinenfenstern.",
+    "descriptionEn": "Light maritime fuselage with dark-framed windscreen, glazed cockpit corner panels and recessed cabin glazing.",
+    "source": "https://www.planespotters.net/photo/1906411/rn-02-belgian-air-force-nhi-nh90-nfh"
+  },
+  {
+    "country": "DK",
+    "id": "thetis",
+    "name": "HDMS Thetis F357",
+    "nameEn": "HDMS Thetis F357",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      14.1,
+      112.5,
+      32
+    ],
+    "description": "Hochbordige arktische Silhouette mit langem Achterdeck, Hangar und offenem Mast.",
+    "descriptionEn": "High-sided Arctic silhouette with a long afterdeck, hangar and open mast.",
+    "source": "https://www.forsvaret.dk/da/materiel2/inspektionsskibe/"
+  },
+  {
+    "country": "DK",
+    "id": "leopard",
+    "name": "Leopard 2A7DK",
+    "nameEn": "Leopard 2A7DK",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.75,
+      10.97,
+      3.03
+    ],
+    "description": "Niedrige Wanne mit sieben Laufrollen und weit überhängender Turmfront.",
+    "descriptionEn": "A low hull with seven road wheels and an overhanging turret front.",
+    "source": "https://www.forsvaret.dk/da/nyheder/2023/alle-danske-kampvogne-er-opgraderet"
+  },
+  {
+    "country": "DK",
+    "id": "piranha",
+    "name": "Piranha V",
+    "nameEn": "Piranha V",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.99,
+      8,
+      2.65
+    ],
+    "description": "Acht Räder unter einer breiten Wanne, große Heckklappe und umlaufende Seitenschürzen.",
+    "descriptionEn": "Eight wheels under a broad hull, a large rear hatch and long side skirts.",
+    "source": "https://www.forsvaret.dk/da/organisation/haeren/jyske-dragonregiment/opgaver-og-enheder/"
+  },
+  {
+    "country": "DK",
+    "id": "f35",
+    "name": "F-35A Lightning II",
+    "nameEn": "F-35A Lightning II",
+    "category": "Flugzeuge",
+    "size": [
+      10.7,
+      15.7,
+      4.38
+    ],
+    "description": "Geknickte Flügelvorderkante, auswärts geneigte Leitwerke und ein einzelner Triebwerksauslass.",
+    "descriptionEn": "Cranked leading edges, outward-canted fins and a single jet exhaust.",
+    "source": "https://www.forsvaret.dk/da/nyheder/2021/se-billederne--danmarks-nye-kampfly-udsmykket-med-dannebrog-pa-halen/"
+  },
+  {
+    "country": "DK",
+    "id": "hercules",
+    "name": "C-130J-30 Hercules",
+    "nameEn": "C-130J-30 Hercules",
+    "category": "Flugzeuge",
+    "size": [
+      40.41,
+      34.37,
+      11.84
+    ],
+    "description": "Die verlängerte Transportkabine trägt einen hoch angesetzten Flügel mit vier sechsblättrigen Propellern.",
+    "descriptionEn": "The stretched transport fuselage carries a high wing and four six-bladed propellers.",
+    "source": "https://www.forsvaret.dk/da/organisation/flyvevaabnet/om-os-underside/"
+  },
+  {
+    "country": "DK",
+    "id": "seahawk",
+    "name": "MH-60R Seahawk",
+    "nameEn": "MH-60R Seahawk",
+    "category": "Hubschrauber",
+    "size": [
+      16.36,
+      19.76,
+      5.18
+    ],
+    "description": "Die Marineausführung trägt ein graues Kleid, kurze seitliche Fahrwerksausleger und einen Heckrotor.",
+    "descriptionEn": "The naval version wears grey and has short main-gear outriggers and a tail rotor.",
+    "source": "https://www.forsvaret.dk/da/materiel2/mh-60r-seahawk"
+  },
+  {
+    "country": "FI",
+    "id": "jehu",
+    "name": "Jehu · Watercat M18 AMC",
+    "nameEn": "Jehu · Watercat M18 AMC",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      4.3,
+      19.9,
+      5.1
+    ],
+    "description": "Breites geschlossenes Deckshaus, kurze Bugrampe und Scheuerleisten am niedrigen Rumpf.",
+    "descriptionEn": "Broad enclosed deckhouse, short bow ramp and rubbing strakes on the low hull.",
+    "source": "https://news.cision.com/scania/i/watercat-m18-amc%2Cc1740641"
+  },
+  {
+    "country": "FI",
+    "id": "pasi",
+    "name": "XA-180 Pasi",
+    "nameEn": "XA-180 Pasi",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.9,
+      7.35,
+      2.77
+    ],
+    "description": "Zweiteilige Frontscheibe vor dem Fahrerraum, drei Achsen und ein kastenförmiger Mannschaftsraum.",
+    "descriptionEn": "Split windscreen at the front, three axles and a boxy rear compartment.",
+    "source": "https://www.joint-forces.com/defence-equipment-news/59901-patria-completes-xa-180-pasi-mlu-for-finnish-army"
+  },
+  {
+    "country": "FI",
+    "id": "leo6",
+    "name": "Leopard 2A6",
+    "nameEn": "Leopard 2A6",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.75,
+      10.97,
+      3.03
+    ],
+    "description": "Sieben Laufrollen und die pfeilförmige Turmfront zeichnen die finnische Außenstudie aus.",
+    "descriptionEn": "Seven road wheels and a wedge-shaped turret front define the Finnish exterior study.",
+    "source": "https://yle.fi/a/3-11336571"
+  },
+  {
+    "country": "FI",
+    "id": "hornet",
+    "name": "F/A-18C Hornet",
+    "nameEn": "F/A-18C Hornet",
+    "category": "Flugzeuge",
+    "size": [
+      12.31,
+      17.07,
+      4.66
+    ],
+    "description": "Zwei schräg gestellte Leitwerke, große Flügelwurzelverlängerungen und ein einsitziges Cockpit.",
+    "descriptionEn": "Twin canted fins, prominent leading-edge extensions and a single-seat cockpit.",
+    "source": "https://www.dailysabah.com/business/defense/finland-receives-final-bids-for-12b-fighter-jet-deal"
+  },
+  {
+    "country": "FI",
+    "id": "hawk",
+    "name": "BAE Hawk",
+    "nameEn": "BAE Hawk",
+    "category": "Flugzeuge",
+    "size": [
+      9.39,
+      11.85,
+      4
+    ],
+    "description": "Höherer hinterer Sitz unter der langen Haube und kleine seitliche Lufteinläufe vor den Flügeln.",
+    "descriptionEn": "A raised rear seat under the long canopy and small intakes ahead of the wings.",
+    "source": "https://www.ilmailumuseot.fi/tuotteet.html?id=20825%2F269436"
+  },
+  {
+    "country": "FI",
+    "id": "nh90",
+    "name": "NH90 TTH",
+    "nameEn": "NH90 TTH",
+    "category": "Hubschrauber",
+    "size": [
+      16.3,
+      19.56,
+      5.31
+    ],
+    "description": "Breite Schiebetüren und vier Rotorblätter über einem grünen Transporthubschrauberrumpf.",
+    "descriptionEn": "Wide sliding doors and four blades over a green transport-helicopter fuselage.",
+    "source": "https://www.kaleva.fi/utin-jaakarirykmentin-iso-sotilashelikopteri-toi-y/11544007"
+  },
+  {
+    "country": "IE",
+    "id": "beckett",
+    "name": "LÉ Samuel Beckett P61",
+    "nameEn": "LÉ Samuel Beckett P61",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      14,
+      90,
+      25.5
+    ],
+    "description": "Ein hohes Vorschiff, eine breite Brücke und ein weit offenes Arbeitsdeck kennzeichnen den Atlantikpatrouillierer.",
+    "descriptionEn": "High forecastle, broad bridge and a long open working deck distinguish the Atlantic patrol ship.",
+    "source": "https://www.military.ie/en/who-we-are/naval-service/the-fleet/le-samuel-beckett-p61/"
+  },
+  {
+    "country": "IE",
+    "id": "piranha",
+    "name": "MOWAG Piranha IIIH",
+    "nameEn": "MOWAG Piranha IIIH",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.66,
+      7.22,
+      2.57
+    ],
+    "description": "Acht Räder, geneigte Frontplatte und Heckrampe gliedern den grünen Mannschaftstransporter.",
+    "descriptionEn": "Eight wheels, sloping front armour and a rear ramp define the green personnel carrier.",
+    "source": "https://warwheels.net/Piranha3H_8x8APCKINSELLA.html"
+  },
+  {
+    "country": "IE",
+    "id": "rg32",
+    "name": "RG-32M LTAV",
+    "nameEn": "RG-32M LTAV",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.2,
+      5.51,
+      2.37
+    ],
+    "description": "Schmale Motorhaube vor der hoch aufgebauten Kabine, außen liegende Radkästen und vier große Räder.",
+    "descriptionEn": "Narrow bonnet ahead of a high cab, projecting wheel arches and four large wheels.",
+    "source": "https://www.irishtimes.com/ireland/2026/01/24/defence-forces-retires-disastrous-armoured-fleet-as-it-looks-to-french-replacements/"
+  },
+  {
+    "country": "IE",
+    "id": "pc9",
+    "name": "Pilatus PC-9M",
+    "nameEn": "Pilatus PC-9M",
+    "category": "Flugzeuge",
+    "size": [
+      10.12,
+      10.14,
+      3.26
+    ],
+    "description": "Tandemhaube, niedrige Tragflächen und vierblättriger Propeller des Schulflugzeugs.",
+    "descriptionEn": "Tandem canopy, low wings and a four-blade propeller distinguish the trainer.",
+    "source": "https://www.flugzeug-bild.de/bild/militaerflugzeuge~pilatus~pc-9/36960/ireland---air-force-262-pilatus.html"
+  },
+  {
+    "country": "IE",
+    "id": "c295",
+    "name": "Airbus C295",
+    "nameEn": "Airbus C295",
+    "category": "Flugzeuge",
+    "size": [
+      25.81,
+      24.5,
+      8.66
+    ],
+    "description": "Schlanker Schulterdecker mit zwei Propellergondeln und seitlichen Fahrwerksverkleidungen.",
+    "descriptionEn": "Slender high-wing airframe with two turboprops and side-mounted gear fairings.",
+    "source": "https://www.armyrecognition.com/news/aerospace-news/2026/ireland-deploys-c295-patrol-aircraft-to-help-u-s-track-sanctioned-tanker-marinera"
+  },
+  {
+    "country": "IE",
+    "id": "aw139",
+    "name": "AW139",
+    "nameEn": "AW139",
+    "category": "Hubschrauber",
+    "size": [
+      13.8,
+      16.66,
+      4.98
+    ],
+    "description": "Fünfblättriger Hauptrotor über einer gerundeten Nase und einer seitlichen Schiebetür.",
+    "descriptionEn": "Five main rotor blades over a rounded nose and a side sliding door.",
+    "source": "https://www.irishtimes.com/news/ireland/irish-news/shortage-of-air-corps-pilots-and-technicians-approaches-critical-level-1.3854902"
+  },
+  {
+    "country": "NL",
+    "id": "holland",
+    "name": "Zr.Ms. Holland P840",
+    "nameEn": "Zr.Ms. Holland P840",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      16,
+      108.43,
+      34
+    ],
+    "description": "Geschlossener pyramidenförmiger Mast, glattwandige Aufbauten und großes Flugdeck am Heck.",
+    "descriptionEn": "Enclosed pyramidal mast, smooth-sided superstructure and a large aft flight deck.",
+    "source": "https://www.defensie.nl/defensieonderdelen/koninklijke-marine/eenheden/schepen/zr-ms-holland"
+  },
+  {
+    "country": "NL",
+    "id": "boxer",
+    "name": "Boxer · Ambulance",
+    "nameEn": "Boxer · Ambulance",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.99,
+      7.93,
+      2.75
+    ],
+    "description": "Ein erhöhtes Sanitätsmodul mit roten Kreuzen sitzt auf dem Fahrwerk mit acht Rädern.",
+    "descriptionEn": "A raised medical module with red crosses sits on the eight-wheel chassis.",
+    "source": "https://magazines.defensie.nl/landmacht/2014/06/boxer-ambulance-in-de-ring-bij-de-landmacht"
+  },
+  {
+    "country": "NL",
+    "id": "fennek",
+    "name": "Fennek",
+    "nameEn": "Fennek",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.55,
+      5.71,
+      1.79
+    ],
+    "description": "Niedriges Fahrerhaus mit drei großen Sichtflächen und weit außen stehenden Rädern.",
+    "descriptionEn": "A low cab with three large vision panels and widely spaced wheels.",
+    "source": "https://www.worldwide-military.com/Army%20Material/Reconaissance/Fennek_algemene_info_NL.htm"
+  },
+  {
+    "country": "NL",
+    "id": "f35",
+    "name": "F-35A Lightning II",
+    "nameEn": "F-35A Lightning II",
+    "category": "Flugzeuge",
+    "size": [
+      10.7,
+      15.7,
+      4.38
+    ],
+    "description": "Graue Außenhaut, geneigte Doppelleitwerke und versenkt wirkende Lufteinläufe.",
+    "descriptionEn": "Grey skin, canted twin fins and recessed-looking air intakes.",
+    "source": "https://www.jetphotos.com/photo/9582325"
+  },
+  {
+    "country": "NL",
+    "id": "chinook",
+    "name": "CH-47F Chinook",
+    "nameEn": "CH-47F Chinook",
+    "category": "Hubschrauber",
+    "size": [
+      18.29,
+      30.18,
+      5.68
+    ],
+    "description": "Zwei gegenläufige Rotoren und der hohe hintere Pylon über dem langen Transportrumpf.",
+    "descriptionEn": "Twin counter-rotating rotors and a tall aft pylon over the long transport fuselage.",
+    "source": "https://magazines.defensie.nl/vliegendehollander/2015/06/fotowedstrijd"
+  },
+  {
+    "country": "NL",
+    "id": "nh90",
+    "name": "NH90 NFH",
+    "nameEn": "NH90 NFH",
+    "category": "Hubschrauber",
+    "size": [
+      16.3,
+      19.56,
+      5.31
+    ],
+    "description": "Marinegraue Kabine, Fahrwerksverkleidungen und vierblättriger Rotor.",
+    "descriptionEn": "Naval-grey cabin, landing-gear fairings and a four-blade rotor.",
+    "source": "https://www.defensie.nl/onderwerpen/m/materieel/vliegtuigen-helikopters-drones/nh90"
+  },
+  {
+    "country": "SE",
+    "id": "cb90",
+    "name": "Stridsbåt 90 H",
+    "nameEn": "Stridsbåt 90 H",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      3.8,
+      15.9,
+      4.4
+    ],
+    "description": "Schmale Bugrampe vor dem vorderen Steuerstand, flaches Achterdeck und dunkle Scheuerleiste.",
+    "descriptionEn": "A narrow bow ramp ahead of the forward wheelhouse, a low afterdeck and dark rubbing strake.",
+    "source": "https://www.aftonbladet.se/nyheter/a/yvkE5J/parallella-utredningar-efter-stridsbatsolycka"
+  },
+  {
+    "country": "SE",
+    "id": "bv410",
+    "name": "Bandvagn 410",
+    "nameEn": "Bandvagn 410",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      2.34,
+      8.15,
+      2.5
+    ],
+    "description": "Zwei kurze Kettenmodule mit sichtbarem Knickgelenk und höherem hinterem Aufbau.",
+    "descriptionEn": "Two short tracked bodies joined by an exposed articulation with a taller rear module.",
+    "source": "https://www.fmv.se/verksamhet/armemateriel/"
+  },
+  {
+    "country": "SE",
+    "id": "cv90",
+    "name": "Stridsfordon 9040",
+    "nameEn": "Stridsfordon 9040",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.19,
+      6.55,
+      2.71
+    ],
+    "description": "Sieben Laufrollen, niedrige Wanne und seitlich versetzter Turm prägen die schwedische Silhouette.",
+    "descriptionEn": "Seven road wheels, a low hull and an offset turret define the Swedish silhouette.",
+    "source": "https://ointres.se/strf_9040.htm"
+  },
+  {
+    "country": "SE",
+    "id": "gripen",
+    "name": "JAS 39C Gripen",
+    "nameEn": "JAS 39C Gripen",
+    "category": "Flugzeuge",
+    "size": [
+      8.4,
+      14.1,
+      4.5
+    ],
+    "description": "Kleine Canards vor den Deltaflächen und ein einzelner Auslass am kurzen Heck.",
+    "descriptionEn": "Small canards ahead of the delta wings and a single exhaust at the short tail.",
+    "source": "https://www.forsvarsmakten.se/globalassets/02-om-forsvarsmakten/myndighetsinformation/dokument/handbocker/fkt-fmiff.pdf"
+  },
+  {
+    "country": "SE",
+    "id": "hercules",
+    "name": "Tp 84 Hercules",
+    "nameEn": "Tp 84 Hercules",
+    "category": "Flugzeuge",
+    "size": [
+      40.41,
+      29.79,
+      11.66
+    ],
+    "description": "Vier Propeller mit je vier Blättern, hoher Flügel und breites Heck mit Laderampe.",
+    "descriptionEn": "Four four-bladed propellers, a high wing and a broad rear loading ramp.",
+    "source": "https://www.flyfinland.fi/view/37034/"
+  },
+  {
+    "country": "SE",
+    "id": "blackhawk",
+    "name": "Helikopter 16 · Black Hawk",
+    "nameEn": "Helikopter 16 · Black Hawk",
+    "category": "Hubschrauber",
+    "size": [
+      16.36,
+      19.76,
+      5.13
+    ],
+    "description": "Olivgrüner Rumpf mit zwei seitlichen Kabinentüren, breitem Fahrwerk und langem Heckausleger.",
+    "descriptionEn": "Olive fuselage with two side cabin doors, wide landing gear and a long tail boom.",
+    "source": "https://www.targeta.co.uk/air2air_hkp16_black_hawk.htm"
+  },
+  {
+    "country": "BE",
+    "id": "halle",
+    "name": "Schelle · ehemalige Maschinenhalle",
+    "nameEn": "Schelle · former machine hall",
+    "category": "Gebäude",
+    "size": [
+      19,
+      43,
+      15
+    ],
+    "description": "Hohe Backsteinfassade mit regelmäßigen Industriefenstern und geschlossenem Giebel. Maße geschätzt.",
+    "descriptionEn": "Tall brick facade with repeated industrial windows and enclosed gable. Dimensions estimated.",
+    "source": "https://toneelhuis.be/nl/post/praktische-info-omtrent-jr-in-antwerpen/"
+  },
+  {
+    "country": "BE",
+    "id": "station",
+    "name": "Knokke · Sicherheitspavillon am Strand",
+    "nameEn": "Knokke · beach safety pavilion",
+    "category": "Gebäude",
+    "size": [
+      12,
+      11,
+      8.8
+    ],
+    "description": "Runder gelber Unterbau, verglaster Aufsichtsposten und umlaufender Umgang. Maße geschätzt.",
+    "descriptionEn": "Round yellow base, glazed lookout and perimeter gallery. Dimensions estimated.",
+    "source": "https://www.german-architects.com/en/compagnie-o-architects-gent/project/safety-pavilion-knokke"
+  },
+  {
+    "country": "BE",
+    "id": "boot",
+    "name": "Hafenrettungsboot · Rescue Lions",
+    "nameEn": "Harbour rescue boat · Rescue Lions",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      2.8,
+      7.7,
+      2.25
+    ],
+    "description": "Offenes Rettungsboot der VBZR in Blankenberge. Orange Schlauchkörper, offene Steuerkonsole und Heckbügel mit Radom. Der Betreiber gibt 7,7 m Länge und 2,8 m Breite an.",
+    "descriptionEn": "Open VBZR rescue boat at Blankenberge. Orange inflatable tubes, an exposed helm and an aft arch with a radome. The operator gives a length of 7.7 m and a beam of 2.8 m.",
+    "source": "https://www.vbzr.be/onze-vloot/"
+  },
+  {
+    "country": "BE",
+    "id": "deck",
+    "name": "Marine · Decksbesatzung",
+    "nameEn": "Navy · deck crew",
+    "category": "Figuren",
+    "size": [
+      0.61,
+      0.49,
+      1.8
+    ],
+    "description": "Blau gemusterter Arbeitsanzug, dunkles Barett und Brusttaschen nach dem Decksporträt der belgischen Marine.",
+    "descriptionEn": "Blue patterned working uniform, dark beret and chest pockets after the Belgian naval deck portrait.",
+    "source": "https://www.cadets-de-marine-kadetten.be/fr/actualites/de-cadet-a-boatswain-dans-la-marine/"
+  },
+  {
+    "country": "BE",
+    "id": "crew",
+    "name": "Flugplatz · Bodenpersonal",
+    "nameEn": "Airfield · ground crew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.43,
+      1.78
+    ],
+    "description": "Gehörschutz und eine Warnweste mit reflektierenden Querbändern kennzeichnen die Bodenmannschaft.",
+    "descriptionEn": "Hearing protection and a high-visibility vest with reflective bands distinguish the ground crew.",
+    "source": "https://be.linkedin.com/in/thomas-de-backer-919700222"
+  },
+  {
+    "country": "BE",
+    "id": "wagen",
+    "name": "Flugplatz · Bodenstromwagen",
+    "nameEn": "Airfield · ground power cart",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.32,
+      3.35,
+      1.53
+    ],
+    "description": "Typstudie mit Zugdeichsel, seitlicher Wartungsklappe und rückseitigem Kabelwickel.",
+    "descriptionEn": "Representative unit with a drawbar, side service panel and rear cable reel.",
+    "source": "https://www.fahrzeugbilder.de/bild/Flughafenfahrzeuge~Vorfeldfahrzeuge~Schlepper/212823/dieser-tld-jct-60-schlepper-war-mitte.html"
+  },
+  {
+    "country": "DK",
+    "id": "halle",
+    "name": "Værløse · Bogenhalle nach Hangar 2",
+    "nameEn": "Værløse · arched hall after Hangar 2",
+    "category": "Gebäude",
+    "size": [
+      28,
+      19,
+      8.3
+    ],
+    "description": "Fiktiver Entwurf nach Hangar 2. Drei nebeneinanderliegende Bogendächer, ockergelbe Stirnwände und dunkle Fensterbänder über einem niedrigen seitlichen Anbau. Eigene Entwurfsmaße.",
+    "descriptionEn": "Fictional design after Hangar 2. Three adjacent barrel roofs, ochre-yellow end walls and dark glazing above a low side annexe. Dimensions belong to the model design.",
+    "source": "https://historiskhangar.dk/"
+  },
+  {
+    "country": "DK",
+    "id": "station",
+    "name": "Lotsenhaus am Sund · Dragør",
+    "nameEn": "Sound pilot station · Dragør",
+    "category": "Gebäude",
+    "size": [
+      16,
+      8.3,
+      7.5
+    ],
+    "description": "Ockerfarbener Putz, dunkles Ziegeldach, kleine Gauben und längs liegender First nach dem Lotsenhaus in Dragør. Modellmaße geschätzt.",
+    "descriptionEn": "Ochre render, a dark tiled roof, dormers and a longitudinal ridge after the Dragør pilot station. Model dimensions are estimated.",
+    "source": "https://www.visitdragor.com/dragor/experiences/old-houses-harbor"
+  },
+  {
+    "country": "DK",
+    "id": "boot",
+    "name": "DSRS Struer · Rescue Brage",
+    "nameEn": "DSRS Struer · Rescue Brage",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      2.8,
+      7.7,
+      2.45
+    ],
+    "description": "Offenes Tornado-750-Rettungsboot mit dunklen Schläuchen, orangener Kennfläche, freistehender Konsole und zwei Außenbordern. Länge 7,7 m und Breite 2,8 m laut Betreiber, Rahmenhöhe geschätzt.",
+    "descriptionEn": "Open Tornado 750 rescue boat with dark tubes, an orange identification stripe, a free-standing console and twin outboards. Operator dimensions are 7.7 m long by 2.8 m wide. Frame height is estimated.",
+    "source": "https://dsrs.dk/node/27899"
+  },
+  {
+    "country": "DK",
+    "id": "deck",
+    "name": "Marine · Matrose in Ausgehuniform",
+    "nameEn": "Navy · sailor in dress uniform",
+    "category": "Figuren",
+    "size": [
+      0.61,
+      0.49,
+      1.8
+    ],
+    "description": "Weiße Tellermütze mit dunklem Band, dunkelblauer Matrosenanzug und gestreifter V-Kragen.",
+    "descriptionEn": "White cap with dark band, navy-blue dress and a striped V collar.",
+    "source": "https://www.sermitsiaq.ag/samfund/ingen-stotte-til-unge-der-vil-uddannes-i-forsvaret/522705"
+  },
+  {
+    "country": "DK",
+    "id": "crew",
+    "name": "Flugplatz · Bodenpersonal",
+    "nameEn": "Airfield · ground crew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.43,
+      1.78
+    ],
+    "description": "Gehörschutz und eine Warnweste mit reflektierenden Querbändern kennzeichnen die Bodenmannschaft.",
+    "descriptionEn": "Hearing protection and a high-visibility vest with reflective bands distinguish the ground crew.",
+    "source": "https://www.forsvaret.dk/da/organisation/flyvevaabnet/om-os-underside/"
+  },
+  {
+    "country": "DK",
+    "id": "wagen",
+    "name": "Flugplatz · Bodenstromwagen",
+    "nameEn": "Airfield · ground power cart",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.32,
+      3.35,
+      1.53
+    ],
+    "description": "Typstudie des ITW-GSE-Bodenstromwagens, mit weißem Gehäuse, seitlicher Lüftung, externer Kabelschlaufe und vier kleinen Rädern.",
+    "descriptionEn": "Type study of an ITW GSE ground power cart with a white housing, side vents, external cable loop and four small wheels.",
+    "source": "https://www.jlc-group.co.uk/products/power-supply-gpus"
+  },
+  {
+    "country": "FI",
+    "id": "halle",
+    "name": "Hyvinkää · Güterschuppen",
+    "nameEn": "Hyvinkää · goods warehouse",
+    "category": "Gebäude",
+    "size": [
+      8.5,
+      29,
+      5.6
+    ],
+    "description": "Heller Holz-Güterschuppen von Hyvinkää mit gemauertem Sockel, gleisseitigem Ladepodest und durchgehendem Vordach. Gebäudemaße geschätzt.",
+    "descriptionEn": "Pale Hyvinkää goods shed with masonry plinth, trackside loading platform and continuous canopy. Building dimensions estimated.",
+    "source": "https://commons.wikimedia.org/wiki/File%3AHyvinkaan_rautatieasema_%28Hanko-Hyvinkaa%29_varastorakennuksia-warehouses.JPG"
+  },
+  {
+    "country": "FI",
+    "id": "station",
+    "name": "Kovero · Forsthof",
+    "nameEn": "Kovero · forest farm",
+    "category": "Gebäude",
+    "size": [
+      7.6,
+      12.3,
+      6.3
+    ],
+    "description": "Roter Holzbau am Forsthof mit weißen Eckleisten und kleinen Giebelfenstern. Außenmaße geschätzt.",
+    "descriptionEn": "Red timber building at the forest farm, with white trim and a small gable window. Exterior dimensions estimated.",
+    "source": "https://www.luontoon.fi/fi/artikkelit/koveron-perinnetila"
+  },
+  {
+    "country": "FI",
+    "id": "boot",
+    "name": "Buster S · offenes Aluminiumboot",
+    "nameEn": "Buster S · open aluminium boat",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      1.82,
+      4.43,
+      1.35
+    ],
+    "description": "Offenes Buster-Aluminiumboot mit tieferem Cockpit, Seitenkonsole, Heckbank und orangefarbenem Streifen. Rumpfmaß 1,82 × 4,43 m, Höhe mit Außenborder geschätzt.",
+    "descriptionEn": "Open Buster aluminium boat with recessed cockpit floor, side console, stern bench and orange stripe. Hull dimensions 1.82 × 4.43 m. Height with outboard is estimated.",
+    "source": "https://www.buster.fi/fi/mallisto/buster-s"
+  },
+  {
+    "country": "FI",
+    "id": "deck",
+    "name": "Marine · historische Winterbordkleidung",
+    "nameEn": "Navy · historical winter deck dress",
+    "category": "Figuren",
+    "size": [
+      0.61,
+      0.49,
+      1.8
+    ],
+    "description": "Historischer dunkler Zweireiher, Wintermütze und helle Knöpfe nach der finnischen Archivaufnahme.",
+    "descriptionEn": "Historical dark double-breasted overcoat, winter cap and pale buttons after the Finnish archive photograph.",
+    "source": "https://www.jaegerplatoon.net/UNIFORMS6.htm"
+  },
+  {
+    "country": "FI",
+    "id": "crew",
+    "name": "Flugplatz · Bodenpersonal",
+    "nameEn": "Airfield · ground crew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.43,
+      1.78
+    ],
+    "description": "Gehörschutz und eine Warnweste mit reflektierenden Querbändern kennzeichnen die Bodenmannschaft.",
+    "descriptionEn": "Hearing protection and a high-visibility vest with reflective bands distinguish the ground crew.",
+    "source": "https://yle.fi/a/74-20127309"
+  },
+  {
+    "country": "FI",
+    "id": "wagen",
+    "name": "ITW GSE 7400 · Bodenstromwagen mit Kabelkasten",
+    "nameEn": "ITW GSE 7400 · ground power cart with cable trough",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.86,
+      2.961,
+      1.579
+    ],
+    "description": "Typstudie der frühen 7400-Ausführung. Offener schwarzer Kabelkasten mit orangefarbenem Kabel, helle Gehäusefelder und aufgestellte Deichsel. Bezugsmaße des frühen Fahrwerks, lokale Stationierung offen.",
+    "descriptionEn": "Study of the early 7400 with an open black cable trough, orange cable, pale cabinet panels and raised drawbar. Dimensions follow the early trailer. Local deployment is unverified.",
+    "source": "https://itwgse.com/products/power/itw-gse-7400-egpu/"
+  },
+  {
+    "country": "IE",
+    "id": "halle",
+    "name": "Flugplatz · Wellblechhalle",
+    "nameEn": "Airfield · corrugated hangar",
+    "category": "Gebäude",
+    "size": [
+      22,
+      20,
+      8
+    ],
+    "description": "Typstudie nach der Flugzeughalle in Killowen. Zwei breite Wellblechtore schließen die Stirnseite unter dem gewölbten Dach. Die Außenmaße sind geschätzt.",
+    "descriptionEn": "Type study based on the Killowen hangar. Two broad corrugated doors close the end beneath the vaulted roof. The exterior dimensions are estimates.",
+    "source": "https://www.sherryfitz.ie/buy/commercial/waterford-city/clarke-aviation-ltd-killowen"
+  },
+  {
+    "country": "IE",
+    "id": "station",
+    "name": "Küstenstation · Steinhaus",
+    "nameEn": "Coastal stone station",
+    "category": "Gebäude",
+    "size": [
+      13,
+      8,
+      7
+    ],
+    "description": "Fiktiver Entwurf. Helle Steineinfassungen, grauer Putz und ein schieferfarbenes Dach.",
+    "descriptionEn": "Fictional design. Pale window surrounds, grey rendered walls and a slate-coloured roof.",
+    "source": "https://martinshortt.ie/index.cfm?Prop_RefId=3742&fuseaction=propdetails"
+  },
+  {
+    "country": "IE",
+    "id": "boot",
+    "name": "O’Sullivan OSM 510 · Offenes Fischerboot",
+    "nameEn": "O’Sullivan OSM 510 · open fishing boat",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      2.03,
+      5.13,
+      1.06
+    ],
+    "description": "Offenes GFK-Boot aus Tralee mit Teak-Süllrand, Duchten und kleinem Vordeck. Länge und Breite nach Hersteller, Höhe geschätzt.",
+    "descriptionEn": "Open GRP boat from Tralee with teak gunwales, thwarts and a short foredeck. Manufacturer’s length and beam, estimated height.",
+    "source": "https://www.osmarine.ie/index.php?product_id=76&route=product%2Fproduct"
+  },
+  {
+    "country": "IE",
+    "id": "deck",
+    "name": "Marine · Decksbesatzung",
+    "nameEn": "Navy · deck crew",
+    "category": "Figuren",
+    "size": [
+      0.61,
+      0.49,
+      1.8
+    ],
+    "description": "Graublau gemustertes Kurzarmhemd, dunkle Hose und zurückgebundenes Haar nach dem Porträt an Deck. Haltung und Hose sind illustrativ.",
+    "descriptionEn": "Blue-grey patterned short-sleeve shirt and tied-back hair drawn from the deck portrait. Posture and trousers are illustrative.",
+    "source": "https://www.irishtimes.com/ireland/2023/07/21/peacekeeping-in-the-med-climate-change-set-to-throw-up-fresh-missions-for-defence-forces/"
+  },
+  {
+    "country": "IE",
+    "id": "crew",
+    "name": "Dublin Airport · Bodenpersonal",
+    "nameEn": "Dublin Airport · ground crew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.43,
+      1.78
+    ],
+    "description": "Gelbe Signalweste über dunkler Arbeitskleidung, Bügelgehörschutz und Sonnenbrille. Typaufnahme aus dem Recruiting.",
+    "descriptionEn": "Yellow vest over dark clothing, over-ear headset and sunglasses. Recruitment type reference.",
+    "source": "https://excelaviation.ie/frghanov22"
+  },
+  {
+    "country": "IE",
+    "id": "wagen",
+    "name": "Flugplatz · Bodenstromwagen (Typstudie)",
+    "nameEn": "Airfield · ground power unit (type study)",
+    "category": "Geräte und Systeme",
+    "size": [
+      2,
+      2.88,
+      1.89
+    ],
+    "description": "Blauer Fahrwagen mit Stirnlamellen, seitlichem Bedienfeld und Kabelablage nach dem Tronair-Herstellerfoto. Ein irisches Flottenexemplar ist unbelegt. Die Herstellermaße betragen 2,00 × 2,88 × 1,89 m.",
+    "descriptionEn": "Blue towable unit with end louvres, side controls and cable tray, based on Tronair’s product photograph. Irish fleet use is unconfirmed. Manufacturer dimensions are 2.00 × 2.88 × 1.89 m.",
+    "source": "https://www.tronair.com/products/11-4290-0000"
+  },
+  {
+    "country": "NL",
+    "id": "halle",
+    "name": "Zuiderzee · Werfthalle",
+    "nameEn": "Zuiderzee · boatyard shed",
+    "category": "Gebäude",
+    "size": [
+      21,
+      16,
+      7.5
+    ],
+    "description": "Typstudie nach dem historischen Werftfoto. Dach, einzelne Fassadenfelder und große Toröffnung vereinfacht.",
+    "descriptionEn": "Representative study after the historical yard photograph. Roof, facade bays and large door are simplified.",
+    "source": "https://www.zuiderzeecollectie.nl/object/collect/Zuiderzee_museum-35589"
+  },
+  {
+    "country": "NL",
+    "id": "station",
+    "name": "Hafenfassade · Zuiderhaven",
+    "nameEn": "Harbour frontage · Zuiderhaven",
+    "category": "Gebäude",
+    "size": [
+      10,
+      15,
+      9
+    ],
+    "description": "Zwei ungleich hohe Backsteingiebel und helle Sprossenfenster nach Zuiderhaven 2–4. Tiefe und rückwärtige Ansichten sind angenähert.",
+    "descriptionEn": "Two unequal brick gables and light multi-pane windows after Zuiderhaven 2–4. Depth and rear elevations are illustrative.",
+    "source": "https://www.friesland.nl/nl/locaties/2544585819/zuiderhaven-2-4"
+  },
+  {
+    "country": "NL",
+    "id": "boot",
+    "name": "Rotterdam · Roeiersvlet K.R.V.E. 09",
+    "nameEn": "Rotterdam · K.R.V.E. 09 line-handling launch",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      2.65,
+      7.55,
+      2.25
+    ],
+    "description": "Niedriger dunkler Arbeitsrumpf, gelbes Steuerhaus und offenes achteres Arbeitsdeck. Maße als Näherung.",
+    "descriptionEn": "Dark low workboat hull, yellow wheelhouse and open aft working deck. Dimensions approximate.",
+    "source": "https://www.binnenvaart.eu/roeiersvlet/42741-k-r-v-e-09.html"
+  },
+  {
+    "country": "NL",
+    "id": "deck",
+    "name": "Marine · Decksbesatzung",
+    "nameEn": "Navy · deck crew",
+    "category": "Figuren",
+    "size": [
+      0.61,
+      0.49,
+      1.8
+    ],
+    "description": "Arbeitsanzug, kompakte Rettungsweste und Handschuhe für den Decksdienst.",
+    "descriptionEn": "Work clothing, a compact life jacket and gloves for work on deck.",
+    "source": "https://magazines.defensie.nl/allehens/2024/04/02_kareldoorman"
+  },
+  {
+    "country": "NL",
+    "id": "crew",
+    "name": "Flugplatz · Bodenpersonal",
+    "nameEn": "Airfield · ground crew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.43,
+      1.78
+    ],
+    "description": "Gehörschutz und eine Warnweste mit reflektierenden Querbändern kennzeichnen die Bodenmannschaft.",
+    "descriptionEn": "Hearing protection and a high-visibility vest with reflective bands distinguish the ground crew.",
+    "source": "https://magazines.defensie.nl/vliegendehollander/2025/06/02_geen-wolkje-aan-de-lucht"
+  },
+  {
+    "country": "NL",
+    "id": "wagen",
+    "name": "Flugplatz · e-GPU 7400",
+    "nameEn": "Airfield · e-GPU 7400",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.32,
+      3.35,
+      1.53
+    ],
+    "description": "Blau-weißes, abgeschrägtes Batteriegehäuse mit dunklem Fahrgestell nach dem Schiphol-Vorbild. Typstudie, Abmessungen angenähert.",
+    "descriptionEn": "Blue-white tapered battery enclosure and dark chassis after the Schiphol example. Type study, dimensions approximate.",
+    "source": "https://www.schiphol.nl/en/sustainability/blog/new-electric-ground-equipment-at-schiphol/"
+  },
+  {
+    "country": "SE",
+    "id": "halle",
+    "name": "Werkstattschuppen · Holzbau",
+    "nameEn": "Timber workshop",
+    "category": "Gebäude",
+    "size": [
+      17,
+      13,
+      6
+    ],
+    "description": "Fiktiver Entwurf. Senkrechte Holzlatten und graugrüne Doppeltore unter dem Satteldach.",
+    "descriptionEn": "Fictional design. Vertical timber battens and grey-green double doors below a pitched roof.",
+    "source": "https://www.landsbrotimber.se/"
+  },
+  {
+    "country": "SE",
+    "id": "station",
+    "name": "Schärenstation · Wachhaus",
+    "nameEn": "Archipelago watch house",
+    "category": "Gebäude",
+    "size": [
+      3.9,
+      4.2,
+      5.35
+    ],
+    "description": "Studie eines kleinen schwedischen Schären-Wachhauses. Rote Holzstube über hohem Steinsockel mit seitlicher Freitreppe, Maße geschätzt.",
+    "descriptionEn": "Study of a small Swedish archipelago watch house with a red timber cabin above a tall masonry base and an exterior stair. Dimensions estimated.",
+    "source": "https://trippa.se/taxonomy/term/1650"
+  },
+  {
+    "country": "SE",
+    "id": "boot",
+    "name": "Offenes Hafenbeiboot",
+    "nameEn": "Open harbour tender",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      2.65,
+      7.55,
+      2.25
+    ],
+    "description": "Typstudie mit umlaufendem Schlauchkragen, Steuerkonsole und Außenbordmotor.",
+    "descriptionEn": "Representative tender with a wraparound inflatable collar, steering console and outboard.",
+    "source": "https://www.swecomarin.se/tender-queen-23"
+  },
+  {
+    "country": "SE",
+    "id": "deck",
+    "name": "Marine · Decksbesatzung",
+    "nameEn": "Navy · deck crew",
+    "category": "Figuren",
+    "size": [
+      0.61,
+      0.49,
+      1.8
+    ],
+    "description": "Arbeitsanzug, kompakte Rettungsweste und Handschuhe für den Decksdienst.",
+    "descriptionEn": "Work clothing, a compact life jacket and gloves for work on deck.",
+    "source": "https://www.usni.org/magazines/proceedings/2021/march/international-commanders-respond"
+  },
+  {
+    "country": "SE",
+    "id": "crew",
+    "name": "Flugplatz · Bodenpersonal",
+    "nameEn": "Airfield · ground crew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.43,
+      1.78
+    ],
+    "description": "Gehörschutz und eine Warnweste mit reflektierenden Querbändern kennzeichnen die Bodenmannschaft.",
+    "descriptionEn": "Hearing protection and a high-visibility vest with reflective bands distinguish the ground crew.",
+    "source": "https://arbetet.se/2023/11/13/innan-greta-thunberg-hade-vi-sju-destinationer-varje-morgon/"
+  },
+  {
+    "country": "SE",
+    "id": "wagen",
+    "name": "ITW GSE 7400 · Vorfeldausführung",
+    "nameEn": "ITW GSE 7400 · apron configuration",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.86,
+      3.085,
+      1.598
+    ],
+    "description": "Typstudie nach dem Tallinner Vorfeldfoto mit blauem Heck, grüner Seitengrafik, flachem Kabelträger und vier Rädern. Der Maßbezug ist die kürzere 90-kVA-Zeichnung. Eine schwedische Stationierung ist offen.",
+    "descriptionEn": "Type study after the Tallinn apron photograph with blue rear cover, green side graphics, low cable rack and four wheels. The shorter 90 kVA drawing supplies the reference dimensions. Swedish deployment is unverified.",
+    "source": "https://itwgse.com/products/power/itw-gse-7400-egpu/"
+  }
+]

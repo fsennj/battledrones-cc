@@ -1,0 +1,812 @@
+[
+  {
+    "id": "heer-husar",
+    "name": "Husar",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/husar.glb",
+    "dimensions": [
+      2.05,
+      5.5,
+      1.95
+    ],
+    "description": "Kurzer Husar mit vier senkrechten Grilleinsätzen, Rundscheinwerfern und offenen Radkästen. Außenmaße laut Bundesheer.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/geschuetztes-mehrzweckfahrzeug-husar",
+    "triangles": 7848,
+    "bytes": 452408
+  },
+  {
+    "id": "heer-dingo",
+    "name": "Dingo 2",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/dingo.glb",
+    "dimensions": [
+      2.4,
+      6.1,
+      2.8
+    ],
+    "description": "Lange Kabine mit zwei großen Seitenfenstern je Seite und kurzem, abgeschrägtem Heckaufbau. Gerundete Modellmaße.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/allschutzfahrzeug-dingo-2",
+    "triangles": 6364,
+    "bytes": 377576
+  },
+  {
+    "id": "heer-dingo-ac",
+    "name": "Dingo 2 AC",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/dingo-ac.glb",
+    "dimensions": [
+      2.4,
+      5.8,
+      3.1
+    ],
+    "description": "Kurze Fahrerkabine und langer, kantiger Messaufbau mit kleinem Seitenfenster. Außenmaße laut Bundesheer.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/ac-aufklaerungsfahrzeug-dingo-2",
+    "triangles": 6292,
+    "bytes": 374516
+  },
+  {
+    "id": "heer-mammut",
+    "name": "Mammut",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/mammut.glb",
+    "dimensions": [
+      2.55,
+      10.45,
+      3.95
+    ],
+    "description": "Vierachsiger Modulträger. Breite ohne Spiegel, Höhe einschließlich Kran.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/abc-dekontaminationsfahrzeug-mammut",
+    "triangles": 11248,
+    "bytes": 678112
+  },
+  {
+    "id": "heer-steyr",
+    "name": "Steyr 12M18",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/steyr.glb",
+    "dimensions": [
+      2.5,
+      6.36,
+      3.18
+    ],
+    "description": "Breite 2,50 m, Länge 6,36 m. Die Höhe mit Plane ist ein Modellrichtmaß.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/lastkraftwagen-steyr-12m18",
+    "triangles": 7924,
+    "bytes": 458048
+  },
+  {
+    "id": "heer-man",
+    "name": "MAN 14.280",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/man.glb",
+    "dimensions": [
+      2.5,
+      7.2,
+      3.3
+    ],
+    "description": "Gerundetes Modellrichtmaß nach der äußeren Silhouette.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/gelaendegaengiger-lastkraftwagen-man-14280",
+    "triangles": 7436,
+    "bytes": 410936
+  },
+  {
+    "id": "heer-hx2",
+    "name": "HX2 Bergefahrzeug",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/hx2.glb",
+    "dimensions": [
+      2.6,
+      10.8,
+      3.8
+    ],
+    "description": "10,80 m lang und 2,60 m breit. Das Modell zeigt den abgelegten Hubarm am unteren Ende der vom Bundesheer genannten Höhe von 3,80 bis 4,00 m.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/bergefahrzeug-hx2",
+    "triangles": 11876,
+    "bytes": 706972
+  },
+  {
+    "id": "heer-puch",
+    "name": "Puch G 290/LP Sandviper",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/puch.glb",
+    "dimensions": [
+      1.83,
+      4.67,
+      2.05
+    ],
+    "description": "Gerundetes Modellrichtmaß nach der äußeren Silhouette.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/puch-g-290-lp-sandviper",
+    "triangles": 8732,
+    "bytes": 519648
+  },
+  {
+    "id": "heer-unimog",
+    "name": "Unimog U4000-ÖBH",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/unimog.glb",
+    "dimensions": [
+      2.3,
+      5.95,
+      3
+    ],
+    "description": "Gerundetes Modellrichtmaß nach der äußeren Silhouette.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/unimog-u4000-oebh",
+    "triangles": 7912,
+    "bytes": 459424
+  },
+  {
+    "id": "heer-pandur",
+    "name": "Pandur",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/pandur.glb",
+    "dimensions": [
+      2.5,
+      5.7,
+      2.15
+    ],
+    "description": "Gerundetes Modellrichtmaß nach der äußeren Silhouette.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/manschaftstransportpanzer-pandur",
+    "triangles": 8772,
+    "bytes": 529588
+  },
+  {
+    "id": "heer-pandur-evo",
+    "name": "Pandur Evolution",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/pandur-evo.glb",
+    "dimensions": [
+      2.6,
+      6.7,
+      2.8
+    ],
+    "description": "6,70 m Länge und 2,60 m Breite. Die Höhe einschließlich Dachaufbau ist im Modell geschätzt.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/pandur-evolution",
+    "triangles": 9316,
+    "bytes": 559688
+  },
+  {
+    "id": "heer-pandur-san",
+    "name": "Sanitätspanzer Pandur",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/pandur-san.glb",
+    "dimensions": [
+      2.5,
+      5.7,
+      2.85
+    ],
+    "description": "Gerundetes Modellrichtmaß nach der äußeren Silhouette.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/sanitaetspanzer-pandur",
+    "triangles": 8908,
+    "bytes": 539712
+  },
+  {
+    "id": "heer-bvs10",
+    "name": "BvS10 Hägglunds",
+    "category": "Kettenfahrzeuge",
+    "file": "bundesheer/bvs10.glb",
+    "dimensions": [
+      2.25,
+      8.23,
+      3
+    ],
+    "description": "Zwei Wagenkästen mit Gelenk. Außenmaße laut Bundesheer.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/universalgelaendefahrzeug-bvs10-haegglunds",
+    "triangles": 11716,
+    "bytes": 644424
+  },
+  {
+    "id": "heer-bv206",
+    "name": "Bv206 · Vergleichstyp",
+    "category": "Kettenfahrzeuge",
+    "file": "bundesheer/bv206.glb",
+    "dimensions": [
+      1.87,
+      6.9,
+      2.4
+    ],
+    "description": "Leichtere Vergleichsvariante aus der Asset-Bible.",
+    "source": "ASSET-BIBLE.md",
+    "triangles": 11996,
+    "bytes": 660508
+  },
+  {
+    "id": "heer-leopard",
+    "name": "Leopard 2A4",
+    "category": "Kettenfahrzeuge",
+    "file": "bundesheer/leopard.glb",
+    "dimensions": [
+      3.75,
+      9.67,
+      2.79
+    ],
+    "description": "Gerundetes Modellrichtmaß nach der äußeren Silhouette.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/kampfpanzer-leopard-2a4",
+    "triangles": 10636,
+    "bytes": 591008
+  },
+  {
+    "id": "heer-ulan",
+    "name": "Ulan",
+    "category": "Kettenfahrzeuge",
+    "file": "bundesheer/ulan.glb",
+    "dimensions": [
+      3.15,
+      7,
+      2.65
+    ],
+    "description": "Außenmaße laut Bundesheer.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/schuetzenpanzer-ulan",
+    "triangles": 10376,
+    "bytes": 584812
+  },
+  {
+    "id": "heer-m88",
+    "name": "Bergepanzer M-88",
+    "category": "Kettenfahrzeuge",
+    "file": "bundesheer/m88.glb",
+    "dimensions": [
+      3.43,
+      8.3,
+      3.15
+    ],
+    "description": "Gerundetes Modellrichtmaß nach der äußeren Silhouette.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/bergepanzer-m-88",
+    "triangles": 9412,
+    "bytes": 518276
+  },
+  {
+    "id": "heer-greif",
+    "name": "Bergepanzer Greif",
+    "category": "Kettenfahrzeuge",
+    "file": "bundesheer/greif.glb",
+    "dimensions": [
+      2.5,
+      5.69,
+      2.05
+    ],
+    "description": "Gerundetes Modellrichtmaß nach der äußeren Silhouette.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/bergepanzer-greif",
+    "triangles": 9680,
+    "bytes": 532856
+  },
+  {
+    "id": "heer-pionierpanzer",
+    "name": "Pionierpanzer",
+    "category": "Kettenfahrzeuge",
+    "file": "bundesheer/pionierpanzer.glb",
+    "dimensions": [
+      3.2,
+      9.004,
+      3.865
+    ],
+    "description": "Baggerarm in angehobener Stellung. Die Modellmaße schließen Arm und Schaufel in dieser Pose ein.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/pionierpanzer",
+    "triangles": 9014,
+    "bytes": 494644
+  },
+  {
+    "id": "heer-m109-rechenstelle",
+    "name": "Rechenstellenpanzer M-109",
+    "category": "Kettenfahrzeuge",
+    "file": "bundesheer/m109-rechenstelle.glb",
+    "dimensions": [
+      3.15,
+      6.15,
+      2.85
+    ],
+    "description": "Gerundetes Modellrichtmaß nach der äußeren Silhouette.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/rechenstellenpanzer-m-109",
+    "triangles": 9120,
+    "bytes": 500532
+  },
+  {
+    "id": "heer-m109",
+    "name": "Panzerhaubitze M-109 A5Ö",
+    "category": "Kettenfahrzeuge",
+    "file": "bundesheer/m109.glb",
+    "dimensions": [
+      3.15,
+      9.12,
+      3.28
+    ],
+    "description": "Gerundetes Modellrichtmaß nach der äußeren Silhouette.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/panzerhaubitze-m-109-a5oe",
+    "triangles": 9564,
+    "bytes": 531308
+  },
+  {
+    "id": "heer-ef2000",
+    "name": "Eurofighter EF 2000",
+    "category": "Flugzeuge",
+    "file": "bundesheer/ef2000.glb",
+    "dimensions": [
+      10.95,
+      15.96,
+      5.28
+    ],
+    "description": "Spannweite, Länge und Höhe laut Bundesheer.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/eurofighter-ef-2000",
+    "triangles": 3834,
+    "bytes": 222996
+  },
+  {
+    "id": "heer-hercules",
+    "name": "C-130 Hercules",
+    "category": "Flugzeuge",
+    "file": "bundesheer/hercules.glb",
+    "dimensions": [
+      40.41,
+      29.79,
+      11.66
+    ],
+    "description": "Vier Turboprops. Außenmaße laut Bundesheer.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/c-130-hercules",
+    "triangles": 10204,
+    "bytes": 605840
+  },
+  {
+    "id": "heer-pc6",
+    "name": "Pilatus PC-6 Turbo Porter",
+    "category": "Flugzeuge",
+    "file": "bundesheer/pc6.glb",
+    "dimensions": [
+      15.2,
+      11,
+      3.2
+    ],
+    "description": "Abgestrebter Hochdecker. Außenmaße laut Bundesheer.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/pilatus-pc-6-turbo-porter",
+    "triangles": 3056,
+    "bytes": 173856
+  },
+  {
+    "id": "heer-pc7",
+    "name": "Pilatus PC-7 Turbo Trainer",
+    "category": "Flugzeuge",
+    "file": "bundesheer/pc7.glb",
+    "dimensions": [
+      10.4,
+      9.77,
+      3.21
+    ],
+    "description": "Tandemhaube, Tiefdecker. Außenmaße laut Bundesheer.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/pilatus-pc-7-turbo-trainer",
+    "triangles": 4160,
+    "bytes": 234776
+  },
+  {
+    "id": "heer-da40",
+    "name": "Diamond DA40",
+    "category": "Flugzeuge",
+    "file": "bundesheer/da40.glb",
+    "dimensions": [
+      11.63,
+      8.6,
+      1.97
+    ],
+    "description": "Instrumentenschulung. Höhe als Modellrichtmaß.",
+    "source": "https://www.bundesheer.at/flughafenfestsalzburg",
+    "triangles": 4844,
+    "bytes": 280268
+  },
+  {
+    "id": "heer-m346",
+    "name": "M-346 FA · bestellt",
+    "category": "Flugzeuge",
+    "file": "bundesheer/m346.glb",
+    "dimensions": [
+      10.14,
+      11.49,
+      4.76
+    ],
+    "description": "M-346 FA mit 10,14 m Spannweite laut Leonardo. Die Fotovorlage zeigt ein Vorführflugzeug.",
+    "source": "https://www.bundesheer.at/aktuelles/detail/oesterreich-finalisiert-ankauf-der-m-346-fa",
+    "triangles": 7162,
+    "bytes": 418308
+  },
+  {
+    "id": "heer-c390",
+    "name": "C-390 · bestellt",
+    "category": "Flugzeuge",
+    "file": "bundesheer/c390.glb",
+    "dimensions": [
+      35.05,
+      35.2,
+      11.84
+    ],
+    "description": "Beschaffungsvariante mit T-Leitwerk. Modellrichtmaße.",
+    "source": "https://www.bundesheer.at/aktuelles/detail/erneuerung-der-lufttransportflotte",
+    "triangles": 9540,
+    "bytes": 549068
+  },
+  {
+    "id": "heer-s70",
+    "name": "S-70 Black Hawk",
+    "category": "Hubschrauber",
+    "file": "bundesheer/s70.glb",
+    "dimensions": [
+      16.36,
+      19.76,
+      5.13
+    ],
+    "description": "Länge einschließlich Rotor. Blattstellung im Stand.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/s-70-black-hawk",
+    "triangles": 5922,
+    "bytes": 343404
+  },
+  {
+    "id": "heer-aw169",
+    "name": "AW169 Lion",
+    "category": "Hubschrauber",
+    "file": "bundesheer/aw169.glb",
+    "dimensions": [
+      11.045,
+      13.635,
+      4.5
+    ],
+    "description": "Durchmesser, Gesamtlänge und Höhe laut Bundesheer. Fünf Rotorblätter.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/aw169-lion",
+    "triangles": 6018,
+    "bytes": 346704
+  },
+  {
+    "id": "heer-ab212",
+    "name": "Agusta Bell 212",
+    "category": "Hubschrauber",
+    "file": "bundesheer/ab212.glb",
+    "dimensions": [
+      14.63,
+      13.107,
+      3.91
+    ],
+    "description": "Rumpflänge und Rotordurchmesser separat nach Bundesheer.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/agusta-bell-212",
+    "triangles": 6942,
+    "bytes": 405848
+  },
+  {
+    "id": "heer-oh58",
+    "name": "Bell OH-58 Kiowa",
+    "category": "Hubschrauber",
+    "file": "bundesheer/oh58.glb",
+    "dimensions": [
+      10.77,
+      10.009,
+      2.92
+    ],
+    "description": "Rumpflänge und Rotordurchmesser separat nach Bundesheer.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/bell-oh-58-kiowa",
+    "triangles": 5634,
+    "bytes": 324416
+  },
+  {
+    "id": "heer-alouette",
+    "name": "Alouette III · historisch",
+    "category": "Hubschrauber",
+    "file": "bundesheer/alouette.glb",
+    "dimensions": [
+      8.375,
+      12.871,
+      3
+    ],
+    "description": "Historische Variante, 2024 verabschiedet. Gerundete Modellrichtmaße.",
+    "source": "https://www.bundesheer.at/aktuelles/2024/fly-out-alouette-iii",
+    "triangles": 6540,
+    "bytes": 377728
+  },
+  {
+    "id": "heer-gebirgsjaeger",
+    "name": "Gebirgsjäger",
+    "category": "Figuren",
+    "file": "bundesheer/gebirgsjaeger.glb",
+    "dimensions": [
+      0.723,
+      0.793,
+      1.82
+    ],
+    "description": "Entwurfsfigur mit quer gerollter Matte oberhalb des Helms. Die Gesamthöhe einschließlich Gepäck beträgt 1,82 m.",
+    "source": "https://www.bundesheer.at/unser-heer/waffengattungen",
+    "triangles": 5168,
+    "bytes": 323460
+  },
+  {
+    "id": "heer-pionier",
+    "name": "Pionier",
+    "category": "Figuren",
+    "file": "bundesheer/pionier.glb",
+    "dimensions": [
+      0.73,
+      0.528,
+      1.82
+    ],
+    "description": "Entwurfsfigur einschließlich Kopfbedeckung, 4 % über der 1,75-m-Vergleichsperson.",
+    "source": "https://www.bundesheer.at/unser-heer/waffengattungen",
+    "triangles": 4004,
+    "bytes": 254660
+  },
+  {
+    "id": "heer-sanitaet",
+    "name": "Sanitäterin",
+    "category": "Figuren",
+    "file": "bundesheer/sanitaet.glb",
+    "dimensions": [
+      0.725,
+      0.625,
+      1.82
+    ],
+    "description": "Entwurfsfigur einschließlich Kopfbedeckung, 4 % über der 1,75-m-Vergleichsperson.",
+    "source": "https://www.bundesheer.at/unser-heer/waffengattungen",
+    "triangles": 5140,
+    "bytes": 326724
+  },
+  {
+    "id": "heer-miliz",
+    "name": "Milizsoldat",
+    "category": "Figuren",
+    "file": "bundesheer/miliz.glb",
+    "dimensions": [
+      0.73,
+      0.528,
+      1.82
+    ],
+    "description": "Entwurfsfigur mit graugrüner Jacke, gemusterter Hose und seitlicher Beintasche. Mit Helm 1,82 m.",
+    "source": "https://www.bundesheer.at/unser-heer/waffengattungen",
+    "triangles": 5260,
+    "bytes": 360220
+  },
+  {
+    "id": "heer-jagdkommando",
+    "name": "Jagdkommando",
+    "category": "Figuren",
+    "file": "bundesheer/jagdkommando.glb",
+    "dimensions": [
+      0.728,
+      0.526,
+      1.82
+    ],
+    "description": "Entwurfsfigur einschließlich Kopfbedeckung, 4 % über der 1,75-m-Vergleichsperson.",
+    "source": "https://www.bundesheer.at/unser-heer/waffengattungen",
+    "triangles": 4624,
+    "bytes": 296016
+  },
+  {
+    "id": "heer-pilotin",
+    "name": "Pilotin",
+    "category": "Figuren",
+    "file": "bundesheer/pilotin.glb",
+    "dimensions": [
+      0.725,
+      0.461,
+      1.82
+    ],
+    "description": "Entwurfsfigur einschließlich Kopfbedeckung, 4 % über der 1,75-m-Vergleichsperson.",
+    "source": "https://www.bundesheer.at/unser-heer/waffengattungen",
+    "triangles": 3640,
+    "bytes": 230804
+  },
+  {
+    "id": "heer-besatzung",
+    "name": "Fahrzeugbesatzung",
+    "category": "Figuren",
+    "file": "bundesheer/besatzung.glb",
+    "dimensions": [
+      0.728,
+      0.526,
+      1.82
+    ],
+    "description": "Entwurfsfigur einschließlich Kopfbedeckung, 4 % über der 1,75-m-Vergleichsperson.",
+    "source": "https://www.bundesheer.at/unser-heer/waffengattungen",
+    "triangles": 4452,
+    "bytes": 284012
+  },
+  {
+    "id": "heer-kaserne",
+    "name": "Kasernenunterkunft",
+    "category": "Gebäude",
+    "file": "bundesheer/kaserne.glb",
+    "dimensions": [
+      30,
+      15,
+      10.4
+    ],
+    "description": "Fiktiver dreigeschossiger Holzbau mit flachem Satteldach nach Feldbacher Formvorbild. Die Außenmaße folgen der Gebäudelogik des Spiels.",
+    "source": "ASSET-BIBLE.md",
+    "triangles": 4972,
+    "bytes": 309772
+  },
+  {
+    "id": "heer-wache",
+    "name": "Wachgebäude",
+    "category": "Gebäude",
+    "file": "bundesheer/wache.glb",
+    "dimensions": [
+      12,
+      8,
+      4.25
+    ],
+    "description": "Fiktiver Bau nach der Gebäudelogik des Projekts. Entwurfsmaße einschließlich Dach.",
+    "source": "ASSET-BIBLE.md",
+    "triangles": 824,
+    "bytes": 48588
+  },
+  {
+    "id": "heer-hangar",
+    "name": "Fliegerhangar",
+    "category": "Gebäude",
+    "file": "bundesheer/hangar.glb",
+    "dimensions": [
+      48,
+      38,
+      14.8
+    ],
+    "description": "Fiktiver Bau nach der Gebäudelogik des Projekts. Entwurfsmaße einschließlich Dach.",
+    "source": "ASSET-BIBLE.md",
+    "triangles": 1964,
+    "bytes": 121196
+  },
+  {
+    "id": "heer-werkstatt",
+    "name": "Heereswerkstatt",
+    "category": "Gebäude",
+    "file": "bundesheer/werkstatt.glb",
+    "dimensions": [
+      26,
+      19,
+      8.2
+    ],
+    "description": "Fiktive Fahrzeugwerkstatt mit drei Torachsen, geöffnetem Mitteltor und hochliegendem Fensterband. Entwurfsmaße.",
+    "source": "ASSET-BIBLE.md",
+    "triangles": 3092,
+    "bytes": 182092
+  },
+  {
+    "id": "heer-san-station",
+    "name": "Sanitätsstation",
+    "category": "Gebäude",
+    "file": "bundesheer/san-station.glb",
+    "dimensions": [
+      20,
+      12,
+      5.2
+    ],
+    "description": "Fiktiver Bau nach der Gebäudelogik des Projekts. Entwurfsmaße einschließlich Dach.",
+    "source": "ASSET-BIBLE.md",
+    "triangles": 820,
+    "bytes": 50152
+  },
+  {
+    "id": "heer-magazin",
+    "name": "Gerätemagazin",
+    "category": "Gebäude",
+    "file": "bundesheer/magazin.glb",
+    "dimensions": [
+      18,
+      12,
+      6.1
+    ],
+    "description": "Fiktive Lagerhalle mit Betonstützen, zwei Toren und flachem Blechdach. Entwurfsmaße.",
+    "source": "ASSET-BIBLE.md",
+    "triangles": 2504,
+    "bytes": 145264
+  },
+  {
+    "id": "heer-flachwasserboot",
+    "name": "Sturm- und Flachwasserboot",
+    "category": "Wasserfahrzeuge",
+    "file": "bundesheer/flachwasserboot.glb",
+    "dimensions": [
+      2.4,
+      9,
+      2.25
+    ],
+    "description": "Länge und Breite laut Bundesheer, Höhe und Aufbauten angenähert.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/sturm-und-flachwasserboot",
+    "triangles": 7328,
+    "bytes": 395836
+  },
+  {
+    "id": "heer-transportboot",
+    "name": "Arbeits- und Transportboot",
+    "category": "Wasserfahrzeuge",
+    "file": "bundesheer/transportboot.glb",
+    "dimensions": [
+      2.5,
+      8.5,
+      2.4
+    ],
+    "description": "Länge und Breite laut Bundesheer, Höhe und Aufbauten angenähert.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/arbeits-und-transportboot",
+    "triangles": 7388,
+    "bytes": 394784
+  },
+  {
+    "id": "heer-hakenlader",
+    "name": "MAN 38.440 Hakenlader",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/hakenlader.glb",
+    "dimensions": [
+      2.6,
+      10,
+      4.4
+    ],
+    "description": "8×8-Träger, Außenmaße laut Bundesheer.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/hakenladesysteme",
+    "triangles": 10904,
+    "bytes": 655932
+  },
+  {
+    "id": "heer-faltstrasse",
+    "name": "Faltstraßengerät auf Trägerfahrzeug",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/faltstrasse.glb",
+    "dimensions": [
+      2.65,
+      10.2,
+      3.8
+    ],
+    "description": "Transportstellung, Richtmaße des Spielmodells.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/faltstrassengeraet",
+    "triangles": 11208,
+    "bytes": 675844
+  },
+  {
+    "id": "heer-tracker",
+    "name": "Tracker · Kleindrohne",
+    "category": "Unbemannte Luftfahrzeuge",
+    "file": "bundesheer/tracker.glb",
+    "dimensions": [
+      3.3,
+      1.6,
+      0.43
+    ],
+    "description": "Statische Außenansicht mit Doppelleitwerk. Modellrichtmaße.",
+    "source": "https://www.bmlv.gv.at/cms/artikel.php?ID=7706",
+    "triangles": 1928,
+    "bytes": 120380
+  },
+  {
+    "id": "heer-hydrema",
+    "name": "Hydrema 910MCV-2",
+    "category": "Radfahrzeuge",
+    "file": "bundesheer/hydrema.glb",
+    "dimensions": [
+      2.785,
+      9.21,
+      3.13
+    ],
+    "description": "Außenansicht in Transportstellung. Länge und Breite laut Bundesheer, Höhe angenähert.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/raeumgeraete",
+    "triangles": 5544,
+    "bytes": 332028
+  },
+  {
+    "id": "heer-mv4",
+    "name": "Räumgerät MV-4",
+    "category": "Kettenfahrzeuge",
+    "file": "bundesheer/mv4.glb",
+    "dimensions": [
+      2.05,
+      5.35,
+      1.55
+    ],
+    "description": "Fotovariante mit Greifarm über dem Aufbau und vorgeschobenen Zinken an der Frontplatte. Gerundete Modellmaße.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/raeumgeraete",
+    "triangles": 8156,
+    "bytes": 446392
+  },
+  {
+    "id": "heer-mv10",
+    "name": "Räumgerät MV-10",
+    "category": "Kettenfahrzeuge",
+    "file": "bundesheer/mv10.glb",
+    "dimensions": [
+      2.8,
+      7.3,
+      2
+    ],
+    "description": "Sandfarbene Fotovariante mit offener Haube und sichtbaren Ketten an der Querwalze. Gerundete Modellmaße.",
+    "source": "https://www.bundesheer.at/unser-heer/waffen-und-geraet/raeumgeraete",
+    "triangles": 14252,
+    "bytes": 812900
+  }
+]

@@ -1,0 +1,641 @@
+[
+  {
+    "id": "tlf",
+    "name": "Schaan 1 · Scania 124C Tanklöschfahrzeug",
+    "nameEn": "Schaan 1 · Scania 124C pump tanker",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.5,
+      7.96,
+      3.39
+    ],
+    "description": "Doppelkabine, weißer Stoßfänger, geschlossene rote Gerätefächer mit Knickstreifen und Dachwerfer.",
+    "descriptionEn": "Crew cab, white bumper, closed red lockers with angular side bands and a roof monitor.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/"
+  },
+  {
+    "id": "rw",
+    "name": "Schaan 2 · Atego Rüstwagen",
+    "nameEn": "Schaan 2 · Atego rescue truck",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.5,
+      7.43,
+      3.25
+    ],
+    "description": "Hoher Geräteaufbau mit Dachleiter und markantem gelben Knickstreifen an der Flanke.",
+    "descriptionEn": "Tall equipment body with a roof ladder and a distinctive angled yellow side stripe.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/"
+  },
+  {
+    "id": "volvo",
+    "name": "Schaan 3 · Volvo FL-320 Wechsellader",
+    "nameEn": "Schaan 3 · Volvo FL-320 hook-loader",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.52,
+      7.24,
+      3.45
+    ],
+    "description": "Kurze Kabine und hoher roter Abrollbehälter. Hakenbügel, Hilfsrahmen und Heckrollen sind als Bauteile sichtbar.",
+    "descriptionEn": "Short cab and tall red demountable box, with a separate hook bar, subframe and rear rollers.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/"
+  },
+  {
+    "id": "sprinter",
+    "name": "Schaan 4 · Sprinter 316 CDI",
+    "nameEn": "Schaan 4 · Sprinter 316 CDI",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.02,
+      5.72,
+      2.76
+    ],
+    "description": "Hochdach, geteilte Heckverglasung und Markisenkassette auf der Beifahrerseite.",
+    "descriptionEn": "High roof, split rear glazing and an awning cassette along the passenger side.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/"
+  },
+  {
+    "id": "peugeot",
+    "name": "Schaan 5 · Peugeot e-Traveller",
+    "nameEn": "Schaan 5 · Peugeot e-Traveller",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.93,
+      5.31,
+      1.94
+    ],
+    "description": "Niedriger Mannschaftsbus mit kurzem Vorderwagen, durchgehendem Fensterband und Schiebetür.",
+    "descriptionEn": "Low crew van with a short nose, long side window band and sliding door.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/"
+  },
+  {
+    "id": "defender",
+    "name": "Schaan 6 · Defender 110 Zugfahrzeug",
+    "nameEn": "Schaan 6 · Defender 110 tow vehicle",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.82,
+      4.78,
+      2.32
+    ],
+    "description": "Steile Frontscheibe, abgesetzte Kotflügel, Frontschutzbügel und Dachträger.",
+    "descriptionEn": "Upright windscreen, projecting wings, front guard and roof rack.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/"
+  },
+  {
+    "id": "renault",
+    "name": "Schaan 7 · Renault D12 Wechsellader",
+    "nameEn": "Schaan 7 · Renault D12 hook-loader",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.44,
+      6.67,
+      3.16
+    ],
+    "description": "Kürzerer Zweiachser mit schmaler Kabine, gelb gerahmtem Behälter und sichtbarem Hakenrahmen.",
+    "descriptionEn": "Shorter two-axle chassis with a narrow cab, yellow-edged box and exposed hook frame.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/"
+  },
+  {
+    "id": "t4",
+    "name": "Schaan 8 · VW T4 Swiss-Profi",
+    "nameEn": "Schaan 8 · VW T4 Swiss-Profi",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.86,
+      4.79,
+      2.03
+    ],
+    "description": "Kompakter Mannschaftsbus mit kantiger Heckpartie und weißem Stoßfänger.",
+    "descriptionEn": "Compact crew van with a square rear body and white bumper.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/"
+  },
+  {
+    "id": "bergtlf",
+    "name": "Triesenberg · Tanklöschfahrzeug",
+    "nameEn": "Triesenberg · pump tanker",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.5,
+      7.86,
+      3.33
+    ],
+    "description": "Hohe rote Kabine mit heller Frontmaske und einem dunklen Band aus seitlichen Geräterollläden.",
+    "descriptionEn": "Tall red cab with a pale front panel and dark equipment shutters along the sides.",
+    "source": "https://feuerwehr-triesenberg.li/ueber-die-fw-tbg/"
+  },
+  {
+    "id": "jeep",
+    "name": "Triesenberg · Gelände-Pick-up",
+    "nameEn": "Triesenberg · rescue pickup",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.88,
+      5.31,
+      1.94
+    ],
+    "description": "Doppelkabine und offene Pritsche mit silbernen Bordwänden. Die kurze Lichtleiste sitzt über der Frontscheibe.",
+    "descriptionEn": "Double cab and open dropside bed with silver side panels. A short light bar sits over the windscreen.",
+    "source": "https://feuerwehr-triesenberg.li/ueber-die-fw-tbg/"
+  },
+  {
+    "id": "atemwagen",
+    "name": "Triesenberg · Atemschutz-Bus",
+    "nameEn": "Triesenberg · breathing apparatus van",
+    "category": "Radfahrzeuge",
+    "size": [
+      2,
+      5.61,
+      2.68
+    ],
+    "description": "Roter Hochdachbus mit dunkel gefassten Fenstern, blauen Dachleuchten und grauer Frontschürze.",
+    "descriptionEn": "Red high-roof van with dark window surrounds, blue roof lights and a grey bumper.",
+    "source": "https://feuerwehr-triesenberg.li/ueber-die-fw-tbg/"
+  },
+  {
+    "id": "hubretter",
+    "name": "Vaduz · Hubrettungsfahrzeug",
+    "nameEn": "Vaduz · aerial rescue platform",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.5,
+      10.18,
+      3.64
+    ],
+    "description": "Reisestellung mit gefaltetem weißem Hubarm, seitlicher Begleitleiter und Rettungskorb. Außenstudie des 2010 vorgestellten Hubretters.",
+    "descriptionEn": "Travel configuration with folded white boom, side ladder and rescue basket. Study of the platform presented in 2010.",
+    "source": "https://www.vaduz.li/application/files/4716/5752/4195/Werbebroschuere_Abstimmung2019-low_1.pdf"
+  },
+  {
+    "id": "sanbus",
+    "name": "Samariter Unterland · Sanitätsdienstfahrzeug",
+    "nameEn": "Unterland Samaritans · first-aid van",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.02,
+      5.95,
+      2.67
+    ],
+    "description": "Weißes Hochdach, gelbe untere Flanken und blaues Seitenband nach der Aufnahme des Vereins.",
+    "descriptionEn": "White high roof, yellow lower flanks and a blue side stripe based on the association’s photograph.",
+    "source": "https://www.svlu.li/de/fahrzeuge-raeumlichkeiten"
+  },
+  {
+    "id": "materialbus",
+    "name": "Samariter Unterland · Materialtransporter",
+    "nameEn": "Unterland Samaritans · equipment van",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.03,
+      5.6,
+      2.47
+    ],
+    "description": "Typstudie zum dokumentierten Transport von Krankenmobilien. Geschlossener Laderaum und tiefe Heckstufe.",
+    "descriptionEn": "Representative design for the documented transport of mobility aids, with an enclosed cargo bay and low rear step.",
+    "source": "https://www.svlu.li/de/fahrzeuge-raeumlichkeiten"
+  },
+  {
+    "id": "nef",
+    "name": "Balzers · AP3-Notarzteinsatzfahrzeug",
+    "nameEn": "Balzers · AP3 emergency physician car",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.86,
+      4.59,
+      1.73
+    ],
+    "description": "Gelb-blauer Crossover mit kurzer Haube, geneigter Heckscheibe und niedrigem Dachbalken.",
+    "descriptionEn": "Yellow and blue crossover with a short bonnet, raked rear window and low-profile light bar.",
+    "source": "https://stiftung-ap3.li/"
+  },
+  {
+    "id": "ec135",
+    "name": "Christoph Liechtenstein · EC135",
+    "nameEn": "Christoph Liechtenstein · EC135",
+    "category": "Hubschrauber",
+    "size": [
+      10.2,
+      12.16,
+      3.51
+    ],
+    "description": "Gelb-blaue Außenstudie des in Balzers dokumentierten EC135. Kufen, vier Hauptrotorblätter, ummantelter Heckrotor und seitliche Rettungswinde.",
+    "descriptionEn": "Yellow and blue study of the EC135 documented at Balzers, with skids, four main blades, enclosed tail rotor and rescue hoist.",
+    "source": "https://www.air-ambulance.ch/index.php/de/unternehmen/33-medien/aaa-alpine-air-ambulance/91-ap3-luftrettung-eroeffnet-rettungshelikopterbasis-balzers"
+  },
+  {
+    "id": "feuerwehr",
+    "name": "Feuerwehrfrau · Löschdienst",
+    "nameEn": "Firefighter · hose crew",
+    "category": "Figuren",
+    "size": [
+      0.65,
+      0.51,
+      1.77
+    ],
+    "description": "Sandfarbene Schutzjacke mit Reflexbändern, heller Helm, dunkle Hose und Schlauchkupplung.",
+    "descriptionEn": "Sand-coloured protective jacket with reflective bands, pale helmet, dark trousers and hose coupling.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/"
+  },
+  {
+    "id": "atemschutz",
+    "name": "Feuerwehrmann · Atemschutz",
+    "nameEn": "Firefighter · breathing apparatus",
+    "category": "Figuren",
+    "size": [
+      0.65,
+      0.55,
+      1.82
+    ],
+    "description": "Vollmaske mit Sichtscheibe, Rückenflasche und Atemschlauch vor der Schulter.",
+    "descriptionEn": "Full-face mask with a visor, back-mounted air cylinder and a hose over the shoulder.",
+    "source": "https://feuerwehr-triesenberg.li/ueber-die-fw-tbg/"
+  },
+  {
+    "id": "bergretter",
+    "name": "Bergretterin · Seilrettung",
+    "nameEn": "Mountain rescuer · rope team",
+    "category": "Figuren",
+    "size": [
+      0.62,
+      0.49,
+      1.75
+    ],
+    "description": "Rote Jacke mit dunklem Brustfeld, Klettergurt und aufgewickeltes Seil am Rucksack.",
+    "descriptionEn": "Red jacket with a dark chest panel, climbing harness and a rope coil on the pack.",
+    "source": "https://www.bergrettung.li/"
+  },
+  {
+    "id": "skiretter",
+    "name": "Bergretter · Winterteam",
+    "nameEn": "Mountain rescuer · winter team",
+    "category": "Figuren",
+    "size": [
+      0.66,
+      1.75,
+      1.85
+    ],
+    "description": "Tourenski mit aufgebogenen Spitzen, Stöcke mit Schneetellern und geschlossene Skibrille.",
+    "descriptionEn": "Touring skis with turned-up tips, poles with snow baskets and wraparound goggles.",
+    "source": "https://www.bergrettung.li/"
+  },
+  {
+    "id": "flugretter",
+    "name": "Flugretterin · Winde",
+    "nameEn": "Helicopter hoist rescuer",
+    "category": "Figuren",
+    "size": [
+      0.63,
+      0.47,
+      1.78
+    ],
+    "description": "Helmvisier, fluoreszierende Jacke und deutlich abgesetzte Gurtschlaufen.",
+    "descriptionEn": "Helmet visor, high-visibility jacket and distinct harness loops.",
+    "source": "https://stiftung-ap3.li/"
+  },
+  {
+    "id": "samariterin",
+    "name": "Samariterin · Sanitätsdienst",
+    "nameEn": "Samaritan · first aid",
+    "category": "Figuren",
+    "size": [
+      0.74,
+      0.46,
+      1.72
+    ],
+    "description": "Einsatzweste und handgetragene Sanitätstasche mit Reißverschluss und Tragegriffen.",
+    "descriptionEn": "Response vest and a hand-carried medical bag with zip and handles.",
+    "source": "https://www.svlu.li/de/verein",
+    "variant": "unterland"
+  },
+  {
+    "id": "gemeindeschutz",
+    "name": "Gemeindeschutz · Betreuung",
+    "nameEn": "Municipal civil protection · welfare",
+    "category": "Figuren",
+    "size": [
+      0.61,
+      0.43,
+      1.77
+    ],
+    "description": "Zivile Rollenstudie mit Warnweste, Schreibbrett und Umhängetasche für die Betreuung am Treffpunkt.",
+    "descriptionEn": "Civilian role study with a high-visibility vest, clipboard and shoulder bag for reception duties.",
+    "source": "https://www.gemeindeschutz.li/"
+  },
+  {
+    "id": "logistik",
+    "name": "Gemeindeschutz · Versorgung",
+    "nameEn": "Municipal civil protection · supplies",
+    "category": "Figuren",
+    "size": [
+      0.66,
+      0.57,
+      1.79
+    ],
+    "description": "Zivile Rollenstudie mit Arbeitshandschuhen und einer vor dem Körper getragenen Transportkiste.",
+    "descriptionEn": "Civilian role study with work gloves and a supply crate carried in both hands.",
+    "source": "https://www.gemeindeschutz.li/"
+  },
+  {
+    "id": "haspel",
+    "name": "Fahrbare Schlauchhaspel",
+    "nameEn": "Wheeled hose reel",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.98,
+      1.29,
+      1.09
+    ],
+    "description": "Gewickelter Schlauch zwischen zwei Scheiben, Stahlrahmen mit zwei großen Rädern.",
+    "descriptionEn": "Coiled hose between two flanges on a two-wheel steel frame.",
+    "source": "https://www.vaduz.li/application/files/4716/5752/4195/Werbebroschuere_Abstimmung2019-low_1.pdf"
+  },
+  {
+    "id": "pumpe",
+    "name": "Tragbare Motorspritze",
+    "nameEn": "Portable fire pump",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.636,
+      0.926,
+      0.845
+    ],
+    "description": "Tragbare Pumpe nach der Rosenbauer FOX mit geschlossener Haube, niedrigen Tragegriffen und stirnseitiger Saugkupplung. Außenmaße laut Hersteller.",
+    "descriptionEn": "Portable pump based on the Rosenbauer FOX with a closed cowling, low carrying grips and front suction coupling. Overall dimensions from the manufacturer.",
+    "source": "https://pim.rosenbauer.com/sharepoint-documents/63162B-001/en/pc118_fox_datasheet_en_2024-09.pdf",
+    "variant": "fox"
+  },
+  {
+    "id": "luefter",
+    "name": "Mobiler Elektrolüfter",
+    "nameEn": "Portable electric fan",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.64,
+      0.54,
+      0.72
+    ],
+    "description": "Schutzring, sichtbare Lüfterblätter und neigbarer Rahmen nach der Geräteklasse der Feuerwehr.",
+    "descriptionEn": "Guard ring, visible fan blades and a tilting frame based on the fire brigade’s equipment class.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/",
+    "variant": "portable-fan"
+  },
+  {
+    "id": "licht",
+    "name": "Lichtmastanhänger",
+    "nameEn": "Lighting trailer",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.42,
+      2.86,
+      2.38
+    ],
+    "description": "Typstudie mit vier Leuchten am abgesenkten Mast, Stützfüßen und Einachsfahrgestell.",
+    "descriptionEn": "Representative design with four floodlights on a lowered mast, levelling feet and a single axle.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/",
+    "variant": "paired-lamps"
+  },
+  {
+    "id": "mulde",
+    "name": "Abrollmulde · Material",
+    "nameEn": "Demountable supply skip",
+    "category": "Geräte und Systeme",
+    "size": [
+      2.22,
+      4.17,
+      1.51
+    ],
+    "description": "Offene Typstudie mit vorderem Aufnahmebügel, Seitenrippen und zwei Heckrollen.",
+    "descriptionEn": "Open equipment study with a front hook bar, ribbed sides and two rear rollers.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/ausruestung/"
+  },
+  {
+    "id": "gebirgstrage",
+    "name": "Gebirgstrage · Einrad",
+    "nameEn": "Single-wheel mountain litter",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.73,
+      3.07,
+      1.16
+    ],
+    "description": "Typstudie nach der Tyromont Steelight. Die Liegefläche ist 2,00 m lang und bis zu 0,53 m breit. Die Modellhülle enthält das Speichenrad und vier ausgezogene Griffbügel.",
+    "descriptionEn": "Type study after the Tyromont Steelight. The bed measures 2.00 m by up to 0.53 m. The model bounds include the spoked wheel and four extended handles.",
+    "source": "https://www.tyromont.com/gebirgstrage-steelight/"
+  },
+  {
+    "id": "akja",
+    "name": "Akja · Rettungsschlitten",
+    "nameEn": "Akja rescue toboggan",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.56,
+      5.15,
+      1
+    ],
+    "description": "Typstudie nach dem Tyromont Akja 2200 Plus. Die 2,20 m lange und 0,56 m breite Aluminiumwanne trägt vier rote Deichseln. Die Gesamtlänge mit Griffen und die Höhe sind Modellrichtmaße.",
+    "descriptionEn": "Type study after the Tyromont Akja 2200 Plus. The 2.20 m by 0.56 m aluminium tub carries four red drawbars. Overall length with handles and height are estimated.",
+    "source": "https://www.tyromont.com/akja-2200-plus/"
+  },
+  {
+    "id": "seilsack",
+    "name": "Seilrettung · Materialsatz",
+    "nameEn": "Rope rescue equipment set",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.8,
+      0.65,
+      0.49
+    ],
+    "description": "Offener Seilsack neben gewickeltem Seil, Helm und Karabinern als einzelne Modellteile.",
+    "descriptionEn": "Open rope bag beside a coil, helmet and individually modelled carabiners.",
+    "source": "https://www.bergrettung.li/",
+    "variant": "rope-bucket"
+  },
+  {
+    "id": "schutzdamm",
+    "name": "Gemeindeschutz · Sandsackdamm",
+    "nameEn": "Civil protection · sandbag barrier",
+    "category": "Geräte und Systeme",
+    "size": [
+      3.54,
+      1.07,
+      0.72
+    ],
+    "description": "Typstudie einer kurzen, versetzt geschichteten Sandsacksperre mit sichtbaren Sacknähten.",
+    "descriptionEn": "Representative staggered sandbag barrier with visible seams on individual bags.",
+    "source": "https://www.gemeindeschutz.li/"
+  },
+  {
+    "id": "zelt",
+    "name": "Gemeindeschutz · Betreuungszelt",
+    "nameEn": "Civil protection · welfare tent",
+    "category": "Geräte und Systeme",
+    "size": [
+      5.15,
+      7,
+      3.28
+    ],
+    "description": "Typstudie mit offenem Eingang, sichtbaren Dachbügeln und seitlichen Fensterfeldern.",
+    "descriptionEn": "Representative tent with an open entrance, exposed roof hoops and side window panels.",
+    "source": "https://www.gemeindeschutz.li/"
+  },
+  {
+    "id": "depot",
+    "name": "Feuerwehrdepot im Rheintal",
+    "nameEn": "Rhine Valley fire station",
+    "category": "Gebäude",
+    "size": [
+      33,
+      18,
+      8.5
+    ],
+    "description": "Fiktiver Entwurf mit verglaster Torreihe und einem zurückgesetzten Mannschaftstrakt.",
+    "descriptionEn": "Fictional design with glazed appliance doors and a recessed crew wing.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/depot/"
+  },
+  {
+    "id": "turm",
+    "name": "Feuerwehr · Übungsturm",
+    "nameEn": "Fire service · training tower",
+    "category": "Gebäude",
+    "size": [
+      6.8,
+      7.8,
+      15.8
+    ],
+    "description": "Fiktiver Übungsbau mit übereinanderliegenden Öffnungen, Podesten und sichtbarer Außentreppe.",
+    "descriptionEn": "Fictional training tower with stacked openings, landings and a visible exterior stair.",
+    "source": "https://feuerwehr-schaan.li/feuerwehr/depot/"
+  },
+  {
+    "id": "bergdepot",
+    "name": "Bergrettungsdepot im Tal",
+    "nameEn": "Valley mountain-rescue depot",
+    "category": "Gebäude",
+    "size": [
+      16,
+      11,
+      6.9
+    ],
+    "description": "Fiktiver Talstützpunkt mit Materialtor, überdachter Verladezone und Holzlamellen.",
+    "descriptionEn": "Fictional valley depot with a gear door, sheltered loading area and timber screens.",
+    "source": "https://www.bergrettung.li/"
+  },
+  {
+    "id": "winterdepot",
+    "name": "Alpiner Winterstützpunkt",
+    "nameEn": "Alpine winter rescue post",
+    "category": "Gebäude",
+    "size": [
+      10,
+      12,
+      8.3
+    ],
+    "description": "Fiktiver Entwurf für den Bergraum um Malbun mit Steinsockel, tiefem Giebel und außenliegendem Skiständer.",
+    "descriptionEn": "Fictional design for the Malbun area with a stone plinth, deep gable and an exterior ski rack.",
+    "source": "https://www.bergrettung.li/"
+  },
+  {
+    "id": "samariterhaus",
+    "name": "Samariter · Ausbildungszentrum",
+    "nameEn": "Samaritan training centre",
+    "category": "Gebäude",
+    "size": [
+      18,
+      12,
+      6.7
+    ],
+    "description": "Fiktiver Entwurf mit hellem Schulungsflügel, Fensterband und einem eigenen Materialeingang.",
+    "descriptionEn": "Fictional training wing with ribbon windows and a separate equipment entrance.",
+    "source": "https://www.svlu.li/de/fahrzeuge-raeumlichkeiten"
+  },
+  {
+    "id": "logistikhalle",
+    "name": "Gemeindeschutz · Materialhalle",
+    "nameEn": "Civil protection · stores",
+    "category": "Gebäude",
+    "size": [
+      21,
+      15,
+      7.3
+    ],
+    "description": "Fiktive Halle mit Laderampe, Vordach und zwei unterschiedlich hohen Ladetoren.",
+    "descriptionEn": "Fictional warehouse with a loading dock, projecting canopy and two loading doors of different heights.",
+    "source": "https://www.gemeindeschutz.li/"
+  },
+  {
+    "id": "treffpunkt",
+    "name": "Gemeindehaus · Notfalltreffpunkt",
+    "nameEn": "Community hall · emergency meeting point",
+    "category": "Gebäude",
+    "size": [
+      18,
+      14,
+      8.3
+    ],
+    "description": "Fiktives Gemeindehaus mit gedecktem Vorplatz und freistehender Treffpunkttafel.",
+    "descriptionEn": "Fictional community hall with a covered forecourt and freestanding meeting-point board.",
+    "source": "https://www.llv.li/de/news/einfuehrung-von-notfalltreffpunkten-in-liechtenstein"
+  },
+  {
+    "id": "rettungshangar",
+    "name": "Luftrettung · Rettungshangar",
+    "nameEn": "Air rescue hangar",
+    "category": "Gebäude",
+    "size": [
+      23,
+      20,
+      8.1
+    ],
+    "description": "Freie Hangarstudie nach dem Bautyp in Balzers. Flacher heller Dachrand, oberes Fensterband und niedrigerer Anbau gliedern die Front.",
+    "descriptionEn": "Hangar study based on the Balzers building type. A pale flat roof edge, high window band and lower adjoining block articulate the front.",
+    "source": "https://lsxb.li/geschichte/",
+    "variant": "balzers"
+  },
+  {
+    "id": "rheinbruecke",
+    "name": "Alte Rheinbrücke · Vaduz–Sevelen",
+    "nameEn": "Old Rhine Bridge · Vaduz–Sevelen",
+    "category": "Gebäude",
+    "size": [
+      5.8,
+      135,
+      12
+    ],
+    "description": "Überdachte Rheinquerung mit seitlicher Bretterschalung, inneren Fachwerkbindern und breiten Flusspfeilern.",
+    "descriptionEn": "A covered Rhine crossing with boarded sides, internal timber trusses and broad river piers.",
+    "source": "https://tourismus.li/map/poi/alte-rheinbrucke-e5935511-7115-400a-942f-e7a4911f3b58.html",
+    "exhibit": "rheinbruecke"
+  },
+  {
+    "id": "roteshaus",
+    "name": "Rotes Haus · Vaduz",
+    "nameEn": "Red House · Vaduz",
+    "category": "Gebäude",
+    "size": [
+      18,
+      23,
+      17
+    ],
+    "description": "Rot verputzter Treppengiebel neben einem hohen quadratischen Turm mit steilem Dach.",
+    "descriptionEn": "A red-rendered stepped gable beside a tall square tower with a steep roof.",
+    "source": "https://tourismus.li/map/poi/rotes-haus-5cbc078a-d6f8-42ad-9338-e8da61879a6f.html",
+    "exhibit": "roteshaus"
+  },
+  {
+    "id": "dreibein",
+    "name": "Bergrettung · Rettungsdreibein",
+    "nameEn": "Mountain rescue · rescue tripod",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.7,
+      1.55,
+      2.35
+    ],
+    "description": "Frei gestaltetes Rettungsgerät mit drei teleskopierten Beinen, Kopfumlenkung, Handwinde und hängendem Seil.",
+    "descriptionEn": "A rescue equipment study with three telescopic legs, a top pulley, a hand winch and a suspended line.",
+    "source": "https://www.bergrettung.li/",
+    "exhibit": "dreibein"
+  }
+]

@@ -1,0 +1,268 @@
+{
+  "cn-liaoning": {
+    "page": "https://commons.wikimedia.org/wiki/File:Aircraft_Carrier_Liaoning_CV-16.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Aircraft_Carrier_Liaoning_CV-16.jpg/960px-Aircraft_Carrier_Liaoning_CV-16.jpg",
+    "credit": "Baycrest · CC BY-SA 2.5",
+    "alt": "Flugdeck des chinesischen Flugzeugträgers Liaoning",
+    "altEn": "Flight deck of the Chinese aircraft carrier Liaoning"
+  },
+  "cn-nanchang": {
+    "page": "https://commons.wikimedia.org/wiki/File:PLANS_Nanchang_(DDG-101)_20211021.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/PLANS_Nanchang_%28DDG-101%29_20211021.jpg",
+    "credit": "Japan Ministry of Defense, Joint Staff · CC BY 4.0",
+    "alt": "Nanchang mit der Bordnummer 101 im Oktober 2021",
+    "altEn": "Nanchang with pennant number 101 in October 2021"
+  },
+  "cn-j20": {
+    "page": "https://commons.wikimedia.org/wiki/File:J-20_at_Airshow_China_2016.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/J-20_at_Airshow_China_2016.jpg/960px-J-20_at_Airshow_China_2016.jpg",
+    "credit": "Alert5 · CC BY-SA 4.0",
+    "alt": "Chengdu J-20 im Flug auf der Airshow China 2016",
+    "altEn": "Chengdu J-20 in flight at Airshow China 2016"
+  },
+  "cn-tulou": {
+    "page": "https://commons.wikimedia.org/wiki/File:Fujian_Tulou.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Fujian_Tulou.jpg/960px-Fujian_Tulou.jpg",
+    "credit": "Apana4u · CC BY-SA 4.0",
+    "alt": "Tulou-Siedlung in Fujian als Architekturvorbild",
+    "altEn": "Fujian tulou settlement as an architectural reference"
+  },
+  "cn-shenzhou": {
+    "page": "https://commons.wikimedia.org/wiki/File:Shaoshan_Mao_Zedong_Memorial_Museum_-_Shenzhou_10_Reentry_Module.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Shaoshan_Mao_Zedong_Memorial_Museum_-_Shenzhou_10_Reentry_Module.jpg/960px-Shaoshan_Mao_Zedong_Memorial_Museum_-_Shenzhou_10_Reentry_Module.jpg",
+    "credit": "Kungming2 · CC0",
+    "alt": "Rückkehrkapsel von Shenzhou 10 im Museum in Shaoshan",
+    "altEn": "Shenzhou 10 return capsule on display in Shaoshan"
+  },
+  "cn-c919": {
+    "page": "https://english.comac.cc/news/latest/202301/11/t20230111_7355061.shtml",
+    "url": "https://english.comac.cc/news/latest/202301/11/W020230111377475493714.jpg",
+    "credit": "COMAC · Commercial Aircraft Corporation of China",
+    "alt": "C919 bei der Übergabe an China Eastern Airlines",
+    "altEn": "C919 at the handover to China Eastern Airlines"
+  },
+  "cn-feitian": {
+    "page": "https://english.www.gov.cn/news/topnews/202302/10/content_WS63e57b80c6d0a757729e6931.html",
+    "url": "https://english.www.gov.cn/images/202302/10/63e59d44c6d0a757854359f5.jpeg",
+    "credit": "Xinhua · Beijing Aerospace Control Center",
+    "alt": "Fei Junlong beim Außenbordeinsatz an der Raumstation",
+    "altEn": "Fei Junlong during a spacewalk outside the station"
+  },
+  "cn-jiaolong": {
+    "page": "https://english.cas.cn/newsroom/cas-in-media/202610/t20261013_1203148.shtml",
+    "url": "https://english.cas.cn/newsroom/cas-in-media/202610/W020261013389295278496.png",
+    "credit": "Li Xin / Xinhua · Chinese Academy of Sciences",
+    "alt": "Jiaolong vor dem Hangar an Bord von Deep Sea No. 1",
+    "altEn": "Jiaolong outside the hangar aboard Deep Sea No. 1"
+  },
+  "cn-bj212": {
+    "page": "https://commons.wikimedia.org/wiki/File:Beijing_BJ212_front-right_2016_Beijing_Auto_Museum.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Beijing_BJ212_front-right_2016_Beijing_Auto_Museum.jpg/960px-Beijing_BJ212_front-right_2016_Beijing_Auto_Museum.jpg",
+    "credit": "Morio · CC BY-SA 4.0",
+    "alt": "Beijing BJ212 von 1974 im Automuseum Peking",
+    "altEn": "1974 Beijing BJ212 in the Beijing Auto Museum"
+  },
+  "cn-mengshi": {
+    "page": "https://commons.wikimedia.org/wiki/File:Dongfeng_EQ2050_(Mengshi)_front-left_2016_Military_Museum_Beijing.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Dongfeng_EQ2050_%28Mengshi%29_front-left_2016_Military_Museum_Beijing.jpg/960px-Dongfeng_EQ2050_%28Mengshi%29_front-left_2016_Military_Museum_Beijing.jpg",
+    "credit": "Morio · CC BY-SA 4.0",
+    "alt": "Dongfeng EQ2050 Mengshi im Militärmuseum in Peking",
+    "altEn": "Dongfeng EQ2050 Mengshi in the Beijing Military Museum"
+  },
+  "cn-zbl08": {
+    "page": "https://commons.wikimedia.org/wiki/File:ZBL-08.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/ZBL-08.jpg/960px-ZBL-08.jpg",
+    "credit": "Ministry of Defence of the Russian Federation · CC BY 4.0",
+    "alt": "Chinesischer ZBL-08 mit acht Rädern",
+    "altEn": "Chinese eight-wheeled ZBL-08 infantry vehicle"
+  },
+  "cn-kj500": {
+    "page": "https://commons.wikimedia.org/wiki/File:KJ-500H_and_anti-submarine_Y-8_at_PRC70_Parade_(20191001112537).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/KJ-500H_and_anti-submarine_Y-8_at_PRC70_Parade_%2820191001112537%29.jpg/960px-KJ-500H_and_anti-submarine_Y-8_at_PRC70_Parade_%2820191001112537%29.jpg",
+    "credit": "N509FZ · CC BY-SA 4.0",
+    "alt": "KJ-500H mit Radarscheibe neben einer Y-8 bei der Parade 2019",
+    "altEn": "KJ-500H with a radar disc alongside a Y-8 at the 2019 parade"
+  },
+  "cn-holzbruecke": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%AF%BF%E5%AE%81%E9%B8%BE%E5%B3%B0%E6%A1%A5_01.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/%E5%AF%BF%E5%AE%81%E9%B8%BE%E5%B3%B0%E6%A1%A5_01.jpg/960px-%E5%AF%BF%E5%AE%81%E9%B8%BE%E5%B3%B0%E6%A1%A5_01.jpg",
+    "credit": "FradonStar · CC BY-SA 4.0",
+    "alt": "Luanfeng-Brücke im Kreis Shouning in Fujian als Vorbild für die Holzbauweise",
+    "altEn": "Luanfeng Bridge in Shouning County, Fujian, showing the timber construction"
+  },
+  "cn-polarstation": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E5%8D%97%E6%9E%81%E8%80%83%E5%AF%9F%E7%AB%99%E7%A7%A6%E5%B2%AD%E7%AB%99.png",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/%E4%B8%AD%E5%9B%BD%E5%8D%97%E6%9E%81%E8%80%83%E5%AF%9F%E7%AB%99%E7%A7%A6%E5%B2%AD%E7%AB%99.png/960px-%E4%B8%AD%E5%9B%BD%E5%8D%97%E6%9E%81%E8%80%83%E5%AF%9F%E7%AB%99%E7%A7%A6%E5%B2%AD%E7%AB%99.png",
+    "credit": "China News Service · CC BY 4.0",
+    "alt": "Qinling-Station in der Antarktis als Vorbild für die fiktive Polarstation",
+    "altEn": "Qinling Station in Antarctica as a reference for the fictional polar station"
+  },
+  "cn-yutu": {
+    "page": "https://commons.wikimedia.org/wiki/File:Yutu-2_leaving_Chang_e-4-iau1901a.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Yutu-2_leaving_Chang_e-4-iau1901a.jpg/960px-Yutu-2_leaving_Chang_e-4-iau1901a.jpg",
+    "credit": "CNSA · CC BY 4.0",
+    "alt": "Mondrover Yutu-2 nach dem Verlassen der Landefähre Chang’e 4",
+    "altEn": "Yutu-2 lunar rover after leaving the Chang’e 4 lander"
+  },
+  "cn-zbd05": {
+    "page": "https://commons.wikimedia.org/wiki/File:ZBD-05_amphibious_IFV_in_Beijing.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/ZBD-05_amphibious_IFV_in_Beijing.jpg/960px-ZBD-05_amphibious_IFV_in_Beijing.jpg",
+    "credit": "Dan · CC BY 2.0",
+    "alt": "Amphibischer ZBD-05 in Peking im September 2009",
+    "altEn": "ZBD-05 amphibious tracked vehicle in Beijing in September 2009"
+  },
+  "cn-k9": {
+    "page": "https://commons.wikimedia.org/wiki/File:Electric_bus_BYD_K9UD_LF_Miskolc_02.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Electric_bus_BYD_K9UD_LF_Miskolc_02.jpg/960px-Electric_bus_BYD_K9UD_LF_Miskolc_02.jpg",
+    "credit": "Szalax · CC BY-SA 4.0",
+    "alt": "BYD K9UD im Linienverkehr in Miskolc, Ungarn",
+    "altEn": "BYD K9UD city bus in service in Miskolc, Hungary"
+  },
+  "cn-yuanwang": {
+    "page": "https://www.hk01.com/%E5%A4%A7%E5%9C%8B%E5%B0%8F%E4%BA%8B/561933/%E9%81%A0%E6%9C%9B5%E8%99%9F%E8%88%B9%E5%AE%8C%E6%88%903%E6%AC%A1%E6%B5%B7%E4%B8%8A%E6%B8%AC%E6%8E%A7%E4%BB%BB%E5%8B%99%E5%87%B1%E6%97%8B-%E7%82%BA-%E5%AB%A6%E5%A8%A5-%E6%8F%90%E4%BE%9B%E9%97%9C%E9%8D%B5%E6%B8%AC%E6%8E%A7%E6%94%AF%E6%8C%81",
+    "url": "https://cdn.hk01.com/di/media/images/dw/20201215/415506536907935744943756.jpeg/RXBlsk2lIxFmKg9Tryt0SdRzGn46uIBbesCDXHrAg1w?v=w1920r16_9",
+    "credit": "www.hk01.com",
+    "alt": "Fotoreferenz zu Yuanwang 5 · Bahnverfolgungsschiff.",
+    "altEn": "Photographic reference for Yuanwang 5 · tracking ship."
+  },
+  "cn-z8": {
+    "page": "https://www.globalsecurity.org/military/world/china/z-8-pics.htm",
+    "url": "https://www.globalsecurity.org/military/world/china/images/z-8h-image03.jpg",
+    "credit": "www.globalsecurity.org",
+    "alt": "Fotoreferenz zu Changhe Z-8JH · Seenotrettung.",
+    "altEn": "Photographic reference for Changhe Z-8JH · maritime rescue."
+  },
+  "cn-einweiser": {
+    "page": "https://whb-oss.oss-cn-shanghai.aliyuncs.com/zhuzhan/hsttupian/20190423/257780.html",
+    "url": "https://whb-oss.oss-cn-shanghai.aliyuncs.com/u/cms/www/201904/23133804mpkd.jpg",
+    "credit": "whb-oss.oss-cn-shanghai.aliyuncs.com",
+    "alt": "Fotoreferenz zu Flugdeck · Einweiser.",
+    "altEn": "Photographic reference for Flight deck · aircraft director."
+  },
+  "cn-pilot": {
+    "page": "https://www.readkong.com/page/pla-air-force-naval-aviation-and-army-aviation-aviator-4047137",
+    "url": "https://www.readkong.com/static/96/0d/960d1ea9325d4ad8e5ba4b350ad9ebed/pla-air-force-naval-aviation-and-army-aviation-aviator-4047137-1.jpg",
+    "credit": "www.readkong.com",
+    "alt": "Fotoreferenz zu Luftwaffe · Jetpilot.",
+    "altEn": "Photographic reference for Air force · jet pilot."
+  },
+  "cn-waldretter": {
+    "page": "https://www.thehansindia.com/news/international/wildfire-rages-for-nearly-2-days-in-chinas-yunnan-1040272",
+    "url": "https://assets.thehansindia.com/h-upload/2026/01/18/1618394-wildfires.webp",
+    "credit": "www.thehansindia.com",
+    "alt": "Fotoreferenz zu Waldbrandbekämpfung · Einsatzkraft.",
+    "altEn": "Photographic reference for Forest firefighting · crew member."
+  },
+  "cn-rettungswache": {
+    "page": "https://tidenews.com.cn/news.html?id=3358668",
+    "url": "https://meizi-chao-pub.8531.cn/2016648846385131532_1280px.jpg?height=720&width=1280",
+    "credit": "tidenews.com.cn",
+    "alt": "Fotoreferenz zu Regionale Feuer- und Rettungswache.",
+    "altEn": "Photographic reference for Regional fire and rescue station."
+  },
+  "cn-ausbildung": {
+    "page": "https://baike.so.com/doc/115577-121963.html",
+    "url": "https://p1.ssl.qhimg.com/t01a3a91152053516dc.jpg",
+    "credit": "baike.so.com",
+    "alt": "Fotoreferenz zu Flugschule · Lehrgebäude.",
+    "altEn": "Photographic reference for Flight school · teaching block."
+  },
+  "cn-tianhe": {
+    "page": "https://baike.so.com/gallery/list?eid=30072712&ghid=first&pic_idx=1&sid=31692912",
+    "url": "https://so1.360tres.com/t01508fe5650ff4469e.jpg",
+    "credit": "baike.so.com",
+    "alt": "Fotoreferenz zu Tianhe · Kernmodul.",
+    "altEn": "Photographic reference for Tianhe · core module."
+  },
+  "cn-haiyi": {
+    "page": "https://www.xinhuanet.com/english/2018-07/29/c_137354532.htm",
+    "url": "https://www.xinhuanet.com/english/2018-07/29/137354532_15328200659811n.jpg",
+    "credit": "www.xinhuanet.com",
+    "alt": "Fotoreferenz zu Haiyi · Ozeangleiter.",
+    "altEn": "Photographic reference for Haiyi · ocean glider."
+  },
+  "cn-beidou": {
+    "page": "https://news.ifeng.com/c/8PrYRbdb3Cj",
+    "url": "https://x0.ifengimg.com/ucms/2023_20/3049FEE90F34B7A9A7D73AC55225276239C0B758_size58_w586_h390.jpg",
+    "credit": "news.ifeng.com",
+    "alt": "Fotoreferenz zu BeiDou-3 · Navigationssatellit.",
+    "altEn": "Photographic reference for BeiDou-3 · navigation satellite."
+  },
+  "cn-motorpumpe": {
+    "page": "https://www.shobserver.com/sgh/detail?id=1426980",
+    "url": "https://sghimages.shobserver.com/img/catch/2024/09/20/a14efb0a-a40e-4232-8c08-49e09569e818.jpg",
+    "credit": "www.shobserver.com",
+    "alt": "Fotoreferenz zu Hochwasserhilfe · Motorpumpe.",
+    "altEn": "Photographic reference for Flood response · portable pump."
+  },
+  "cn-rettungskorb": {
+    "page": "https://www.sohu.com/a/588413241_121123831",
+    "url": "https://p9.itc.cn/q_70/images03/20220927/a341c59bee31423eb53ceb8acc39d11f.png",
+    "credit": "www.sohu.com",
+    "alt": "Fotoreferenz zu Seenotrettung · Bergekorb.",
+    "altEn": "Photographic reference for Maritime rescue · lifting basket."
+  },
+  "cn-j10": {
+    "page": "https://www.jetphotos.com/photo/10968659",
+    "url": "https://cdn.jetphotos.com/full/6/1533276_1683995802.jpg",
+    "credit": "www.jetphotos.com",
+    "alt": "Fotoreferenz zu Chengdu J-10C.",
+    "altEn": "Photographic reference for Chengdu J-10C."
+  },
+  "cn-type99": {
+    "page": "https://www.goodfon.com/weapon/wallpaper-tank-chinsee-tank-type-99a.html",
+    "url": "https://img.goodfon.com/wallpaper/nbig/3/f5/tank-chinsee-tank-type-99a.webp",
+    "credit": "www.goodfon.com",
+    "alt": "Fotoreferenz zu Typ 99A · Kettenfahrzeug.",
+    "altEn": "Photographic reference for Type 99A · tracked vehicle."
+  },
+  "cn-z20": {
+    "page": "https://kabar24.bisnis.com/read/20230825/19/1688365/harbin-z-20-helikopter-china-yang-diklaim-mampu-kalahkan-helikopter-black-hawk-as",
+    "url": "https://images.bisnis.com/posts/2023/08/25/1688365/harbin-1.jpg",
+    "credit": "kabar24.bisnis.com",
+    "alt": "Fotoreferenz zu Harbin Z-20 · Transporthubschrauber.",
+    "altEn": "Photographic reference for Harbin Z-20 · transport helicopter."
+  },
+  "cn-cargo": {
+    "page": "https://k.sina.com.cn/article_2160553221_m80c76d0500101chsm.html",
+    "url": "https://n.sinaimg.cn/sinakd10017/600/w1920h1080/20230912/3c8f-d3ffca7037c58f30a34feb5bc9ff80ad.jpg",
+    "credit": "k.sina.com.cn",
+    "alt": "Fotoreferenz zu Katastrophenhilfe · Transport-Lkw.",
+    "altEn": "Photographic reference for Disaster relief · cargo truck."
+  },
+  "cn-guard": {
+    "page": "https://mil.sina.cn/2019-10-01/detail-iicezueu9510361.d.html",
+    "url": "https://k.sinaimg.cn/n/mil/8_img/upload/412edfcf/700/w900h600/20191002/0f25-ifmectk4407443.jpg/w640slw.jpg",
+    "credit": "mil.sina.cn",
+    "alt": "Fotoreferenz zu Ehrenformation · Gardist.",
+    "altEn": "Photographic reference for Honour formation · guardsman."
+  },
+  "cn-medic": {
+    "page": "https://www.xinhuanet.com/politics/ldzt/sdkm/index.htm",
+    "url": "https://www.news.cn/politics/titlepic/112661/1126619318_1630456791696_title0h.jpg",
+    "credit": "www.xinhuanet.com",
+    "alt": "Fotoreferenz zu Hospitalschiff · Sanitätspersonal.",
+    "altEn": "Photographic reference for Hospital ship · medical staff."
+  },
+  "cn-courtyard": {
+    "page": "https://zgjssw.jschina.com.cn/shixianchuanzhen/nantong/202311/t20231123_8155671.shtml",
+    "url": "https://zgjssw.jschina.com.cn/shixianchuanzhen/nantong/202311/W020231123638381370068.png",
+    "credit": "zgjssw.jschina.com.cn",
+    "alt": "Fotoreferenz zu Lehrgebäude · Innenhof.",
+    "altEn": "Photographic reference for Teaching building · courtyard."
+  },
+  "cn-hangar": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ameco_A380_hangar_at_ZBAA_(20180316101208).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Ameco_A380_hangar_at_ZBAA_%2820180316101208%29.jpg/960px-Ameco_A380_hangar_at_ZBAA_%2820180316101208%29.jpg",
+    "credit": "N509FZ · CC BY-SA 4.0",
+    "alt": "Vier A380-Wartungspositionen der AMECO in Peking mit einem offenen Hallentor",
+    "altEn": "AMECO four-bay A380 hangar in Beijing with one door open"
+  },
+  "cn-werft": {
+    "url": "https://images.squarespace-cdn.com/content/v1/542105e4e4b0d7392519c0aa/1631077750932-OKSYK6HV9JYC7BGO5TU2/factory-6.jpg?format=750w",
+    "page": "https://www.hudsonyachtmarine.com/tourtheyard",
+    "credit": "Hudson Yacht & Marine · Tour the Yard, Xiamen",
+    "alt": "Außenfront der zivilen Yachtwerft in Xiamen mit zwei offenen Hallentoren und hellem, senkrecht geripptem Schiebetor.",
+    "altEn": "Civil yacht yard frontage at Xiamen with two open bays and pale, vertically ribbed sliding doors."
+  }
+}

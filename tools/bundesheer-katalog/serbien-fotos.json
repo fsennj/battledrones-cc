@@ -1,0 +1,104 @@
+{
+  "rs-milos": {
+    "page": "https://www.mod.gov.rs/eng/16327/borbeno-vozilo-milos-znacajno-ce-unaprediti-operativne-sposobnosti-vojske-srbije-16327",
+    "url": "https://www.mod.gov.rs/multimedia/image/2020/Avgust/13/16327/milos_2_1597320632.jpg",
+    "alt": "M16 Miloš · 4×4",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-lazar": {
+    "page": "https://www.mod.gov.rs/eng/21925/visok-nivo-mobilnosti-i-zastite-borbenog-vozila-lazar-321925",
+    "url": "https://www.mod.gov.rs/multimedia/image/2025/Januar/02/21925/mls_5390_1735814540.jpg",
+    "alt": "Lazar 3 · 8×8",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-orao": {
+    "page": "https://www.mod.gov.rs/eng/20476/letacka-obuka-na-avionu-orao20476",
+    "url": "https://www.mod.gov.rs/multimedia/fotogalerija/foto/letacka_obuka_na_avionu_orao_vojska_srbije_septemb_1694615082.jpg",
+    "alt": "Soko J-22 Orao",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-g4": {
+    "page": "https://www.mod.gov.rs/eng/22606/podeselon-lovacko-bombarderske-avijacije",
+    "url": "https://www.mod.gov.rs/multimedia/image/2025/Septembar/10/22606/n_62_super_galeb_g_4_1758022422.jpg",
+    "alt": "Soko G-4 Super Galeb",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-mig29": {
+    "page": "https://www.mod.gov.rs/eng/22607/podeselon-lovacke-avijacije",
+    "url": "https://www.mod.gov.rs/multimedia/fotogalerija/foto/mj0_1208_mig_29_1759137332.jpg",
+    "alt": "MiG-29",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-c295": {
+    "page": "https://www.mod.gov.rs/eng/20563/prvi-od-dva-transportna-aviona-casa-c-295-uveden-u-upotrebu-u-vojsci-srbije20563",
+    "url": "https://www.mod.gov.rs/multimedia/fotogalerija/foto/dsc_1296_1697107765.jpg",
+    "alt": "Airbus C-295W",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-lasta": {
+    "page": "https://www.mod.gov.rs/eng/14908/letacka-obuka-na-skolskom-avionu-lasta-14908",
+    "url": "https://www.mod.gov.rs/multimedia/fotogalerija/foto/jov_9678_1578488321.JPG",
+    "alt": "Utva Lasta V-54",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-h145": {
+    "page": "https://www.mod.gov.rs/eng/22602/podeselon-helikopterskih-jedinica",
+    "url": "https://www.mod.gov.rs/multimedia/fotogalerija/foto/mls_8137_h_145_1759138459.jpg",
+    "alt": "Airbus H145M",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-mi35": {
+    "page": "https://www.mod.gov.rs/eng/22602/podeselon-helikopterskih-jedinica",
+    "url": "https://www.mod.gov.rs/multimedia/fotogalerija/foto/jov_3764_mi_35m_1759138459.jpg",
+    "alt": "Mil Mi-35M",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-mi17": {
+    "page": "https://www.mod.gov.rs/eng/22602/podeselon-helikopterskih-jedinica",
+    "url": "https://www.mod.gov.rs/multimedia/fotogalerija/foto/mls_5410_mi_17v5_1759138459.jpg",
+    "alt": "Mil Mi-17V-5",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-gazela": {
+    "page": "https://www.mod.gov.rs/eng/22602/podeselon-helikopterskih-jedinica",
+    "url": "https://www.mod.gov.rs/multimedia/fotogalerija/foto/mj0_3580_gama_ili_gazela_1759138458.jpg",
+    "alt": "Soko Gazela",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-rvb": {
+    "page": "https://www.mod.gov.rs/eng/22611/recni-visenamenski-brod",
+    "url": "https://www.mod.gov.rs/multimedia/image/2025/Septembar/11/22611/rvb_01_1758013917.jpg",
+    "alt": "Donauflottille · Typ 331 Neštin",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-dj": {
+    "page": "https://www.mod.gov.rs/eng/22620/recni-desantni-brod",
+    "url": "https://www.mod.gov.rs/multimedia/image/2025/Septembar/12/22620/3_1757670626.jpg",
+    "alt": "Donauflottille · Landungsboot Typ 411",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-fap1118": {
+    "page": "https://www.mod.gov.rs/eng/8556/nova-terenska-vozila-za-vojsku-8556",
+    "url": "https://www.mod.gov.rs/multimedia/fotogalerija/foto/GST_7626.JPG",
+    "alt": "FAP 1118 · 4×4",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  },
+  "rs-garda": {
+    "page": "https://www.vs.rs/en/units/serbian-armed-forces/guard",
+    "url": "https://www.vs.rs/image/unit/background/EEBCB0BF1EEF11E4809F00163E135070/1/0/bg/gardisti-vojske-srbije-foto-jovo-mamula-mc-odbrana.jpg",
+    "alt": "Garda · Ehrenwache",
+    "credit": "Vojska Srbije"
+  },
+  "rs-muzika": {
+    "page": "https://www.vs.rs/en/article/AF8F3BDCED8211E4ABAB00163E135070/guard-representative-orchestra",
+    "url": "https://www.vs.rs/image/unit_content/image/AF8F3BDCED8211E4ABAB00163E135070/1/0/0/reprezentativni-orkestar-garde.jpg",
+    "alt": "Gardeorchester · Tubist",
+    "credit": "Vojska Srbije"
+  },
+  "rs-nora": {
+    "page": "https://www.mod.gov.rs/eng/22598/podeselon-artiljerijskih-jedinica",
+    "url": "https://www.mod.gov.rs/multimedia/fotogalerija/foto/mls_4950_nora_b_52_m_15_1759140837.jpg",
+    "alt": "NORA B-52 M15",
+    "credit": "Ministarstvo odbrane Republike Srbije"
+  }
+}

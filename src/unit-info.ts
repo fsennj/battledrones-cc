@@ -214,7 +214,7 @@ export type ObjectiveKind = "uplink" | "supply-crate";
 export type SiteKind = BuildingKind | ObjectiveKind;
 
 export const BUILDING_GROUPS: { title: string; kinds: SiteKind[] }[] = [
-  { title: "Command and economy", kinds: ["hq", "depot", "radar"] },
+  { title: "Command and economy", kinds: ["hq", "depot", "supply-zone", "radar"] },
   { title: "Production", kinds: ["fab-plant", "airpad", "assembly-bay", "tech-lab", "gantry"] },
   { title: "Defences", kinds: ["turret", "sam-site"] },
   { title: "Map objectives", kinds: ["uplink", "supply-crate"] }
@@ -271,6 +271,10 @@ export function siteCard(kind: SiteKind, { id = true } = {}): string {
 }
 
 const BUILDING_FEATURES: Record<BuildingKind, string[]> = {
+  "supply-zone": [
+    "Available in the Kufstein bridgehead mission, on both routes. Select a zone to see when its next delivery lands.",
+    "Each zone has its own delivery schedule. Supplies go straight into your stockpile when they land."
+  ],
   hq: [
     "Every side starts with one, and it can't be built: the heart of your base.",
     `Builds Harvesters and takes their scrap, and salvages ${ECONOMY.hqTrickle} scrap a second on its own, so a broke side is never stuck.`,

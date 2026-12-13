@@ -1,0 +1,997 @@
+[
+  {
+    "id": "at-bauhof",
+    "name": "Alpen · Bauhof",
+    "country": "AT",
+    "category": "Gebäude",
+    "file": "country-series/at/bauhof.glb",
+    "dimensions": [
+      31.41,
+      20.66,
+      8.1
+    ],
+    "sources": [
+      "City Kit - Industrial/building-a.glb",
+      "City Kit - Industrial/shipping-container-a.glb"
+    ],
+    "finish": "Holzschalung"
+  },
+  {
+    "id": "at-unterkunft",
+    "name": "Alpen · Unterkunft",
+    "country": "AT",
+    "category": "Gebäude",
+    "file": "country-series/at/unterkunft.glb",
+    "dimensions": [
+      26.41,
+      13.97,
+      9.08
+    ],
+    "sources": [
+      "City Kit - Commercial/building-d.glb",
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Holzschalung"
+  },
+  {
+    "id": "at-fahrzeughalle",
+    "name": "Alpen · Fahrzeughalle",
+    "country": "AT",
+    "category": "Gebäude",
+    "file": "country-series/at/fahrzeughalle.glb",
+    "dimensions": [
+      34.41,
+      19,
+      7.66
+    ],
+    "sources": [
+      "City Kit - Industrial/building-g.glb",
+      "City Kit - Industrial/solar-panel-landscape-group.glb"
+    ],
+    "finish": "Holzschalung"
+  },
+  {
+    "id": "at-einsatzleitung",
+    "name": "Alpen · Einsatzleitung",
+    "country": "AT",
+    "category": "Gebäude",
+    "file": "country-series/at/einsatzleitung.glb",
+    "dimensions": [
+      19.41,
+      13.03,
+      9
+    ],
+    "sources": [
+      "City Kit - Commercial/building-j.glb",
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Holzschalung"
+  },
+  {
+    "id": "at-materiallager",
+    "name": "Alpen · Materiallager",
+    "country": "AT",
+    "category": "Gebäude",
+    "file": "country-series/at/materiallager.glb",
+    "dimensions": [
+      23.41,
+      18.66,
+      6.6
+    ],
+    "sources": [
+      "City Kit - Industrial/building-m.glb",
+      "City Kit - Industrial/shipping-container-b.glb"
+    ],
+    "finish": "Holzschalung"
+  },
+  {
+    "id": "at-rettungswache",
+    "name": "Alpen · Rettungswache",
+    "country": "AT",
+    "category": "Gebäude",
+    "file": "country-series/at/rettungswache.glb",
+    "dimensions": [
+      19.41,
+      13.97,
+      6.58
+    ],
+    "sources": [
+      "City Kit - Commercial/building-b.glb",
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Holzschalung"
+  },
+  {
+    "id": "at-pumpwerk",
+    "name": "Alpen · Pumpwerk",
+    "country": "AT",
+    "category": "Gebäude",
+    "file": "country-series/at/pumpwerk.glb",
+    "dimensions": [
+      13.41,
+      13.9,
+      5.3
+    ],
+    "sources": [
+      "City Kit - Industrial/building-b.glb",
+      "City Kit - Industrial/detail-tank.glb"
+    ],
+    "finish": "Holzschalung"
+  },
+  {
+    "id": "at-bahnwerkstatt",
+    "name": "Alpen · Bahnwerkstatt",
+    "country": "AT",
+    "category": "Gebäude",
+    "file": "country-series/at/bahnwerkstatt.glb",
+    "dimensions": [
+      38.41,
+      17.66,
+      8.88
+    ],
+    "sources": [
+      "City Kit - Industrial/building-e.glb",
+      "City Kit - Industrial/shipping-container-c.glb"
+    ],
+    "finish": "Holzschalung"
+  },
+  {
+    "id": "at-werkstattwagen",
+    "name": "Alpen · Werkstattwagen",
+    "country": "AT",
+    "category": "Fahrzeuge",
+    "file": "country-series/at/werkstattwagen.glb",
+    "dimensions": [
+      2.54,
+      6.3,
+      2.73
+    ],
+    "sources": [
+      "Space Kit/rover.glb"
+    ],
+    "finish": "Holzschalung"
+  },
+  {
+    "id": "at-pritschenwagen",
+    "name": "Alpen · Pritschenwagen",
+    "country": "AT",
+    "category": "Fahrzeuge",
+    "file": "country-series/at/pritschenwagen.glb",
+    "dimensions": [
+      2.41,
+      5.75,
+      2.23
+    ],
+    "sources": [
+      "Space Kit/rover.glb",
+      "Factory Kit/box-wide.glb"
+    ],
+    "finish": "Holzschalung"
+  },
+  {
+    "id": "de-bauhof",
+    "name": "Mittelgebirge · Bauhof",
+    "country": "DE",
+    "category": "Gebäude",
+    "file": "country-series/de/bauhof.glb",
+    "dimensions": [
+      31.36,
+      21.32,
+      8.05
+    ],
+    "sources": [
+      "City Kit - Industrial/building-f.glb",
+      "City Kit - Industrial/shipping-container-a.glb"
+    ],
+    "finish": "Zinkblech"
+  },
+  {
+    "id": "de-unterkunft",
+    "name": "Mittelgebirge · Unterkunft",
+    "country": "DE",
+    "category": "Gebäude",
+    "file": "country-series/de/unterkunft.glb",
+    "dimensions": [
+      26.36,
+      13.97,
+      9.13
+    ],
+    "sources": [
+      "City Kit - Commercial/building-i.glb",
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Zinkblech"
+  },
+  {
+    "id": "de-fahrzeughalle",
+    "name": "Mittelgebirge · Fahrzeughalle",
+    "country": "DE",
+    "category": "Gebäude",
+    "file": "country-series/de/fahrzeughalle.glb",
+    "dimensions": [
+      34.36,
+      19,
+      7.56
+    ],
+    "sources": [
+      "City Kit - Industrial/building-l.glb",
+      "City Kit - Industrial/solar-panel-landscape-group.glb"
+    ],
+    "finish": "Zinkblech"
+  },
+  {
+    "id": "de-einsatzleitung",
+    "name": "Mittelgebirge · Einsatzleitung",
+    "country": "DE",
+    "category": "Gebäude",
+    "file": "country-series/de/einsatzleitung.glb",
+    "dimensions": [
+      19.36,
+      13.03,
+      9
+    ],
+    "sources": [
+      "City Kit - Commercial/building-a.glb",
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Zinkblech"
+  },
+  {
+    "id": "de-materiallager",
+    "name": "Mittelgebirge · Materiallager",
+    "country": "DE",
+    "category": "Gebäude",
+    "file": "country-series/de/materiallager.glb",
+    "dimensions": [
+      23.36,
+      19.44,
+      6.59
+    ],
+    "sources": [
+      "City Kit - Industrial/building-a.glb",
+      "City Kit - Industrial/shipping-container-b.glb"
+    ],
+    "finish": "Zinkblech"
+  },
+  {
+    "id": "de-rettungswache",
+    "name": "Mittelgebirge · Rettungswache",
+    "country": "DE",
+    "category": "Gebäude",
+    "file": "country-series/de/rettungswache.glb",
+    "dimensions": [
+      19.36,
+      13.97,
+      6.62
+    ],
+    "sources": [
+      "City Kit - Commercial/building-g.glb",
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Zinkblech"
+  },
+  {
+    "id": "de-pumpwerk",
+    "name": "Mittelgebirge · Pumpwerk",
+    "country": "DE",
+    "category": "Gebäude",
+    "file": "country-series/de/pumpwerk.glb",
+    "dimensions": [
+      13.36,
+      14.05,
+      5.3
+    ],
+    "sources": [
+      "City Kit - Industrial/building-g.glb",
+      "City Kit - Industrial/detail-tank.glb"
+    ],
+    "finish": "Zinkblech"
+  },
+  {
+    "id": "de-bahnwerkstatt",
+    "name": "Mittelgebirge · Bahnwerkstatt",
+    "country": "DE",
+    "category": "Gebäude",
+    "file": "country-series/de/bahnwerkstatt.glb",
+    "dimensions": [
+      38.35,
+      19.2,
+      8.85
+    ],
+    "sources": [
+      "City Kit - Industrial/building-j.glb",
+      "City Kit - Industrial/shipping-container-c.glb"
+    ],
+    "finish": "Zinkblech"
+  },
+  {
+    "id": "de-werkstattwagen",
+    "name": "Mittelgebirge · Werkstattwagen",
+    "country": "DE",
+    "category": "Fahrzeuge",
+    "file": "country-series/de/werkstattwagen.glb",
+    "dimensions": [
+      2.54,
+      6.3,
+      2.81
+    ],
+    "sources": [
+      "Space Kit/rover.glb"
+    ],
+    "finish": "Zinkblech"
+  },
+  {
+    "id": "de-pritschenwagen",
+    "name": "Mittelgebirge · Pritschenwagen",
+    "country": "DE",
+    "category": "Fahrzeuge",
+    "file": "country-series/de/pritschenwagen.glb",
+    "dimensions": [
+      2.41,
+      5.75,
+      2.23
+    ],
+    "sources": [
+      "Space Kit/rover.glb",
+      "Factory Kit/box-wide.glb"
+    ],
+    "finish": "Zinkblech"
+  },
+  {
+    "id": "fr-bauhof",
+    "name": "Voralpen · Bauhof",
+    "country": "FR",
+    "category": "Gebäude",
+    "file": "country-series/fr/bauhof.glb",
+    "dimensions": [
+      31.32,
+      20.66,
+      7
+    ],
+    "sources": [
+      "City Kit - Industrial/building-k.glb",
+      "City Kit - Industrial/shipping-container-a.glb"
+    ],
+    "finish": "Ockerputz"
+  },
+  {
+    "id": "fr-unterkunft",
+    "name": "Voralpen · Unterkunft",
+    "country": "FR",
+    "category": "Gebäude",
+    "file": "country-series/fr/unterkunft.glb",
+    "dimensions": [
+      26.38,
+      15.16,
+      9.8
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Ockerputz"
+  },
+  {
+    "id": "fr-fahrzeughalle",
+    "name": "Voralpen · Fahrzeughalle",
+    "country": "FR",
+    "category": "Gebäude",
+    "file": "country-series/fr/fahrzeughalle.glb",
+    "dimensions": [
+      34.33,
+      19,
+      6.8
+    ],
+    "sources": [
+      "City Kit - Industrial/building-q.glb",
+      "City Kit - Industrial/solar-panel-landscape-group.glb"
+    ],
+    "finish": "Ockerputz"
+  },
+  {
+    "id": "fr-einsatzleitung",
+    "name": "Voralpen · Einsatzleitung",
+    "country": "FR",
+    "category": "Gebäude",
+    "file": "country-series/fr/einsatzleitung.glb",
+    "dimensions": [
+      19.06,
+      13.52,
+      9.16
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Ockerputz"
+  },
+  {
+    "id": "fr-materiallager",
+    "name": "Voralpen · Materiallager",
+    "country": "FR",
+    "category": "Gebäude",
+    "file": "country-series/fr/materiallager.glb",
+    "dimensions": [
+      23.32,
+      18.66,
+      6
+    ],
+    "sources": [
+      "City Kit - Industrial/building-f.glb",
+      "City Kit - Industrial/shipping-container-b.glb"
+    ],
+    "finish": "Ockerputz"
+  },
+  {
+    "id": "fr-rettungswache",
+    "name": "Voralpen · Rettungswache",
+    "country": "FR",
+    "category": "Gebäude",
+    "file": "country-series/fr/rettungswache.glb",
+    "dimensions": [
+      19.06,
+      14.3,
+      6.66
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Ockerputz"
+  },
+  {
+    "id": "fr-pumpwerk",
+    "name": "Voralpen · Pumpwerk",
+    "country": "FR",
+    "category": "Gebäude",
+    "file": "country-series/fr/pumpwerk.glb",
+    "dimensions": [
+      13.32,
+      14.4,
+      5.3
+    ],
+    "sources": [
+      "City Kit - Industrial/building-l.glb",
+      "City Kit - Industrial/detail-tank.glb"
+    ],
+    "finish": "Ockerputz"
+  },
+  {
+    "id": "fr-bahnwerkstatt",
+    "name": "Voralpen · Bahnwerkstatt",
+    "country": "FR",
+    "category": "Gebäude",
+    "file": "country-series/fr/bahnwerkstatt.glb",
+    "dimensions": [
+      38.33,
+      19.18,
+      8
+    ],
+    "sources": [
+      "City Kit - Industrial/building-o.glb",
+      "City Kit - Industrial/shipping-container-c.glb"
+    ],
+    "finish": "Ockerputz"
+  },
+  {
+    "id": "fr-werkstattwagen",
+    "name": "Voralpen · Werkstattwagen",
+    "country": "FR",
+    "category": "Fahrzeuge",
+    "file": "country-series/fr/werkstattwagen.glb",
+    "dimensions": [
+      2.63,
+      6.3,
+      2.81
+    ],
+    "sources": [
+      "Space Kit/rover.glb"
+    ],
+    "finish": "Ockerputz"
+  },
+  {
+    "id": "fr-pritschenwagen",
+    "name": "Voralpen · Pritschenwagen",
+    "country": "FR",
+    "category": "Fahrzeuge",
+    "file": "country-series/fr/pritschenwagen.glb",
+    "dimensions": [
+      2.41,
+      5.75,
+      2.23
+    ],
+    "sources": [
+      "Space Kit/rover.glb",
+      "Factory Kit/box-wide.glb"
+    ],
+    "finish": "Ockerputz"
+  },
+  {
+    "id": "gb-bauhof",
+    "name": "Pennines · Bauhof",
+    "country": "GB",
+    "category": "Gebäude",
+    "file": "country-series/gb/bauhof.glb",
+    "dimensions": [
+      29.17,
+      17.35,
+      6.9
+    ],
+    "sources": [
+      "City Kit - Industrial/shipping-container-b.glb"
+    ],
+    "finish": "Ziegelsockel"
+  },
+  {
+    "id": "gb-unterkunft",
+    "name": "Pennines · Unterkunft",
+    "country": "GB",
+    "category": "Gebäude",
+    "file": "country-series/gb/unterkunft.glb",
+    "dimensions": [
+      25.76,
+      13.03,
+      8.95
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Ziegelsockel"
+  },
+  {
+    "id": "gb-fahrzeughalle",
+    "name": "Pennines · Fahrzeughalle",
+    "country": "GB",
+    "category": "Gebäude",
+    "file": "country-series/gb/fahrzeughalle.glb",
+    "dimensions": [
+      33.68,
+      19.36,
+      6.01
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Ziegelsockel"
+  },
+  {
+    "id": "gb-einsatzleitung",
+    "name": "Pennines · Einsatzleitung",
+    "country": "GB",
+    "category": "Gebäude",
+    "file": "country-series/gb/einsatzleitung.glb",
+    "dimensions": [
+      18.79,
+      12.66,
+      8.95
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Ziegelsockel"
+  },
+  {
+    "id": "gb-materiallager",
+    "name": "Pennines · Materiallager",
+    "country": "GB",
+    "category": "Gebäude",
+    "file": "country-series/gb/materiallager.glb",
+    "dimensions": [
+      21.81,
+      15.92,
+      6.01
+    ],
+    "sources": [
+      "City Kit - Industrial/shipping-container-a.glb"
+    ],
+    "finish": "Ziegelsockel"
+  },
+  {
+    "id": "gb-rettungswache",
+    "name": "Pennines · Rettungswache",
+    "country": "GB",
+    "category": "Gebäude",
+    "file": "country-series/gb/rettungswache.glb",
+    "dimensions": [
+      18.98,
+      12.88,
+      6.55
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Ziegelsockel"
+  },
+  {
+    "id": "gb-pumpwerk",
+    "name": "Pennines · Pumpwerk",
+    "country": "GB",
+    "category": "Gebäude",
+    "file": "country-series/gb/pumpwerk.glb",
+    "dimensions": [
+      10.8,
+      9.43,
+      8.84
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Ziegelsockel"
+  },
+  {
+    "id": "gb-bahnwerkstatt",
+    "name": "Pennines · Bahnwerkstatt",
+    "country": "GB",
+    "category": "Gebäude",
+    "file": "country-series/gb/bahnwerkstatt.glb",
+    "dimensions": [
+      36.84,
+      17.35,
+      8.02
+    ],
+    "sources": [
+      "City Kit - Industrial/shipping-container-c.glb"
+    ],
+    "finish": "Ziegelsockel"
+  },
+  {
+    "id": "gb-werkstattwagen",
+    "name": "Pennines · Werkstattwagen",
+    "country": "GB",
+    "category": "Fahrzeuge",
+    "file": "country-series/gb/werkstattwagen.glb",
+    "dimensions": [
+      2.54,
+      6.3,
+      2.73
+    ],
+    "sources": [
+      "Space Kit/rover.glb"
+    ],
+    "finish": "Ziegelsockel"
+  },
+  {
+    "id": "gb-pritschenwagen",
+    "name": "Pennines · Pritschenwagen",
+    "country": "GB",
+    "category": "Fahrzeuge",
+    "file": "country-series/gb/pritschenwagen.glb",
+    "dimensions": [
+      2.41,
+      5.75,
+      2.23
+    ],
+    "sources": [
+      "Space Kit/rover.glb",
+      "Factory Kit/box-wide.glb"
+    ],
+    "finish": "Ziegelsockel"
+  },
+  {
+    "id": "pl-bauhof",
+    "name": "Beskiden · Bauhof",
+    "country": "PL",
+    "category": "Gebäude",
+    "file": "country-series/pl/bauhof.glb",
+    "dimensions": [
+      31.36,
+      19.17,
+      7.25
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Holzlamellen"
+  },
+  {
+    "id": "pl-unterkunft",
+    "name": "Beskiden · Unterkunft",
+    "country": "PL",
+    "category": "Gebäude",
+    "file": "country-series/pl/unterkunft.glb",
+    "dimensions": [
+      26.28,
+      14.32,
+      12.34
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Holzlamellen"
+  },
+  {
+    "id": "pl-fahrzeughalle",
+    "name": "Beskiden · Fahrzeughalle",
+    "country": "PL",
+    "category": "Gebäude",
+    "file": "country-series/pl/fahrzeughalle.glb",
+    "dimensions": [
+      34.55,
+      19.73,
+      7.27
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Holzlamellen"
+  },
+  {
+    "id": "pl-einsatzleitung",
+    "name": "Beskiden · Einsatzleitung",
+    "country": "PL",
+    "category": "Gebäude",
+    "file": "country-series/pl/einsatzleitung.glb",
+    "dimensions": [
+      19.09,
+      12.5,
+      7.52
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Holzlamellen"
+  },
+  {
+    "id": "pl-materiallager",
+    "name": "Beskiden · Materiallager",
+    "country": "PL",
+    "category": "Gebäude",
+    "file": "country-series/pl/materiallager.glb",
+    "dimensions": [
+      23.36,
+      17.62,
+      6.06
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Holzlamellen"
+  },
+  {
+    "id": "pl-rettungswache",
+    "name": "Beskiden · Rettungswache",
+    "country": "PL",
+    "category": "Gebäude",
+    "file": "country-series/pl/rettungswache.glb",
+    "dimensions": [
+      19.4,
+      13.67,
+      12.56
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Holzlamellen"
+  },
+  {
+    "id": "pl-pumpwerk",
+    "name": "Beskiden · Pumpwerk",
+    "country": "PL",
+    "category": "Gebäude",
+    "file": "country-series/pl/pumpwerk.glb",
+    "dimensions": [
+      12.98,
+      10.75,
+      18.65
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Holzlamellen"
+  },
+  {
+    "id": "pl-bahnwerkstatt",
+    "name": "Beskiden · Bahnwerkstatt",
+    "country": "PL",
+    "category": "Gebäude",
+    "file": "country-series/pl/bahnwerkstatt.glb",
+    "dimensions": [
+      38.55,
+      17.38,
+      8.48
+    ],
+    "sources": [
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Holzlamellen"
+  },
+  {
+    "id": "pl-werkstattwagen",
+    "name": "Beskiden · Werkstattwagen",
+    "country": "PL",
+    "category": "Fahrzeuge",
+    "file": "country-series/pl/werkstattwagen.glb",
+    "dimensions": [
+      2.54,
+      6.3,
+      2.73
+    ],
+    "sources": [
+      "Space Kit/rover.glb"
+    ],
+    "finish": "Holzlamellen"
+  },
+  {
+    "id": "pl-pritschenwagen",
+    "name": "Beskiden · Pritschenwagen",
+    "country": "PL",
+    "category": "Fahrzeuge",
+    "file": "country-series/pl/pritschenwagen.glb",
+    "dimensions": [
+      2.41,
+      5.75,
+      2.23
+    ],
+    "sources": [
+      "Space Kit/rover.glb",
+      "Factory Kit/box-wide.glb"
+    ],
+    "finish": "Holzlamellen"
+  },
+  {
+    "id": "us-bauhof",
+    "name": "Rockies · Bauhof",
+    "country": "US",
+    "category": "Gebäude",
+    "file": "country-series/us/bauhof.glb",
+    "dimensions": [
+      31.33,
+      20.66,
+      7.35
+    ],
+    "sources": [
+      "City Kit - Industrial/building-i.glb",
+      "City Kit - Industrial/shipping-container-a.glb"
+    ],
+    "finish": "Profilblech"
+  },
+  {
+    "id": "us-unterkunft",
+    "name": "Rockies · Unterkunft",
+    "country": "US",
+    "category": "Gebäude",
+    "file": "country-series/us/unterkunft.glb",
+    "dimensions": [
+      26.33,
+      13.97,
+      9
+    ],
+    "sources": [
+      "City Kit - Commercial/building-a.glb",
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Profilblech"
+  },
+  {
+    "id": "us-fahrzeughalle",
+    "name": "Rockies · Fahrzeughalle",
+    "country": "US",
+    "category": "Gebäude",
+    "file": "country-series/us/fahrzeughalle.glb",
+    "dimensions": [
+      34.33,
+      19,
+      6.8
+    ],
+    "sources": [
+      "City Kit - Industrial/building-o.glb",
+      "City Kit - Industrial/solar-panel-landscape-group.glb"
+    ],
+    "finish": "Profilblech"
+  },
+  {
+    "id": "us-einsatzleitung",
+    "name": "Rockies · Einsatzleitung",
+    "country": "US",
+    "category": "Gebäude",
+    "file": "country-series/us/einsatzleitung.glb",
+    "dimensions": [
+      19.33,
+      13.03,
+      9
+    ],
+    "sources": [
+      "City Kit - Commercial/building-g.glb",
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Profilblech"
+  },
+  {
+    "id": "us-materiallager",
+    "name": "Rockies · Materiallager",
+    "country": "US",
+    "category": "Gebäude",
+    "file": "country-series/us/materiallager.glb",
+    "dimensions": [
+      23.33,
+      18.66,
+      6.09
+    ],
+    "sources": [
+      "City Kit - Industrial/building-d.glb",
+      "City Kit - Industrial/shipping-container-b.glb"
+    ],
+    "finish": "Profilblech"
+  },
+  {
+    "id": "us-rettungswache",
+    "name": "Rockies · Rettungswache",
+    "country": "US",
+    "category": "Gebäude",
+    "file": "country-series/us/rettungswache.glb",
+    "dimensions": [
+      19.33,
+      13.97,
+      6.5
+    ],
+    "sources": [
+      "City Kit - Commercial/building-m.glb",
+      "City Kit - Commercial/detail-overhang-wide.glb"
+    ],
+    "finish": "Profilblech"
+  },
+  {
+    "id": "us-pumpwerk",
+    "name": "Rockies · Pumpwerk",
+    "country": "US",
+    "category": "Gebäude",
+    "file": "country-series/us/pumpwerk.glb",
+    "dimensions": [
+      13.33,
+      13.9,
+      5.3
+    ],
+    "sources": [
+      "City Kit - Industrial/building-j.glb",
+      "City Kit - Industrial/detail-tank.glb"
+    ],
+    "finish": "Profilblech"
+  },
+  {
+    "id": "us-bahnwerkstatt",
+    "name": "Rockies · Bahnwerkstatt",
+    "country": "US",
+    "category": "Gebäude",
+    "file": "country-series/us/bahnwerkstatt.glb",
+    "dimensions": [
+      38.33,
+      17.66,
+      8.17
+    ],
+    "sources": [
+      "City Kit - Industrial/building-m.glb",
+      "City Kit - Industrial/shipping-container-c.glb"
+    ],
+    "finish": "Profilblech"
+  },
+  {
+    "id": "us-werkstattwagen",
+    "name": "Rockies · Werkstattwagen",
+    "country": "US",
+    "category": "Fahrzeuge",
+    "file": "country-series/us/werkstattwagen.glb",
+    "dimensions": [
+      2.54,
+      6.3,
+      2.73
+    ],
+    "sources": [
+      "Space Kit/rover.glb"
+    ],
+    "finish": "Profilblech"
+  },
+  {
+    "id": "us-pritschenwagen",
+    "name": "Rockies · Pritschenwagen",
+    "country": "US",
+    "category": "Fahrzeuge",
+    "file": "country-series/us/pritschenwagen.glb",
+    "dimensions": [
+      2.41,
+      5.75,
+      2.23
+    ],
+    "sources": [
+      "Space Kit/rover.glb",
+      "Factory Kit/box-wide.glb"
+    ],
+    "finish": "Profilblech"
+  }
+]

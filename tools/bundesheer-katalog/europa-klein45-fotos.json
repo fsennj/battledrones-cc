@@ -1,0 +1,296 @@
+{
+  "ad-casa-vall": {
+    "page": "https://commons.wikimedia.org/wiki/File:058_Casa_de_la_Vall_%28Andorra_la_Vella%29%2C_portal_exterior_est.JPG",
+    "credit": "Enfo · CC BY-SA 3.0",
+    "alt": "Steinportal an der Casa de la Vall",
+    "altEn": "Stone portal at Casa de la Vall",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/058_Casa_de_la_Vall_(Andorra_la_Vella)%2C_portal_exterior_est.JPG"
+  },
+  "ad-sant-joan": {
+    "page": "https://commons.wikimedia.org/wiki/File:SantJoanCaselles.JPG",
+    "credit": "K.Weise · Public domain",
+    "alt": "Sant Joan de Caselles mit romanischem Glockenturm",
+    "altEn": "Sant Joan de Caselles with its Romanesque bell tower",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/SantJoanCaselles.JPG"
+  },
+  "ad-funicamp": {
+    "page": "https://commons.wikimedia.org/wiki/File:Funicamp_Andorra.jpg",
+    "credit": "Aurélien PASCAUD · CC BY-SA 4.0",
+    "alt": "Gondelbahn Funicamp über Encamp",
+    "altEn": "Funicamp cableway above Encamp",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Funicamp_Andorra.jpg"
+  },
+  "is-hallgrimskirkja": {
+    "page": "https://commons.wikimedia.org/wiki/File:Hallgr%C3%ADmskirkja_Reykjav%C3%ADk.jpg",
+    "credit": "Mattias Hill · CC BY-SA 3.0",
+    "alt": "Gestufte Fassade der Hallgrímskirkja in Reykjavík",
+    "altEn": "Stepped front of Hallgrímskirkja in Reykjavík",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Hallgr%C3%ADmskirkja_Reykjav%C3%ADk.jpg"
+  },
+  "is-grotta": {
+    "page": "https://commons.wikimedia.org/wiki/File:Gr%C3%B3tta_Island_Lighthouse.jpg",
+    "credit": "Olga Ernst · CC BY-SA 4.0",
+    "alt": "Gróttuviti auf der Insel Grótta",
+    "altEn": "Gróttuviti on the island of Grótta",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Gr%C3%B3tta_Island_Lighthouse.jpg"
+  },
+  "is-b757": {
+    "page": "https://commons.wikimedia.org/wiki/File:TF-FIV_Icelandair_B757.jpg",
+    "credit": "Aero Pixels · CC BY 2.0",
+    "alt": "Icelandair Boeing 757 mit Kennung TF-FIV",
+    "altEn": "Icelandair Boeing 757 registered TF-FIV",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/TF-FIV_Icelandair_B757.jpg"
+  },
+  "mc-tuiga": {
+    "page": "https://commons.wikimedia.org/wiki/File:Tuiga.jpg",
+    "credit": "Fred.machalon · CC BY-SA 3.0",
+    "alt": "Rennyacht Tuiga mit Takelage",
+    "altEn": "Tuiga racing yacht and rigging",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Tuiga.jpg"
+  },
+  "mc-ec130": {
+    "page": "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H130_-_3A-MHM_from_Heli_Air_Monaco.jpg",
+    "credit": "Hugo LUC · CC BY-SA 4.0",
+    "alt": "H130 mit Kennung 3A-MHM am Héliport Monaco",
+    "altEn": "H130 registered 3A-MHM at Monaco heliport",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Airbus_Helicopters_H130_-_3A-MHM_from_Heli_Air_Monaco.jpg"
+  },
+  "mc-cathedrale": {
+    "page": "https://commons.wikimedia.org/wiki/File:Monaco_Cath%C3%A9drale_Notre-Dame-de-l%27Immacul%C3%A9e-Concepcion_Ext%C3%A9rieure_Facade_1.jpg",
+    "credit": "Zairon · CC BY-SA 4.0",
+    "alt": "Helle Steinfront der Kathedrale von Monaco",
+    "altEn": "Pale stone front of Monaco Cathedral",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Monaco_Cath%C3%A9drale_Notre-Dame-de-l'Immacul%C3%A9e-Concepcion_Ext%C3%A9rieure_Facade_1.jpg"
+  },
+  "sm-pubblico": {
+    "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Pubblico_%28San_Marino%29.jpg",
+    "credit": "Terragio67 · CC BY-SA 4.0",
+    "alt": "Außenansicht des Palazzo Pubblico mit Uhrturm",
+    "altEn": "Palazzo Pubblico exterior and clock tower",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Palazzo_Pubblico_(San_Marino).jpg"
+  },
+  "sm-guaita": {
+    "page": "https://commons.wikimedia.org/wiki/File:Prima_Torre_%28Guaita%29_vazut_din_Piazzale_della_Stazione_din_San_Marino.jpg",
+    "credit": "Cezar Suceveanu · CC BY-SA 4.0",
+    "alt": "Guaita auf dem Bergkamm des Monte Titano",
+    "altEn": "Guaita on the ridge of Monte Titano",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Prima_Torre_(Guaita)_vazut_din_Piazzale_della_Stazione_din_San_Marino.jpg"
+  },
+  "sm-montale": {
+    "page": "https://commons.wikimedia.org/wiki/File:Montale_Tower_-_San_Marino.jpg",
+    "credit": "Commonists · CC BY-SA 4.0",
+    "alt": "Montale-Turm mit vorkragender Krone",
+    "altEn": "Montale tower with projecting crown",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Montale_Tower_-_San_Marino.jpg"
+  },
+  "sm-tromba": {
+    "page": "https://commons.wikimedia.org/wiki/File:Marching_band_at_Arengo_celebration%2C_San_Marino.jpg",
+    "credit": "Hayden Soloviev · CC BY 4.0",
+    "alt": "Militärkapelle San Marinos beim Arengo-Festzug als Uniformvorbild",
+    "altEn": "San Marino military band in the Arengo parade as a uniform reference",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Marching_band_at_Arengo_celebration%2C_San_Marino.jpg"
+  },
+  "va-lictoria": {
+    "page": "https://commons.wikimedia.org/wiki/File:Citroen_Lictoria_C6%2C_del_1930_-FG3.jpg",
+    "credit": "Fabrizio Garrisi · CC0 1.0",
+    "alt": "Citroën Lictoria C6 im Kutschenpavillon",
+    "altEn": "Citroën Lictoria C6 in the Carriage Pavilion",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Citroen_Lictoria_C6%2C_del_1930_-FG3.jpg"
+  },
+  "va-pietro": {
+    "page": "https://commons.wikimedia.org/wiki/File:Basilique_Saint-Pierre_Vatican_dome.jpg",
+    "credit": "Myrabella · CC BY-SA 3.0",
+    "alt": "Kuppel des Petersdoms von den Vatikanischen Museen gesehen",
+    "altEn": "Dome of St Peter’s Basilica viewed from the Vatican Museums",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Basilique_Saint-Pierre_Vatican_dome.jpg"
+  },
+  "va-renault": {
+    "page": "https://commons.wikimedia.org/wiki/File:Renault-4-GTL-1984-Pape-Francois-Musees-du-Vatican.jpg",
+    "credit": "kitmasterbloke · CC BY-SA 2.5",
+    "alt": "Renault 4 GTL von Papst Franziskus im Museum",
+    "altEn": "Pope Francis’s Renault 4 GTL on display",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Renault-4-GTL-1984-Pape-Francois-Musees-du-Vatican.jpg"
+  },
+  "mt-kola": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ta%E2%80%99_Kola_Windmill.jpg",
+    "credit": "Cassarem · CC BY-SA 4.0",
+    "alt": "Ta’ Kola-Windmühle auf Gozo",
+    "altEn": "Ta’ Kola windmill on Gozo",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Ta%E2%80%99_Kola_Windmill.jpg"
+  },
+  "mt-luzzu": {
+    "page": "https://commons.wikimedia.org/wiki/File:Eyes_of_luzzu._Details_of_traditional_maltese_fishing_boat.jpg",
+    "credit": "Renata Apan · CC BY-SA 4.0",
+    "alt": "Bemaltes Auge und farbiger Bug eines maltesischen Luzzu",
+    "altEn": "Painted eye and coloured bow of a Maltese luzzu",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Eyes_of_luzzu._Details_of_traditional_maltese_fishing_boat.jpg"
+  },
+  "mt-spitfire": {
+    "page": "https://commons.wikimedia.org/wiki/File:Malta_Aviation_Museum_240915_Spitfire_EN199_01.jpg",
+    "credit": "Oren Rozen · CC BY-SA 4.0",
+    "alt": "Spitfire EN199 im Malta Aviation Museum",
+    "altEn": "Spitfire EN199 in the Malta Aviation Museum",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Malta_Aviation_Museum_240915_Spitfire_EN199_01.jpg"
+  },
+  "cy-kamares": {
+    "page": "https://commons.wikimedia.org/wiki/File:Larnaca%2C_Cyprus%2C_Aqueduct_known_as_Kamares.jpg",
+    "credit": "Shirazibustan · CC BY-SA 4.0",
+    "alt": "Bogenreihe des Kamares-Aquädukts bei Larnaka",
+    "altEn": "Row of arches of the Kamares aqueduct near Larnaca",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Larnaca%2C_Cyprus%2C_Aqueduct_known_as_Kamares.jpg"
+  },
+  "cy-kolossi": {
+    "page": "https://commons.wikimedia.org/wiki/File:Kolossi_Castle_front.jpg",
+    "credit": "Viaggiamocela · CC BY-SA 4.0",
+    "alt": "Kolossi mit blockförmigem Turm und Spitzbogenöffnungen",
+    "altEn": "Square keep and pointed openings at Kolossi",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Kolossi_Castle_front.jpg"
+  },
+  "cy-airtractor": {
+    "page": "https://commons.wikimedia.org/wiki/File:Air_Tractor_AT-802_fire-fighting_aircraft_of_the_Cyprus_National_Guard.jpg",
+    "credit": "Stelios P.cy · CC BY 4.0",
+    "alt": "Air Tractor AT-802 der zyprischen Nationalgarde",
+    "altEn": "Air Tractor AT-802 of the Cyprus National Guard",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Air_Tractor_AT-802_fire-fighting_aircraft_of_the_Cyprus_National_Guard.jpg"
+  },
+  "mk-kaneo": {
+    "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._John_at_Kaneo%2C_Lake_Ohrid.jpg",
+    "credit": "miketnorton · CC BY 2.0",
+    "alt": "Kirche Sveti Jovan Kaneo oberhalb des Ohridsees",
+    "altEn": "Church of St John at Kaneo above Lake Ohrid",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Church_of_St._John_at_Kaneo%2C_Lake_Ohrid.jpg"
+  },
+  "mk-skopje": {
+    "page": "https://commons.wikimedia.org/wiki/File:Yutong_Citymaster.jpg",
+    "credit": "Dave Collier · CC BY-SA 2.0",
+    "alt": "Roter Yutong City Master in Skopje",
+    "altEn": "Red Yutong City Master in Skopje",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Yutong_Citymaster.jpg"
+  },
+  "mk-makedonium": {
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%83%D0%BC_-_%D0%9A%D1%80%D1%83%D1%88%D0%B5%D0%B2%D0%BE.jpg",
+    "credit": "Марјан Петковски · CC BY-SA 3.0",
+    "alt": "Weiße Kapseln des Makedoniums in Kruševo",
+    "altEn": "White projecting capsules of the Makedonium in Kruševo",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%83%D0%BC_-_%D0%9A%D1%80%D1%83%D1%88%D0%B5%D0%B2%D0%BE.jpg"
+  },
+  "xk-prizren": {
+    "page": "https://commons.wikimedia.org/wiki/File:Prizren%27s_Oldest_Stone_Bridge.jpg",
+    "credit": "PuhizaB · CC BY-SA 4.0",
+    "alt": "Alte Steinbrücke von Prizren im Abendlicht",
+    "altEn": "Prizren’s old stone bridge in the evening light",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Prizren's_Oldest_Stone_Bridge.jpg"
+  },
+  "xk-gracanica": {
+    "page": "https://commons.wikimedia.org/wiki/File:Gra%C4%8Danica_Monastery_entry.jpg",
+    "credit": "Ravi Dwivedi · CC BY-SA 4.0",
+    "alt": "Eingangsansicht des Klosters Gračanica",
+    "altEn": "Entrance view of Gračanica Monastery",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Gra%C4%8Danica_Monastery_entry.jpg"
+  },
+  "xk-uh60": {
+    "page": "https://commons.wikimedia.org/wiki/File:KFOR_aviation_supports_U_S_Embassy_Independence_Day_flyover_%289788737%29.jpg",
+    "credit": "U.S. Army photo by Capt. Balinda ONeal · Public domain",
+    "alt": "US-Black-Hawk im KFOR-Flugbetrieb",
+    "altEn": "US Black Hawk in KFOR flight operations",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/KFOR_aviation_supports_U_S_Embassy_Independence_Day_flyover_(9788737).jpg"
+  },
+  "va-landau": {
+    "page": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/padiglione-delle-carozze/landau.html",
+    "url": "https://www.museivaticani.va/content/dam/museivaticani/immagini/collezioni/musei/padiglione_carrozze/00_06_Landau.jpg/_jcr_content/renditions/cq5dam.web.1280.1280.jpeg",
+    "credit": "Musei Vaticani",
+    "alt": "Päpstlicher Landauer mit geschlossenem Verdeck",
+    "altEn": "Papal landau with its hood closed"
+  },
+  "va-salone": {
+    "page": "https://www.centralemontemartini.org/it/collezioni/percorsi_per_sale/sala_del_treno_di_pio_ix_gia_sala_caldaie_n_22/la_sala_del_trono_secondo_vagone",
+    "url": "https://centralemontemartini.org/sites/default/files/styles/large/public/storage/images/musei/centrale_montemartini/collezioni/percorsi_per_sale/sala_del_treno_di_pio_ix_gia_sala_caldaie_n_2/treno_di_pio_ix/la_sala_del_trono_secondo_vagone/751451-1-ita-IT/la_sala_del_trono_secondo_vagone.jpg?itok=otL0N6rK",
+    "credit": "Musei Capitolini · Centrale Montemartini",
+    "alt": "Außenseite des Thronsaalwagens von 1858",
+    "altEn": "Exterior of the 1858 throne saloon carriage"
+  },
+  "va-fire": {
+    "page": "https://www.bai.it/it/news-media?catid=9&id=144%3Aveicolo-antincendio-municipale-bai-per-i-vigili-del-fuoco-della-citta-del-vaticano&view=article",
+    "url": "https://www.bai.it/images/BAIITC229Vaticano/TOB_1410_ITC229.JPG",
+    "credit": "BAI",
+    "alt": "MAN TGE 6.180 der vatikanischen Feuerwehr",
+    "altEn": "Vatican Fire Brigade MAN TGE 6.180"
+  },
+  "sm-ulm": {
+    "page": "https://abpic.co.uk/pictures/view/1804100",
+    "url": "https://media.abpic.co.uk/pictures/full_size_0529/1804100-large.jpg",
+    "credit": "Trevor Bartlett · Air-Britain",
+    "alt": "Private Tomark Viper I-C248 in Torraccia, August 2022",
+    "altEn": "Private Tomark Viper I-C248 at Torraccia, August 2022"
+  },
+  "sm-aeroclub": {
+    "page": "https://aeroclubsanmarino.com/flotta/",
+    "url": "https://aeroclubsanmarino.com/wp-content/uploads/2022/05/t7-amo-1.jpg",
+    "credit": "Aero Club San Marino",
+    "alt": "Cessna 152 T7-AMO in der Vereinslackierung",
+    "altEn": "Cessna 152 T7-AMO in club colours"
+  },
+  "sm-soccorso": {
+    "page": "https://www.iss.sm/on-line/home/articolo49012929.html",
+    "url": "https://www.iss.sm/contents/instance48/files/photo/49025166_49000018_image001.png",
+    "credit": "Istituto per la Sicurezza Sociale · San Marino",
+    "alt": "Hochdach-Rettungswagen von San Marino Soccorso",
+    "altEn": "San Marino Soccorso high-roof ambulance"
+  },
+  "sm-porta": {
+    "page": "https://commons.wikimedia.org/wiki/File:Porta_San_Francesco,_San_Marino.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Porta_San_Francesco%2C_San_Marino.jpg",
+    "credit": "Андрей Романенко · CC BY-SA 4.0",
+    "alt": "Porta San Francesco vom äußeren Straßenraum",
+    "altEn": "Street face of Porta San Francesco"
+  },
+  "mc-alice": {
+    "page": "https://cnum.cnam.fr/pgi/sresrech.php?8XAE458/0014",
+    "credit": "Jules Richard · Fig. 2 · Bibliothèque du Cnam",
+    "alt": "Historische Aufnahme der zweimastigen Princesse-Alice II auf Seite 9, Abbildung 2",
+    "altEn": "Period photograph of the two-masted Princesse-Alice II on page 9, figure 2",
+    "url": "https://cnum.cnam.fr/GIFS/8XAE458/0014.T.9.1308.2059.jpg"
+  },
+  "mc-bateau-bus": {
+    "page": "https://www.cam.mc/le-bateau-bus-electro-solaire-de-monaco-un-service-ecologique-et-innovant",
+    "credit": "Compagnie des Autobus de Monaco",
+    "alt": "Offener Bateau Bus im Port Hercule, vom Heck aus gesehen",
+    "altEn": "Open Bateau Bus in Port Hercule seen from astern",
+    "url": "https://www.cam.mc/media/85/wppqobhepTgmXleou3s3HdVv6Dezi2vMw3bWwQvv.webp"
+  },
+  "ad-servei": {
+    "page": "https://commons.wikimedia.org/wiki/File:Nissan_e-NV200_Evalia_electric_car_(16641419041)_(cropped).jpg",
+    "credit": "Kārlis Dambrāns · CC BY 2.0",
+    "alt": "Elektrischer Nissan e-NV200 Evalia",
+    "altEn": "Electric Nissan e-NV200 Evalia",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Nissan_e-NV200_Evalia_electric_car_(16641419041)_(cropped).jpg"
+  },
+  "ad-remolc": {
+    "page": "https://www.tyromont.com/en/rescue-trailer-tyromont/",
+    "credit": "Tyromont",
+    "alt": "Rettungsanhänger 93152 mit aufgerichteter Haube",
+    "altEn": "93152 rescue trailer with canopy raised",
+    "url": "https://www.tyromont.com/content/products/66/rettungsanhaenger-tyromont-big.webp"
+  },
+  "ad-inspektion": {
+    "page": "https://commons.wikimedia.org/wiki/File:DJI_-_Drohne_Mavic_3.JPG",
+    "credit": "C.Stadler/Bwag · CC BY-SA 4.0",
+    "alt": "DJI Mavic 3 im Flug, Blick auf die Front",
+    "altEn": "Airborne DJI Mavic 3, seen from the front",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/DJI_-_Drohne_Mavic_3.JPG"
+  },
+  "ad-estacio": {
+    "page": "https://www.trenscat.com/andorra/funicamp_ct.html",
+    "credit": "Bernat Borràs · trenscat.com",
+    "alt": "Glasfassade und Seilbahngerüst der Talstation Encamp",
+    "altEn": "Glazed facade and cableway frame of Encamp valley station",
+    "url": "https://www.trenscat.com/andorra/images/funicamp/P060806182.jpg"
+  },
+  "mc-grandprix": {
+    "page": "https://newsroom.bugatti.com/press-releases/first-victory-at-the-first-grand-prix-in-monaco-in-1929",
+    "url": "https://bugatti-newsroom.imgix.net/723ef2e1d24a496eb729610158cf32ec/1929-monaco-williams-1.jpg?w=1000&fm=jpg",
+    "alt": "William Grover-Williams im Bugatti Nummer 12 beim Grand Prix von Monaco 1929",
+    "altEn": "William Grover-Williams in Bugatti number 12 at the 1929 Monaco Grand Prix",
+    "credit": "Bugatti Newsroom · 1929 Monaco, Williams"
+  }
+}

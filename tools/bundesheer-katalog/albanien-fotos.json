@@ -1,0 +1,32 @@
+{
+  "al-iliria": {
+    "page": "https://commons.wikimedia.org/wiki/File:Patrol_Boat_Iliria.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Patrol_Boat_Iliria.jpg",
+    "credit": "Gerd 72 · Public Domain",
+    "alt": "P-131 Iliria"
+  },
+  "al-libra": {
+    "page": "https://commons.wikimedia.org/wiki/File:Libra_(P_402)_01.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Libra_%28P_402%29_01.JPG/960px-Libra_%28P_402%29_01.JPG",
+    "credit": "Piergiuliano Chesi · CC BY 3.0",
+    "alt": "Libra (P 402) · Livorno"
+  },
+  "al-cougar": {
+    "page": "https://commons.wikimedia.org/wiki/File:Cougar_Helicopter_of_the_Albanian_Air_Force.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Cougar_Helicopter_of_the_Albanian_Air_Force.jpg",
+    "credit": "Gerd 72 · CC BY-SA 3.0",
+    "alt": "AS532 AL · Forca Ajrore"
+  },
+  "al-garda": {
+    "page": "https://www.dvidshub.net/image/7836250/albanian-armed-forces-host-dv-day",
+    "url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2306/7836250/1000w_q95.jpg",
+    "credit": "SFC Armando Vasquez · New Jersey National Guard",
+    "alt": "Garda e Republikës · Tiranë 2023"
+  },
+  "al-blackhawk": {
+    "page": "https://www.dvidshub.net/image/8217833/albania-receives-uh-60a-black-hawks",
+    "url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2401/8217833/1000w_q95.jpg",
+    "alt": "UH-60A FA-690 · Shqipëri 2024",
+    "credit": "Courtesy photo · DVIDS"
+  }
+}

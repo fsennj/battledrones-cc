@@ -50,14 +50,20 @@ export const TEAMS: Record<Faction, Team> = {
   purple: { main: 0x8a42f0, dark: 0x4a1f94, light: 0xbb8cff }
 };
 
-/** Whose paint a team palette is. */
-const teamFaction = (t: Team): Faction => (Object.keys(TEAMS) as Faction[]).find((f) => TEAMS[f] === t) ?? "blue";
+// sRGB equivalents of the Austrian logistics study's olive paint, forest green and sage canvas.
+export const AUSTRIAN_OLIVE: Team = { main: 0x7c8b67, dark: 0x4c5e4c, light: 0x89977a };
+export const MODEL_PAINTS = { ...TEAMS, austria: AUSTRIAN_OLIVE };
+export type ModelPaint = keyof typeof MODEL_PAINTS;
+export function modelPaint(faction: Faction, opId?: string): ModelPaint {
+  return faction === "blue" && opId?.startsWith("inntal-") ? "austria" : faction;
+}
+const paintKey = (t: Team): ModelPaint => (Object.keys(MODEL_PAINTS) as ModelPaint[]).find(k => MODEL_PAINTS[k] === t)!;
 
 /** A spinning part: geometry pivoting at its own origin, placed at `at`, spinning about `axis`. */
 export interface Rotor {
   geo: THREE.BufferGeometry;
   at: Vec3;
-  axis: "y" | "z";
+  axis: "x" | "y" | "z";
   speed: number;
 }
 
@@ -77,6 +83,8 @@ export interface ModelDef {
    * (where squads step off and climb aboard).
    */
   ramp?: { geo: THREE.BufferGeometry; hinge: Vec3; open: number; tip: Vec3 };
+  /** Sliding cabin door, with the fixed boarding sill in body coordinates. */
+  sideDoor?: { sill: Vec3; travel: number };
   /**
    * Further moving parts, by name (the Gantry's scaffold arms, crane jib and
    * hook, its floor lights lit and dark): each a pivot at `at` in its
@@ -539,7 +547,7 @@ const UNIT_MODELS: Record<UnitKind, UnitBuilder> = {
 
   // the map draws the Goliath as a posed rig (goliath.ts); this is it standing at rest, every part baked into one
   goliath: (t) => ({
-    hull: goliathStatic(teamFaction(t)),
+    hull: goliathStatic(paintKey(t)),
     mount: [0, 0, 0], muzzle: [0, 2.1, -0.5], rotors: [], height: GOLIATH_RIG.height
   }),
 
@@ -651,7 +659,7 @@ const UNIT_MODELS: Record<UnitKind, UnitBuilder> = {
 export const CONDOR_BAY = { floor: -0.1, bench: -0.064, wall: 0.0, benchX: 0.136, w: 0.34, z0: -0.31, z1: 0.17, ramp: 0.34, rampW: 0.27 };
 
 function squadModel(kind: BotKind, t: Team): ModelDef {
-  const f: Faction = teamFaction(t);
+  const f = paintKey(t);
   const h = botHeight(kind);
   return { hull: squadStatic(kind, f), mount: [0, 0, 0], muzzle: [0, h * 0.75, -0.3], rotors: [], height: h };
 }
@@ -779,6 +787,36 @@ const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
     return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0.6, 0], rotors: [], height: 1.2 };
   },
 
+  "supply-zone": (t) => {
+    const b = siteB();
+    // An olive landing mat, staked corners and a cargo X, distinct from the airpad's H.
+    b.block(1.94, 0.08, 1.94, [0, 0.04, 0], 0x454b3f, { bevel: 0.015 });
+    b.box(1.78, 0.016, 1.78, [0, 0.086, 0], 0x687257);
+    for (const side of [-1, 1]) {
+      b.box(0.88, 0.012, 0.105, [0, 0.101, 0.1], HAZ, { rot: [0, side * Math.PI / 4, 0] });
+      for (const end of [-1, 1]) {
+        b.box(0.32, 0.014, 0.055, [side * 0.65, 0.1, end * 0.81], HAZ);
+        b.box(0.055, 0.014, 0.32, [side * 0.81, 0.1, end * 0.65], HAZ);
+        light(b, [side * 0.9, 0.105, end * 0.9], 0.065);
+      }
+    }
+    // Two banded wooden cases on a pallet at the back of the marked area.
+    b.block(0.98, 0.07, 0.42, [-0.24, 0.14, -0.57], 0x64513f);
+    for (const x of [-0.49, 0.01]) {
+      b.block(0.44, 0.27, 0.34, [x, 0.31, -0.57], 0xc19b61, { bevel: 0.018 });
+      for (const dx of [-0.13, 0.13]) b.box(0.043, 0.28, 0.35, [x + dx, 0.31, -0.57], 0x635b49);
+    }
+    // Striped windsock at the opposite corner, visible even with no delivery in flight.
+    b.block(0.21, 0.09, 0.21, [0.56, 0.14, -0.68], t.dark);
+    b.cyl(0.023, 0.032, 0.63, 8, [0.56, 0.49, -0.68], GM_L);
+    b.cyl(0.074, 0.093, 0.14, 10, [0.63, 0.79, -0.68], 0xe46d35, { rot: [0, 0, -1.72] });
+    b.cyl(0.055, 0.074, 0.14, 10, [0.767, 0.77, -0.68], WHITE, { rot: [0, 0, -1.72] });
+    b.cyl(0.034, 0.055, 0.14, 10, [0.905, 0.749, -0.68], 0xe46d35, { rot: [0, 0, -1.72] });
+    const hull = b.build();
+    hull.name = "supply-zone";
+    return { hull, mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 0.89 };
+  },
+
   depot: (t) => {
     const b = siteB();
     b.block(1.92, 0.12, 1.92, [0, 0.06, 0], GM_D, { taper: 0.03, bevel: 0.03 });
@@ -867,7 +905,7 @@ const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
   "assembly-bay": (t) => {
     // a robot works: an open assembly floor under a team gantry, a half-built robot on its cradle
     // (welding arms at it), finished robots charging in lit alcoves along the parts hall behind
-    const f: Faction = teamFaction(t);
+    const f = paintKey(t);
     const b = siteB();
     b.block(1.92, 0.12, 1.92, [0, 0.06, 0], GM_D, { taper: 0.03, bevel: 0.03 });
     b.box(1.7, 0.02, 1.0, [0, 0.125, 0.3], 0x3a3e44);
@@ -942,7 +980,7 @@ const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
     // where a Goliath is built: a 3×3 assembly pad, open front and back (it walks out toward the back of
     // its base), a cradle in the middle between two lattice scaffold towers whose welding arms reach in
     // over it, a luffing crane on the east tower, floor lights down the cradle, armour plates racked on the apron
-    const f: Faction = teamFaction(t);
+    const f = paintKey(t);
     const b = siteB();
     b.block(2.9, 0.14, 2.9, [0, 0.07, 0], GM_D, { taper: 0.02, bevel: 0.04 });
     b.box(2.3, 0.02, 2.82, [0, 0.145, 0], 0x3a3e44);
@@ -1262,7 +1300,7 @@ export interface ModelInstance {
   /** The body (rotates with the hull facing). */
   body: THREE.Group;
   turret: THREE.Object3D | null;
-  rotors: { obj: THREE.Object3D; axis: "y" | "z"; speed: number }[];
+  rotors: { obj: THREE.Object3D; axis: Rotor["axis"]; speed: number }[];
   cargo: THREE.Mesh | null;
   /** The Condor's ramp (pivoting at its hinge), else null. */
   ramp: THREE.Object3D | null;
@@ -1282,12 +1320,12 @@ function def(key: string, make: () => ModelDef): ModelDef {
   return d;
 }
 
-export function unitDef(kind: UnitKind, f: Faction): ModelDef {
-  return def(`u/${f}/${kind}`, () => UNIT_MODELS[kind](TEAMS[f]));
+export function unitDef(kind: UnitKind, paint: ModelPaint): ModelDef {
+  return def(`u/${paint}/${kind}`, () => UNIT_MODELS[kind](MODEL_PAINTS[paint]));
 }
 
-export function buildingDef(kind: BuildingKind, f: Faction): ModelDef {
-  return def(`b/${f}/${kind}`, () => BUILDING_MODELS[kind](TEAMS[f]));
+export function buildingDef(kind: BuildingKind, paint: ModelPaint): ModelDef {
+  return def(`b/${paint}/${kind}`, () => BUILDING_MODELS[kind](MODEL_PAINTS[paint]));
 }
 
 export function uplinkDef(): ModelDef {

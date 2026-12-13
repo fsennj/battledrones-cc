@@ -1,0 +1,68 @@
+{
+  "ba-m60": {
+    "page": "https://os.mod.gov.ba/operativna-komanda/brigada-takticke-podrske/vijesti/default.aspx?id=78770&langTag=bs-BA",
+    "url": "https://os.mod.gov.ba/slike/300426%20KBG%20(7).jpg?px=518",
+    "alt": "M60A3 Patton",
+    "credit": "Ministarstvo odbrane Bosne i Hercegovine"
+  },
+  "ba-hmmwv": {
+    "page": "https://www.mod.gov.ba/aktuelnosti/vijesti/default.aspx?id=86703",
+    "url": "https://www.mod.gov.ba/afoto2016/1907_2.jpg?px=518",
+    "alt": "HMMWV · Transportpritsche",
+    "credit": "Ministarstvo odbrane Bosne i Hercegovine"
+  },
+  "ba-vp": {
+    "page": "https://mod.gov.ba/aktuelnosti/vijesti/?id=113270",
+    "url": "https://mod.gov.ba/afoto2016/10062025%20vozila%201.jpg?px=518",
+    "alt": "Vojna policija · Geländepickup",
+    "credit": "Ministarstvo odbrane Bosne i Hercegovine"
+  },
+  "ba-rettung": {
+    "page": "https://www.mod.gov.ba/aktuelnosti/vijesti/default.aspx?id=116989",
+    "url": "https://www.mod.gov.ba/afoto2016/11122025%20Sanitet%20nasl.jpg?px=518",
+    "alt": "Sanitätsdienst · Kofferwagen",
+    "credit": "Ministarstvo odbrane Bosne i Hercegovine"
+  },
+  "ba-nosila": {
+    "page": "https://www.mod.gov.ba/aktuelnosti/vijesti/default.aspx?id=116989",
+    "url": "https://www.mod.gov.ba/afoto2016/11122025%20Sanitet%201.jpg?px=518",
+    "alt": "Sanitätsdienst · Rolltrage",
+    "credit": "Ministarstvo odbrane Bosne i Hercegovine"
+  },
+  "ba-deminbus": {
+    "page": "https://www.eeas.europa.eu/delegations/bosnia-and-herzegovina/eu-delivers-medical-and-transport-vehicles-bih-armed-forces-support-demining_en",
+    "url": "https://www.eeas.europa.eu/sites/default/files/styles/full_content_width/public/media/2023/020%20Demineing%20eq%20Rajlovac%20photo%20Sulejman%20Omerbasic.jpg?itok=UXOKbfKe",
+    "alt": "Räumdienst · Begleitbus",
+    "credit": "EU Delegation to Bosnia and Herzegovina / Sulejman Omerbašić"
+  },
+  "ba-pjesadija": {
+    "page": "https://www.eeas.europa.eu/delegations/bosnia-and-herzegovina/eu-delivers-medical-and-transport-vehicles-bih-armed-forces-support-demining_en",
+    "url": "https://www.eeas.europa.eu/sites/default/files/styles/hero_inside_content2/public/media/2023/036%20Demineing%20eq%20Rajlovac%20photo.jpg?itok=ud8YttDy",
+    "alt": "OS BiH · Infanterist",
+    "credit": "EU Delegation to Bosnia and Herzegovina / Sulejman Omerbašić"
+  },
+  "ba-garda": {
+    "page": "https://mod.gov.ba/aktuelnosti/vijesti/?id=113270",
+    "url": "https://mod.gov.ba/afoto2016/10062025%20vozila%2011.jpg",
+    "alt": "Počasna jedinica · Ehrenwache",
+    "credit": "Ministarstvo odbrane Bosne i Hercegovine"
+  },
+  "ba-hueyii": {
+    "page": "https://news.bellflight.com/en-US/208300-bell-delivers-huey-ii-to-bosnia-and-herzegovina/",
+    "url": "https://d21buns5ku92am.cloudfront.net/67992/images/412509-B%26H%20Huey%20II-6b6964-large-1640106664.jpg",
+    "alt": "Bell UH-1H-II Huey II",
+    "credit": "Bell"
+  },
+  "ba-galeb": {
+    "page": "https://www.muzejvazduhoplovstva.mod.gov.rs/eng/248/soko-g-2-galeb-248",
+    "url": "https://www.muzejvazduhoplovstva.mod.gov.rs/multimedia/image/2023/sajt%20MV%202023/letelice%20stalna%20postavka/%D0%A1%D0%BE%D0%BA%D0%BE%20%D0%9D-60%20%D0%93-2%20%D0%93%D0%B0%D0%BB%D0%B5%D0%B1.JPG",
+    "alt": "Soko G-2 Galeb · Mostar, historisch",
+    "credit": "Muzej vazduhoplovstva"
+  },
+  "ba-jastreb": {
+    "page": "https://www.muzejvazduhoplovstva.mod.gov.rs/eng/289/j-21-jastreb-289",
+    "url": "https://www.muzejvazduhoplovstva.mod.gov.rs/multimedia/image/2023/sajt%20MV%202023/spoljna%20postavka/%D0%A1%D0%BE%D0%BA%D0%BE%20%D0%8821%20%D0%88%D0%B0%D1%81%D1%82%D1%80%D0%B5%D0%B1.JPG",
+    "alt": "Soko J-21 Jastreb · Mostar, historisch",
+    "credit": "Muzej vazduhoplovstva"
+  }
+}

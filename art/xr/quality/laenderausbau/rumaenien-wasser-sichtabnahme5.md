@@ -1,0 +1,17 @@
+# Rumänische Schiffsmodelle · Romanian ship models
+
+Einzelvergleich vom 28. November 2026. Die Modelle zeigen die Schiffe ab der Wasserlinie. Die Marine veröffentlicht Länge und Breite der drei Vorbilder. Die Höhen der Aufbauten und Masten sind aus den Aufnahmen angenähert.
+
+Individual review on 28 November 2026. These are waterline models. The navy publishes lengths and beams for the three vessels. Deckhouse and mast heights are estimated from the photographs.
+
+| Katalogmodell | Ergebnis | Sichtbefund |
+|---|---|---|
+| [Rahova 176](../../../../RO-Designstudien.html?view=pair#ro-studie-patrol) | **4/5 · Teilbefund** | Der alte Bildlink führte zu mehreren Booten mit anderen Kennungen. Das neue Betreiberfoto zeigt die 176. Der niedrige breite Bug, drei mittlere Frontfenster, zwei hohe Antennen und das offene Achterdeck sind jetzt unterscheidbar. Kennung und Rettungsring sind auch im Schrägblick lesbar. Der Modellbug bleibt eckiger als im Foto. Der Export misst 8,00 × 44,50 × 11,65 m. [Foto der 176](https://www.navy.ro/despre/organizare/flotila_fluviala/images/dn67/176_m.jpg) · [Amtliche Klassenmaße](https://www.navy.ro/despre/organizare/nave_div67.php) |
+| [Mihail Kogălniceanu](../../../../RO-Designstudien.html?view=pair#ro-studie-monitor) | **3/5 · Teilbefund** | Die amtlichen 9 × 52 m ersetzen die früheren 11,8 × 62 m. Das Mittelteil steigt nun in mehreren Stufen zur Brücke und zum offenen Gittermast an. Die Gesamtform ist in der Seitenansicht näher an der Aufnahme von 2024. Die Verbindung zwischen den Deckstufen und kleine Dachaufbauten bleiben schematisch. Die Modellhöhe beträgt geschätzte 12 m. [Seitenansicht 2024](https://commons.wikimedia.org/wiki/File:Romanian_river_monitor_Mihail_Kog%C4%83lniceanu,_Navy_Day_2024.jpg) · [Marineangaben](https://www.navy.ro/despre/organizare/nave_div67.php) |
+| [F221 Regele Ferdinand](../../../../RO-Designstudien.html?view=pair#ro-ferdinand) | **3/5 · Teilbefund** | Die helle vordere Gitterkonstruktion und der dunkle Mast dahinter bilden jetzt zwei unterscheidbare Silhouetten. Die Schrägansicht zeigt auch die umlaufende Brückenverglasung und die hohe Halle vor dem Achterdeck. Das Original hat stärker gegliederte Längsseiten. Dem Export von 14,75 × 148,20 × 33 m liegen amtliche Rumpfmaße und eine geschätzte Höhe zugrunde. [Originalfoto](https://www.navy.ro/despre/organizare/images/p01_m.jpg) · [Schiffsdaten](https://www.navy.ro/despre/organizare/dateF221.php) |
+
+## English
+
+- **Rahova 176, 4/5, partial.** The previous photograph showed a group of boats carrying other hull numbers. The replacement shows 176 itself. The broad low bow, three forward windows, paired tall aerials, hull number and open afterdeck read in the model. The bow is more angular than the prototype. Export dimensions are 8.00 × 44.50 × 11.65 m.
+- **Mihail Kogălniceanu, 3/5, partial.** The published beam and length of 9 × 52 m replace 11.8 × 62 m. The stepped deckhouse now leads up to the bridge and an open mast. Junctions between deck levels and small structures on the roof remain simplified. The model height of 12 m is an estimate.
+- **F221 Regele Ferdinand, 3/5, partial.** The pale forward lattice mast and the dark after mast now have distinct profiles. The glazed bridge and the raised hangar ahead of the stern are visible in the bow-quarter view. The real sides have more relief than the model. Export dimensions of 14.75 × 148.20 × 33 m combine published hull dimensions with an estimated height.

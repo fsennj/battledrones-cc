@@ -46,7 +46,8 @@ export type BuildingKind =
   /** Builds robot infantry. */
   | "assembly-bay"
   /** Top of the tree: builds the Goliath (one per side, always visible to the enemy). */
-  | "gantry";
+  | "gantry"
+  | "supply-zone";
 
 /** Armor classes: weapons deal a damage-type-specific multiple vs each. */
 export type ArmorClass = "light" | "medium" | "heavy" | "structure" | "infantry";

@@ -17,6 +17,9 @@ import {
 export const TICK_RATE = 10;
 export const TICKS_PER_SEC = TICK_RATE;
 
+/** Manual flight limits in model metres above the playfield. */
+export const PILOT_FLIGHT = { ceiling: 80, blockedHover: 4, obstacleHover: 24, metresPerTick: 1, pickupRadiusTiles: 4 } as const;
+
 /** Weapon/armor fields shared by units and armed buildings. */
 export interface ArmedStats {
   targets: TargetDomain;
@@ -208,6 +211,9 @@ export const UNITS: Record<UnitKind, UnitStats> = {
   }
 };
 
+/** A supply zone receives this much scrap per interval (simulation seconds). */
+export const SUPPLY_ZONE = { amount: 200, interval: 60 } as const;
+
 export const BUILDINGS: Record<BuildingKind, BuildingStats> = {
   hq: {
     name: "HQ", role: "Command centre. Builds Harvesters, takes scrap. Lose it and every Goliath, lose the game.",
@@ -233,6 +239,11 @@ export const BUILDINGS: Record<BuildingKind, BuildingStats> = {
   depot: {
     name: "Depot", role: "Forward scrap drop-off. Build it near distant fields.",
     cost: 250, hp: 800, sight: 4, size: 2, buildTime: 10, dropOff: true,
+    targets: "none", dps: 0, range: 0
+  },
+  "supply-zone": {
+    name: "Supply Drop Zone", role: `Delivers ${SUPPLY_ZONE.amount} scrap every ${SUPPLY_ZONE.interval} seconds after placement.`,
+    cost: 400, hp: 650, sight: 4, size: 2, buildTime: 15, requires: ["hq"],
     targets: "none", dps: 0, range: 0
   },
   turret: {

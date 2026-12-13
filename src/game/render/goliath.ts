@@ -7,7 +7,7 @@ import type { Building, Faction, FxEvent, GoliathMode, GoliathWeapon, Unit, Weap
 import { ModelBuilder } from "../three/builder";
 import { GoliathRig, type GoliathGun, type GoliathPose } from "../three/goliath";
 import { clearMat, clearOfFog, setVariant } from "../three/materials";
-import { modelMesh, TRACK, unitScale, type ModelInstance } from "../three/models";
+import { modelMesh, modelPaint, TRACK, unitScale, type ModelInstance } from "../three/models";
 import type { GroundGfx } from "../three/ground-gfx";
 import { Ease } from "../three/tween";
 import type { P3, View } from "../three/view";
@@ -209,7 +209,7 @@ export class GoliathView {
   ) {
     this.id = u.id;
     this.faction = u.faction;
-    this.rig = new GoliathRig(u.faction);
+    this.rig = new GoliathRig(modelPaint(u.faction, host.world.ops?.id));
     this.rig.root.scale.setScalar(unitScale("goliath"));
     clearOfFog(this.rig.root);
     this.rig.onStep = (_i, p) => this.footfall(p);

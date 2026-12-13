@@ -1,0 +1,25 @@
+*-Designstudien.html -text -diff linguist-generated=true
+*.glb binary
+*.blend binary
+# Source bytes are part of the published SHA-256 ratings.
+src/catalog/model-bounds.ts text eol=lf
+src/catalog/rail-models.ts text eol=lf
+src/catalog/scale-reference.ts text eol=lf
+src/catalog/studies.ts text eol=lf
+src/game/render/goliath.ts text eol=crlf
+src/game/three/builder.ts text eol=crlf
+src/game/three/goliath.ts text eol=crlf
+src/game/three/infantry.ts text eol=lf
+src/game/three/materials.ts text eol=crlf
+src/game/three/models.ts text eol=crlf
+src/game/three/stage.ts text eol=crlf
+src/game/three/textures.ts text eol=crlf
+src/game/three/tween.ts text eol=crlf
+src/game/three/view.ts text eol=crlf
+src/models.ts text eol=lf
+src/sim/balance.ts text eol=crlf
+src/unit-info.ts text eol=crlf
+src/xr/achensee-ship.ts text eol=lf
+src/xr/tirol-metric-vehicles.ts text eol=lf
+src/xr/tirol-rail.ts text eol=lf
+src/xr/tirol-road-vehicles.ts text eol=lf

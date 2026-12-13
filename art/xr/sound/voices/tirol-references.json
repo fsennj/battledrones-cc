@@ -1,0 +1,13 @@
+{
+  "source": "https://padlet.com/faal/authentische-materialien-und-hortexte-taldgb5gzljbbn6",
+  "licenseSource": "https://www.alphabetisierung.at/lernmaterial/authentische-materialien-verkehr-dialekt-und-hoertexte-fuer-tirol/",
+  "credit": "Frauen aus allen Ländern · CC BY laut Katalog · gekürzt",
+  "clips": {
+    "de-AT.wasp.select": {"speaker": "Steffi", "region": "Billerseetal", "start": 93.73, "end": 97.35, "topic": "Begrüßung im Dialekt („Was geht’s?“)"},
+    "de-AT.wasp.move": {"speaker": "Hanna", "region": "Tannheimer Tal", "start": 89.03, "end": 97.9, "topic": "Richtungen im Dialekt („aui“, „achi“, „umi“)"},
+    "de-AT.condor.ready": {"speaker": "Steffi", "region": "Billerseetal", "start": 17.19, "end": 19.54, "topic": "Kurze Aussage über den eigenen Dialekt"},
+    "de-AT.condor.move": {"speaker": "Marie", "region": "Raum Innsbruck", "start": 99.15, "end": 102.28, "topic": "Eine Bitte mit Ortsangabe („da hinten“)"},
+    "de-AT.relay.radio": {"speaker": "Marie", "region": "Raum Innsbruck", "start": 84.27, "end": 86.55, "topic": "Kurze Bestätigung („Ja, sicher“)"},
+    "de-AT.command.complete": {"speaker": "Marie", "region": "Raum Innsbruck", "start": 14.09, "end": 24.19, "topic": "Zusammenhängende Erklärung in ruhiger Sprechlage"}
+  }
+}

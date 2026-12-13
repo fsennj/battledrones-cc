@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Austrian Armed Forces · 3D design studies">Bundesheer · 3D-Designstudien</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;color:#f1f1e7;background:#151b1a}
+*{box-sizing:border-box}body{margin:0}main{max-width:1450px;margin:auto;padding:clamp(16px,4vw,60px)}
+header{border-bottom:1px solid #46534b;margin-bottom:24px;padding-bottom:14px}
+header small{font-weight:650;color:#cfb87b;letter-spacing:.13em;text-transform:uppercase}
+h1,h2{line-height:1.08;margin:.35em 0}h1{font-size:clamp(30px,4vw,60px);letter-spacing:-.045em}
+section{display:grid;grid-template-columns:minmax(230px,.77fr) minmax(0,2.1fr);gap:clamp(16px,3vw,42px)}
+aside{max-width:440px}label{display:block;margin:0 0 12px;font-size:.85rem;color:#d3dcce}
+select,button{font:inherit;background:#25322e;color:#f1f1e7;border:1px solid #52615a;border-radius:5px;padding:8px 12px}
+select{display:block;width:100%;margin-top:4px}button{cursor:pointer}button[aria-pressed=true]{background:#d6e4c1;color:#182115}
+a{color:#c8e8d3;text-underline-offset:3px}p{margin:.65em 0}h2{margin-top:1.2em;font-size:1.65rem}
+#dimensions,#notes,footer{color:#bac6bf;font-size:.86rem}figure{margin:0;min-width:0}
+#stage{height:clamp(330px,60vh,740px);border-radius:8px;overflow:hidden;position:relative;background:#374341}
+canvas{display:block;width:100%;height:100%;touch-action:none}#status{position:absolute;top:12px;left:12px;background:#17221e;padding:4px 8px}#status:empty{display:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}footer{border-top:1px solid #46534b;margin-top:28px;padding-top:12px}
+@media(max-width:750px){section{display:flex;flex-direction:column;gap:12px}aside{max-width:none}h2{margin-top:.55em}#stage{height:45vh;min-height:260px}}
+
+[hidden]{display:none!important}
+.model-nav{display:flex;align-items:center;gap:.55rem}#position{color:#bac6bf;font-variant-numeric:tabular-nums}
+#stage{--split:50%}#model-pane{position:absolute;inset:0}
+#photo-pane{position:absolute;inset:0;background:#222b29;pointer-events:none}
+#photo-pane img{width:100%;height:100%;object-fit:contain;display:block}
+#stage[data-layout=pair] #model-pane{right:50%}
+#stage[data-layout=pair] #photo-pane{left:50%;border-left:1px solid #9cac9f}
+#stage[data-layout=wipe] #photo-pane{clip-path:inset(0 0 0 var(--split))}
+#seam{position:absolute;top:0;bottom:0;left:var(--split);width:2.4rem;transform:translateX(-50%);background:linear-gradient(to right,transparent calc(50% - 1px),white 50%,transparent calc(50% + 1px));cursor:ew-resize;touch-action:none}
+#seam::after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#d6e4c1;border-radius:16px;padding:1px 7px;color:#17221e}
+#photo-state{position:absolute;inset:0;align-content:center;text-align:center;color:#dfdfd5;padding:1rem;background:#222b29}
+#photo-meta,#photo-help{font-size:.85rem;color:#bac6bf;margin:8px 0}
+.layout-label{display:inline-flex;align-items:center;gap:6px;margin:0}.layout-label select{margin:0;width:auto;max-width:100%}
+#slider-label{display:flex;align-items:center;gap:.8rem;margin-top:.8rem}#split{flex:1;accent-color:#c6daac;min-width:80px}
+@media(max-width:750px){#stage[data-layout=pair]{height:clamp(260px,43vh,420px)}}
+.catalog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}.language-picker{min-width:6rem;margin:0}.language-picker select{margin:0}
+</style>
+<!--THREE_LICENSE-->
+</head>
+<body><main>
+<header class="catalog-header"><div><small data-en="Battle Drones Tirol · Model catalogue">Battle Drones Tirol · Modellkatalog</small><h1 data-en="Austrian Armed Forces design studies">Bundesheer-Designstudien</h1></div><label class="language-picker"><span data-en="Language">Sprache</span><select id="language"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select></label></header>
+<section data-en-aria="Model selection and viewer" aria-label="Modellauswahl und Ansicht">
+<aside><label><span data-en="Category">Kategorie</span><select id="category"></select></label><label><span data-en="Model">Modell</span><select id="model"></select></label>
+<div class="model-nav" data-en-aria="Browse models" aria-label="Modelle durchschalten"><button id="previous" data-en-title="Previous model (←)" data-en-aria="Previous model" type="button" aria-label="Vorheriges Modell" title="Vorheriges Modell (←)">←</button><output id="position" aria-live="polite"></output><button id="next" data-en-title="Next model (→)" data-en-aria="Next model" type="button" aria-label="Nächstes Modell" title="Nächstes Modell (→)">→</button></div>
+<h2 id="title"></h2><p id="description"></p><p id="dimensions"></p>
+<p><a id="source" target="_blank" rel="noopener noreferrer"></a></p></aside>
+<figure><div id="stage"><div id="model-pane"><canvas data-en-aria="Rotatable 3D model" aria-label="Drehbare Modellansicht"></canvas></div>
+<div id="photo-pane" hidden><img id="original" alt="" referrerpolicy="no-referrer"><span id="photo-state" role="status"></span></div><div id="seam" aria-hidden="true" hidden></div><span id="status" role="status"></span></div>
+<label id="slider-label" hidden><span data-en="Photo">Foto</span><input id="split" type="range" min="0" max="100" value="50" aria-label="Sichtbarer Modellanteil" data-en-aria="Visible model percentage"><span data-en="Model">Modell</span></label>
+<div class="toolbar"><label class="layout-label"><span data-en="View">Ansicht</span><select id="layout"><option value="solo" data-en="Model only">Nur Modell</option><option value="pair" data-en="Model and photo side by side">Modell und Foto nebeneinander</option><option value="wipe" data-en="Photo comparison slider">Foto-Schieberegler</option></select></label><button id="compare" type="button" aria-pressed="false" data-en="Scale comparison">Maßstabsvergleich</button><button id="reset" type="button" data-en="Reset view">Ansicht zurücksetzen</button></div>
+<p id="photo-help"></p><p id="photo-meta" hidden><a id="photo-source" target="_blank" rel="noopener noreferrer"></a></p>
+<figcaption id="notes"><span data-en="Drag to rotate, right-drag to pan and scroll to zoom. On a touchscreen, use two fingers to zoom or pan.">Ziehen zum Drehen, rechts ziehen zum Verschieben, Mausrad zum Zoomen. Am Touchscreen mit zwei Fingern zoomen oder verschieben.</span><p id="references" hidden></p></figcaption>
+</figure></section>
+<footer data-en="Game models from the Tirol project. The Alpine transport truck and logistics hall use parts from Kenney’s Space Kit and Factory Kit (CC0). 3D viewer built with Three.js.">Spielmodelle aus dem Tirol-Projekt. Alpen-Transporter und Alpine Logistikhalle verwenden Bauteile aus Kenneys Space Kit und Factory Kit (CC0). 3D-Ansicht mit Three.js.</footer>
+</main><!--MODELS--><!--VIEWER--></body></html>

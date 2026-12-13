@@ -89,7 +89,8 @@ const POWER_BITS = 2;
 export const TABLES_COMPLETE: [
   | Exclude<Command["type"], (typeof COMMAND_TYPES)[number]>
   | Exclude<UnitKind, (typeof UNIT_KINDS)[number]>
-  | Exclude<BuildingKind, (typeof BUILDING_KINDS)[number]>
+  // The supply zone belongs to the local campaign catalogue.
+  | Exclude<BuildingKind, (typeof BUILDING_KINDS)[number] | "supply-zone">
   | Exclude<PowerKind, (typeof POWER_KINDS)[number]>
 ] extends [never]
   ? true

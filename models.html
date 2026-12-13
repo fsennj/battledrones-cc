@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070a10" />
-    <title>Battle Drones — 3D Models</title>
+    <title>Battle Drones – 3D-Modelle</title>
     <link rel="icon" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <style>
@@ -54,6 +54,7 @@
       }
       .head h3 { font-size: 20px; }
       .role { color: var(--dim); font-size: 14px; }
+      .study-meta a { color: var(--blue); }
       .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
       .tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); }
       .tag.tech { color: var(--gold); border-color: rgba(255, 214, 110, 0.4); }
@@ -103,6 +104,10 @@
       .controls button.green[aria-pressed="true"] { background: #1c4a2a; border-color: #4fd86a; }
       .controls button.purple[aria-pressed="true"] { background: #3a2160; border-color: #b685ff; }
       .nogl { margin: auto; padding: 24px; color: var(--dim); text-align: center; }
+      #model-scale-mode{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:14px 0;}
+      #model-scale-mode button{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:6px 12px;font:inherit;cursor:pointer}
+      #model-scale-mode button[aria-pressed=true]{background:#20405b;border-color:#78b9df}
+      .scale-caption{font-size:12px;line-height:1.45;padding:6px 10px;color:#c2cfe0;background:#101a29}
       @media (max-width: 820px) {
         .row { grid-template-columns: minmax(0, 1fr); }
         .viewer { min-height: 0; }
@@ -113,19 +118,37 @@
   <body>
     <main>
       <header>
-        <h1>Battle Drones — 3D Models</h1>
-        <p>
-          Every unit's and building's in-game 3D model, beside what it does. Drag a model to turn it, pinch or ⌃-scroll to zoom, and
-          play its animations: driving, aiming, firing, marching, flying, anchoring, a Gantry building a Goliath. The same models and animation rigs
-          the battlefield uses. <a href="./">Back to the game</a> · <a href="./vehicles.html">Vehicles</a>
-        </p>
+        <div class="catalog-masthead"><h1 data-de="Battle Drones – 3D-Modelle" data-en="Battle Drones – 3D Models">Battle Drones – 3D-Modelle</h1>
+          <label class="locale-picker"><span data-de="Sprache" data-en="Language">Sprache</span>
+            <select id="catalog-language"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select>
+          </label>
+        </div>
+        <p><span data-de="Drehbare Spielmodelle mit Animationen, Maßstabsvergleich und Quellen zu den Vorbildern." data-en="Explore the game models, animations, scale comparisons and visual references.">Drehbare Spielmodelle mit Animationen, Maßstabsvergleich und Quellen zu den Vorbildern.</span>
+          <a href="./" data-de="Zum Spiel" data-en="Back to the game">Zum Spiel</a> · <a href="./vehicles.html" data-de="Fahrzeugdaten" data-en="Vehicle data">Fahrzeugdaten</a></p>
         <div class="tabs" role="tablist">
-          <button type="button" role="tab" data-tab="units" aria-controls="tab-units">Units</button>
-          <button type="button" role="tab" data-tab="buildings" aria-controls="tab-buildings">Buildings</button>
+          <button type="button" role="tab" data-tab="units" aria-controls="tab-units" data-de="Einheiten" data-en="Units">Einheiten</button>
+          <button type="button" role="tab" data-tab="buildings" aria-controls="tab-buildings" data-de="Gebäude" data-en="Buildings">Gebäude</button>
+          <button type="button" role="tab" data-tab="studies" aria-controls="tab-studies" data-de="Studien" data-en="Design studies">Studien</button>
+          <button type="button" role="tab" data-tab="land-at" aria-controls="country-catalog" data-de="Länderkatalog" data-en="Country catalog">Länderkatalog</button>
+        </div>
+        <div id="model-scale-mode" role="group">
+          <button type="button" data-mode="solo" aria-pressed="false" data-de="Nur Modell" data-en="Model only">Nur Modell</button>
+          <button type="button" data-mode="compare" aria-pressed="true" data-de="Größenvergleich" data-en="Scale comparison">Größenvergleich</button>
         </div>
       </header>
+      <section id="country-catalog" role="tabpanel" hidden>
+        <h2 data-de="Modelle nach Land" data-en="Models by country">Modelle nach Land</h2>
+        <div class="catalog-filters">
+          <label><span data-de="Land" data-en="Country">Land</span><select id="catalog-country"></select></label>
+          <label><span data-de="Kategorie" data-en="Category">Kategorie</span><select id="catalog-category"></select></label>
+          <label><span data-de="Suche" data-en="Search">Suche</span><input id="catalog-search" type="search"></label>
+        </div><p id="catalog-count" role="status"></p>
+      </section>
       <div id="tab-units" role="tabpanel"><nav></nav><div class="rows"></div></div>
       <div id="tab-buildings" role="tabpanel" hidden><nav></nav><div class="rows"></div></div>
+      <div id="tab-studies" role="tabpanel" hidden><nav></nav><div class="rows"></div></div>
+      <section id="catalog-sources" hidden><h2 data-de="Recherchevorlagen" data-en="Research references">Recherchevorlagen</h2>
+        <p data-de="Quellen für die Modellierung, ohne 3D-Ansicht." data-en="Sources for future models. Research notes and original link titles are in German.">Quellen für die Modellierung, ohne 3D-Ansicht.</p><ul></ul></section>
     </main>
     <script type="module" src="/src/models.ts"></script>
   </body>
