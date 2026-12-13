@@ -47,6 +47,10 @@ try {
   await page.locator("[data-tab=buildings]").click();
   assert.match(await page.locator("#hq .role").textContent(),/Kommandozentrale/);
   assert.match(await page.locator("#hq .stats").textContent(),/Bauzeit/);
+  await page.locator("[data-tab=units]").click();
+  await page.locator("#juggernaut").scrollIntoViewIfNeeded();
+  await page.locator("#juggernaut .scale-caption").waitFor();
+  await page.locator("[data-tab=buildings]").click();
   await page.locator("#wall").scrollIntoViewIfNeeded();
   await page.locator("#wall .scale-caption").waitFor();
   await page.locator('#tab-buildings a[href$="#supply-zone"]').click();

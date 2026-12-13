@@ -107,7 +107,7 @@ export const FEATURES: Record<UnitKind, string[]> = {
 
 export const GROUPS: { title: string; kinds: UnitKind[] }[] = [
   { title: "Built at the HQ", kinds: ["harvester"] },
-  { title: "Fab Plant — ground vehicles", kinds: ["stinger", "flak-crawler", "mortar", "mastodon", "lancer"] },
+  { title: "Fab Plant — ground vehicles", kinds: ["stinger", "flak-crawler", "mortar", "mastodon", "lancer", "juggernaut"] },
   { title: "Assembly Bay — robot infantry", kinds: ["trooper", "rocket-squad", "sniper", "engineer"] },
   { title: "Airpad — flying drones", kinds: ["scout", "wasp", "raptor", "hornet", "mender", "condor"] },
   { title: "Gantry — Goliath", kinds: ["goliath"] }
