@@ -1,0 +1,10 @@
+{
+  "clips": {
+    "de-AT.wasp.select": {"speaker": "Steffi", "region": "Billerseetal", "start": 96.22, "end": 97.42, "text": "Was geht’s?", "context": "Kurze Begrüßung beim Anwählen"},
+    "de-AT.wasp.move": {"speaker": "Hanna", "region": "Tannheimer Tal", "start": 92.31, "end": 93.05, "text": "Aui!", "context": "Richtungsruf für eine Bewegung hinauf"},
+    "de-AT.condor.ready": {"speaker": "Hanna", "region": "Tannheimer Tal", "start": 132.62, "end": 133.54, "text": "Das funktioniert.", "context": "Kurze Funktionsbestätigung als Bereitschaftscue"},
+    "de-AT.condor.move": {"speaker": "Marie", "region": "Raum Innsbruck", "start": 101.23, "end": 102.27, "text": "Da hinten.", "context": "Ortsangabe als kurzer Zielhinweis"},
+    "de-AT.relay.radio": {"speaker": "Marie", "region": "Raum Innsbruck", "start": 84.27, "end": 85.17, "text": "Ja, sicher.", "context": "Bestätigung als Kurzantwort beim Funkcheck"},
+    "de-AT.command.complete": {"speaker": "Marie", "region": "Raum Innsbruck", "start": 130.64, "end": 131.65, "text": "Gern.", "context": "Höfliche Antwort am Gesprächsende als Platzhalter für den Abschluss"}
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "f930-leopold-i": [
+    16.8,
+    122.3,
+    39
+  ],
+  "rv-belgica": [
+    16.8,
+    71.4,
+    25
+  ],
+  "mercator": [
+    11.8,
+    78.4,
+    41
+  ],
+  "o-129-amandine": [
+    8.4,
+    36,
+    17
+  ],
+  "iveco-lmv-lynx": [
+    2.05,
+    4.79,
+    2.12
+  ],
+  "minerva-tt": [
+    1.68,
+    3.62,
+    1.96
+  ],
+  "leopard-1be": [
+    3.37,
+    9.54,
+    2.62
+  ],
+  "unimog-1-9-t": [
+    2.33,
+    5.55,
+    2.69
+  ],
+  "kusttram": [
+    2.4,
+    31.4,
+    3.5
+  ],
+  "tankloschfahrzeug-der-hilfeleistungszone": [
+    2.52,
+    8.04,
+    3.31
+  ],
+  "hafenstapler": [
+    2.35,
+    5.8,
+    3.9
+  ],
+  "siai-marchetti-sf-260": [
+    8.35,
+    7.1,
+    2.41
+  ],
+  "gloster-meteor-f-8": [
+    11.32,
+    13.59,
+    3.96
+  ],
+  "westland-sea-king-mk-48": [
+    17.223,
+    22.074,
+    5.1
+  ],
+  "stampe-sv-4": [
+    8.39,
+    6.9,
+    2.77
+  ],
+  "c-130h": [
+    40.4,
+    29.8,
+    11.65
+  ],
+  "palastwache": [
+    0.799,
+    0.476,
+    1.95
+  ],
+  "feuerwehr": [
+    0.688,
+    0.546,
+    1.78
+  ],
+  "sea-king-flugbesatzung": [
+    0.738,
+    0.469,
+    1.78
+  ],
+  "hafenlotse-von-der-schelde": [
+    0.723,
+    0.639,
+    1.78
+  ],
+  "sanitatsdienst": [
+    0.767,
+    0.52,
+    1.78
+  ],
+  "atomium": [
+    84.47,
+    94.75,
+    102
+  ],
+  "flamisches-treppengiebelhaus": [
+    7.4,
+    14,
+    12
+  ],
+  "flamischer-belfried": [
+    16,
+    16,
+    91
+  ],
+  "kusttram-depot": [
+    32,
+    54,
+    10
+  ],
+  "antwerpener-hafenschuppen": [
+    14,
+    53,
+    8
+  ],
+  "hilfeleistungszone": [
+    28,
+    22,
+    9
+  ],
+  "schelde": [
+    1.65,
+    1.65,
+    3.22
+  ],
+  "rolltreppe-fur-das-vorfeld": [
+    1.25,
+    3.2,
+    2.46
+  ],
+  "tragkraftspritze-der-feuerwehr": [
+    0.44,
+    0.745,
+    0.59
+  ],
+  "kaispill": [
+    1.15,
+    1.24,
+    0.97
+  ],
+  "korbtrage-der-seenotrettung": [
+    0.65,
+    2.15,
+    0.19
+  ],
+  "rollbarer-vorfeldstrahler": [
+    1.53,
+    2.26,
+    5.68
+  ],
+  "pollux": [
+    8.6,
+    52,
+    15.2
+  ],
+  "dingo": [
+    2.39,
+    6.08,
+    2.86
+  ],
+  "piranha": [
+    2.66,
+    7.25,
+    2.6
+  ],
+  "atlas": [
+    42.4,
+    45.1,
+    14.7
+  ],
+  "falcon": [
+    9.96,
+    15.03,
+    5.09
+  ],
+  "nh90": [
+    16.3,
+    20.039,
+    5.31
+  ],
+  "halle": [
+    19,
+    43,
+    15
+  ],
+  "station": [
+    12,
+    11,
+    8.8
+  ],
+  "boot": [
+    2.8,
+    7.7,
+    2.25
+  ],
+  "deck": [
+    0.738,
+    0.439,
+    1.8
+  ],
+  "crew": [
+    0.726,
+    0.525,
+    1.78
+  ],
+  "wagen": [
+    1.32,
+    3.35,
+    1.53
+  ]
+}

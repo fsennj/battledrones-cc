@@ -1,0 +1,56 @@
+{
+  "de-AT": {
+    "language": "German",
+    "voices": {
+      "wasp": { "rank": "Gefreiter", "style": "A young adult man from Innsbruck speaking colloquial North Tyrolean Bavarian. Say the written dialect forms exactly, including brief i for ich and iatz for jetzt. Close, dry crew speech, a touch gruff, with a brisk pickup and a relaxed falling finish." },
+      "condor": { "rank": "Wachtmeister", "style": "An Austrian woman from the Inntal speaking lightly Tyrolean German. Practical and unflustered, with one distinct stress per short clause and small natural pauses." },
+      "relay": { "rank": "Hauptmann", "style": "An Austrian woman in a calm professional register, speaking Austrian Standard German with a light western Austrian cadence. Give a concise report in two clearly articulated groups." },
+      "command": { "rank": "Oberst", "style": "An experienced Austrian man speaking measured Austrian Standard German. Formal briefing cadence, an unforced pause between the sentences and a warm, quiet finish." }
+    },
+    "lines": [
+      {"unit":"wasp","event":"select","text":"Passt, i bin so weit.","seed":2217},
+      {"unit":"wasp","event":"move","text":"Iatz leg i los."},
+      {"unit":"wasp","event":"banter","text":"Heint blast's gscheit da heroben."},
+      {"unit":"condor","event":"ready","text":"Ladung sitzt. Mir sein startklar."},
+      {"unit":"condor","event":"move","text":"Geht klar. Mir fliegen zum Sammelpunkt."},
+      {"unit":"relay","event":"radio","text":"Funküberprüfung erledigt. Empfang ist klar."},
+      {"unit":"command","event":"complete","text":"Der Übungsauftrag ist erfüllt. Ich danke allen Besatzungen für die sorgfältige Arbeit."}
+    ]
+  },
+  "gsw-CH": {
+    "language": "German",
+    "voices": {
+      "wasp": { "rank": "Soldat", "style": "A young adult man speaking everyday Zürich German, Züridütsch. Keep the written dialect words and long vowels. Informal, lightly dry, with a quick first beat and an easy falling end." },
+      "condor": { "rank": "Wachtmeister", "style": "A woman speaking Zürich German to her crew. Keep the written dialect forms. Practical and to the point, two short clauses with an audible pause." },
+      "relay": { "rank": "Hauptmann", "style": "A Swiss woman speaking Swiss Standard German to a multilingual team. Concise and precise, natural Swiss cadence, distinct final consonants." },
+      "command": { "rank": "Oberst", "style": "An experienced Swiss man speaking Swiss Standard German. Measured and formal, with clear vowels, one gentle pause and understated warmth." }
+    },
+    "lines": [
+      {"unit":"wasp","event":"select","text":"Bin parat. Was git's?"},
+      {"unit":"wasp","event":"move","text":"Guet, ich flüüge los."},
+      {"unit":"wasp","event":"banter","text":"Da obe windet's. Heb di fescht."},
+      {"unit":"condor","event":"ready","text":"D Ladig isch fescht. Mir sind parat.","seed":2217},
+      {"unit":"condor","event":"move","text":"Verstande. Mir flüüged zum Sammelpunkt."},
+      {"unit":"relay","event":"radio","text":"Empfang klar. Die Funkverbindung steht."},
+      {"unit":"command","event":"complete","text":"Die Übung ist abgeschlossen. Besten Dank für Ihre Arbeit."}
+    ]
+  },
+  "it-IT": {
+    "language": "Italian",
+    "voices": {
+      "wasp": { "rank": "Soldato", "style": "A young man from northern Italy speaking casual contemporary Italian. Quick, slightly rough crew banter, natural connected speech, an easy falling finish." },
+      "condor": { "rank": "Sergente", "style": "A northern Italian woman speaking clear Italian to her crew. Short and matter-of-fact, with a pause after the load report." },
+      "relay": { "rank": "Capitano", "style": "An Italian woman speaking in a professional register. Calm report cadence, evenly spaced information, clear stressed vowels." },
+      "command": { "rank": "Colonnello", "style": "An experienced Italian man. Formal standard Italian diction, measured phrasing, low-key authority, with a brief pause before thanking the crews." }
+    },
+    "lines": [
+      {"unit":"wasp","event":"select","text":"Eccomi, dimmi pure."},
+      {"unit":"wasp","event":"move","text":"Va bene, parto."},
+      {"unit":"wasp","event":"banter","text":"Accidenti, qui tira un vento che ti porta via."},
+      {"unit":"condor","event":"ready","text":"Carico fissato. Pronti a partire."},
+      {"unit":"condor","event":"move","text":"Ricevuto. Verso il punto di raccolta."},
+      {"unit":"relay","event":"radio","text":"Prova radio completata. La ricezione è chiara."},
+      {"unit":"command","event":"complete","text":"L’esercitazione è conclusa. Ringrazio tutti gli equipaggi per il lavoro svolto."}
+    ]
+  }
+}

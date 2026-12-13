@@ -1,0 +1,69 @@
+# Qualitätsstandard für die Ländermodelle · Country model quality standard
+
+[Deutsch](#deutsch) · [English](#english) · [Länderauswahl / Country index](../../../Laenderkatalog.html)
+
+[Beispieltafel mit sechs Ansichten je Modell / Sample sheet with six views per model](katalog-sechs-ansichten.jpg)
+
+[Einzelnoten von Codex und Claude im direkten Vergleich / Individual Codex and Claude ratings](katalog-modellnoten.html)
+
+Die [Vorher-Nachher-Tafel](katalog-vier-modellkorrekturen.jpg) zeigt die vier früher mit 1/5 bewerteten Modelle in denselben beiden Katalogansichten. / The [before-and-after sheet](katalog-vier-modellkorrekturen.jpg) shows the four models previously scored 1/5 in the same two catalogue views.
+
+Prüfstand 9. Dezember 2026. Seit dem 28. November erhielten alle **2.443 3D-Modelle** je eine begründete Note von Codex und Claude Sonnet. Der Bericht umfasst 2.392 Einträge aus 53 Offline-Länderkatalogen, 17 weitere ausgelieferte GLBs und 34 Modelle, die der Hauptbetrachter direkt aus Code erzeugt. Beide Urteile gehören zur gleichen Modellversion. Der Bericht verknüpft sie mit der SHA-256-Prüfsumme des GLBs oder der beteiligten Quellmodule. Bei 2.367 Modellen sah Claude ein zusätzliches Vergleichsbild. Bei 76 Modellen lagen ihm die gerenderten Ansichten vor. Der Filter „Weitere Spielemodelle“ zeigt die 51 zusätzlichen Modelle mit ausklappbaren Ansichten. Der technische Bestandsabgleich läuft mit `node tools/bundesheer-katalog/pruefe-modellnoten.mjs`.
+
+Review status on 9 December 2026. Since 28 November, Codex and Claude Sonnet have independently scored all **2,443 3D models**. The report covers 2,392 entries in 53 offline country catalogues, 17 additional shipped GLBs and 34 models generated from code by the main viewer. Both reviews refer to the same model revision and record the SHA-256 of the export or its source modules. Claude saw an additional reference image for 2,367 models and used the rendered views alone for 76. The “Other game models” filter shows the 51 additional models with expandable previews. Run `node tools/bundesheer-katalog/pruefe-modellnoten.mjs` to check the inventory, hashes and both ratings.
+
+**Messung / Measurement.** Die gespeicherten Claude-Belege führen `claude-sonnet-5-5`. Über Erstbewertungen und gespeicherte Nachläufe summiert die gemeldete Modelllaufzeit sich auf 53,1 Minuten, bei 339.967 Ausgabetokens und 1.907.297 für den Eingabecache geschriebenen Tokens. Parallele Aufrufe sind einzeln gezählt. Für die Codex-Benotung liegt keine getrennte Tokenmessung vor. / Claude receipts include initial and retained repeat reviews. Their durations are summed across parallel requests. A separate Codex token count for grading is unavailable.
+
+## Deutsch
+
+Dieser Maßstab gilt für **jedes Modell in jedem Länderkatalog**, auch für Bestandsmodelle und Varianten. Griechenland gibt die Vergleichsgröße für den Umfang. Die österreichischen Modelle geben vor, welche Merkmale am Tisch lesbar sein sollen. Der [österreichische Fotoabgleich](bundesheer/FOTOABGLEICH.md) benennt auch Vereinfachungen dieser Referenzen.
+
+| Prüfpunkt | Vergleich am österreichischen Modell | Bestehensbedingung am zu prüfenden Modell |
+|---|---|---|
+| Identität und Silhouette | [Pandur](../../../Bundesheer-Designstudien.html#heer-pandur), [Husar und Dingo im Vergleich](bundesheer/husar-dingo-vergleich.jpg) | Typ, Ausführung und Epoche sind benannt. Aus Front-, Seiten- und schräger Ansicht stimmen die formprägenden Baugruppen. In der Einzelansicht lässt sich die nächstähnliche Variante an mindestens einem belegten Formunterschied erkennen. |
+| Modellierte Bauteile | [Bergepanzer und Sandviper](bundesheer/greif-sandviper-vergleich.jpg) | Am realen Typ drei sichtbare Merkmale bestimmen und am Modell wiederfinden, etwa Radkasten, Kabinenform und Heckaufbau. Bei einem einfachen Gegenstand genügen dessen tatsächlich vorhandene Merkmale. Schlitze haben einen Schattenrand, Fenster einen Rahmen, Geräte nachvollziehbare Halterungen. |
+| Werkstoffe und Lesbarkeit | [Ruhestellung der Scheibenwischer](bundesheer/scheibenwischer-parkstellung.jpg) | Glas, Reifen, Lack und Anbauteile bleiben bei der festen Katalogbeleuchtung unterscheidbar. Wischer liegen mit erkennbarem Drehpunkt am Scheibenrand. Anschriften und Farben entsprechen der abgebildeten Ausführung. |
+| Maßstab und Kontakt | [MAN 14.280](../../../Bundesheer-Designstudien.html#heer-man) | Katalogmaße folgen der exportierten Hülle in Metern. Bei belegten Vorbildmaßen dieselbe Messweise vergleichen und Abweichungen über 3 % je Achse erklären oder korrigieren. Antennen, Rotorstellung, Wasserlinie und ausgefahrene Geräte gesondert benennen. Entwurfsmaße kennzeichnen. |
+| Beleg und Entscheidung | [Foto-/Modellvergleich](../../../Bundesheer-Designstudien.html?view=pair#heer-husar) | Quelle und Variante zuordnen, Original und gerendertes Modell nebeneinander betrachten. Für verdeckte, identitätsprägende Teile eine zweite Blickrichtung heranziehen. Die Prüfnotiz nennt IDs, Referenzen, erkannte Merkmale, Abweichungen und Ergebnis nach dem letzten Export. |
+
+**Prüfpunkte je Modellfamilie**
+
+| Modellfamilie | Im Bild prüfen |
+|---|---|
+| Rad- und Kettenfahrzeug | Achsen oder Laufrollen zählen. Radstand, Radfreiraum, Wannenhöhe, Kabine und Aufbauten von beiden Enden vergleichen. |
+| Fluggerät | Flügelgrundriss von oben, Triebwerkszahl und -position, Leitwerk, Kanzel und Fahrwerk prüfen. Bei Hubschraubern zusätzlich Rotoren, Rumpftüren und Kufen oder Räder. |
+| Schiff und Boot | Wasserlinie, Bug- und Heckprofil, Zahl und Lage von Masten, Brücke, Schornsteinen und Aufbauten prüfen. Das Deck von oben auf Arbeitsflächen, Öffnungen oder Landeflächen ansehen. |
+| Figur | Haltung, Proportion, Kopfbedeckung und Rollenmerkmal prüfen. Hände müssen mit getragenem Gerät in Kontakt stehen. |
+| Gebäude und Brücke | Grundriss, Dach oder Bogenprofil, Geschossgliederung, Öffnungen und tragende Teile prüfen. Bei Brücken Stützen, freie Spannweite und Anschlüsse unter dem Deck ansehen. |
+| Gerät | Stütz- und Auflagepunkte, Gelenke und Bedienseite prüfen. Beim einfachen Pfahl oder Seil ist der richtige Querschnitt aussagekräftiger als die Zahl der Polygone. |
+
+**Ablauf.** Für die technische Prüfung im Checkout `node tools/bundesheer-katalog/test-laender.mjs` starten. Einzelne Länder lassen sich als Codes übergeben, etwa `AT IT DK`. Der Test öffnet die ausgelieferte HTML-Datei offline, vergleicht eingebettete GLBs byteweise mit den Downloads und kontrolliert Maße, Bodenkontakt, Sprachwechsel und Quellenlinks. Er rendert Einzelmodell, −Z, +X, +Z, Draufsicht und Größenvergleich mit Person (1,75 m), Pkw (4,50 m) und Haus (10 × 8 × 7,20 m). Die Bildtafeln und datierten Modellprüfungen mit SHA-256 liegen in `node_modules/.cache/laender-qs/`.
+
+**Abnahme.** „Technisch geprüft“ gilt für die getestete Datei. „Mit Vorbild verglichen“ gilt für die im Sichtbefund genannten Modell-IDs und Ansichten. „Detailstandard erreicht“ verlangt beide Prüfungen sowie die Klärung aller form-, varianten- oder maßstabsrelevanten Befunde. Eine Länderstichprobe deckt ausschließlich die genannten Modelle ab. Beim Ändern von Geometrie, Material oder Maßstab werden die betroffenen Modelle erneut verglichen. Eine Geräteabnahme im Headset wird separat ausgewiesen.
+
+**Prüfstand.** `node tools/bundesheer-katalog/qualitaetsstand.mjs` gleicht das Register mit den aktuellen Dateien ab und erzeugt einen Bericht bis auf Modellebene. Ein geänderter Export macht einen früheren Nachweis als solchen sichtbar. Frühere Vergleichsberichte bleiben als fachlicher Hintergrund erhalten. Der Bericht liegt in `node_modules/.cache/laender-qs/qualitaetsstand.json`. Im [Sichtregister](katalog-sichtbefunde.json) stehen Modell-ID, SHA-256 des betrachteten GLB, Berichtsdatei, Datum und Ergebnis. `compared` dokumentiert den Bildvergleich, `rework` einen offenen Befund und `accepted` die erfüllten Kriterien dieser Tabelle. `node tools/bundesheer-katalog/qualitaetsstand.mjs AT --abnahme` gibt einen Fehlerstatus zurück, solange im österreichischen Katalog eine Freigabe fehlt.
+
+**Erster Prüfstand vom 28. November 2026.** Der [aktuelle Stand nach Ländern](katalog-einzelabnahme-stand.md) enthält die anschließenden Einzelabnahmen und Nacharbeiten. In den 53 Offline-Katalogen haben 2.392 Modelle die technische Prüfung bestanden (14.352 Ansichten). Dieser Durchgang dokumentiert 66 neue Einzelvergleiche mit Vorbildern. Für die [Luxemburger 747-8F](laenderausbau/europa-west45-abgleich.md#einzelabnahme-nach-katalogstandard--individual-acceptance-against-the-catalogue-standard) ist die erste vollständige Abnahme nach dem neuen Verfahren festgehalten. Die österreichischen Vergleichsbilder sind separat im [bisherigen Bericht für alle 56 Bundesheer-Studien](bundesheer/FOTOABGLEICH.md) dokumentiert.
+
+## English
+
+This standard applies to **every model in every country catalogue**, including older studies and variants. Greece sets the reference for collection size. The Austrian exhibits set the visual benchmark. The [Austrian photo review](bundesheer/FOTOABGLEICH.md) also records where the reference models themselves are simplified.
+
+| Check | Austrian reference | Acceptance condition |
+|---|---|---|
+| Identity and silhouette | [Pandur](../../../Bundesheer-Designstudien.html#heer-pandur), [Husar and Dingo](bundesheer/husar-dingo-vergleich.jpg) | Identify the type, variant and period. Match the defining assemblies from the front, side and a three-quarter view. The closest variant must have a documented, visible geometric distinction. |
+| Modelled features | [Recovery vehicles and Sandviper](bundesheer/greif-sandviper-vergleich.jpg) | Identify three visible features of the real subject and locate them on the model, such as wheel arch, cab profile and rear body. A simple object needs only the features it actually has. Vision ports, glazing and attachments show their frames, edges or mountings. |
+| Materials and readability | [Parked windscreen wipers](bundesheer/scheibenwischer-parkstellung.jpg) | Glass, rubber, paint and fittings remain distinct in catalogue lighting. Wipers follow the edge of the correct pane and have a pivot. Livery and markings belong to the depicted variant. |
+| Dimensions and contact | [MAN 14.280](../../../Bundesheer-Designstudien.html#heer-man) | Catalogue dimensions match the exported bounds in metres. Compare published prototype dimensions using the same convention. Explain or correct any axis differing by more than 3%. Record rotor position, antennas, waterline and deployed equipment where relevant. Label design dimensions. |
+| Evidence and decision | [Photo comparison](../../../Bundesheer-Designstudien.html?view=pair#heer-husar) | Compare the actual variant and rendered export side by side. Obtain another angle for identity-defining features hidden in the first view. Record the IDs, references, observations, discrepancies and result after the final export. |
+
+**By family.** For vehicles count axles or road wheels and inspect wheel clearance, hull, cabin and bodywork. For aircraft check wing planform, engine placement, tail, glazing, landing gear and rotor arrangements. For vessels inspect the waterline, bow, stern, mast positions, bridge, funnels and deck usage. For figures inspect posture, proportions, headgear and contact with carried items. For buildings and bridges inspect footprint, roof, storeys, openings, supports, spans and connections. For equipment inspect supports, attachments, joints and working side. Simple objects should have the correct section and proportions.
+
+**Procedure.** Run `node tools/bundesheer-katalog/test-laender.mjs` for all countries, or append codes such as `AT IT DK`. It opens the offline files, compares the embedded GLBs byte for byte with the downloads, and checks dimensions, ground contact, languages and source links. It renders the catalogue view, −Z, +X, +Z, top and the scale comparison with a 1.75 m person, a 4.50 m car and a 10 × 8 × 7.20 m house. Sheets and dated SHA-256 receipts are stored in `node_modules/.cache/laender-qs/`.
+
+**Acceptance.** A technical pass applies to the tested file. A visual comparison applies to the IDs and viewpoints specified in the review. Meeting the detail standard requires both checks and closure of all findings that affect shape, identity or scale. After geometry, material or scale changes, compare the affected exports again. Headset acceptance is recorded separately.
+
+**Audit.** Run `node tools/bundesheer-katalog/qualitaetsstand.mjs` to compare the review register with the current files and produce a per-model report. The report identifies evidence belonging to an earlier export. Older review documents remain available as historical evidence. The report is written to `node_modules/.cache/laender-qs/qualitaetsstand.json`. The [visual register](katalog-sichtbefunde.json) binds model IDs to GLB hashes, the dated report and a result. Use `compared` for a photo comparison, `rework` for an open finding, and `accepted` after all criteria have been met. Run `node tools/bundesheer-katalog/qualitaetsstand.mjs AT --abnahme` for a failing exit status while any Austrian exhibit lacks acceptance.
+
+
+**Initial snapshot on 28 November 2026.** The [current country report](katalog-einzelabnahme-stand.md) records subsequent individual reviews and corrections. All 2,392 models in the 53 offline catalogues passed the technical checks (14,352 views). This round documents 66 new individual comparisons with visual references. The [Luxembourg 747-8F](laenderausbau/europa-west45-abgleich.md#einzelabnahme-nach-katalogstandard--individual-acceptance-against-the-catalogue-standard) is the first completed individual acceptance under this procedure. The Austrian baseline has a separate [earlier review of all 56 Austrian studies](bundesheer/FOTOABGLEICH.md).

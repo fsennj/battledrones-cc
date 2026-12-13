@@ -1,0 +1,227 @@
+{
+  "studie-ice": [
+    21.2,
+    84.1,
+    25
+  ],
+  "studie-schooner": [
+    4.5,
+    17,
+    14.8
+  ],
+  "studie-trawler": [
+    6,
+    23,
+    12
+  ],
+  "studie-tug": [
+    18,
+    66.53,
+    26
+  ],
+  "studie-kayak": [
+    0.68,
+    4.4,
+    0.48
+  ],
+  "studie-lorry": [
+    2.33,
+    5.55,
+    2.7
+  ],
+  "studie-trolley": [
+    2.5,
+    12,
+    3.6
+  ],
+  "studie-tram": [
+    2.5,
+    14,
+    3.05
+  ],
+  "studie-emu": [
+    3.48,
+    19.6,
+    4.27
+  ],
+  "studie-diesel": [
+    3.12,
+    17.2,
+    4.6
+  ],
+  "studie-medvan": [
+    2.1,
+    6,
+    2.8
+  ],
+  "studie-bulldozer": [
+    3.5,
+    6.5,
+    3.1
+  ],
+  "studie-airliner": [
+    35.1,
+    38.7,
+    11.5
+  ],
+  "studie-trijet": [
+    37.6,
+    47.9,
+    11.4
+  ],
+  "studie-trainer": [
+    11.2,
+    8.4,
+    3.4
+  ],
+  "studie-mi8": [
+    19.41,
+    24.2,
+    5.6
+  ],
+  "studie-glider": [
+    16.2,
+    8.4,
+    2.1
+  ],
+  "studie-keep": [
+    14.3,
+    14.3,
+    25.6
+  ],
+  "studie-windmill": [
+    14.3,
+    10.8,
+    17
+  ],
+  "studie-granary": [
+    9,
+    18,
+    8
+  ],
+  "studie-timber": [
+    10,
+    16,
+    7
+  ],
+  "studie-lighttower": [
+    10,
+    10,
+    59
+  ],
+  "studie-stationhouse": [
+    13,
+    28,
+    8
+  ],
+  "studie-watercrew": [
+    0.68,
+    0.503,
+    1.76
+  ],
+  "studie-scientist": [
+    0.718,
+    0.485,
+    1.76
+  ],
+  "studie-marshaller": [
+    0.797,
+    0.514,
+    1.8
+  ],
+  "studie-pilot": [
+    0.709,
+    0.451,
+    1.78
+  ],
+  "studie-breather": [
+    0.703,
+    0.558,
+    1.82
+  ],
+  "studie-windsock": [
+    2.6,
+    0.8,
+    4.8
+  ],
+  "studie-reel": [
+    0.86,
+    1.02,
+    1.05
+  ],
+  "studie-buoy": [
+    1.7,
+    1.7,
+    3.5
+  ],
+  "studie-lifering": [
+    0.98,
+    0.32,
+    1.65
+  ],
+  "studie-gangway": [
+    1.1,
+    4,
+    1.3
+  ],
+  "cesis": [
+    13,
+    25.7,
+    12.7
+  ],
+  "patria": [
+    2.9,
+    7.5,
+    2.5
+  ],
+  "cvr": [
+    2.48,
+    5.16,
+    2.36
+  ],
+  "hawk": [
+    16.36,
+    19.76,
+    5.13
+  ],
+  "an2": [
+    18.18,
+    12.74,
+    4.13
+  ],
+  "mi2": [
+    11.019,
+    15.562,
+    3.75
+  ],
+  "rescuer": [
+    0.688,
+    0.509,
+    1.78
+  ],
+  "infantry": [
+    0.718,
+    0.519,
+    1.79
+  ],
+  "boathouse": [
+    10,
+    18,
+    6.6
+  ],
+  "workshop": [
+    25,
+    16,
+    7.4
+  ],
+  "litter": [
+    0.65,
+    2.05,
+    0.32
+  ],
+  "powercart": [
+    1.39,
+    3.33,
+    1.55
+  ]
+}

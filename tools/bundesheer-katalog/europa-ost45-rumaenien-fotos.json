@@ -1,0 +1,289 @@
+{
+  "ro-studie-monitor": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Romanian_river_monitor_Mihail_Kog%C4%83lniceanu%2C_Navy_Day_2024.jpg/500px-Romanian_river_monitor_Mihail_Kog%C4%83lniceanu%2C_Navy_Day_2024.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Romanian_river_monitor_Mihail_Kog%C4%83lniceanu,_Navy_Day_2024.jpg",
+    "credit": "Pfc. Jason Sessions · Public domain",
+    "alt": "Seitenansicht der Mihail Kogălniceanu mit niedriger Bordwand, gestaffeltem Deckshaus und offenem Mast.",
+    "altEn": "Broadside view of Mihail Kogălniceanu showing its low hull, stepped deckhouse and open mast."
+  },
+  "ro-studie-patrol": {
+    "url": "https://www.navy.ro/despre/organizare/flotila_fluviala/images/dn67/176_m.jpg",
+    "page": "https://www.navy.ro/despre/organizare/nave_div67.php",
+    "credit": "Forțele Navale Române",
+    "alt": "Rahova mit der Rumpfnummer 176 aus der Steuerbord-Bugansicht, mit niedriger Bordwand und kompaktem Brückenhaus.",
+    "altEn": "Rahova with hull number 176 from the bow quarter, showing the low hull side and compact bridge."
+  },
+  "ro-studie-rowing": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Barques_de_p%C3%AAche_traditionnelles_du_delta_du_Danube.jpg/500px-Barques_de_p%C3%AAche_traditionnelles_du_delta_du_Danube.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Barques_de_p%C3%AAche_traditionnelles_du_delta_du_Danube.jpg",
+    "credit": "Jean Bazard · CC BY-SA 3.0",
+    "alt": "Vergleich der Bauart oder Bekleidung · Lotcă – Delta-Fischerboot · Barques de pêche traditionnelles du delta du Danube.jpg",
+    "altEn": "Class or clothing reference · Lotcă delta fishing boat · Barques de pêche traditionnelles du delta du Danube.jpg"
+  },
+  "ro-studie-tank": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Expomil_2005_01_TR-85M1_03--A.jpg/500px-Expomil_2005_01_TR-85M1_03--A.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Expomil_2005_01_TR-85M1_03--A.jpg",
+    "credit": "DoloresRKT · Public domain",
+    "alt": "TR-85M1 „Bizonul“",
+    "altEn": "TR-85M1 Bizonul"
+  },
+  "ro-studie-ifv": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/MLI-84_IFV_on_parade.jpg/500px-MLI-84_IFV_on_parade.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:MLI-84_IFV_on_parade.jpg",
+    "credit": "nicubunu · CC BY-SA 2.0",
+    "alt": "MLI-84M „Jderul“",
+    "altEn": "MLI-84M Jderul"
+  },
+  "ro-studie-apc": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/TAB-77_APC.jpg/500px-TAB-77_APC.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:TAB-77_APC.jpg",
+    "credit": "locotenent Bogdan Rădulescu · CC BY-SA 3.0",
+    "alt": "TAB-77",
+    "altEn": "TAB-77"
+  },
+  "ro-studie-suv": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/ARO_240_%281985_revision%29.jpg/500px-ARO_240_%281985_revision%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ARO_240_(1985_revision).jpg",
+    "credit": "ROCostiTheBunnyCZ · CC0",
+    "alt": "Vorbildvergleich · ARO 240 · ARO 240 (1985 revision).jpg",
+    "altEn": "Prototype reference · ARO 240 · ARO 240 (1985 revision).jpg"
+  },
+  "ro-studie-lorry": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/DAC_military_trucks_Nanesti_Vrancea_floods.jpg/500px-DAC_military_trucks_Nanesti_Vrancea_floods.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:DAC_military_trucks_Nanesti_Vrancea_floods.jpg",
+    "credit": "MAPN · CC BY-SA 3.0",
+    "alt": "Vorbildvergleich · DAC 665 T · DAC military trucks Nanesti Vrancea floods.jpg",
+    "altEn": "Prototype reference · DAC 665 T · DAC military trucks Nanesti Vrancea floods.jpg"
+  },
+  "ro-studie-electric": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/060-EA-001_made_for_CFR_%28Romanian_Railways%29_1965.jpg/500px-060-EA-001_made_for_CFR_%28Romanian_Railways%29_1965.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:060-EA-001_made_for_CFR_(Romanian_Railways)_1965.jpg",
+    "credit": "ASEA Archive (posted by N Stjerna on flickr) · CC BY 2.0",
+    "alt": "Vorbildvergleich · CFR 060-EA-001 · 060-EA-001 made for CFR (Romanian Railways) 1965.jpg",
+    "altEn": "Prototype reference · CFR 060-EA-001 · 060-EA-001 made for CFR (Romanian Railways) 1965.jpg"
+  },
+  "ro-studie-tram": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Bucharest_V3A_tram_3.jpg/500px-Bucharest_V3A_tram_3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bucharest_V3A_tram_3.jpg",
+    "credit": "Stefan Puscasu · Public domain",
+    "alt": "Vorbildvergleich · V3A – Bukarester Gelenktram · Bucharest V3A tram 3.jpg",
+    "altEn": "Prototype reference · Bucharest V3A articulated tram · Bucharest V3A tram 3.jpg"
+  },
+  "ro-studie-medvan": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Ambulan%C8%9B%C4%83_B2_SMURD.jpg/500px-Ambulan%C8%9B%C4%83_B2_SMURD.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ambulan%C8%9B%C4%83_B2_SMURD.jpg",
+    "credit": "Spotting the World · CC BY-SA 4.0",
+    "alt": "Vorbildvergleich · SMURD – Notfalltransport · Ambulanță B2 SMURD.jpg",
+    "altEn": "Prototype reference · SMURD emergency ambulance · Ambulanță B2 SMURD.jpg"
+  },
+  "ro-studie-turboprop": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Tarom%2C_YR-ATK%2C_ATR_72-600_%2851678927331%29.jpg/500px-Tarom%2C_YR-ATK%2C_ATR_72-600_%2851678927331%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tarom,_YR-ATK,_ATR_72-600_(51678927331).jpg",
+    "credit": "Anna Zvereva · CC BY-SA 2.0",
+    "alt": "Vorbildvergleich · TAROM ATR 72-600 · Tarom, YR-ATK, ATR 72-600 (51678927331).jpg",
+    "altEn": "Prototype reference · TAROM ATR 72-600 · Tarom, YR-ATK, ATR 72-600 (51678927331).jpg"
+  },
+  "ro-studie-glider": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/ICA_IS-28B2_%287163606397_-_cropped%29.jpg/500px-ICA_IS-28B2_%287163606397_-_cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ICA_IS-28B2_(7163606397_-_cropped).jpg",
+    "credit": "Claudiu Nelega · CC BY-SA 2.0",
+    "alt": "Vorbildvergleich · IS-28B2 · ICA IS-28B2 (7163606397 - cropped).jpg",
+    "altEn": "Prototype reference · IS-28B2 · ICA IS-28B2 (7163606397 - cropped).jpg"
+  },
+  "ro-studie-church": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Surdesti-0269-a.jpg/500px-Surdesti-0269-a.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Surdesti-0269-a.jpg",
+    "credit": "Idobi · CC BY-SA 4.0",
+    "alt": "Vorbildvergleich · Șurdești – Holzkirche · Surdesti-0269-a.jpg",
+    "altEn": "Prototype reference · Șurdești wooden church · Surdesti-0269-a.jpg"
+  },
+  "ro-studie-fort": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/ViscriKirchenburg.jpg/500px-ViscriKirchenburg.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ViscriKirchenburg.jpg",
+    "credit": "Public domain",
+    "alt": "Vorbildvergleich · Viscri – Kirchenburg · ViscriKirchenburg.jpg",
+    "altEn": "Prototype reference · Viscri fortified church · ViscriKirchenburg.jpg"
+  },
+  "ro-studie-mill": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Morile_de_ap%C4%83_din_Eftimie_Murgu_%282%29.JPG/500px-Morile_de_ap%C4%83_din_Eftimie_Murgu_%282%29.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Morile_de_ap%C4%83_din_Eftimie_Murgu_(2).JPG",
+    "credit": "Strainu · CC BY-SA 3.0 ro",
+    "alt": "Vorbildvergleich · Rudăria – Wassermühle · Morile de apă din Eftimie Murgu (2).JPG",
+    "altEn": "Prototype reference · Rudăria watermill · Morile de apă din Eftimie Murgu (2).JPG"
+  },
+  "ro-studie-lighttower": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Farul_Genovez%2C_Constanta.jpg/500px-Farul_Genovez%2C_Constanta.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Farul_Genovez,_Constanta.jpg",
+    "credit": "Kdanv · Public domain",
+    "alt": "Vorbildvergleich · Constanța – Genueser Leuchtturm · Farul Genovez, Constanta.jpg",
+    "altEn": "Prototype reference · Genoese lighthouse, Constanța · Farul Genovez, Constanta.jpg"
+  },
+  "ro-studie-stationhouse": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Oberwischau.jpg/500px-Oberwischau.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Oberwischau.jpg",
+    "credit": "User:Volkspark, Michael Münch · CC BY-SA 2.0 de",
+    "alt": "Vorbildvergleich · Vișeu de Sus – Wassertalbahnhof · Oberwischau.jpg",
+    "altEn": "Prototype reference · Vișeu de Sus Vaser Valley railway station · Oberwischau.jpg"
+  },
+  "ro-studie-marshaller": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Marshaller_Fraport.jpg/500px-Marshaller_Fraport.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Marshaller_Fraport.jpg",
+    "credit": "Schroupie · CC BY-SA 4.0",
+    "alt": "Typvergleich · Flugplatzeinweiser · Marshaller Fraport.jpg",
+    "altEn": "Type reference · Flight-line marshaller · Marshaller Fraport.jpg"
+  },
+  "ro-studie-watercrew": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Lifeboat_demonstration_on_Hayling_RNLI_Open_Day_%287%29_-_geograph.org.uk_-_1423414.jpg/500px-Lifeboat_demonstration_on_Hayling_RNLI_Open_Day_%287%29_-_geograph.org.uk_-_1423414.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lifeboat_demonstration_on_Hayling_RNLI_Open_Day_(7)_-_geograph.org.uk_-_1423414.jpg",
+    "credit": "Basher Eyre · CC BY-SA 2.0",
+    "alt": "Typvergleich · Bootsmann in Rettungsweste · Lifeboat demonstration on Hayling RNLI Open Day (7) - geograph.org.uk - 1423414.jpg",
+    "altEn": "Type reference · Deckhand wearing a lifejacket · Lifeboat demonstration on Hayling RNLI Open Day (7) - geograph.org.uk - 1423414.jpg"
+  },
+  "ro-studie-climber": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/California_Regional_Mountain_Rescue_Association_2016_Re-accreditation_Test.jpg/500px-California_Regional_Mountain_Rescue_Association_2016_Re-accreditation_Test.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:California_Regional_Mountain_Rescue_Association_2016_Re-accreditation_Test.jpg",
+    "credit": "Adorabutton · CC BY-SA 4.0",
+    "alt": "Typvergleich · Bergrettung mit Klettergurt · California Regional Mountain Rescue Association 2016 Re-accreditation Test.jpg",
+    "altEn": "Type reference · Mountain rescuer with climbing harness · California Regional Mountain Rescue Association 2016 Re-accreditation Test.jpg"
+  },
+  "ro-studie-breather": {
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/ba/Volunteer_Fire_Fighter.jpg/500px-Volunteer_Fire_Fighter.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Volunteer_Fire_Fighter.jpg",
+    "credit": "Terrence K. Cloonan · CC-BY-3.0",
+    "alt": "Typvergleich · Feuerwehr mit Atemschutz · Volunteer Fire Fighter.jpg",
+    "altEn": "Type reference · Firefighter with breathing apparatus · Volunteer Fire Fighter.jpg"
+  },
+  "ro-studie-surveyor": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Surveying_with_staff_-_geograph.org.uk_-_1615789.jpg/500px-Surveying_with_staff_-_geograph.org.uk_-_1615789.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Surveying_with_staff_-_geograph.org.uk_-_1615789.jpg",
+    "credit": "Alan Murray-Rust · CC BY-SA 2.0",
+    "alt": "Typvergleich · Vermesser mit Messlatte · Surveying with staff - geograph.org.uk - 1615789.jpg",
+    "altEn": "Type reference · Surveyor with ranging rod · Surveying with staff - geograph.org.uk - 1615789.jpg"
+  },
+  "ro-studie-windsock": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Freiburg_im_Breisgau_-_Flugplatz_-_Windsack.jpg/500px-Freiburg_im_Breisgau_-_Flugplatz_-_Windsack.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Freiburg_im_Breisgau_-_Flugplatz_-_Windsack.jpg",
+    "credit": "Taxiarchos228 · CC BY 3.0",
+    "alt": "Typvergleich · Flugfeld-Windsack · Freiburg im Breisgau - Flugplatz - Windsack.jpg",
+    "altEn": "Type reference · Airfield windsock · Freiburg im Breisgau - Flugplatz - Windsack.jpg"
+  },
+  "ro-studie-fan": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/%C3%9Cberdruckbel%C3%BCfter.JPG/500px-%C3%9Cberdruckbel%C3%BCfter.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:%C3%9Cberdruckbel%C3%BCfter.JPG",
+    "credit": "CC BY-SA 3.0",
+    "alt": "Typvergleich · Mobiler Drucklüfter · Überdruckbelüfter.JPG",
+    "altEn": "Type reference · Mobile smoke ventilator · Überdruckbelüfter.JPG"
+  },
+  "ro-studie-reel": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Fahrbare_Schlauchhaspel_HLF.jpg/500px-Fahrbare_Schlauchhaspel_HLF.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fahrbare_Schlauchhaspel_HLF.jpg",
+    "credit": "kaʁstn Disk/Cat · Public domain",
+    "alt": "Typvergleich · Schlauchhaspel · Fahrbare Schlauchhaspel HLF.jpg",
+    "altEn": "Type reference · Portable hose reel · Fahrbare Schlauchhaspel HLF.jpg"
+  },
+  "ro-studie-screen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Stevenson_screen_exterior.JPG/500px-Stevenson_screen_exterior.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Stevenson_screen_exterior.JPG",
+    "credit": "Public domain",
+    "alt": "Typvergleich · Wetterhütte · Stevenson screen exterior.JPG",
+    "altEn": "Type reference · Weather station screen · Stevenson screen exterior.JPG"
+  },
+  "ro-mircea": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/BriculMircea2.jpg/500px-BriculMircea2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:BriculMircea2.jpg",
+    "credit": "Spiridon Manoliu · CC BY-SA 3.0",
+    "alt": "Mircea unter Stagsegeln von vorn mit breiten Rahen, hellem Rumpf und Bugspriet.",
+    "altEn": "Mircea seen from the bow with staysails set, broad yards, a pale hull and bowsprit."
+  },
+  "ro-piranha": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/1_Decembrie_2022_-_Cluj-Napoca_%2852539297149%29_cropped.jpg/500px-1_Decembrie_2022_-_Cluj-Napoca_%2852539297149%29_cropped.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:1_Decembrie_2022_-_Cluj-Napoca_(52539297149)_cropped.jpg",
+    "credit": "Nuță Lucian from Cluj-Napoca, Romania · CC BY-SA 2.0",
+    "alt": "Piranha V · Cluj-Napoca",
+    "altEn": "Piranha V · Cluj-Napoca"
+  },
+  "ro-spartan": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Aeronava_C_27J_de_transport_scurt_mediu_curier_la_mitingul_aviatic.jpg/500px-Aeronava_C_27J_de_transport_scurt_mediu_curier_la_mitingul_aviatic.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Aeronava_C_27J_de_transport_scurt_mediu_curier_la_mitingul_aviatic.jpg",
+    "credit": "Eugen Mihai · CC BY-SA 3.0",
+    "alt": "Vorbildvergleich · C-27J Spartan · Aeronava C 27J de transport scurt mediu curier la mitingul aviatic.jpg",
+    "altEn": "Prototype reference · C-27J Spartan · Aeronava C 27J de transport scurt mediu curier la mitingul aviatic.jpg"
+  },
+  "ro-puma": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Romanian_air_force_IAR_330_Puma_during_Carpathian_Summer_19_%28cropped%29.jpg/500px-Romanian_air_force_IAR_330_Puma_during_Carpathian_Summer_19_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Romanian_air_force_IAR_330_Puma_during_Carpathian_Summer_19_(cropped).jpg",
+    "credit": "US Air Force · Public domain",
+    "alt": "Rettungs-Puma 106 mit grün-ockerfarbener Kabine, Sanitätskennzeichnung und zwei hellen Lufteinläufen.",
+    "altEn": "Rescue Puma 106 with a green-and-ochre cabin, medical markings and two pale intake rims."
+  },
+  "ro-hercules": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/C-130H_Boboc_Air_Base.jpg/500px-C-130H_Boboc_Air_Base.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:C-130H_Boboc_Air_Base.jpg",
+    "credit": "Senior Airman Malcolm Mayfield · Public domain",
+    "alt": "Vorbildvergleich · C-130H Hercules · C-130H Boboc Air Base.jpg",
+    "altEn": "Prototype reference · C-130H Hercules · C-130H Boboc Air Base.jpg"
+  },
+  "ro-crew": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/050623-F-9032T-014_Capt._Nicole_Malachowski%2C_female_fighter_pilot_from_LAKENHEATH_pose_in_front_of_her_F-15E_Strike_Eagle.jpg/500px-050623-F-9032T-014_Capt._Nicole_Malachowski%2C_female_fighter_pilot_from_LAKENHEATH_pose_in_front_of_her_F-15E_Strike_Eagle.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:050623-F-9032T-014_Capt._Nicole_Malachowski,_female_fighter_pilot_from_LAKENHEATH_pose_in_front_of_her_F-15E_Strike_Eagle.jpg",
+    "credit": "U.S. Air Force photo by Staff Sgt. Tony R. Tolley · Public domain",
+    "alt": "Typvergleich · Luftwaffe · Flugbesatzung · 050623-F-9032T-014 Capt. Nicole Malachowski, female fighter pilot from LAKENHEATH pose in front of her F-15E Strike Eagle.jpg",
+    "altEn": "Type reference · Air Force · flight crew member · 050623-F-9032T-014 Capt. Nicole Malachowski, female fighter pilot from LAKENHEATH pose in front of her F-15E Strike Eagle.jpg"
+  },
+  "ro-sailor": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Romanian_Navy_Day_2024_%288592073%29.jpg/500px-Romanian_Navy_Day_2024_%288592073%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Romanian_Navy_Day_2024_(8592073).jpg",
+    "credit": "U.S. Army photo by Pfc. Jason Sessions · Public domain",
+    "alt": "Vergleich der Bauart oder Bekleidung · Marine · Matrose · Romanian Navy Day 2024 (8592073).jpg",
+    "altEn": "Class or clothing reference · Navy · sailor · Romanian Navy Day 2024 (8592073).jpg"
+  },
+  "ro-school": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Fatada_ANMB_cu_timona.jpg/500px-Fatada_ANMB_cu_timona.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fatada_ANMB_cu_timona.jpg",
+    "credit": "MAPN · CC BY-SA 3.0",
+    "alt": "Eingangsfassade mit vier Obergeschossen, Ziegelstreifen und Steuerrad neben dem Vordach.",
+    "altEn": "Entrance facade with four upper storeys, a brick bay and a helm beside the canopy."
+  },
+  "ro-buoy": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Buoy_off_Seahill_-_geograph.org.uk_-_720806.jpg/500px-Buoy_off_Seahill_-_geograph.org.uk_-_720806.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Buoy_off_Seahill_-_geograph.org.uk_-_720806.jpg",
+    "credit": "Ross · CC BY-SA 2.0",
+    "alt": "Typvergleich · Hafen · Sondermarke · Buoy off Seahill - geograph.org.uk - 720806.jpg",
+    "altEn": "Type reference · Harbour · special mark · Buoy off Seahill - geograph.org.uk - 720806.jpg"
+  },
+  "ro-studie-trawler": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Constan%C8%9Ba_port_10.jpg/500px-Constan%C8%9Ba_port_10.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Constan%C8%9Ba_port_10.jpg",
+    "credit": "Trecătorul răcit · CC BY-SA 4.0",
+    "alt": "Vergleich der Bauart oder Bekleidung · Küstenkutter im Hafen Tomis · Constanța port 10.jpg",
+    "altEn": "Class or clothing reference · Coastal fishing cutter at Tomis harbour · Constanța port 10.jpg"
+  },
+  "ro-studie-slip": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Mila_23%2C_Tulcea_06.jpg/500px-Mila_23%2C_Tulcea_06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mila_23,_Tulcea_06.jpg",
+    "credit": "Joe Mabel · CC BY-SA 4.0",
+    "alt": "Vorbildvergleich · Mila 23 – Uferhaus im Delta · Mila 23, Tulcea 06.jpg",
+    "altEn": "Prototype reference · Mila 23 delta waterfront house · Mila 23, Tulcea 06.jpg"
+  },
+  "ro-studie-rope": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Klettern-seilsack.jpg/500px-Klettern-seilsack.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Klettern-seilsack.jpg",
+    "credit": "Thomas Gehrlein · CC BY-SA 3.0",
+    "alt": "Typvergleich · Kletterseilsack · Klettern-seilsack.jpg",
+    "altEn": "Type reference · Climbing rope bag · Klettern-seilsack.jpg"
+  },
+  "ro-workshop": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Car_restoration_workshop_-_geograph.org.uk_-_5307426.jpg/500px-Car_restoration_workshop_-_geograph.org.uk_-_5307426.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Car_restoration_workshop_-_geograph.org.uk_-_5307426.jpg",
+    "credit": "Chris Morgan · CC BY-SA 2.0",
+    "alt": "Typvergleich · Fahrzeugwerkstatt · Car restoration workshop - geograph.org.uk - 5307426.jpg",
+    "altEn": "Type reference · Fleet workshop · Car restoration workshop - geograph.org.uk - 5307426.jpg"
+  },
+  "ro-stairs": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Mobile_stairs_platform_for_airplane_maintenance.jpg/500px-Mobile_stairs_platform_for_airplane_maintenance.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mobile_stairs_platform_for_airplane_maintenance.jpg",
+    "credit": "Huxley C SL · CC BY-SA 4.0",
+    "alt": "Typvergleich · Flugplatz · Wartungstreppe · Mobile stairs platform for airplane maintenance.jpg",
+    "altEn": "Type reference · Airfield · maintenance steps · Mobile stairs platform for airplane maintenance.jpg"
+  }
+}

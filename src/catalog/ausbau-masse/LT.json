@@ -1,0 +1,227 @@
+{
+  "studie-yawl": [
+    3.3,
+    10.8,
+    10.9
+  ],
+  "studie-trawler": [
+    7,
+    39,
+    13
+  ],
+  "studie-ferry": [
+    14,
+    52,
+    10.8
+  ],
+  "studie-rowing": [
+    1.55,
+    5,
+    0.8
+  ],
+  "studie-launch": [
+    4.6,
+    15,
+    5.4
+  ],
+  "studie-ifv": [
+    2.69,
+    5.3,
+    2.5
+  ],
+  "studie-lorry": [
+    2.49,
+    5.8,
+    2.9
+  ],
+  "studie-diesel": [
+    2.95,
+    17.55,
+    4.5
+  ],
+  "studie-emu": [
+    2.82,
+    26.4,
+    4.635
+  ],
+  "studie-trolley": [
+    2.5,
+    11.3,
+    3.4
+  ],
+  "studie-medvan": [
+    2.1,
+    6,
+    2.8
+  ],
+  "studie-fire": [
+    2.5,
+    7.6,
+    3.2
+  ],
+  "studie-light": [
+    15.24,
+    8.45,
+    2.6
+  ],
+  "studie-glider": [
+    20.4,
+    7.2,
+    1.8
+  ],
+  "studie-trainer": [
+    9.3,
+    7.745,
+    2.7
+  ],
+  "studie-jettrain": [
+    9.46,
+    12.13,
+    4.77
+  ],
+  "studie-biplane": [
+    18.2,
+    12.4,
+    4.1
+  ],
+  "studie-keep": [
+    15,
+    15,
+    20
+  ],
+  "studie-timber": [
+    10,
+    16,
+    7
+  ],
+  "studie-lighttower": [
+    7.5,
+    7.5,
+    29.3
+  ],
+  "studie-windmill": [
+    14.5,
+    9.9,
+    17
+  ],
+  "studie-stationhouse": [
+    13,
+    28,
+    8
+  ],
+  "studie-slip": [
+    7.7,
+    15,
+    6
+  ],
+  "studie-marshaller": [
+    0.797,
+    0.514,
+    1.8
+  ],
+  "studie-watercrew": [
+    0.68,
+    0.503,
+    1.76
+  ],
+  "studie-pilot": [
+    0.709,
+    0.451,
+    1.78
+  ],
+  "studie-scientist": [
+    0.718,
+    0.485,
+    1.76
+  ],
+  "studie-breather": [
+    0.703,
+    0.558,
+    1.82
+  ],
+  "studie-windsock": [
+    2.6,
+    0.8,
+    4.8
+  ],
+  "studie-anchor": [
+    1.55,
+    1.38,
+    2.3
+  ],
+  "studie-reel": [
+    0.86,
+    1.02,
+    1.05
+  ],
+  "studie-beacon": [
+    0.64,
+    0.64,
+    1.8
+  ],
+  "studie-lifering": [
+    0.98,
+    0.32,
+    1.65
+  ],
+  "zemaitis": [
+    9,
+    54,
+    17.5
+  ],
+  "vilkas": [
+    2.99,
+    7.93,
+    3.5
+  ],
+  "jltv": [
+    2.5,
+    6.2,
+    2.6
+  ],
+  "spartan": [
+    28.7,
+    22.7,
+    9.64
+  ],
+  "l410": [
+    19.48,
+    14.42,
+    5.83
+  ],
+  "mi8": [
+    19.401,
+    24.098,
+    5.65
+  ],
+  "technician": [
+    0.726,
+    0.525,
+    1.78
+  ],
+  "infantry": [
+    0.718,
+    0.519,
+    1.79
+  ],
+  "depot": [
+    14,
+    24,
+    7.4
+  ],
+  "hangar": [
+    30,
+    20,
+    9.3
+  ],
+  "light": [
+    1.42,
+    2.86,
+    2.38
+  ],
+  "powercart": [
+    1.39,
+    3.33,
+    1.55
+  ]
+}

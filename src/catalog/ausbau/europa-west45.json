@@ -1,0 +1,4754 @@
+[
+  {
+    "country": "BE",
+    "id": "f930-leopold-i",
+    "recipe": "frigate",
+    "name": "F930 Leopold I",
+    "nameEn": "F930 Leopold I",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      16.8,
+      122.3,
+      39
+    ],
+    "description": "Der geschlossene, nach oben verjüngte Vormast, hell abgesetzte Mastwangen und die beidseitige Rumpfkennung folgen dem Foto der F930.",
+    "descriptionEn": "A tapering enclosed foremast, pale mast shoulders and hull numbers on both sides follow the F930 photograph.",
+    "source": "https://www.rtbf.be/article/le-leopold-i-part-en-mediterranee-pour-lutter-contre-les-passeurs-9098740"
+  },
+  {
+    "country": "BE",
+    "id": "rv-belgica",
+    "recipe": "survey",
+    "name": "RV Belgica",
+    "nameEn": "RV Belgica",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      16.8,
+      71.4,
+      25
+    ],
+    "description": "Weißes Forschungsfahrzeug mit weit auskragender Brücke, ansteigendem achterem Schanzkleid, offenem Heck und Winden.",
+    "descriptionEn": "White research vessel with projecting bridge wings, rising aft bulwarks, open transom and winches.",
+    "source": "https://www.naturalsciences.be/en/discover-join/discover/the-belgica-broadens-its-horizons"
+  },
+  {
+    "country": "BE",
+    "id": "mercator",
+    "recipe": "sail3",
+    "name": "Mercator · Dreimaster",
+    "nameEn": "Mercator · three-masted barquentine",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      11.8,
+      78.4,
+      41
+    ],
+    "description": "Ein rahgetakelter Fockmast und zwei gaffelgetakelte Masten kennzeichnen die Barkentine.",
+    "descriptionEn": "A square-rigged foremast and two gaff-rigged masts distinguish this barquentine.",
+    "source": "https://www.zvab.com/manuskripte-papierantiquitaeten/Ansichtskarte-Postkarte-Navire-ecole-belge-Mercator/31106119059/bd"
+  },
+  {
+    "country": "BE",
+    "id": "o-129-amandine",
+    "recipe": "trawler",
+    "name": "O.129 Amandine",
+    "nameEn": "O.129 Amandine",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      8.4,
+      36,
+      17
+    ],
+    "description": "Tiefes Arbeitsdeck, hohe Back und markante seitliche Fangbügel.",
+    "descriptionEn": "Deep working deck, raised bow and prominent side gantries.",
+    "source": "https://navicup.com/object/belgium-grand-tour/amandine-i-muuseumilaev-272254/fr"
+  },
+  {
+    "country": "BE",
+    "id": "iveco-lmv-lynx",
+    "recipe": "scout",
+    "name": "Iveco LMV Lynx",
+    "nameEn": "Iveco LMV Lynx",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.05,
+      4.79,
+      2.12
+    ],
+    "description": "Kantiger kurzer Bug, getrennte Radkästen und zweiteilige Stirnverglasung folgen dem belgischen Parade-LMV.",
+    "descriptionEn": "Short faceted nose, separate wheel arches and split forward glazing follow the Belgian parade LMV.",
+    "source": "https://www.armyrecognition.com/focus-analysis-conflicts/army/defence-security-industry-technology/analysis-belgian-army-armoured-military-vehicle-21-july-2017-parade-2407172"
+  },
+  {
+    "country": "BE",
+    "id": "minerva-tt",
+    "recipe": "jeep",
+    "name": "Minerva TT · historische Serie",
+    "nameEn": "Minerva TT · historic series",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.68,
+      3.62,
+      1.96
+    ],
+    "description": "Geteilte Frontscheibenoptik, kurze Überhänge und freistehendes Reserverad.",
+    "descriptionEn": "Framed glazing, short overhangs and a separate spare wheel.",
+    "source": "https://www.milweb.co.uk/webvert/a1737"
+  },
+  {
+    "country": "BE",
+    "id": "leopard-1be",
+    "recipe": "tank",
+    "name": "Leopard 1BE · Museumsstudie",
+    "nameEn": "Leopard 1BE · museum study",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.37,
+      9.54,
+      2.62
+    ],
+    "description": "Sieben Laufrollen je Seite und ein niedriger, rund gegossener Turm mit seitlichen Körben prägen die historische Silhouette.",
+    "descriptionEn": "Seven road wheels per side and a low rounded cast turret with side baskets define the historic silhouette.",
+    "source": "https://www.bloomberg.com/news/newsletters/2025-02-22/the-new-investing-zeitgeist-might-just-surprise-you-merryn-talks-money"
+  },
+  {
+    "country": "BE",
+    "id": "unimog-1-9-t",
+    "recipe": "cargo",
+    "name": "Unimog 1,9 t · Pritsche",
+    "nameEn": "Unimog 1.9 t · cargo truck",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.33,
+      5.55,
+      2.69
+    ],
+    "description": "Abfallende Kurzhaube, runde vordere Kotflügel, Winde und verzurrtes Stoffverdeck nach dem belgischen U1350L.",
+    "descriptionEn": "Sloping bonnet, curved front mudguards, winch and a tied canvas tilt after a Belgian U1350L.",
+    "source": "https://vkcars.be/en/detail/5389627-8981-v22597-unimog-u1350l-belgisch-leger-unimog-u1350l-belgisch-leger-met-lier"
+  },
+  {
+    "country": "BE",
+    "id": "kusttram",
+    "recipe": "tram",
+    "name": "Kusttram · Urbos 100",
+    "nameEn": "Kusttram · Urbos 100",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.4,
+      31.4,
+      3.5
+    ],
+    "description": "Reihung der Seitenfenster, schmale Einstiegstüren und Stromabnehmer auf dem Dach.",
+    "descriptionEn": "Regular side windows, narrow doors and a roof-mounted current collector.",
+    "source": "https://www.guidesulysse.com/fr/fiche-contenu.aspx?id=124732"
+  },
+  {
+    "country": "BE",
+    "id": "tankloschfahrzeug-der-hilfeleistungszone",
+    "recipe": "fire",
+    "name": "Tanklöschfahrzeug der Hilfeleistungszone",
+    "nameEn": "Emergency zone water tender",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.52,
+      8.04,
+      3.31
+    ],
+    "description": "Der MAN-Tankwagen der Brandweerzone Oost hat zwei gelbe Geräterollläden je Seite, weiße Radläufe und einen Blaulichtbalken. Die Maße sind Richtwerte.",
+    "descriptionEn": "The Brandweerzone Oost MAN water tender has two yellow equipment shutters per side, white wheel arches and a blue light bar. Dimensions are estimates.",
+    "source": "https://oost.brandweerzone.be/pagina/voertuigen-2020"
+  },
+  {
+    "country": "BE",
+    "id": "hafenstapler",
+    "recipe": "lift",
+    "name": "Hafenstapler · Antwerpen",
+    "nameEn": "Antwerp port forklift",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.35,
+      5.8,
+      3.9
+    ],
+    "description": "Hohes Hubgerüst vor der Fahrerkabine und ein abgesetztes Gegengewicht.",
+    "descriptionEn": "Tall lifting frame, offset driver’s cab and a rear counterweight.",
+    "source": "https://www.demorgen.be/nieuws/hoe-hackers-bananen-en-kiwi-s-tegenhielden-in-de-antwerpse-haven-er-is-een-heel-nieuw-crimineel-ecosysteem-ontstaan~b0aed9a6/"
+  },
+  {
+    "country": "BE",
+    "id": "siai-marchetti-sf-260",
+    "recipe": "trainer",
+    "name": "SIAI-Marchetti SF.260",
+    "nameEn": "SIAI-Marchetti SF.260",
+    "category": "Flugzeuge",
+    "size": [
+      8.35,
+      7.1,
+      2.41
+    ],
+    "description": "Gelber Schulflieger mit roter Motorhaube, roten Randtanks und Leitwerksstreifen nach der ST-20-Sonderlackierung.",
+    "descriptionEn": "Yellow trainer with a red cowling, red tip tanks and a fin stripe after ST-20’s special livery.",
+    "source": "https://www.belgian-wings.be/siai-marchetti-sf260m-d/st-20"
+  },
+  {
+    "country": "BE",
+    "id": "gloster-meteor-f-8",
+    "recipe": "jet",
+    "name": "Gloster Meteor F.8 · Museumsstudie",
+    "nameEn": "Gloster Meteor F.8 · museum study",
+    "category": "Flugzeuge",
+    "size": [
+      11.32,
+      13.59,
+      3.96
+    ],
+    "description": "Gerade Tragflächen, zwei rund gefasste Gondeln und eine kurze rote Bugspitze nach dem Museumsflugzeug.",
+    "descriptionEn": "Straight wings, twin nacelles with red intake rims and a short red nose tip after the museum aircraft.",
+    "source": "https://www.jetphotos.com/photo/10377630"
+  },
+  {
+    "country": "BE",
+    "id": "westland-sea-king-mk-48",
+    "recipe": "helo",
+    "name": "Westland Sea King Mk.48 · SAR",
+    "nameEn": "Westland Sea King Mk.48 · SAR",
+    "category": "Hubschrauber",
+    "size": [
+      18.9,
+      22.15,
+      5.1
+    ],
+    "description": "Die schwarze RS05 trägt einen roten Unterbug und das rot-gelbe Seitenband des belgischen Rettungsanstrichs.",
+    "descriptionEn": "The black RS05 carries a red lower nose and the red-yellow stripe of the Belgian rescue livery.",
+    "source": "https://www.aeroresource.co.uk/operational-reports/belgian-sea-king-retirement/"
+  },
+  {
+    "country": "BE",
+    "id": "stampe-sv-4",
+    "recipe": "biplane",
+    "name": "Stampe SV.4",
+    "nameEn": "Stampe SV.4",
+    "category": "Flugzeuge",
+    "size": [
+      8.39,
+      6.9,
+      2.77
+    ],
+    "description": "Zwei Tragflächenebenen mit Streben, offenen Cockpits und festem Fahrwerk.",
+    "descriptionEn": "Two braced wing planes, open cockpits and fixed undercarriage.",
+    "source": "https://abpic.co.uk/pictures/registration/OO-SVA"
+  },
+  {
+    "country": "BE",
+    "id": "c-130h",
+    "recipe": "quad",
+    "name": "C-130H · historischer Transporter",
+    "nameEn": "C-130H · historic transport",
+    "category": "Flugzeuge",
+    "size": [
+      40.4,
+      29.8,
+      11.65
+    ],
+    "description": "Hoch liegende Tragflächen und vier Propellergondeln über dem Transporterrumpf.",
+    "descriptionEn": "High wing and four propeller nacelles above a transport fuselage.",
+    "source": "https://www.blogbeforeflight.net/2019/05/belgian-d-day-commemoration-planes.html"
+  },
+  {
+    "country": "BE",
+    "id": "palastwache",
+    "recipe": "guard",
+    "name": "Palastwache · Dienstanzug",
+    "nameEn": "Palace guard · dress uniform",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.95
+    ],
+    "description": "Dunkles Barett, mehrfarbiger Wachanzug, weißer Schultergurt und Handschuhe nach dem Brüsseler Wachposten.",
+    "descriptionEn": "Dark beret, multicoloured dress, white shoulder belt and gloves after the guard in Brussels.",
+    "source": "https://www.redbubble.com/fr/i/poster/Garde-d-honneur-Palais-Royal-Bruxelles-Belgique-par-marghyde/13453088.LVTDI"
+  },
+  {
+    "country": "BE",
+    "id": "feuerwehr",
+    "recipe": "fireman",
+    "name": "Feuerwehr · Atemschutz",
+    "nameEn": "Fire brigade · breathing apparatus",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Maske, Helm und außen befestigte Atemluftflasche sind einzeln modelliert.",
+    "descriptionEn": "Face mask, helmet and external breathing cylinder are separate shapes.",
+    "source": "https://www.brandwachthuren.be/fr/diensten/services-de-pompiers"
+  },
+  {
+    "country": "BE",
+    "id": "sea-king-flugbesatzung",
+    "recipe": "pilot",
+    "name": "Sea-King-Flugbesatzung",
+    "nameEn": "Sea King flight crew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Olivfarbener Bordanzug mit Brusttaschen, getrennten Abzeichen und unbedecktem Kopf nach dem Porträt der belgischen Sea-King-Besatzung.",
+    "descriptionEn": "Olive coveralls with chest pockets, separate badges and uncovered head after the Belgian Sea King crew portrait.",
+    "source": "https://kw.be/kw/piloot-jurgen-verleyen-47-maakt-allerlaatste-vlucht-met-belgische-sea-king/"
+  },
+  {
+    "country": "BE",
+    "id": "hafenlotse-von-der-schelde",
+    "recipe": "dock",
+    "name": "Scheldelotse · Arbeitskleidung",
+    "nameEn": "Scheldt pilot · boarding clothes",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Scheldelotse auf der Strickleiter, mit versetztem Schritt, hochgreifenden Armen, dunkelblauer Jacke und hellem Rückenbesatz. Die Vorderseite ist angenähert.",
+    "descriptionEn": "Scheldt pilot climbing a rope ladder, with staggered feet, raised arms, a navy jacket and light back trim. Front details are approximate.",
+    "source": "https://www.agentschapmdk.be/nl/vacatures?page=2"
+  },
+  {
+    "country": "BE",
+    "id": "sanitatsdienst",
+    "recipe": "medic",
+    "name": "Sanitätsdienst · Notfallrucksack",
+    "nameEn": "Ambulance crew · response pack",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Medizinrucksack, Erste-Hilfe-Tasche und markierte Ärmel.",
+    "descriptionEn": "Medical pack, first-aid pouch and marked sleeves.",
+    "source": "https://www.police.be/5337/actualites/le-paramedical-intervention-team-du-nouveau"
+  },
+  {
+    "country": "BE",
+    "id": "atomium",
+    "recipe": "atom",
+    "name": "Atomium · Brüssel",
+    "nameEn": "Atomium · Brussels",
+    "category": "Gebäude",
+    "size": [
+      84.47,
+      94.75,
+      102
+    ],
+    "description": "Neun Stahlkugeln mit Fensterbändern verbinden zwanzig Röhren. Drei Stützenpaare und ein gläserner Rundpavillon tragen die untere Ebene. Die Breiten des auf eine Ecke gestellten Würfels sind entlang der Modellachsen gemessen.",
+    "descriptionEn": "Twenty tubes connect nine steel spheres with window bands. Three bipods and a glazed circular pavilion support the lower tier. Width and depth are measured along the model axes of the tilted cube.",
+    "source": "https://atomium.be/construction_of_the_atomium?lang=en"
+  },
+  {
+    "country": "BE",
+    "id": "flamisches-treppengiebelhaus",
+    "recipe": "steps",
+    "name": "Flämisches Treppengiebelhaus",
+    "nameEn": "Flemish stepped-gable house",
+    "category": "Gebäude",
+    "size": [
+      7.4,
+      14,
+      12
+    ],
+    "description": "Brügger Backsteinfassade mit tief gerahmten Kreuzstockfenstern, hellen Gesimsen, gestuftem Giebel und versetztem Torbogen.",
+    "descriptionEn": "Bruges brick façade with deeply framed cross windows, pale string courses, a stepped gable and an offset carriage arch.",
+    "source": "https://inventaris.onroerenderfgoed.be/erfgoedobjecten/82000"
+  },
+  {
+    "country": "BE",
+    "id": "flamischer-belfried",
+    "recipe": "belfry",
+    "name": "Gent · Belfried (Turmstudie)",
+    "nameEn": "Ghent · belfry tower study",
+    "category": "Gebäude",
+    "size": [
+      16,
+      16,
+      91
+    ],
+    "description": "Abgestufte Steinpartien, großes Zifferblatt und vier Ecktürmchen. Höhe einschließlich Spitze gerundet.",
+    "descriptionEn": "Tiered stone stages, large clock face and four corner turrets. Height including spire is rounded.",
+    "source": "https://exploringtheworld8.blogspot.com/2013/12/ghent-gent-belgium.html"
+  },
+  {
+    "country": "BE",
+    "id": "kusttram-depot",
+    "recipe": "depot",
+    "name": "Kusttram · Wagenremise",
+    "nameEn": "Coastal tram shed",
+    "category": "Gebäude",
+    "size": [
+      32,
+      54,
+      10
+    ],
+    "description": "Langer Baukörper mit gereihten Fassadenöffnungen und eigenem Dachabschluss.",
+    "descriptionEn": "Long body with repeated facade openings and a distinct roof profile.",
+    "source": "https://bimmelbahn-forum.de/forum/index.php?thread%2F20085-historie-bei-der-kusttram%2F"
+  },
+  {
+    "country": "BE",
+    "id": "antwerpener-hafenschuppen",
+    "recipe": "shed",
+    "name": "Antwerpener Hafenschuppen",
+    "nameEn": "Antwerp dock shed",
+    "category": "Gebäude",
+    "size": [
+      14,
+      53,
+      8
+    ],
+    "description": "Blaues Lagerhaus mit überdachten seitlichen Ladetoren. Maße geschätzt.",
+    "descriptionEn": "Blue warehouse with canopy-covered side loading doors. Dimensions estimated.",
+    "source": "https://www.ceusters.be/nl/te-huur/2030-antwerpen/logistiek/66492"
+  },
+  {
+    "country": "BE",
+    "id": "hilfeleistungszone",
+    "recipe": "hall",
+    "name": "Hilfeleistungszone · Feuerwache",
+    "nameEn": "Emergency zone fire station",
+    "category": "Gebäude",
+    "size": [
+      28,
+      22,
+      9
+    ],
+    "description": "Breite Fahrzeugtore, getrennte Mannschaftstür und Technikaufsatz.",
+    "descriptionEn": "Wide vehicle bays, separate crew entrance and rooftop services.",
+    "source": "https://rivierenland.brandweerzone.be/pagina/post-boom"
+  },
+  {
+    "country": "BE",
+    "id": "schelde",
+    "recipe": "buoy",
+    "name": "Schelde · Fahrwassertonne SG 2",
+    "nameEn": "Scheldt channel buoy · SG 2",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.65,
+      1.65,
+      3.22
+    ],
+    "description": "Die rote SG 2 vor Vlissingen trägt einen auskragenden Schutzring, zwei Bügel und die Kennung am zylindrischen Aufbau. Der im Foto verdeckte Schwimmfuß ist angenähert.",
+    "descriptionEn": "The red SG 2 off Vlissingen carries a projecting guard ring, brackets and lettering on its cylindrical tower. The float obscured in the picture is approximated.",
+    "source": "https://www.parkvakanties.nl/vakantiepark-de-gulden-stroom/"
+  },
+  {
+    "country": "BE",
+    "id": "rolltreppe-fur-das-vorfeld",
+    "recipe": "stairs",
+    "name": "Rolltreppe für das Vorfeld",
+    "nameEn": "Mobile aircraft access stairs",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.25,
+      3.2,
+      2.46
+    ],
+    "description": "Einzelne Trittstufen, rollbare Basis und beidseitig geführte Handläufe.",
+    "descriptionEn": "Separate treads, rolling base and handrails on both sides.",
+    "source": "https://www.jeuneafrique.com/1354230/politique/annulation-du-vol-britannique-de-migrants-vers-le-rwanda-londres-et-kigali-inflexibles/"
+  },
+  {
+    "country": "BE",
+    "id": "tragkraftspritze-der-feuerwehr",
+    "recipe": "pump",
+    "name": "Tragkraftspritze · Ziegler UltraCompact",
+    "nameEn": "Portable fire pump · Ziegler UltraCompact",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.44,
+      0.745,
+      0.59
+    ],
+    "description": "Typbeispiel aus dem Angebot des belgischen Fachausrüsters Vanassche. Schwarzer Rohrrahmen, oben liegender Tank, rotes Pumpengehäuse und silberne Kupplungen. Abmessungen nach Datenblatt.",
+    "descriptionEn": "Type example listed by Belgian equipment supplier Vanassche. Black tubular frame, top tank, red pump housing and silver couplings. Dimensions follow the supplier sheet.",
+    "source": "https://www.vanassche-fire.be/nl/uitrustingsgoederen/pompen/draagbare-motorpompen/draagbare-motorpomp-ts-pfpn-6-500-2-ultra-compact-benzine-500lmin"
+  },
+  {
+    "country": "BE",
+    "id": "kaispill",
+    "recipe": "winch",
+    "name": "Kaispill · Antwerpener Schleusen",
+    "nameEn": "Dockside capstan · Antwerp locks",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.15,
+      1.24,
+      0.97
+    ],
+    "description": "Das gusseiserne Spill verjüngt sich über seiner bündigen Bodenplatte und schließt mit einer breiten gerundeten Kappe ab. Proportionen nach dem Foto von Pieter Klein.",
+    "descriptionEn": "The cast capstan tapers above a flush mounting plate and ends in a broad rounded cap. Proportions follow Pieter Klein’s photograph.",
+    "source": "https://www.binnenvaarttaal.nl/index.php?afbeeldingen2=onderdelen_sluizen"
+  },
+  {
+    "country": "BE",
+    "id": "korbtrage-der-seenotrettung",
+    "recipe": "stretcher",
+    "name": "Seenotrettung · Korbtrage",
+    "nameEn": "Sea rescue · basket stretcher",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.65,
+      2.15,
+      0.19
+    ],
+    "description": "Die VBZR beschreibt den Einsatz einer Korbtrage. Die Modellform folgt dem belgischen Lieferfoto der Spencer Shell mit Grifföffnungen, dunkler Einlage und vier Gurten. Der konkrete Tragentyp am Einsatzort ist offen.",
+    "descriptionEn": "VBZR documents the use of a basket stretcher. The model follows the Belgian supplier photograph of the Spencer Shell with handholds, dark mattress and four straps. The exact model at the incident is unconfirmed.",
+    "source": "https://www.covarmed.be/fr/detail/14f3a313f6e74cba81c21e4ab9a84ccc"
+  },
+  {
+    "country": "BE",
+    "id": "rollbarer-vorfeldstrahler",
+    "recipe": "beacon",
+    "name": "Rollbarer Vorfeldstrahler",
+    "nameEn": "Mobile apron floodlight",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.53,
+      2.26,
+      5.68
+    ],
+    "description": "Ausfahrbarer Mast mit einzeln ausgerichteten Leuchten und breitem Standfuß.",
+    "descriptionEn": "Telescopic mast with individual lamps and a wide mounting base.",
+    "source": "https://www.intermetal-motor.be/en/blog/mobiele-verlichting-5/lichtmasten-zaventem-26"
+  },
+  {
+    "country": "DK",
+    "id": "f361-iver-huitfeldt",
+    "recipe": "frigate",
+    "name": "F361 Iver Huitfeldt",
+    "nameEn": "F361 Iver Huitfeldt",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      19.8,
+      138.7,
+      43
+    ],
+    "description": "Schlanker Rumpf, gestufte Brücke, Mastaufbau und freies Achterdeck.",
+    "descriptionEn": "Slender hull, stepped bridge, mast structure and open stern deck.",
+    "source": "https://www.forsvaret.dk/da/organisation/soevaernet/2.eskadre/IverHuifeldt/"
+  },
+  {
+    "country": "DK",
+    "id": "kongeskibet-dannebrog",
+    "recipe": "yacht",
+    "name": "Kongeskibet Dannebrog",
+    "nameEn": "Kongeskibet Dannebrog",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      10.4,
+      78.4,
+      31
+    ],
+    "description": "Weiße königliche Jacht mit zwei hohen Masten, gelbem Schornstein, seitlichen Bullaugen und dänischer Heckflagge.",
+    "descriptionEn": "White royal yacht with two tall masts, buff funnel, side portholes and Danish stern flag.",
+    "source": "https://www.kongehuset.dk/en/palaces-and-the-royal-yacht/the-royal-yacht-dannebrog/"
+  },
+  {
+    "country": "DK",
+    "id": "skuldelev-2",
+    "recipe": "longboat",
+    "name": "Skuldelev 2 · Langschiff",
+    "nameEn": "Skuldelev 2 · longship",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      12.77,
+      29.3,
+      13.78
+    ],
+    "description": "Havhingsten, Rekonstruktion der Skuldelev 2. Das Museum nennt 29,30 × 3,80 m für den Rumpf und 112 m² Segelfläche. Die Katalogbreite schließt die projizierte Rah mit gesetztem Segel ein.",
+    "descriptionEn": "Havhingsten, the Skuldelev 2 reconstruction. The museum gives a 29.30 × 3.80 m hull and a 112 m² sail. Catalogue width includes the projected yard with sail set.",
+    "source": "https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/sea-stallion-from-glendalough"
+  },
+  {
+    "country": "DK",
+    "id": "gedser-rev",
+    "recipe": "lightship",
+    "name": "Gedser Rev · Feuerschiff XVII",
+    "nameEn": "Gedser Rev · lightship XVII",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      6.82,
+      33.5,
+      17
+    ],
+    "description": "Roter Rumpf mit heller Seitenbinde. Um den roten Leuchtturm auf dem Vorschiff läuft ein offener Umgang.",
+    "descriptionEn": "Red hull with a pale side stripe. An open gallery surrounds the red lantern on the foredeck.",
+    "source": "https://en.natmus.dk/museums-and-palaces/the-ships/gedser-rev/"
+  },
+  {
+    "country": "DK",
+    "id": "cv9035dk",
+    "recipe": "ifv",
+    "name": "CV9035DK",
+    "nameEn": "CV9035DK",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.2,
+      6.55,
+      2.83
+    ],
+    "description": "Durchgehende Schürzen, kompakter Turm und eine hohe Heckwanne.",
+    "descriptionEn": "Continuous skirts, compact turret and raised rear hull.",
+    "source": "https://www.forsvaret.dk/da/organisation/haeren/gardehusarregimentet/"
+  },
+  {
+    "country": "DK",
+    "id": "mowag-eagle-v",
+    "recipe": "scout",
+    "name": "MOWAG Eagle V",
+    "nameEn": "MOWAG Eagle V",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.28,
+      5.4,
+      2.35
+    ],
+    "description": "Kurzer Vorbau, freistehende Radkästen und sichtbar gefasste Kabinenscheiben.",
+    "descriptionEn": "Short bonnet, distinct wheel arches and framed cabin glazing.",
+    "source": "https://www.forsvaret.dk/da/materiel2/pansret-patruljekoretoj---eagle-5/"
+  },
+  {
+    "country": "DK",
+    "id": "man-hx",
+    "recipe": "cargo",
+    "name": "RMMV HX2 8×8 · Container-Vorführfahrzeug",
+    "nameEn": "RMMV HX2 8×8 · container demonstrator",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.55,
+      10.35,
+      3.96
+    ],
+    "description": "Äußere Modellstudie des von FMI gezeigten Herstellerfahrzeugs mit zwei Achspaaren, kurzer Frontlenkerkabine und geripptem Container. Außenmaße aus dem Foto geschätzt.",
+    "descriptionEn": "Exterior study of the manufacturer vehicle illustrated by FMI, with two axle pairs, a short forward-control cab and a ribbed container. Exterior dimensions estimated from the photograph.",
+    "source": "https://www.fmi.dk/da/nyheder/2025/nye-terrangaende-lastvogne-til-haren/"
+  },
+  {
+    "country": "DK",
+    "id": "centurion-mk-5",
+    "recipe": "tank",
+    "name": "Centurion Mk.5 · Museumsstudie",
+    "nameEn": "Centurion Mk.5 · museum study",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.38,
+      9.85,
+      3
+    ],
+    "description": "Kettenlaufwerk, abgestufter Turm, Rohr und Motorabdeckung prägen die Außenform.",
+    "descriptionEn": "Tracked running gear, stepped turret, barrel and engine cover define the exterior.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ACenturion_Mk_V_tank_in_Aalborg_Forsvars-_og_Garnisonsmuseum%2C_pic2.JPG"
+  },
+  {
+    "country": "DK",
+    "id": "dsb-my",
+    "recipe": "train",
+    "name": "DSB MY · Rundnasendiesel",
+    "nameEn": "DSB MY · round-nosed diesel locomotive",
+    "category": "Radfahrzeuge",
+    "size": [
+      3.06,
+      18.9,
+      4.32
+    ],
+    "description": "Rotbrauner Rundnasendiesel mit hellen Zierlinien, drei Dachlüftern und den beiden gleichartigen Führerständen.",
+    "descriptionEn": "Maroon round-nosed diesel with pale lining, three roof fans and matching cab ends.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ADSB_MY_1101_at_Jernbanemuseet_04.JPG"
+  },
+  {
+    "country": "DK",
+    "id": "falck",
+    "recipe": "rescue",
+    "name": "Falck · Rettungswagen",
+    "nameEn": "Falck ambulance",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.1,
+      6.85,
+      2.87
+    ],
+    "description": "Dänischer Hochdach-Rettungswagen mit kurzem Vorbau, Rotstreifen, Blaulichtern und schmalen Heckfenstern. Typstudie.",
+    "descriptionEn": "Danish high-roof ambulance with short bonnet, red waist stripe, blue lights and narrow rear windows. Type study.",
+    "source": "https://commons.wikimedia.org/wiki/File%3AXE33550_%28Falck%29_%2812.05.20%29_Balancer_%2838244430821%29.jpg"
+  },
+  {
+    "country": "DK",
+    "id": "ferguson-te20",
+    "recipe": "tractor",
+    "name": "Ferguson TE20 · Landwirtschaft",
+    "nameEn": "Ferguson TE20 · farm tractor",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.6,
+      2.93,
+      1.54
+    ],
+    "description": "Deutlich unterschiedliche Raddurchmesser, schmale Motorhaube und freier Fahrersitz.",
+    "descriptionEn": "Unequal wheel diameters, narrow engine cover and an exposed driving position.",
+    "source": "https://www.carandclassic.com/car/C1951482"
+  },
+  {
+    "country": "DK",
+    "id": "challenger-cl-604",
+    "recipe": "business",
+    "name": "Challenger CL-604",
+    "nameEn": "Challenger CL-604",
+    "category": "Flugzeuge",
+    "size": [
+      19.6,
+      20.85,
+      6.3
+    ],
+    "description": "Schlanker Rumpf mit Cockpitfenstern, seitlichen Hecktriebwerken und T-Leitwerk.",
+    "descriptionEn": "Slender body with cockpit glazing, aft-mounted engines and a T-tail.",
+    "source": "https://www.forsvaret.dk/da/materiel2/cl-604-challenger/"
+  },
+  {
+    "country": "DK",
+    "id": "eh101-merlin",
+    "recipe": "helo",
+    "name": "EH101 Merlin · Seenotrettung",
+    "nameEn": "EH101 Merlin · search and rescue",
+    "category": "Hubschrauber",
+    "size": [
+      18.6,
+      22.8,
+      6.65
+    ],
+    "description": "Langgezogener Rotorrumpf, gegliederte Kabinenfenster und freistehendes Leitwerk.",
+    "descriptionEn": "Long rotorcraft body, separate cabin windows and exposed tail surfaces.",
+    "source": "https://www.forsvaret.dk/globalassets/fko---sovarnet/svk/dokumenter/havmiljo/cis/-eh-101-.pdf"
+  },
+  {
+    "country": "DK",
+    "id": "saab-t-17-supporter",
+    "recipe": "trainer",
+    "name": "Saab T-17 Supporter",
+    "nameEn": "Saab T-17 Supporter",
+    "category": "Flugzeuge",
+    "size": [
+      8.85,
+      7,
+      2.6
+    ],
+    "description": "Dänischer T-17 mit hoch ansetzender abgestrebter Tragfläche, gerahmter Glashaube, festem Bugrad und T-Leitwerk.",
+    "descriptionEn": "Danish T-17 with a braced shoulder wing, framed bubble canopy, fixed nosewheel and T-tail.",
+    "source": "https://www.forsvaret.dk/da/materiel2/saab-t-17-supporter/"
+  },
+  {
+    "country": "DK",
+    "id": "saab-f-35-draken",
+    "recipe": "delta",
+    "name": "Saab F-35 Draken · Museumsstudie",
+    "nameEn": "Saab F-35 Draken · museum study",
+    "category": "Flugzeuge",
+    "size": [
+      9.42,
+      15.35,
+      3.89
+    ],
+    "description": "Doppeldelta ohne Höhenleitwerk mit seitlichen Lufteinläufen.",
+    "descriptionEn": "Tailless double-delta wing with lateral intake openings.",
+    "source": "https://www.radiomuseum.org/museum/dk/danmarks-flymuseum-skjern/"
+  },
+  {
+    "country": "DK",
+    "id": "kz-iii",
+    "recipe": "high",
+    "name": "KZ III · Museumsflugzeug",
+    "nameEn": "KZ III · museum aircraft",
+    "category": "Flugzeuge",
+    "size": [
+      9.6,
+      6.45,
+      2.1
+    ],
+    "description": "Helle historische KZ III in der Bemalung der OY-DZA. Abgestrebte Tragfläche, Spornfahrwerk und rot-weiße Leitwerkszeichnung.",
+    "descriptionEn": "Historic KZ III in the pale OY-DZA scheme, with braced high wing, tailwheel and red-and-white fin marking.",
+    "source": "https://www.danishaviationphoto.com/Civil/OY/OY-D/OY-DZA-SAI-KZ-III-U-3"
+  },
+  {
+    "country": "DK",
+    "id": "den-kongelige-livgarde",
+    "recipe": "guard",
+    "name": "Den Kongelige Livgarde · Bärenfellmütze",
+    "nameEn": "Royal Life Guards · bearskin",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.95
+    ],
+    "description": "Hohe Kopfbedeckung, Paradegurt und kontrastierende Schulterpartien.",
+    "descriptionEn": "Tall ceremonial headwear, dress belt and contrasting shoulders.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ARoyal_Life_Guard%2C_Amalienborg_Palace%2C_Copenhagen%2C_Denmark_%287103061123%29.jpg"
+  },
+  {
+    "country": "DK",
+    "id": "beredskabsstyrelsen",
+    "recipe": "fireman",
+    "name": "Beredskabsstyrelsen · Löschtrupp",
+    "nameEn": "Emergency Management Agency · firefighter",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Maske, Helm und außen befestigte Atemluftflasche sind einzeln modelliert.",
+    "descriptionEn": "Face mask, helmet and external breathing cylinder are separate shapes.",
+    "source": "https://karriere.forsvaret.dk/uddannelse/beredskabsstyrelsen/officer-diplomuddannelse/"
+  },
+  {
+    "country": "DK",
+    "id": "merlin",
+    "recipe": "pilot",
+    "name": "Merlin · Rettungsbesatzung",
+    "nameEn": "Merlin rescue aircrew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Orangefarbener Rettungsanzug und Helm nach einer dänischen SAR-Windenaufnahme.",
+    "descriptionEn": "Orange rescue suit and helmet after a Danish SAR hoist photograph.",
+    "source": "https://www.forsvaret.dk/da/organisation/flyvevaabnet/opgaver/sar/"
+  },
+  {
+    "country": "DK",
+    "id": "falck-medic",
+    "recipe": "medic",
+    "name": "Falck · Rettungssanität",
+    "nameEn": "Falck · ambulance medic",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Helle gelbgrüne Sanitätsjacke mit reflektierenden Bändern und dunkle Hose nach einer Aufnahme von Falck.",
+    "descriptionEn": "Bright yellow-green medical jacket with reflective bands and dark trousers follow a Falck photograph.",
+    "source": "https://www.falck.dk/erhverv/forstehjaelp/forstehjaelpsprodukter/hjertestarter/"
+  },
+  {
+    "country": "DK",
+    "id": "fischerei",
+    "recipe": "fisher",
+    "name": "Fischerei · Ölzeug",
+    "nameEn": "Fishing crew · oilskins",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Südwester, Ölzeug und ein gerolltes Netz am Arm.",
+    "descriptionEn": "Sou’wester, oilskins and a coil of net at the arm.",
+    "source": "https://oceans-and-fisheries.ec.europa.eu/news/commission-launches-consultation-common-fisheries-policy-2024-06-20_en"
+  },
+  {
+    "country": "DK",
+    "id": "rundetaarn",
+    "recipe": "round",
+    "name": "Rundetaarn · Kopenhagen",
+    "nameEn": "Rundetaarn · Copenhagen",
+    "category": "Gebäude",
+    "size": [
+      16.25,
+      16.25,
+      41.8
+    ],
+    "description": "Die Aussichtsplattform liegt 34,8 m über der Straße. Darüber steht die sieben Meter hohe Sternwarte mit Kupferkuppel und Drehfuge. Sichtbar sind Paarfenster, Nischen und Kragsteine.",
+    "descriptionEn": "The viewing platform is 34.8 m above the street. The seven-metre observatory adds a copper dome and rotation joint. Paired windows, arched recesses and corbels articulate the shaft.",
+    "source": "https://www.rundetaarn.dk/en/intro/around-the-tower/"
+  },
+  {
+    "country": "DK",
+    "id": "inselmuhle",
+    "recipe": "windcap",
+    "name": "Inselmühle · Galerieholländer",
+    "nameEn": "Island smock mill with gallery",
+    "category": "Gebäude",
+    "size": [
+      18,
+      16,
+      23
+    ],
+    "description": "Galerieholländer auf Fanø. Unter der Holzgalerie steht ein heller Sockel, darüber der dunkle Mühlenkörper und das Flügelkreuz.",
+    "descriptionEn": "Fanø gallery mill with a pale lower stage, a dark tower above the timber gallery and four lattice sails.",
+    "source": "https://visitfanoe.dk/de/fanoe-erleben/"
+  },
+  {
+    "country": "DK",
+    "id": "rubjerg-knude-fyr",
+    "recipe": "light",
+    "name": "Rubjerg Knude Fyr",
+    "nameEn": "Rubjerg Knude Fyr",
+    "category": "Gebäude",
+    "size": [
+      6.8,
+      6.8,
+      23
+    ],
+    "description": "Heller verjüngter Schaft, schmale Öffnungen, vorspringender Umgang und rote Laterne. Die Hülle folgt einer historischen Außenaufnahme.",
+    "descriptionEn": "Pale tapered shaft, narrow openings, projecting gallery and red lantern. The envelope follows a historical exterior photograph.",
+    "source": "https://www.visitdenmark.com/denmark/plan-your-trip/rubjerg-knude-gdk597384"
+  },
+  {
+    "country": "DK",
+    "id": "nyhavn",
+    "recipe": "terrace",
+    "name": "Nyhavn · Giebelhaus",
+    "nameEn": "Nyhavn gabled quayside house",
+    "category": "Gebäude",
+    "size": [
+      8.6,
+      13.2,
+      14.2
+    ],
+    "description": "Giebelhausstudie nach dem blauen Nyhavn 9. Drei Fassadenebenen, helle Fenstersprossen und hoch gestaffelte Giebelfenster. Richtmaße.",
+    "descriptionEn": "Gabled house study after blue Nyhavn 9. Three facade levels, pale glazing bars and stepped attic openings. Estimated envelope.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ANyhavn_9%2C_K%C3%B8benhavn_2018_%28cropped%29.jpg"
+  },
+  {
+    "country": "DK",
+    "id": "funen",
+    "recipe": "barn",
+    "name": "Fünen · Fachwerkscheune",
+    "nameEn": "Funen half-timbered barn",
+    "category": "Gebäude",
+    "size": [
+      13,
+      24,
+      8.2
+    ],
+    "description": "Starker Giebel, tiefe Dachtraufen und großformatiges Holztor.",
+    "descriptionEn": "Strong gable, deep eaves and large timber doors.",
+    "source": "https://frilandsmuseet.dk/viden/huse-gaarde-og-moeller"
+  },
+  {
+    "country": "DK",
+    "id": "rettungsbootshaus-an-der-westkuste",
+    "recipe": "boathouse",
+    "name": "Rettungsbootshaus an der Westküste",
+    "nameEn": "West coast lifeboat house",
+    "category": "Gebäude",
+    "size": [
+      11,
+      21,
+      8
+    ],
+    "description": "Zwei benachbarte rote Ziegelhallen mit dunklen Giebeldächern und breiten grünen Toren nach einer Außenaufnahme in Vorupør. Richtmaße.",
+    "descriptionEn": "Two adjoining brick halls with dark pitched roofs and broad green doors follow an exterior photograph at Vorupør. Estimated envelope.",
+    "source": "https://minbaad.dk/nyhed/archive/2020/14/december/article/fem-reddere-fra-vorupoer-hadres-med-forsvarsministerens-medalje-efter-aktion-i-stormvejr/"
+  },
+  {
+    "country": "DK",
+    "id": "kardinaltonne-am-fahrwasser",
+    "recipe": "buoy",
+    "name": "Kardinaltonne am Fahrwasser",
+    "nameEn": "Fairway cardinal buoy",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.23,
+      1.23,
+      4.3
+    ],
+    "description": "Nördliche Kardinalmarke mit gelbem Unterteil, schwarzem Oberteil und zwei schwarzen nach oben gerichteten Kegeln. Typstudie.",
+    "descriptionEn": "North cardinal mark with a yellow lower body, black upper body and two upward black cones. Type study.",
+    "source": "https://www.bateaux.com/article/22286/cardinales"
+  },
+  {
+    "country": "DK",
+    "id": "netzwinde",
+    "recipe": "winch",
+    "name": "Netzwinde · Arbeitskai",
+    "nameEn": "Fishing quay net winch",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.15,
+      1.24,
+      1.32
+    ],
+    "description": "Waagerechte Netztrommel mit blauen Flanschen, aufgerolltem Netz und einzelnen Schwimmern. Richtmaße.",
+    "descriptionEn": "Horizontal net drum with blue flanges, wound netting and individual floats. Estimated envelope.",
+    "source": "https://fiskeritidende.dk/nyheder/fiskerisektoren/2025/november/fiskeriforeningerne-i-hirtshals-og-skagen-slaar-sig-sammen/"
+  },
+  {
+    "country": "DK",
+    "id": "gepackwagen-am-bahnsteig",
+    "recipe": "trolley",
+    "name": "Gepäckwagen am Bahnsteig",
+    "nameEn": "Station baggage trolley",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.84,
+      1.52,
+      1.36
+    ],
+    "description": "Niedriger Plattformwagen mit gestapelten Reisekoffern, Griffen und Riemen.",
+    "descriptionEn": "Low station trolley loaded with stacked travel cases, handles and straps.",
+    "source": "https://www.visitfyn.dk/fyn/oplevelser/danmarks-jernbanemuseum"
+  },
+  {
+    "country": "DK",
+    "id": "hochwasserpumpe-auf-tragrahmen",
+    "recipe": "pump",
+    "name": "Hochwasserpumpe auf Tragrahmen",
+    "nameEn": "Frame-mounted flood pump",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.72,
+      1.1,
+      0.86
+    ],
+    "description": "Tragerahmen um Motor, Pumpe und deutlich geformte Schlauchanschlüsse.",
+    "descriptionEn": "Carry frame around the engine, pump and separate hose fittings.",
+    "source": "https://b2bauctions.dk/fmi/auktion/2-stk-rosenbauer-fox-motorsproejter-baerbar-med-bmw-2-cylinder-benzin-motor"
+  },
+  {
+    "country": "DK",
+    "id": "lichtmast-der-einsatzleitung",
+    "recipe": "beacon",
+    "name": "Lichtmast der Einsatzleitung",
+    "nameEn": "Incident lighting mast",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.53,
+      2.26,
+      5.68
+    ],
+    "description": "Ausfahrbarer Mast mit einzeln ausgerichteten Leuchten und breitem Standfuß.",
+    "descriptionEn": "Telescopic mast with individual lamps and a wide mounting base.",
+    "source": "https://www.firecosystems.de/p/nachrichten.html"
+  },
+  {
+    "country": "DK",
+    "id": "rettungsinsel",
+    "recipe": "raft",
+    "name": "Rettungsinsel · Aufgeblasen",
+    "nameEn": "Inflated marine liferaft",
+    "category": "Geräte und Systeme",
+    "size": [
+      2.95,
+      3.22,
+      1.57
+    ],
+    "description": "Aufblasbarer Schwimmring mit Zeltdach und deutlich offenem Einstieg.",
+    "descriptionEn": "Inflatable collar with a tent roof and a clearly open entrance.",
+    "source": "https://www.viking-life.com/shop/liferafts-and-accessories/liferafts/throw-overboard/liferaft-viking-35dkplus-throw-overboard-35-pers-extended-service-interval/"
+  },
+  {
+    "country": "FI",
+    "id": "hamina",
+    "recipe": "stealth",
+    "name": "Hamina · Flugkörperschnellboot",
+    "nameEn": "Hamina · fast patrol craft",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      8.3,
+      51,
+      15
+    ],
+    "description": "Geschlossene geneigte Aufbauten und ein in die Außenform einbezogener Mast.",
+    "descriptionEn": "Enclosed, sloping superstructure and a mast integrated into the exterior silhouette.",
+    "source": "https://shipshub.com/classes/115-2.html"
+  },
+  {
+    "country": "FI",
+    "id": "katanpaa",
+    "recipe": "mine",
+    "name": "Katanpää · Küstenfahrzeug",
+    "nameEn": "Katanpää · coastal minehunter",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      9.9,
+      52.5,
+      21
+    ],
+    "description": "Kompaktes Brückenhaus vor einem Arbeitsdeck mit Kranarm und kleiner Winde.",
+    "descriptionEn": "Compact bridge ahead of a working deck with a handling crane and winch.",
+    "source": "https://corporalfrisk.com/outstanding-ships-of-the-finnish-navy/"
+  },
+  {
+    "country": "FI",
+    "id": "tarmo",
+    "recipe": "icebreaker",
+    "name": "Tarmo · historischer Eisbrecher",
+    "nameEn": "Tarmo · historic icebreaker",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      14.3,
+      67.1,
+      25
+    ],
+    "description": "Runder Bug, gedrungener Maschinenraum, hoher Schornstein und offenes Heck.",
+    "descriptionEn": "Rounded bow, compact machinery casing, tall funnel and open stern.",
+    "source": "https://www.tynebuiltships.co.uk/T-Ships/tarmo1907.html"
+  },
+  {
+    "country": "FI",
+    "id": "suomen-joutsen",
+    "recipe": "sail3",
+    "name": "Suomen Joutsen · Vollschiff",
+    "nameEn": "Suomen Joutsen · full-rigged ship",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      12.26,
+      96,
+      51
+    ],
+    "description": "Drei getakelte Masten, Rahen und ein separates erhöhtes Achterdeck.",
+    "descriptionEn": "Three rigged masts, yards and a separate raised quarterdeck.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATurku_-_Forum_Marinum_-_Suomen_Joutsen_02.jpg"
+  },
+  {
+    "country": "FI",
+    "id": "cv9030fin",
+    "recipe": "ifv",
+    "name": "CV9030FIN",
+    "nameEn": "CV9030FIN",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.19,
+      6.55,
+      2.75
+    ],
+    "description": "Durchgehende Schürzen, kompakter Turm und eine hohe Heckwanne.",
+    "descriptionEn": "Continuous skirts, compact turret and raised rear hull.",
+    "source": "https://reservilainen.fi/cv9030-rynnakkopanssarivaunut-paivitetaan-elinjakso-turvataan-vuoteen-2035-asti/"
+  },
+  {
+    "country": "FI",
+    "id": "sisu-sa-150-masi",
+    "recipe": "cargo",
+    "name": "Sisu SA-150 Masi",
+    "nameEn": "Sisu SA-150 Masi",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.48,
+      6.75,
+      3.05
+    ],
+    "description": "Erhöhte Kabine, gerippte Ladebordwände und frei sichtbares Fahrgestell.",
+    "descriptionEn": "Raised cab, ribbed drop sides and exposed underframe.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASisu_Masi_maastossa_2.jpg"
+  },
+  {
+    "country": "FI",
+    "id": "bandvagn-206",
+    "recipe": "tandem",
+    "name": "Bandvagn 206",
+    "nameEn": "Bandvagn 206",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      1.87,
+      6.9,
+      2.32
+    ],
+    "description": "Zwei getrennte Kettenmodule mit einer sichtbaren Gelenkverbindung.",
+    "descriptionEn": "Two separate tracked bodies joined by a visible articulation.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABv206_Kokonaisturvallisuus_2015_03.JPG"
+  },
+  {
+    "country": "FI",
+    "id": "t-26",
+    "recipe": "tank",
+    "name": "T-26 · Panzermuseum Parola",
+    "nameEn": "T-26 · Parola Tank Museum",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      2.44,
+      4.62,
+      2.33
+    ],
+    "description": "Kettenlaufwerk, abgestufter Turm, Rohr und Motorabdeckung prägen die Außenform.",
+    "descriptionEn": "Tracked running gear, stepped turret, barrel and engine cover define the exterior.",
+    "source": "https://trip-diary-g-copenhagen.hatenablog.com/entry/parola_hameenlinna"
+  },
+  {
+    "country": "FI",
+    "id": "vr-dv12",
+    "recipe": "train",
+    "name": "VR Dv12 · Rangierdiesel",
+    "nameEn": "VR Dv12 · diesel locomotive",
+    "category": "Radfahrzeuge",
+    "size": [
+      3.24,
+      14,
+      4.5
+    ],
+    "description": "Zwei Drehgestelle, loktypische Stirnfenster und eine gegliederte Dachausrüstung.",
+    "descriptionEn": "Twin bogies, distinctive cab glazing and segmented roof equipment.",
+    "source": "https://ajapaik.ee/photo/210503/vr-dv12-locomotive-in-oulu-may2012/"
+  },
+  {
+    "country": "FI",
+    "id": "lynx",
+    "recipe": "snow",
+    "name": "Lynx 59 Ranger Core · Arbeitsschneemobil",
+    "nameEn": "Lynx 59 Ranger Core · utility snowmobile",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      1.2,
+      3.24,
+      1.5
+    ],
+    "description": "Weiß abgesetzte Haubenflanken, hohe Scheibe, Einzelsitz und offene Kufenbügel nach der 59 Ranger Core. Maße laut BRP ohne Schneelappen.",
+    "descriptionEn": "White hood cheeks, tall screen, single saddle and open ski loops follow the 59 Ranger Core. BRP dimensions exclude the snow flap.",
+    "source": "https://www.brplynx.com/gb/en/models/snowmobiles/utility/59-ranger.html"
+  },
+  {
+    "country": "FI",
+    "id": "holztransport",
+    "recipe": "heavy",
+    "name": "Sisu Polar Timber · Holztransport",
+    "nameEn": "Sisu Polar Timber · timber carrier",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.56,
+      10.5,
+      3.74
+    ],
+    "description": "Blaues Hochfahrerhaus mit grauem Dach, schmaler werdendem Kühlerfeld und Dachbügel. Beladung, Achsstand und Hüllmaße geschätzt.",
+    "descriptionEn": "Blue tall cab with grey roof, tapered grille and a roof bar. Load, wheelbase and envelope are estimated.",
+    "source": "https://metsatrans.com/artikkeli/3986/sisu-polar-timber-on-metsassa-kuin-kotonaan"
+  },
+  {
+    "country": "FI",
+    "id": "valmet-l-70-vinka",
+    "recipe": "trainer",
+    "name": "Valmet L-70 Vinka",
+    "nameEn": "Valmet L-70 Vinka",
+    "category": "Flugzeuge",
+    "size": [
+      9.63,
+      7.53,
+      2.8
+    ],
+    "description": "Tragflächen eines Tiefdeckers, verglastes Cockpit und sichtbarer Bugpropeller.",
+    "descriptionEn": "Low-mounted wings, glazed cockpit and exposed nose propeller.",
+    "source": "https://www.flugzeuginfo.net/acdata_php/acdata_valmet_l70_en.php"
+  },
+  {
+    "country": "FI",
+    "id": "casa-c-295m",
+    "recipe": "twinprop",
+    "name": "CASA C-295M",
+    "nameEn": "CASA C-295M",
+    "category": "Flugzeuge",
+    "size": [
+      25.81,
+      24.5,
+      8.66
+    ],
+    "description": "Hochdeckerrumpf mit zwei Propellern und gereihten Kabinenfenstern.",
+    "descriptionEn": "High-mounted wing with two propellers and a sequence of cabin windows.",
+    "source": "https://www.airteamimages.com/casa-c-295_cc-2_finland-finnish-air-force_391462"
+  },
+  {
+    "country": "FI",
+    "id": "learjet-35a",
+    "recipe": "business",
+    "name": "Learjet 35A",
+    "nameEn": "Learjet 35A",
+    "category": "Flugzeuge",
+    "size": [
+      12.04,
+      14.83,
+      3.73
+    ],
+    "description": "Schlanker Rumpf mit Cockpitfenstern, seitlichen Hecktriebwerken und T-Leitwerk.",
+    "descriptionEn": "Slender body with cockpit glazing, aft-mounted engines and a T-tail.",
+    "source": "https://commons.wikimedia.org/wiki/File%3AFinnish_Air_Force%2C_LJ-3%2C_Learjet_35A_%2835746734785%29.jpg"
+  },
+  {
+    "country": "FI",
+    "id": "saab-35-draken",
+    "recipe": "delta",
+    "name": "Saab 35 Draken · Museumsstudie",
+    "nameEn": "Saab 35 Draken · museum study",
+    "category": "Flugzeuge",
+    "size": [
+      9.42,
+      15.35,
+      3.89
+    ],
+    "description": "Doppeldelta ohne Höhenleitwerk mit seitlichen Lufteinläufen.",
+    "descriptionEn": "Tailless double-delta wing with lateral intake openings.",
+    "source": "https://www.ilmailumuseot.fi/tuotteet.html?id=20172%2F264219"
+  },
+  {
+    "country": "FI",
+    "id": "vl-viima",
+    "recipe": "biplane",
+    "name": "VL Viima · Schuldoppeldecker",
+    "nameEn": "VL Viima · training biplane",
+    "category": "Flugzeuge",
+    "size": [
+      9.2,
+      7.35,
+      2.8
+    ],
+    "description": "Zwei Tragflächenebenen mit Streben, offenen Cockpits und festem Fahrwerk.",
+    "descriptionEn": "Two braced wing planes, open cockpits and fixed undercarriage.",
+    "source": "https://www.ilmailumuseot.fi/tuotteet.html?id=21290%2F237577"
+  },
+  {
+    "country": "FI",
+    "id": "skisoldat",
+    "recipe": "ski",
+    "name": "Skisoldat · Winterkleidung",
+    "nameEn": "Ski trooper · winter clothing",
+    "category": "Figuren",
+    "size": [
+      0.62,
+      1.94,
+      1.78
+    ],
+    "description": "Weiße Außenschicht, Rucksack, Stöcke und angeschnallte Ski. Die Tiefe enthält die Skispitzen.",
+    "descriptionEn": "White outer layer, backpack, poles and attached skis. Depth includes ski tips.",
+    "source": "https://www.aol.co.uk/articles/snowmobiles-skis-laser-tag-nato-104801220.html"
+  },
+  {
+    "country": "FI",
+    "id": "hornet-pilot",
+    "recipe": "pilot",
+    "name": "Hornet · Flugbesatzung",
+    "nameEn": "Hornet aircrew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Gerahmtes Visier, Helm und Gurtzeug über dem Fluganzug.",
+    "descriptionEn": "Framed visor, helmet and harness over the flight suit.",
+    "source": "https://reservilainen.fi/millaista-on-olla-havittajalentaja-karjalan-lennoston-kapteeni-kertoo/"
+  },
+  {
+    "country": "FI",
+    "id": "pelastuslaitos",
+    "recipe": "fireman",
+    "name": "Pelastuslaitos · Feuerwehr",
+    "nameEn": "Pelastuslaitos firefighter",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Maske, Helm und außen befestigte Atemluftflasche sind einzeln modelliert.",
+    "descriptionEn": "Face mask, helmet and external breathing cylinder are separate shapes.",
+    "source": "https://www.blipfoto.com/entry/3250188951645849215"
+  },
+  {
+    "country": "FI",
+    "id": "forstwart",
+    "recipe": "forester",
+    "name": "Forstwart · Schutzhelm",
+    "nameEn": "Forestry worker · safety helmet",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Helm mit Gehörschutz, Arbeitshose und außen liegender Werkzeugtasche.",
+    "descriptionEn": "Helmet with ear defenders, work trousers and a tool pouch.",
+    "source": "https://www.ulvilanseutu.fi/ulvila/mainoksista-metsakauppoihin-6.246.177700.93f02ea68e"
+  },
+  {
+    "country": "FI",
+    "id": "rettungsdienst",
+    "recipe": "medic",
+    "name": "Rettungsdienst · Winterjacke",
+    "nameEn": "Paramedic · winter jacket",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Sandfarbene Dienstkleidung mit dunklen Kniebesätzen, gelben Unterschenkeln und silbernen Reflexstreifen. Die Statur ist eine Maßstabsannahme.",
+    "descriptionEn": "Sand-coloured uniform with dark knee panels, yellow lower legs and silver reflective bands. Stature is an exhibit estimate.",
+    "source": "https://yle.fi/a/74-20219199"
+  },
+  {
+    "country": "FI",
+    "id": "alte-kirche-von-petajavesi",
+    "recipe": "crosschurch",
+    "name": "Alte Kirche von Petäjävesi",
+    "nameEn": "Petäjävesi Old Church",
+    "category": "Gebäude",
+    "size": [
+      17.78,
+      31.55,
+      18.2
+    ],
+    "description": "Die gleich großen, etwa 17 × 7 m messenden Kreuzarme sind aus Holz gefügt. Gedeckte Gänge führen zum Glockenturm im Westen und zur Sakristei im Osten. Gesamtlänge und Turmhöhe sind Modellrichtmaße.",
+    "descriptionEn": "Two approximately 17 × 7 m timber ranges form an equal-armed cross. Covered passages connect the west belfry and east vestry. Overall length and belfry height are exterior estimates.",
+    "source": "https://whc.unesco.org/en/list/584/"
+  },
+  {
+    "country": "FI",
+    "id": "bengtskar",
+    "recipe": "lightwing",
+    "name": "Bengtskär · Leuchtturm mit Wohnflügel",
+    "nameEn": "Bengtskär lighthouse and keepers’ wing",
+    "category": "Gebäude",
+    "size": [
+      30,
+      14,
+      46
+    ],
+    "description": "Verglaste Laterne über einem vom niedrigen Wärterhaus abgesetzten Turm.",
+    "descriptionEn": "Glazed lantern crowning a tower beside the low keeper’s quarters.",
+    "source": "https://www.visitfinland.com/en/product/3f5903cb-a663-4f6b-8b25-65065a15464d/bengtskar-lighthouse/"
+  },
+  {
+    "country": "FI",
+    "id": "blocksauna-am-see",
+    "recipe": "log",
+    "name": "Blocksauna am See",
+    "nameEn": "Lakeside log sauna",
+    "category": "Gebäude",
+    "size": [
+      5.7,
+      8.8,
+      4.2
+    ],
+    "description": "Holzfassade mit abgesetzten Eckbohlen, Giebeldach und kleiner Eingangstür.",
+    "descriptionEn": "Timber walls with exposed corner boards, pitched roof and a modest entrance.",
+    "source": "https://en.biginfinland.com/juhannus-midsummer-finland/"
+  },
+  {
+    "country": "FI",
+    "id": "karelischer-getreidespeicher",
+    "recipe": "barn",
+    "name": "Seurasaari · Blockspeicher",
+    "nameEn": "Seurasaari · log granary",
+    "category": "Gebäude",
+    "size": [
+      7.6,
+      9,
+      7.4
+    ],
+    "description": "Studie des Speichers mit offener Obergeschossgalerie im Foto von Seurasaari. Unterbau, tiefer Balkon und Blockstöße folgen dem Vorbild, Maße geschätzt.",
+    "descriptionEn": "Study of the Seurasaari storehouse with an open upper gallery. Ground frame, deep balcony and log ends follow the photograph. Dimensions estimated.",
+    "source": "https://www.finnair.com/no-no/bluewings/destinations/why-helsinki-steals-hearts--quiet-charm--nature--and-unforgettable-views-3912414"
+  },
+  {
+    "country": "FI",
+    "id": "finnisches-sagewerk",
+    "recipe": "saw",
+    "name": "Verla · Holzschliff- und Kartonfabrik",
+    "nameEn": "Verla · groundwood and board mill",
+    "category": "Gebäude",
+    "size": [
+      24,
+      41,
+      11
+    ],
+    "description": "Uferansicht mit hohem Trockenhaus, niedriger Galerie und gestaffelten Backsteingiebeln. Der Ausschnitt und seine Hüllmaße sind geschätzt.",
+    "descriptionEn": "Waterfront study with tall drying house, low gallery and stepped brick gables. The selection of buildings and overall dimensions are estimates.",
+    "source": "https://www.historyhit.com/locations/verla-groundwood-and-board-mill/"
+  },
+  {
+    "country": "FI",
+    "id": "scharen",
+    "recipe": "boathouse",
+    "name": "Schären · Bootsschuppen",
+    "nameEn": "Archipelago boatshed",
+    "category": "Gebäude",
+    "size": [
+      8,
+      14,
+      5.6
+    ],
+    "description": "Überhängendes Satteldach mit wasserseitigem Tor und hölzernem Vorbau.",
+    "descriptionEn": "Overhanging gable roof, water-facing door and a timber landing.",
+    "source": "https://saaristo.fi/en/discover/must-visit-islands-in-saaristo-a-locals-guide"
+  },
+  {
+    "country": "FI",
+    "id": "arktischer-lastschlitten",
+    "recipe": "sled",
+    "name": "Savotta Paljakka · Lastschlitten",
+    "nameEn": "Savotta Paljakka · cargo pulk",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.44,
+      1.42,
+      0.206
+    ],
+    "description": "Flache weiße Wanne, blaue Abdeckung und gekreuzte Gummischnüre. Wannenmaß 0,44 × 1,42 × 0,13 m. Die Modellhöhe enthält den gefalteten Stoff.",
+    "descriptionEn": "Shallow white tub, blue fabric cover and crossing shock cords. Tub dimensions are 0.44 × 1.42 × 0.13 m. Model height includes the folded cover.",
+    "source": "https://www.aavaoutdoors.com/p/savotta-paljakka-ahkio/"
+  },
+  {
+    "country": "FI",
+    "id": "langlaufski",
+    "recipe": "skis",
+    "name": "Langlaufski · Holzpaar",
+    "nameEn": "Wooden cross-country skis",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.48,
+      2.14,
+      0.16
+    ],
+    "description": "Aufgebogene Spitzen, einzelne Bindungen und separat liegende Stöcke.",
+    "descriptionEn": "Upturned tips, individual bindings and separate poles.",
+    "source": "https://yle.fi/a/7-10080714"
+  },
+  {
+    "country": "FI",
+    "id": "scharen-buoy",
+    "recipe": "buoy",
+    "name": "Vattkast · rot-weiße Spiere",
+    "nameEn": "Vattkast · red-and-white spar buoy",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.21,
+      0.21,
+      3.22
+    ],
+    "description": "Schlankes rot-weißes Seezeichen ohne Toppzeichen nach der Aufnahme vor Vattkast. Die sichtbare Höhe ist geschätzt.",
+    "descriptionEn": "Slender red-and-white safe-water spar without a topmark, after the Vattkast photograph. Visible height is estimated.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASafe_water_spar_buoy_without_topmark.jpg"
+  },
+  {
+    "country": "FI",
+    "id": "waldbrand-tragkraftspritze",
+    "recipe": "pump",
+    "name": "Varkaus · historische Motorspritze",
+    "nameEn": "Varkaus · historic trailer-mounted fire pump",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.26,
+      2.04,
+      1.18
+    ],
+    "description": "Zweirädrige Varkaus-Motorspritze mit roten Bogenkotflügeln, seitlichen gerippten Saugschläuchen und Metallkupplungen. Maße geschätzt.",
+    "descriptionEn": "Varkaus trailer pump with two red curved mudguards, ribbed side hoses and metal couplings. Dimensions estimated.",
+    "source": "https://palokunta100.fi/teos/kalusto-kehittyy"
+  },
+  {
+    "country": "FI",
+    "id": "rettungspulka",
+    "recipe": "stretcher",
+    "name": "Fjellpulken Skipatrol 200 · Rettungspulka",
+    "nameEn": "Fjellpulken Skipatrol 200 · rescue pulk",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.603,
+      2.391,
+      0.446
+    ],
+    "description": "Weiße GFK-Wanne mit roter Stoffabdeckung, dunklen Quergurten und beidseitig zusammengelegten Griffbügeln. Wanne laut Hersteller 2,00 × 0,58 × 0,25 m (L × B × H). Die Katalogmaße umfassen auch Bügel und gewölbte Abdeckung.",
+    "descriptionEn": "White fibreglass tub, red fabric cover, dark cross straps and paired folded handles. The manufacturer gives 2.00 × 0.58 × 0.25 m (L × W × H) for the tub. Catalogue dimensions include the handles and raised cover.",
+    "source": "https://fjellpulkenrescue.com/products/fjellpulken-sanitet-200"
+  },
+  {
+    "country": "FI",
+    "id": "winterbiwak",
+    "recipe": "tent",
+    "name": "Savotta MIL 10-200 · Mannschaftszelt",
+    "nameEn": "Savotta MIL 10-200 · field tent",
+    "category": "Geräte und Systeme",
+    "size": [
+      4.7,
+      4.7,
+      2
+    ],
+    "description": "Achteckiges Zelt mit 1,10 m Wand- und 2 m Firsthöhe. Der Katalog zeigt die geschätzte Stellfläche einschließlich Leinen.",
+    "descriptionEn": "Octagonal tent with 1.10 m walls and 2 m crown. The catalogue includes the estimated footprint of the guy lines.",
+    "source": "https://www.savotta.fi/products/mil-10-200-tent"
+  },
+  {
+    "country": "IE",
+    "id": "le-roisin",
+    "recipe": "patrol",
+    "name": "LÉ Róisín · P51",
+    "nameEn": "LÉ Róisín · P51",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      14,
+      78.84,
+      23
+    ],
+    "description": "Versetzte Deckshöhen, abgesetztes Steuerhaus und lange freie Heckfläche.",
+    "descriptionEn": "Stepped decks, a distinct wheelhouse and a long clear stern.",
+    "source": "https://www.military.ie/en/who-we-are/naval-service/the-fleet/le-roisin-p51/"
+  },
+  {
+    "country": "IE",
+    "id": "jeanie-johnston",
+    "recipe": "sail3",
+    "name": "Jeanie Johnston · Museumsschiff",
+    "nameEn": "Jeanie Johnston · museum ship",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      8,
+      47,
+      28
+    ],
+    "description": "Museumszustand mit geborgenen Segeln, Rahen und Bugspriet. Das Modell zeigt 47 m äußerste Länge, 8 m Rumpfbreite und 28 m Höhe ab Wasserlinie.",
+    "descriptionEn": "Museum configuration with bare yards, standing rigging and bowsprit. The model shows 47 m extreme length, 8 m hull beam and 28 m above the waterline.",
+    "source": "https://jeaniejohnston.ie/history/recreating-the-ship/"
+  },
+  {
+    "country": "IE",
+    "id": "galway-hooker",
+    "recipe": "lug",
+    "name": "Galway Hooker · Bád Mór",
+    "nameEn": "Galway Hooker · Bád Mór",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      4.1,
+      13.2,
+      14.6
+    ],
+    "description": "Auf dem dunklen Rumpf stehen das rote Gaffelgroßsegel und zwei getrennte Vorsegel über dem Bugspriet.",
+    "descriptionEn": "A dark hull carries a red gaff mainsail and two distinct headsails above the bowsprit.",
+    "source": "https://www.audleytravel.com/us/ireland/places-to-go/galway"
+  },
+  {
+    "country": "IE",
+    "id": "currach",
+    "recipe": "canoe",
+    "name": "Currach · Westküste",
+    "nameEn": "West coast currach",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      1.42,
+      5.6,
+      0.81
+    ],
+    "description": "Flach auslaufende Bootsenden mit offenem Innenraum und einzelnen Sitzbänken.",
+    "descriptionEn": "Tapering ends surround an open interior with separate thwarts.",
+    "source": "https://www.milwaukeecurrach.club/history"
+  },
+  {
+    "country": "IE",
+    "id": "panhard-aml-90",
+    "recipe": "scout",
+    "name": "Panhard AML-90 · Museumsstudie",
+    "nameEn": "Panhard AML-90 · museum study",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.97,
+      5.12,
+      2.08
+    ],
+    "description": "Die helle Paradeausführung zeigt vier einzelne Radläufe, einen kurzen geneigten Bug und den kantigen Oberbau.",
+    "descriptionEn": "The pale parade vehicle has four individual wheel arches, a short raked nose and a faceted upper silhouette.",
+    "source": "https://www.armedconflicts.com/Panhard-AML-90-t277908"
+  },
+  {
+    "country": "IE",
+    "id": "fv101-scorpion",
+    "recipe": "lighttank",
+    "name": "FV101 Scorpion · Museumsstudie",
+    "nameEn": "FV101 Scorpion · museum study",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      2.13,
+      4.79,
+      2.1
+    ],
+    "description": "Kleine Laufrollen, kurze Wanne und niedriger Drehturm.",
+    "descriptionEn": "Small road wheels, short hull and a low turret.",
+    "source": "https://tanks-encyclopedia.com/irish-armour-fv101-scorpion-in-irish-service/"
+  },
+  {
+    "country": "IE",
+    "id": "land-rover-defender-110",
+    "recipe": "jeep",
+    "name": "Dublin & Wicklow Mountain Rescue · Defender 110",
+    "nameEn": "Dublin & Wicklow Mountain Rescue · Defender 110",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.8,
+      4.6,
+      2.06
+    ],
+    "description": "Weißer langer Defender mit orangefarbenen Reflexfeldern, Dachkorb und außenliegendem Reserverad.",
+    "descriptionEn": "Long white Defender with orange reflective panels, roof basket and exposed spare.",
+    "source": "https://vanconversions.ie/services/Electrics.html"
+  },
+  {
+    "country": "IE",
+    "id": "scania",
+    "recipe": "cargo",
+    "name": "Scania · 8×8 Transporter",
+    "nameEn": "Scania 8×8 cargo truck",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.55,
+      9.1,
+      3.39
+    ],
+    "description": "Die vierachsige Scania-Studie trägt eine gerippte, geschlossene Ladeeinheit hinter der hohen Frontlenkerkabine.",
+    "descriptionEn": "A ribbed, enclosed load unit sits behind the tall cab of this four-axle Scania study.",
+    "source": "https://en-academic.com/dic.nsf/enwiki/3014957"
+  },
+  {
+    "country": "IE",
+    "id": "dublin",
+    "recipe": "bus",
+    "name": "Dublin · Doppeldeckerbus",
+    "nameEn": "Dublin double-decker bus",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.55,
+      10.5,
+      4.39
+    ],
+    "description": "Zwei Fensterbänder, verglaste Stirn und seitlicher Einstieg im Unterdeck.",
+    "descriptionEn": "Two banks of windows, a glazed nose and a lower-deck entrance.",
+    "source": "https://storage.googleapis.com/dasazdodyivwye/pictures-of-old-dublin-buses.html"
+  },
+  {
+    "country": "IE",
+    "id": "county-fire-service",
+    "recipe": "fire",
+    "name": "County Fire Service · Löschfahrzeug",
+    "nameEn": "County Fire Service pumper",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.47,
+      7.63,
+      3.16
+    ],
+    "description": "Mannschaftskabine, seitliche Geräteverschlüsse, Dachleiter und Blaulichter.",
+    "descriptionEn": "Crew cab, side equipment shutters, roof ladder and warning beacons.",
+    "source": "https://www.fire-service-trust.com/cork.html"
+  },
+  {
+    "country": "IE",
+    "id": "massey-ferguson-135",
+    "recipe": "tractor",
+    "name": "Massey Ferguson 135 · Landwirtschaft",
+    "nameEn": "Massey Ferguson 135 · farm tractor",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.64,
+      3.05,
+      1.7
+    ],
+    "description": "Deutlich unterschiedliche Raddurchmesser, schmale Motorhaube und freier Fahrersitz.",
+    "descriptionEn": "Unequal wheel diameters, narrow engine cover and an exposed driving position.",
+    "source": "https://www.agriland.ie/farming-news/massey-135-raffle-to-benefit-childrens-ambulance-charity/"
+  },
+  {
+    "country": "IE",
+    "id": "pilatus-pc-12",
+    "recipe": "single",
+    "name": "Pilatus PC-12",
+    "nameEn": "Pilatus PC-12",
+    "category": "Flugzeuge",
+    "size": [
+      16.28,
+      14.4,
+      4.26
+    ],
+    "description": "Trapezförmiger Tiefdeckerflügel mit Bugpropeller und klarer Cockpitverglasung.",
+    "descriptionEn": "Tapered low wing, nose propeller and distinct cockpit glazing.",
+    "source": "https://www.spottinglog.com/aircraft/282"
+  },
+  {
+    "country": "IE",
+    "id": "learjet-45",
+    "recipe": "business",
+    "name": "Learjet 45",
+    "nameEn": "Learjet 45",
+    "category": "Flugzeuge",
+    "size": [
+      14.58,
+      17.81,
+      4.29
+    ],
+    "description": "Schlanker Rumpf mit Cockpitfenstern, seitlichen Hecktriebwerken und T-Leitwerk.",
+    "descriptionEn": "Slender body with cockpit glazing, aft-mounted engines and a T-tail.",
+    "source": "https://www.irishexaminer.com/news/arid-41595268.html"
+  },
+  {
+    "country": "IE",
+    "id": "britten-norman-defender-4000",
+    "recipe": "twinhigh",
+    "name": "Britten-Norman Defender 4000",
+    "nameEn": "Britten-Norman Defender 4000",
+    "category": "Flugzeuge",
+    "size": [
+      16.15,
+      12.2,
+      4.3
+    ],
+    "description": "Kantige Kabine, zwei Propellergondeln und fest abgestrebtes Fahrwerk.",
+    "descriptionEn": "Angular cabin, two propeller nacelles and fixed braced landing gear.",
+    "source": "https://abpic.co.uk/pictures/view/1434312"
+  },
+  {
+    "country": "IE",
+    "id": "ec135-p2",
+    "recipe": "fenestron",
+    "name": "EC135 P2",
+    "nameEn": "EC135 P2",
+    "category": "Hubschrauber",
+    "size": [
+      10.2,
+      12.2,
+      3.51
+    ],
+    "description": "Kompakter Kabinenrumpf mit Frontverglasung und einem schlanken Heckausleger.",
+    "descriptionEn": "Compact glazed cabin with a slender tail boom.",
+    "source": "https://www.jetphotos.com/photo/5851768"
+  },
+  {
+    "country": "IE",
+    "id": "casa-cn235",
+    "recipe": "twinprop",
+    "name": "CASA CN235 · historische Seeraumüberwachung",
+    "nameEn": "CASA CN235 · historic maritime patrol",
+    "category": "Flugzeuge",
+    "size": [
+      25.8,
+      21.4,
+      8.17
+    ],
+    "description": "Hochdeckerrumpf mit zwei Propellern und gereihten Kabinenfenstern.",
+    "descriptionEn": "High-mounted wing with two propellers and a sequence of cabin windows.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABray_Air_Spectacular_2010_-_Irish_Air_Corps_CASA_CN-235-100MP_Persuader.jpg"
+  },
+  {
+    "country": "IE",
+    "id": "militarkapelle",
+    "recipe": "piper",
+    "name": "Militärkapelle · Dudelsack",
+    "nameEn": "Military pipe band · piper",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      2
+    ],
+    "description": "Dunkelgrüne Jacke, safranfarbener Kilt und Umhang mit schwarzen Bordunpfeifen.",
+    "descriptionEn": "Dark green tunic, saffron kilt and plaid with dark bagpipe drones.",
+    "source": "https://www.thejournal.ie/the-military-are-spending-e355m-on-a-major-building-programme-to-decarbonise-the-defence-estate-6440210-Jul2024/"
+  },
+  {
+    "country": "IE",
+    "id": "mountain-rescue",
+    "recipe": "climber",
+    "name": "Mountain Rescue · Bergretter",
+    "nameEn": "Mountain rescue climber",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Rote Jacke mit dunklem Kragen, Rucksackriemen und gestrickte olivfarbene Mütze nach dem Porträt eines Bergretters. Die Kleidung unterhalb der Hüfte ist ergänzt.",
+    "descriptionEn": "Red jacket, dark collar, pack straps and olive knitted cap drawn from a mountain rescuer’s portrait. Clothing below the waist is illustrative.",
+    "source": "https://www.irishnews.com/entertainment/guardians-on-call-the-unsung-heroes-keeping-us-safe-on-sea-land-and-mountain-Z3TSVIZT6ZEQ7K2ICTYAQB6CQY/"
+  },
+  {
+    "country": "IE",
+    "id": "irish-coast-guard",
+    "recipe": "lifeguard",
+    "name": "Irish Coast Guard · Wasserrettung",
+    "nameEn": "Irish Coast Guard · water rescue",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Graublauer Trockenanzug, rote Rettungsweste und gelber Helm am Arm.",
+    "descriptionEn": "Blue-grey drysuit, red flotation collar and yellow helmet carried at the side.",
+    "source": "https://www.marinetimes.ie/news_2023/news1023_news02.html"
+  },
+  {
+    "country": "IE",
+    "id": "air-corps",
+    "recipe": "pilot",
+    "name": "Air Corps · Flugbesatzung",
+    "nameEn": "Air Corps flight crew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Leichte olivfarbene Fliegerkombination mit aufgesetzten Brusttaschen der AW139-Besatzung.",
+    "descriptionEn": "Olive flight coveralls and chest pockets after a photographed AW139 crew.",
+    "source": "https://helicopters.leonardo.com/en/focus-detail/-/detail/irish-air-corps-features"
+  },
+  {
+    "country": "IE",
+    "id": "county-fire-service-fireman",
+    "recipe": "fireman",
+    "name": "Dublin Fire Brigade · Atemschutz",
+    "nameEn": "Dublin Fire Brigade · breathing apparatus",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Sandfarbene Schutzkleidung, Rundumstreifen, gelber Helm und silberne Atemluftflasche.",
+    "descriptionEn": "Sand-coloured turnout clothing, reflective bands, yellow helmet and silver air cylinder.",
+    "source": "https://www.thejournal.ie/dublin-fire-brigade-breathing-apparatus-2-3791762-Jan2018/"
+  },
+  {
+    "country": "IE",
+    "id": "glendalough",
+    "recipe": "round",
+    "name": "Glendalough · Rundturm",
+    "nameEn": "Glendalough round tower",
+    "category": "Gebäude",
+    "size": [
+      5.1,
+      5.1,
+      30.5
+    ],
+    "description": "Zylindrischer Turmkörper mit einzeln gesetzten Öffnungen und eigenständigem Dachabschluss.",
+    "descriptionEn": "Cylindrical shaft, individually placed openings and a distinct roof termination.",
+    "source": "https://www.goejereis.nl/goeje-roadtrips/ierland/wicklow-mountains"
+  },
+  {
+    "country": "IE",
+    "id": "gallarus-oratory",
+    "recipe": "stonehut",
+    "name": "Gallarus Oratory",
+    "nameEn": "Gallarus Oratory",
+    "category": "Gebäude",
+    "size": [
+      5.74,
+      6.86,
+      4.7
+    ],
+    "description": "Nach außen gewölbte Trockenmauerlagen, ein eingezogener First und ein nach oben enger werdendes Westportal. Der Grundriss folgt dem Aufmaß des Discovery Programme. Die Firsthöhe ist ein Modellrichtmaß.",
+    "descriptionEn": "Corbelled dry-stone courses close beneath a slightly sagging ridge. The west doorway narrows toward its lintel. The footprint follows the Discovery Programme survey. Ridge height is an exterior estimate.",
+    "source": "https://heritageireland.ie/unguided-sites/gallarus-oratory/"
+  },
+  {
+    "country": "IE",
+    "id": "hook-lighthouse",
+    "recipe": "light",
+    "name": "Hook Lighthouse",
+    "nameEn": "Hook Lighthouse",
+    "category": "Gebäude",
+    "size": [
+      14,
+      14,
+      35
+    ],
+    "description": "Freigestellter Turm mit sichtbaren Galeriestützen und verglaster Laterne.",
+    "descriptionEn": "Freestanding tower with visible gallery posts and glazed lantern.",
+    "source": "https://www.cntraveller.com/gallery/road-trips-ireland"
+  },
+  {
+    "country": "IE",
+    "id": "atlantikkuste",
+    "recipe": "thatch",
+    "name": "Atlantikküste · Reetdachcottage",
+    "nameEn": "Atlantic thatched cottage",
+    "category": "Gebäude",
+    "size": [
+      6.1,
+      14,
+      5.1
+    ],
+    "description": "Niedriger langgezogener Bau unter einem dicken, gerundeten Reetdach.",
+    "descriptionEn": "Low elongated cottage beneath a thick curved thatched roof.",
+    "source": "https://www.propertyguides.com/ireland/news/the-banshees-of-inisherin-showcases-the-best-of-irelands-west-coast/"
+  },
+  {
+    "country": "IE",
+    "id": "steinerne-guterhalle-am-bahnhof",
+    "recipe": "shed",
+    "name": "Steinerne Güterhalle am Bahnhof",
+    "nameEn": "Stone railway goods shed",
+    "category": "Gebäude",
+    "size": [
+      14,
+      26,
+      7.8
+    ],
+    "description": "Lange steinerne Güterhalle mit dunklem Giebel, Bogenöffnungen und flach geneigtem Dach. Das Foto belegt eine Außenansicht, die Maße sind geschätzt.",
+    "descriptionEn": "A long stone goods shed with a dark gable, arched openings and a shallow roof. The photograph documents one exterior view. Dimensions are approximate.",
+    "source": "https://www.geograph.ie/photo/8049254"
+  },
+  {
+    "country": "IE",
+    "id": "rnli",
+    "recipe": "boathouse",
+    "name": "Courtown RNLI · Bootshaus",
+    "nameEn": "Courtown RNLI · lifeboat house",
+    "category": "Gebäude",
+    "size": [
+      7.9,
+      13.7,
+      7.7
+    ],
+    "description": "Giebel mit blauem Tor, Fenster unter dem First, Bruchsteinfassade und Ziegelbändern. Außenmaße geschätzt.",
+    "descriptionEn": "Gable with blue doors, a central upper window, rubble stonework and brick bands. Dimensions estimated.",
+    "source": "https://commons.wikimedia.org/wiki/File:RNLI_Lifeboat_Station_Courtown_Co._Wexford_May_2025.jpg"
+  },
+  {
+    "country": "IE",
+    "id": "gebirgsrettungs-korbtrage",
+    "recipe": "stretcher",
+    "name": "Gebirgsrettungs-Korbtrage",
+    "nameEn": "Mountain rescue basket stretcher",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.65,
+      2.19,
+      0.29
+    ],
+    "description": "Goldfarbener Tragerahmen mit gelbem Paket und quer laufenden Gurten nach einem Einsatzfoto der Wicklow-Bergrettung. Die Maße sind Schätzwerte.",
+    "descriptionEn": "Gold-coloured frame, yellow pack and transverse straps based on a Wicklow Mountain Rescue field photograph. Dimensions are estimates.",
+    "source": "https://www.dwmrt.ie/callouts"
+  },
+  {
+    "country": "IE",
+    "id": "manuelles-bootsspil",
+    "recipe": "winch",
+    "name": "Manuelles Bootsspil",
+    "nameEn": "Manual boat capstan",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.15,
+      1.24,
+      1.32
+    ],
+    "description": "Senkrechter Trommelkörper mit Flanschen und aufgeschlagenen Törns.",
+    "descriptionEn": "Vertical drum with flanges and individual turns of rope.",
+    "source": "https://sandee.com/ireland/munster/tullow/tra-ruaim-dunmanus-bay"
+  },
+  {
+    "country": "IE",
+    "id": "westkuste",
+    "recipe": "buoy",
+    "name": "Killala Bay · grüne Ansteuerungstonne",
+    "nameEn": "Killala Bay · green approach buoy",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.65,
+      1.65,
+      3.22
+    ],
+    "description": "Grüner Schwimmkörper, vier Leiterstreben und geschlossener Mittelaufsatz nach dem Foto der KILLALA-Tonne.",
+    "descriptionEn": "Green float, four ladder-like braces and boxed centre from the photographed KILLALA buoy.",
+    "source": "https://www.con-telegraph.ie/2025/02/08/mayo-history-nimmos-description-of-killala-bay-in-1813/"
+  },
+  {
+    "country": "IE",
+    "id": "seenotrettungsinsel-mit-verdeck",
+    "recipe": "raft",
+    "name": "Seenotrettungsinsel mit Verdeck",
+    "nameEn": "Canopied liferaft",
+    "category": "Geräte und Systeme",
+    "size": [
+      2.95,
+      3.22,
+      1.57
+    ],
+    "description": "Aufblasbarer Schwimmring mit Zeltdach und deutlich offenem Einstieg.",
+    "descriptionEn": "Inflatable collar with a tent roof and a clearly open entrance.",
+    "source": "https://www.nauticexpo.de/prod/deutsche-schlauchboot/product-25412-441641.html"
+  },
+  {
+    "country": "IE",
+    "id": "tragbare-hochwasserpumpe",
+    "recipe": "pump",
+    "name": "Honda WB20 · tragbare Wasserpumpe",
+    "nameEn": "Honda WB20 · portable water pump",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.365,
+      0.455,
+      0.42
+    ],
+    "description": "Schwarzer Rohrrahmen, roter Motor und silbernes Pumpengehäuse. Außenmaße nach Honda Ireland.",
+    "descriptionEn": "Black tube frame, red engine and silver pump body. Dimensions from Honda Ireland.",
+    "source": "https://www.hondaireland.ie/product/wb20-water-pump/"
+  },
+  {
+    "country": "IE",
+    "id": "bergrettung",
+    "recipe": "tent",
+    "name": "Bergrettung · Sanitätszelt",
+    "nameEn": "Mountain rescue medical tent",
+    "category": "Geräte und Systeme",
+    "size": [
+      3.68,
+      4.22,
+      2.12
+    ],
+    "description": "Abgespannte Stoffbahnen, Eingangsklappe und getrennte Heringe.",
+    "descriptionEn": "Guyed fabric panels, entrance flap and separate pegs.",
+    "source": "https://www.con-telegraph.ie/2024/07/28/drones-causing-problems-for-emergency-services-during-reek-pilgrimage/"
+  },
+  {
+    "country": "NL",
+    "id": "zr-ms-de-zeven-provincien",
+    "recipe": "frigate",
+    "name": "Zr.Ms. De Zeven Provinciën",
+    "nameEn": "Zr.Ms. De Zeven Provinciën",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      18.8,
+      144.2,
+      44
+    ],
+    "description": "Schlanker Rumpf, gestufte Brücke, Mastaufbau und freies Achterdeck.",
+    "descriptionEn": "Slender hull, stepped bridge, mast structure and open stern deck.",
+    "source": "https://onzemarinevloot.weebly.com/zrms-de-zeven-provincieumln-f-802.html"
+  },
+  {
+    "country": "NL",
+    "id": "walrusklasse",
+    "recipe": "sub",
+    "name": "Walrusklasse · U-Boot",
+    "nameEn": "Walrus-class submarine",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      8.4,
+      67.7,
+      11.8
+    ],
+    "description": "Spindelförmiger Druckkörper mit Turm, Rudern und freistehenden Mastköpfen.",
+    "descriptionEn": "Spindle-shaped hull with sail, control surfaces and separate mast heads.",
+    "source": "https://magazines.defensie.nl/defensiekrant/2022/38/01_onderzeeboot"
+  },
+  {
+    "country": "NL",
+    "id": "zr-ms-karel-doorman",
+    "recipe": "supply",
+    "name": "Zr.Ms. Karel Doorman",
+    "nameEn": "Zr.Ms. Karel Doorman",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      30.4,
+      204.7,
+      48
+    ],
+    "description": "Großer Hecklandeplatz, hohe Insel und Arbeitskräne zwischen den Decks.",
+    "descriptionEn": "Large stern landing deck, tall bridge island and cargo handling cranes.",
+    "source": "https://magazines.defensie.nl/allehens/2024/04/02_kareldoorman"
+  },
+  {
+    "country": "NL",
+    "id": "batavia",
+    "recipe": "galleon",
+    "name": "Batavia · Museumsrekonstruktion",
+    "nameEn": "Batavia · museum reconstruction",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      10.5,
+      56.6,
+      47
+    ],
+    "description": "Hoher Heckspiegel, farbige Galerien, gereihte Stückpforten und drei getakelte Masten.",
+    "descriptionEn": "High stern, coloured galleries, rows of ports and three rigged masts.",
+    "source": "https://commons.wikimedia.org/wiki/File%3A20140612_Batavia_replica2_Lelystad.jpg"
+  },
+  {
+    "country": "NL",
+    "id": "cv9035nl",
+    "recipe": "ifv",
+    "name": "CV9035NL",
+    "nameEn": "CV9035NL",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.19,
+      6.55,
+      2.83
+    ],
+    "description": "Durchgehende Schürzen, kompakter Turm und eine hohe Heckwanne.",
+    "descriptionEn": "Continuous skirts, compact turret and raised rear hull.",
+    "source": "https://www.defensie.nl/onderwerpen/m/materieel/voertuigen/combat-vehicle-90"
+  },
+  {
+    "country": "NL",
+    "id": "bushmaster",
+    "recipe": "scout",
+    "name": "Bushmaster · Mannschaftstransporter",
+    "nameEn": "Bushmaster protected mobility vehicle",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.48,
+      7.18,
+      2.65
+    ],
+    "description": "Kurzer Vorbau, freistehende Radkästen und sichtbar gefasste Kabinenscheiben.",
+    "descriptionEn": "Short bonnet, distinct wheel arches and framed cabin glazing.",
+    "source": "https://www.defensie.nl/onderwerpen/m/materieel/voertuigen/bushmaster"
+  },
+  {
+    "country": "NL",
+    "id": "vector",
+    "recipe": "open",
+    "name": "Vector · Offener Geländewagen",
+    "nameEn": "Vector open utility vehicle",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.34,
+      5.1,
+      2.05
+    ],
+    "description": "Offener Innenraum mit Sitzen, Rohrrahmen und weit außen liegenden Rädern.",
+    "descriptionEn": "Exposed seats, tubular roll frame and widely spaced wheels.",
+    "source": "https://magazines.defensie.nl/materieelgezien/2020/06/13_vectorquads"
+  },
+  {
+    "country": "NL",
+    "id": "volkswagen-amarok",
+    "recipe": "pickup",
+    "name": "Volkswagen Amarok · Dienstwagen",
+    "nameEn": "Volkswagen Amarok · service pickup",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.94,
+      5.25,
+      1.83
+    ],
+    "description": "Olive Doppelkabine, abgedeckte Ladefläche, Dachträger und getrennte Seitenfenster nach dem Dienstfahrzeug.",
+    "descriptionEn": "Olive double cab, covered cargo bed, roof rack and divided side windows after the service vehicle.",
+    "source": "https://www.defensie.nl/onderwerpen/m/materieel/voertuigen/amarok-terreinwagen"
+  },
+  {
+    "country": "NL",
+    "id": "daf-ya-328",
+    "recipe": "cargo",
+    "name": "DAF YA-328 · historischer Dreiachser",
+    "nameEn": "DAF YA-328 · historic six-wheeler",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.44,
+      6.1,
+      2.75
+    ],
+    "description": "Erhöhte Kabine, gerippte Ladebordwände und frei sichtbares Fahrgestell.",
+    "descriptionEn": "Raised cab, ribbed drop sides and exposed underframe.",
+    "source": "https://www.fahrzeugbilder.de/bild/museen-messen-und-ausstellungen~niederlande~nationale-militaermuseum-soesterberg/122708/niederl-militaermuseum-daf-ya-328-gebaut-von.html"
+  },
+  {
+    "country": "NL",
+    "id": "ns-1200",
+    "recipe": "train",
+    "name": "NS 1202 · Museumslokomotive",
+    "nameEn": "NS 1202 · museum locomotive",
+    "category": "Radfahrzeuge",
+    "size": [
+      3.05,
+      18.1,
+      4.07
+    ],
+    "description": "Berliner Blau, cremefarbene V-Linie, zwei Stromabnehmer und zwei dreiachsige Drehgestelle nach der Museumslok 1202.",
+    "descriptionEn": "Berlin blue, cream V lining, twin pantographs and two three-axle bogies after museum locomotive 1202.",
+    "source": "https://www.spoorwegmuseum.nl/ontdek/de-collectie/onze-treinen/ns-12021211/"
+  },
+  {
+    "country": "NL",
+    "id": "rotterdam",
+    "recipe": "lift",
+    "name": "Rotterdam · Containerstapler",
+    "nameEn": "Rotterdam container handler",
+    "category": "Radfahrzeuge",
+    "size": [
+      4.15,
+      11.5,
+      5.13
+    ],
+    "description": "Hohes Hubgerüst vor der Fahrerkabine und ein abgesetztes Gegengewicht.",
+    "descriptionEn": "Tall lifting frame, offset driver’s cab and a rear counterweight.",
+    "source": "https://commons.wikimedia.org/wiki/File:RCT_reachstacker.jpg"
+  },
+  {
+    "country": "NL",
+    "id": "f-16am",
+    "recipe": "jet16",
+    "name": "F-16AM · historische Farbgebung",
+    "nameEn": "F-16AM · historic scheme",
+    "category": "Flugzeuge",
+    "size": [
+      9.96,
+      15.06,
+      4.88
+    ],
+    "description": "Einzelnes Seitenleitwerk, Blasenhaube und der charakteristische Lufteinlauf unter dem Bug.",
+    "descriptionEn": "Single tail fin, bubble canopy and a distinctive under-nose intake.",
+    "source": "https://www.flugzeug-bild.de/bild/militaerflugzeuge~lockheed~f-16/6813/netherlands---air-force-fokker-j-627.html"
+  },
+  {
+    "country": "NL",
+    "id": "c-130h-30",
+    "recipe": "quad",
+    "name": "C-130H-30 Hercules",
+    "nameEn": "C-130H-30 Hercules",
+    "category": "Flugzeuge",
+    "size": [
+      40.4,
+      34.37,
+      11.66
+    ],
+    "description": "Verlängerter Rumpf, vier Vierblattpropeller, stumpfer Radom und in Felder geteilte Cockpitverglasung.",
+    "descriptionEn": "Stretched fuselage, four four-bladed propellers, blunt radome and divided cockpit glazing.",
+    "source": "https://magazines.defensie.nl/vliegendehollander/2018/09/09_marketgarden"
+  },
+  {
+    "country": "NL",
+    "id": "pilatus-pc-7",
+    "recipe": "trainer",
+    "name": "Pilatus PC-7",
+    "nameEn": "Pilatus PC-7",
+    "category": "Flugzeuge",
+    "size": [
+      10.4,
+      9.78,
+      3.21
+    ],
+    "description": "Tragflächen eines Tiefdeckers, verglastes Cockpit und sichtbarer Bugpropeller.",
+    "descriptionEn": "Low-mounted wings, glazed cockpit and exposed nose propeller.",
+    "source": "https://english.defensie.nl/organisation/air-force/bases-and-units/woensdrecht"
+  },
+  {
+    "country": "NL",
+    "id": "ah-64-apache",
+    "recipe": "attackhelo",
+    "name": "AH-64 Apache",
+    "nameEn": "AH-64 Apache",
+    "category": "Hubschrauber",
+    "size": [
+      14.63,
+      17.73,
+      3.87
+    ],
+    "description": "Gestaffelte Tandemkabine, seitliche Triebwerksgondeln und kurze Stummelflügel.",
+    "descriptionEn": "Stepped tandem canopy, side-mounted engines and short stub wings.",
+    "source": "https://www.jetphotos.com/photo/9686099"
+  },
+  {
+    "country": "NL",
+    "id": "fokker-s-11-instructor",
+    "recipe": "high",
+    "name": "Fokker S.11 · E-20",
+    "nameEn": "Fokker S.11 · E-20",
+    "category": "Flugzeuge",
+    "size": [
+      11,
+      8.18,
+      2.4
+    ],
+    "description": "Gelb-roter Tiefdecker mit nebeneinanderliegenden Sitzen, gerahmter Haube, geknicktem Hauptfahrwerk und Spornrad. Maße der Historische Vlucht.",
+    "descriptionEn": "Yellow-red low-wing trainer with side-by-side seats, framed canopy, cranked main legs and tailwheel. Dimensions from the Historic Flight.",
+    "source": "https://kluhv.nl/portfolio/fokkers11/"
+  },
+  {
+    "country": "NL",
+    "id": "koninklijke-marechaussee",
+    "recipe": "guard",
+    "name": "Koninklijke Marechaussee · Dienstkleidung",
+    "nameEn": "Koninklijke Marechaussee · service dress",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.95
+    ],
+    "description": "Dunkle Dienstjacke mit heller Brustlinie, blaues Barett und schwarze Schuhe nach der Uniformansicht der Marechaussee.",
+    "descriptionEn": "Dark jacket with a light chest stripe, blue beret and dark footwear after the Marechaussee uniform photograph.",
+    "source": "https://www.marechaussee.nl/onderwerpen/u/uniform-en-uitrusting"
+  },
+  {
+    "country": "NL",
+    "id": "luftwaffe",
+    "recipe": "pilot",
+    "name": "Luftwaffe · Flugbesatzung",
+    "nameEn": "Air force flight crew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Gerahmtes Visier, Helm und Gurtzeug über dem Fluganzug.",
+    "descriptionEn": "Framed visor, helmet and harness over the flight suit.",
+    "source": "https://werkenbijdefensie.nl/vacatures/militaire-vacatures/officier-vlieger-havo-wo-e26801"
+  },
+  {
+    "country": "NL",
+    "id": "rotterdamer-hafenlotse",
+    "recipe": "dock",
+    "name": "Hafenlotse · Niederlande",
+    "nameEn": "Harbour pilot · Netherlands",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Schlichte dunkle Brückendienstkleidung und kleines Funkgerät nach der Berufsbildaufnahme des Loodswezen.",
+    "descriptionEn": "Plain dark bridge workwear and a small radio after the Loodswezen occupational photograph.",
+    "source": "https://werkenbijhetloodswezen.nl/werken-op-zee/registerloods/"
+  },
+  {
+    "country": "NL",
+    "id": "knrm",
+    "recipe": "lifeguard",
+    "name": "KNRM · Seenotretter",
+    "nameEn": "KNRM lifeboat volunteer",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Auffälliger Wasserrettungsanzug mit Weste und Tragegurten.",
+    "descriptionEn": "High-visibility rescue suit with flotation vest and webbing.",
+    "source": "https://hoacmarine.nl/blogs/news/welk-reddingsvest-moet-ik-hebben"
+  },
+  {
+    "country": "NL",
+    "id": "brandweer",
+    "recipe": "fireman",
+    "name": "Brandweer · Atemschutztrupp",
+    "nameEn": "Brandweer firefighter",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Maske, Helm und außen befestigte Atemluftflasche sind einzeln modelliert.",
+    "descriptionEn": "Face mask, helmet and external breathing cylinder are separate shapes.",
+    "source": "https://www.veiligheidsregiozeeland.nl/vacatures"
+  },
+  {
+    "country": "NL",
+    "id": "kinderdijk",
+    "recipe": "windcap",
+    "name": "Kinderdijk · Nederwaard-Mühle Nr. 5",
+    "nameEn": "Kinderdijk · Nederwaard Mill No. 5",
+    "category": "Gebäude",
+    "size": [
+      27.78,
+      12.23,
+      28.48
+    ],
+    "description": "Runder Backsteinschaft, längliche dunkle Haube, lange Außenstreben und vier Gitterflügel. Die beiden Flügelruten sind je 28,10 m lang. Die angezeigte Hülle gilt für die leicht geneigte Flügelstellung des Modells.",
+    "descriptionEn": "Round brick tower, elongated dark bonnet, long tail braces and four lattice sails. Each opposing pair spans 28.10 m. The displayed envelope reflects the slightly inclined sail position.",
+    "source": "https://www.molens.nl/ontdek-molens/alle-molens/nederwaard-molen-no5-te-kinderdijk"
+  },
+  {
+    "country": "NL",
+    "id": "paard-van-marken",
+    "recipe": "lightwing",
+    "name": "Paard van Marken · Leuchtturm",
+    "nameEn": "Paard van Marken lighthouse",
+    "category": "Gebäude",
+    "size": [
+      22,
+      10,
+      16
+    ],
+    "description": "Verglaste Laterne über einem vom niedrigen Wärterhaus abgesetzten Turm.",
+    "descriptionEn": "Glazed lantern crowning a tower beside the low keeper’s quarters.",
+    "source": "https://www.laagholland.com/nl/routes-overzicht/3122262918/vuurtorenroute"
+  },
+  {
+    "country": "NL",
+    "id": "amsterdamer-grachtenhaus",
+    "recipe": "steps",
+    "name": "Amsterdamer Grachtenhaus · Treppengiebel",
+    "nameEn": "Amsterdam stepped-gable canal house",
+    "category": "Gebäude",
+    "size": [
+      6.8,
+      19,
+      15
+    ],
+    "description": "Gestufte Giebelfront, hochrechteckige Fenster und ein steil gedeckter Baukörper.",
+    "descriptionEn": "Stepped street gable, tall windows and a steep roof.",
+    "source": "https://www.hendrickdekeyser.nl/de-huizen/het-wapen-van-riga"
+  },
+  {
+    "country": "NL",
+    "id": "polder",
+    "recipe": "lock",
+    "name": "Polder · Schleusenwärterhaus und Steg",
+    "nameEn": "Polder lock keeper’s house and jetty",
+    "category": "Gebäude",
+    "size": [
+      11,
+      17,
+      6.9
+    ],
+    "description": "Wärterhaus mit eigenem Laufsteg und sichtbaren Geländerstützen.",
+    "descriptionEn": "Keeper’s house with a separate walkway and railing standards.",
+    "source": "https://restauranthetsluishuys.nl/historie-sluiswachterswoning/"
+  },
+  {
+    "country": "NL",
+    "id": "hafenfertigung",
+    "recipe": "saw",
+    "name": "RDM Onderzeebootloods · Rotterdamer Werfthalle",
+    "nameEn": "RDM Onderzeebootloods · Rotterdam shipyard bay",
+    "category": "Gebäude",
+    "size": [
+      14,
+      32,
+      9
+    ],
+    "description": "Ein Hallenschiff in Heijplaat mit rotem Giebelrahmen, flachem Satteldach, Fensterband und außenliegender Leiter. Die Maße sind geschätzt.",
+    "descriptionEn": "One bay at Heijplaat with red gable framing, shallow pitched roof, continuous upper windows and an exterior ladder. Dimensions are estimates.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ARDMOnderzeebootloods2017.jpg"
+  },
+  {
+    "country": "NL",
+    "id": "marken",
+    "recipe": "log",
+    "name": "Marken · Holzhaus",
+    "nameEn": "Marken timber house",
+    "category": "Gebäude",
+    "size": [
+      8.5,
+      13,
+      8
+    ],
+    "description": "Holzfassade mit abgesetzten Eckbohlen, Giebeldach und kleiner Eingangstür.",
+    "descriptionEn": "Timber walls with exposed corner boards, pitched roof and a modest entrance.",
+    "source": "https://rijksmonumenten.nl/monument/28218/houten-huis-met-afluiving-links-opzij-en-een-topgevel-met-uitgeschulpte-windveren/marken/"
+  },
+  {
+    "country": "NL",
+    "id": "polder-pump",
+    "recipe": "pump",
+    "name": "Mobile Pumpe · SCOVA",
+    "nameEn": "Mobile pump · SCOVA",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.49,
+      2.78,
+      1.68
+    ],
+    "description": "Geschlossene orangefarbene Anhängerpumpe nach einem niederländischen Lieferfoto. Außenmaße als Modellrichtwerte.",
+    "descriptionEn": "Enclosed orange pump trailer after a Dutch delivery photograph. Exterior dimensions estimated.",
+    "source": "https://www.gebrweststrate.nl/nieuws/nieuwe-scova-beregeningspomp-afgeleverd-aan-mts-de-bat-oostdijk"
+  },
+  {
+    "country": "NL",
+    "id": "waddenzee",
+    "recipe": "buoy",
+    "name": "Wattenmeer · Kardinaltonne",
+    "nameEn": "Wadden Sea · cardinal buoy",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.65,
+      1.65,
+      3.22
+    ],
+    "description": "Gelb-schwarzer Schwimmkörper mit zwei gegensinnig gerichteten Kegeln. Richtmaß für die sichtbare Überwasserform.",
+    "descriptionEn": "Yellow-black buoy with opposed cones. Estimated above-water envelope.",
+    "source": "https://www.zeilen.nl/zeilen-op-de-waddenzee/"
+  },
+  {
+    "country": "NL",
+    "id": "kaispill-mit-seiltrommel",
+    "recipe": "winch",
+    "name": "Schleuse · Handspill",
+    "nameEn": "Lock · hand capstan",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.15,
+      1.24,
+      1.32
+    ],
+    "description": "Grünes handbedientes Schleusenspill mit langem Querhebel und abgestrebtem Sockel.",
+    "descriptionEn": "Green manually operated lock capstan with a long horizontal bar and braced pedestal.",
+    "source": "https://binnenvaarttaal.nl/index.php?afbeeldingen2=onderdelen_sluizen"
+  },
+  {
+    "country": "NL",
+    "id": "mobile-wartungstreppe",
+    "recipe": "stairs",
+    "name": "Mobile Wartungstreppe",
+    "nameEn": "Mobile maintenance stairs",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.25,
+      3.2,
+      2.46
+    ],
+    "description": "Einzelne Trittstufen, rollbare Basis und beidseitig geführte Handläufe.",
+    "descriptionEn": "Separate treads, rolling base and handrails on both sides.",
+    "source": "https://www.aeroexpo.online/es/prod/nijl-aircraft-docking-bv/product-168841-67735.html"
+  },
+  {
+    "country": "NL",
+    "id": "knrm-stretcher",
+    "recipe": "stretcher",
+    "name": "KNRM · Rettungstrage",
+    "nameEn": "KNRM rescue litter",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.65,
+      2.19,
+      0.29
+    ],
+    "description": "Geschlossener orangefarbener Schutzüberzug mit drei Quergurten, seitlichen Griffschlaufen, zwei unteren Kufen und einem erhöhten Fußbügel. Vorbild ist die Übung der KNRM Noordwijk aan Zee.",
+    "descriptionEn": "Closed orange protective cover with three cross straps, side loops, twin runners and a raised foot-end handle. Based on the KNRM Noordwijk aan Zee exercise.",
+    "source": "https://www.knrm.nl/nieuws/knrm-reddingstation-noordwijk-aan-zee/oefening-medische-evacuatie"
+  },
+  {
+    "country": "NL",
+    "id": "hafenkai",
+    "recipe": "trolley",
+    "name": "Hafenkai · Werkstattwagen",
+    "nameEn": "Quayside · workshop cabinet",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.76,
+      0.54,
+      0.99
+    ],
+    "description": "Blauer Werkstattwagen mit einzelnen Schubladen, dunkler Arbeitsplatte und Rollen. Typvergleich nach GEDORE, Zuordnung zum Hafen beispielhaft.",
+    "descriptionEn": "Blue tool cabinet with separate drawers, dark worktop and casters. GEDORE type reference, quayside use illustrative.",
+    "source": "https://gedore.prof-tools.eu/detail.asp?Lang=3&Prod=116955"
+  },
+  {
+    "country": "SE",
+    "id": "hms-visby",
+    "recipe": "stealth",
+    "name": "HMS Visby · Korvette",
+    "nameEn": "HMS Visby · corvette",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      10.4,
+      72.7,
+      19
+    ],
+    "description": "Geschlossene geneigte Aufbauten und ein in die Außenform einbezogener Mast.",
+    "descriptionEn": "Enclosed, sloping superstructure and a mast integrated into the exterior silhouette.",
+    "source": "https://www.svt.se/nyheter/inrikes/40-ar-sedan-karnvapenbestyckade-ubaten-s363-gick-pa-grund"
+  },
+  {
+    "country": "SE",
+    "id": "hms-gotland",
+    "recipe": "sub",
+    "name": "HMS Gotland · U-Boot",
+    "nameEn": "HMS Gotland · submarine",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      6.2,
+      60.4,
+      10
+    ],
+    "description": "Spindelförmiger Druckkörper mit Turm, Rudern und freistehenden Mastköpfen.",
+    "descriptionEn": "Spindle-shaped hull with sail, control surfaces and separate mast heads.",
+    "source": "https://www.usni.org/magazines/proceedings/2023/october/swedens-gotland-class-subs-aip-pioneers-baltic-sea"
+  },
+  {
+    "country": "SE",
+    "id": "sankt-erik",
+    "recipe": "icebreaker",
+    "name": "Sankt Erik · Museumseisbrecher",
+    "nameEn": "Sankt Erik · museum icebreaker",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      17,
+      60.2,
+      23
+    ],
+    "description": "Runder Bug, gedrungener Maschinenraum, hoher Schornstein und offenes Heck.",
+    "descriptionEn": "Rounded bow, compact machinery casing, tall funnel and open stern.",
+    "source": "https://www.radiomuseum.org/museum/s/isbrytaren-sankt-erik-stockholm/"
+  },
+  {
+    "country": "SE",
+    "id": "vasa",
+    "recipe": "galleon",
+    "name": "Vasa · historische Schiffsstudie",
+    "nameEn": "Vasa · historic ship study",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      11.7,
+      69,
+      52
+    ],
+    "description": "Hoher Heckspiegel, farbige Galerien, gereihte Stückpforten und drei getakelte Masten.",
+    "descriptionEn": "High stern, coloured galleries, rows of ports and three rigged masts.",
+    "source": "https://beingkinetic.com/2022/11/15/vasapart-i-context-and-ships-overview/"
+  },
+  {
+    "country": "SE",
+    "id": "stridsvagn-103",
+    "recipe": "wedgetank",
+    "name": "Stridsvagn 103C · Museumspanzer",
+    "nameEn": "Stridsvagn 103C · museum vehicle",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.63,
+      9,
+      2.14
+    ],
+    "description": "Die Museumsausführung hat eine niedrige Keilwanne, vier Laufrollen je Seite und Reihen verschiedenfarbiger Seitenkanister. Dachluken, Lampen und Griffe heben sich vom kantigen Farbanstrich ab.",
+    "descriptionEn": "The museum variant has a low wedge hull, four road wheels per side and rows of side canisters in varied colours. Hatches, lamps and handles stand out against the angular paint pattern.",
+    "source": "https://www.arsenalen.se/vehiclecollection/stridsvagn-strv-103c/"
+  },
+  {
+    "country": "SE",
+    "id": "pansarbandvagn-302",
+    "recipe": "ifvbox",
+    "name": "Pansarbandvagn 302",
+    "nameEn": "Pansarbandvagn 302",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      2.86,
+      5.35,
+      2.5
+    ],
+    "description": "Hohe kastenförmige Heckwanne, niedrige Bugschräge und abgesetzte Dachluke.",
+    "descriptionEn": "Tall squared rear hull, sloped bow and separate roof hatch.",
+    "source": "https://tank-afv.com/coldwar/Sweden/Swedish_tanks.php"
+  },
+  {
+    "country": "SE",
+    "id": "volvo-terrangbil-11",
+    "recipe": "forward",
+    "name": "Volvo Terrängbil 11",
+    "nameEn": "Volvo Terrängbil 11",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.93,
+      4.35,
+      2.16
+    ],
+    "description": "Kurze Frontlenkerkabine, kantiger Aufbau und hoch liegende Radkästen.",
+    "descriptionEn": "Short forward cab, angular upper body and high wheel arches.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATerr%C3%A4ngbil_11_Revinge_2014.jpg"
+  },
+  {
+    "country": "SE",
+    "id": "volvo",
+    "recipe": "heavy",
+    "name": "Volvo · Holztransport mit Ladekran",
+    "nameEn": "Volvo timber truck with loading crane",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.55,
+      11,
+      4.1
+    ],
+    "description": "Offene Rungenladefläche mit Holzstämmen und gefaltetem Ladekran.",
+    "descriptionEn": "Open stake bed with log load and folded loader crane.",
+    "source": "https://se.readly.com/magazines/trailer/2022-12-20/63a033d94ea2ebcb01e62337?srsltid=AfmBOoqnF0D7bEBMVa8PAv9MGHymmBnd_8VEieSb-sbc0whPYlekZbvi"
+  },
+  {
+    "country": "SE",
+    "id": "sj-rc",
+    "recipe": "train",
+    "name": "SJ Rc · Elektrolokomotive",
+    "nameEn": "SJ Rc · electric locomotive",
+    "category": "Radfahrzeuge",
+    "size": [
+      3.15,
+      15.46,
+      4.5
+    ],
+    "description": "Zwei Drehgestelle, loktypische Stirnfenster und eine gegliederte Dachausrüstung.",
+    "descriptionEn": "Twin bogies, distinctive cab glazing and segmented roof equipment.",
+    "source": "https://www.jarnvag.net/lokguide/rc3"
+  },
+  {
+    "country": "SE",
+    "id": "schneemobil",
+    "recipe": "snow",
+    "name": "Schneemobil · Fjällräddningen",
+    "nameEn": "Mountain rescue snowmobile",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      1.17,
+      3.25,
+      1.45
+    ],
+    "description": "Zwei lenkbare Kufen, offene Sitzbank und eine einzelne hintere Laufkette.",
+    "descriptionEn": "Twin steering skis, exposed saddle and a single rear track.",
+    "source": "https://fjallraddningen.se/s%C3%B6dra-lappland.php"
+  },
+  {
+    "country": "SE",
+    "id": "volvo-rescue",
+    "recipe": "rescue",
+    "name": "Nilsson XC90 · Rettungswagen",
+    "nameEn": "Nilsson XC90 · ambulance",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.14,
+      5.95,
+      2.3
+    ],
+    "description": "Verlängerter Volvo XC90 mit ansteigendem Patientendach, dunklem Fensterband und gelb-grüner Seitenmarkierung. Die Breite schließt die Spiegel ein.",
+    "descriptionEn": "Stretched Volvo XC90 with a raised patient-compartment roof, dark side glazing and yellow-green checks. Width includes the mirrors.",
+    "source": "https://nilsson.se/wp-content/uploads/2016/09/XC90-Ambulansflyer-Tyska.pdf"
+  },
+  {
+    "country": "SE",
+    "id": "saab-j-35-draken",
+    "recipe": "delta",
+    "name": "Saab J 35 Draken",
+    "nameEn": "Saab J 35 Draken",
+    "category": "Flugzeuge",
+    "size": [
+      9.42,
+      15.35,
+      3.89
+    ],
+    "description": "Doppeldelta ohne Höhenleitwerk mit seitlichen Lufteinläufen.",
+    "descriptionEn": "Tailless double-delta wing with lateral intake openings.",
+    "source": "https://teknikhistoria.nyteknik.se/langlasning/saabs-svarflugna-drake-skulle-mota-hotet-fran-sovjet/4221707"
+  },
+  {
+    "country": "SE",
+    "id": "saab-ja-37-viggen",
+    "recipe": "canard",
+    "name": "Saab JA 37 Viggen",
+    "nameEn": "Saab JA 37 Viggen",
+    "category": "Flugzeuge",
+    "size": [
+      10.6,
+      16.4,
+      5.9
+    ],
+    "description": "Große Deltafläche, hochgesetzte Entenflügel und einzelnes Leitwerk.",
+    "descriptionEn": "Large delta wing, high-mounted canards and a single vertical fin.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASaab_JA37_Viggen%2C_Sweden_-_Air_Force_AN1955635.jpg"
+  },
+  {
+    "country": "SE",
+    "id": "sk-61-bulldog",
+    "recipe": "trainer",
+    "name": "SK 61 Bulldog",
+    "nameEn": "SK 61 Bulldog",
+    "category": "Flugzeuge",
+    "size": [
+      10.1,
+      7.1,
+      2.72
+    ],
+    "description": "Tragflächen eines Tiefdeckers, verglastes Cockpit und sichtbarer Bugpropeller.",
+    "descriptionEn": "Low-mounted wings, glazed cockpit and exposed nose propeller.",
+    "source": "https://www.aircraftslides.com/auctiondetail?id=2316423"
+  },
+  {
+    "country": "SE",
+    "id": "saab-340",
+    "recipe": "radar",
+    "name": "Saab 340 · Erieye",
+    "nameEn": "Saab 340 · Erieye",
+    "category": "Flugzeuge",
+    "size": [
+      21.44,
+      19.73,
+      6.97
+    ],
+    "description": "Zwei Propellertriebwerke und länglicher Radaraufsatz mit getrennten Stützen.",
+    "descriptionEn": "Twin turboprops and an elongated radar fairing on separate supports.",
+    "source": "https://de-academic.com/dic.nsf/dewiki/1221857"
+  },
+  {
+    "country": "SE",
+    "id": "hkp-15",
+    "recipe": "fenestron",
+    "name": "HKP 15 · A109 LUHS",
+    "nameEn": "HKP 15 · A109 LUHS",
+    "category": "Hubschrauber",
+    "size": [
+      10.83,
+      13,
+      3.5
+    ],
+    "description": "Kompakter Kabinenrumpf mit Frontverglasung und einem schlanken Heckausleger.",
+    "descriptionEn": "Compact glazed cabin with a slender tail boom.",
+    "source": "https://www.valka.cz/Agusta-A-109LUH-t212847"
+  },
+  {
+    "country": "SE",
+    "id": "hogvakten",
+    "recipe": "guard",
+    "name": "Högvakten · Paradeuniform",
+    "nameEn": "Royal Guards · ceremonial uniform",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.95
+    ],
+    "description": "Hohe Kopfbedeckung, Paradegurt und kontrastierende Schulterpartien.",
+    "descriptionEn": "Tall ceremonial headwear, dress belt and contrasting shoulders.",
+    "source": "https://www.aftonbladet.se/nyheter/a/Rjb6dA/soldat-raddade-person-ur-vattnet-vid-skeppsbron"
+  },
+  {
+    "country": "SE",
+    "id": "fjallraddare",
+    "recipe": "ski",
+    "name": "Fjällräddare · Skirettung",
+    "nameEn": "Mountain rescue skier",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Lange Ski, separate Stöcke und ein Rucksack kennzeichnen die Figur.",
+    "descriptionEn": "Long skis, separate poles and a backpack distinguish the figure.",
+    "source": "https://www.fjalljournal.se/nar-turen-tar-slut"
+  },
+  {
+    "country": "SE",
+    "id": "flygvapnet",
+    "recipe": "pilot",
+    "name": "Flygvapnet · Gripen-Flugbesatzung",
+    "nameEn": "Flygvapnet · Gripen aircrew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Niedrige Helmschale, dunkles Visier, seitliche Maskenleitung und olivfarbenes Gurtzeug nach schwedischen Besatzungsaufnahmen.",
+    "descriptionEn": "Low helmet shell, dark visor, side-mounted mask hose and olive harness after Swedish Gripen crew photographs.",
+    "source": "https://www.svd.se/a/xkmWl/gripenpiloternas-lyft-nya-hjalmar-for-miljoner"
+  },
+  {
+    "country": "SE",
+    "id": "raddningstjanst",
+    "recipe": "fireman",
+    "name": "Räddningstjänst · Feuerwehr",
+    "nameEn": "Rescue service firefighter",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Maske, Helm und außen befestigte Atemluftflasche sind einzeln modelliert.",
+    "descriptionEn": "Face mask, helmet and external breathing cylinder are separate shapes.",
+    "source": "https://www.kommunal.se/nyhet/avtal-klart-raddningstjanstpersonal-i-beredskap-rib"
+  },
+  {
+    "country": "SE",
+    "id": "waldarbeiter",
+    "recipe": "forester",
+    "name": "Waldarbeiter · Forsthelm",
+    "nameEn": "Forestry worker · protective helmet",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Helm mit Gehörschutz, Arbeitshose und außen liegender Werkzeugtasche.",
+    "descriptionEn": "Helmet with ear defenders, work trousers and a tool pouch.",
+    "source": "https://www.atl.nu/skogsfirman-hamtar-sin-energi-fran-solen"
+  },
+  {
+    "country": "SE",
+    "id": "kiruna-kyrka",
+    "recipe": "crosschurch",
+    "name": "Kiruna kyrka · Holzkirche",
+    "nameEn": "Kiruna timber church",
+    "category": "Gebäude",
+    "size": [
+      39,
+      40,
+      35
+    ],
+    "description": "Gekreuzte Dachkörper, Holzverkleidung, hoher Dachreiter und angebauter Eingang.",
+    "descriptionEn": "Crossing timber roof masses, a roof spire and a projecting entrance.",
+    "source": "https://humbo.com/se/kiruna"
+  },
+  {
+    "country": "SE",
+    "id": "lange-jan",
+    "recipe": "light",
+    "name": "Långe Jan · Öland",
+    "nameEn": "Långe Jan · Öland",
+    "category": "Gebäude",
+    "size": [
+      13,
+      13,
+      42
+    ],
+    "description": "Freigestellter Turm mit sichtbaren Galeriestützen und verglaster Laterne.",
+    "descriptionEn": "Freestanding tower with visible gallery posts and glazed lantern.",
+    "source": "https://www.sjofartsverket.se/sv/om-oss/nyheter-och-press/nyheter/har-ar-fyrarna-att-besoka-i-sommar/"
+  },
+  {
+    "country": "SE",
+    "id": "orebro",
+    "recipe": "mushroom",
+    "name": "Örebro · Wasserturm Svampen",
+    "nameEn": "Örebro · Wasserturm Svampen",
+    "category": "Gebäude",
+    "size": [
+      45,
+      45,
+      58
+    ],
+    "description": "Ein schlanker Betonschaft trägt den weit ausladenden Trichter. Ein umlaufendes Fensterband zeichnet die Aussichtsebene nach.",
+    "descriptionEn": "A slim concrete stem carries the broad funnel-shaped reservoir. A continuous band of windows marks the observation level.",
+    "source": "https://www.aftonbladet.se/nyheter/kolumnister/a/1kWawq/ingen-sager-at-de-talanglosa-att-de-maste-skarpa-sig"
+  },
+  {
+    "country": "SE",
+    "id": "falunroter-speicher",
+    "recipe": "barn",
+    "name": "Falunroter Speicher",
+    "nameEn": "Falu red granary",
+    "category": "Gebäude",
+    "size": [
+      8.6,
+      11,
+      8
+    ],
+    "description": "Starker Giebel, tiefe Dachtraufen und großformatiges Holztor.",
+    "descriptionEn": "Strong gable, deep eaves and large timber doors.",
+    "source": "https://www.hembygdbankeryd.se/"
+  },
+  {
+    "country": "SE",
+    "id": "scharen",
+    "recipe": "boathouse",
+    "name": "Schären · Rotes Bootshaus",
+    "nameEn": "Archipelago red boatshed",
+    "category": "Gebäude",
+    "size": [
+      8.5,
+      15.5,
+      6.2
+    ],
+    "description": "Überhängendes Satteldach mit wasserseitigem Tor und hölzernem Vorbau.",
+    "descriptionEn": "Overhanging gable roof, water-facing door and a timber landing.",
+    "source": "https://www.apollo.se/sverige"
+  },
+  {
+    "country": "SE",
+    "id": "lokschuppen",
+    "recipe": "shed",
+    "name": "Lokschuppen · Segmentbau",
+    "nameEn": "Locomotive shed · radial bay study",
+    "category": "Gebäude",
+    "size": [
+      18,
+      26,
+      9
+    ],
+    "description": "Langer Umschlagraum mit Toren, Dachüberstand und regelmäßigem Stützenraster.",
+    "descriptionEn": "Long handling shed with doors, overhanging roof and a regular spacing of posts.",
+    "source": "https://megaconstrucciones.net/?construccion=gavle"
+  },
+  {
+    "country": "SE",
+    "id": "fjallraddning",
+    "recipe": "skis",
+    "name": "Tegsnäs RAJD · Tourenski",
+    "nameEn": "Tegsnäs RAJD touring skis",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.48,
+      2.1,
+      0.15
+    ],
+    "description": "Zwei 210-cm-Holzski mit eingezogenen Schaufelspitzen, Lederbindungen und Bambusstöcken. Das Außenmaß umfasst beide Ski und Stöcke.",
+    "descriptionEn": "Two 210 cm wooden skis with narrow tips, leather bindings and bamboo poles. The envelope covers the complete pair and poles.",
+    "source": "https://www.tegsnasskidan.se/produkt/rajd-turskidor/"
+  },
+  {
+    "country": "SE",
+    "id": "lappland",
+    "recipe": "sled",
+    "name": "Lappland · Transportschlitten",
+    "nameEn": "Lapland freight sledge",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.68,
+      2.42,
+      0.71
+    ],
+    "description": "Gebogene Kufen, hölzerne Ladetraversen und eine vordere Zugöse.",
+    "descriptionEn": "Curved runners, timber cargo slats and a front towing loop.",
+    "source": "https://www.goodfreephotos.com/people/people-pulling-sleds-through-the-snow-1929.jpg.php"
+  },
+  {
+    "country": "SE",
+    "id": "scharengarten",
+    "recipe": "buoy",
+    "name": "Schärengarten · historische Leuchtboje",
+    "nameEn": "Archipelago · historic light buoy",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.65,
+      1.65,
+      4.06
+    ],
+    "description": "Orangefarbene historische Leuchtboje mit niedrigem Schwimmkörper, Leiter und verglaster Laterne. Die Modellmaße sind aus der fotografierten Proportion angenähert.",
+    "descriptionEn": "Historic orange light buoy with a low float, ladder and glazed lantern. Dimensions approximate the proportions of the photographed exhibit.",
+    "source": "https://wiki.fyr.org/index.php/Lysboj"
+  },
+  {
+    "country": "SE",
+    "id": "waldbrand",
+    "recipe": "pump",
+    "name": "Sanmit HT 112 · Waldbrandpumpe",
+    "nameEn": "Sanmit HT 112 · wildfire pump",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.435,
+      0.54,
+      0.48
+    ],
+    "description": "Roter Pumpenkörper, heller Tank, dunkle Motorgehäuse und abgerundeter Edelstahlrahmen auf vier Füßen nach Dafo.",
+    "descriptionEn": "Red pump body, pale fuel tank, dark engine covers and rounded stainless frame on four feet after Dafo’s type photograph.",
+    "source": "https://www.dafo.se/globalassets/dokumentarkiv/produktblad/brandkarsmateriel/pump-sanmit-112-ht.pdf/"
+  },
+  {
+    "country": "SE",
+    "id": "fjall",
+    "recipe": "tent",
+    "name": "Fjäll · Firstzelt nach Hilleberg Keb",
+    "nameEn": "Mountain ridge tent inspired by Hilleberg Keb",
+    "category": "Geräte und Systeme",
+    "size": [
+      2.39,
+      3.11,
+      1.15
+    ],
+    "description": "Abgespannter Zweipersonen-Entwurf mit zurückgebundener Eingangsplane und sichtbarem Innenzelt nach der Archivaufnahme des Keb. Die Abspannpunkte zählen zum Entwurfsmaß.",
+    "descriptionEn": "A two-person ridge tent with a tied-back fly and visible inner door after the archival Keb photograph. Design dimensions include the guying footprint.",
+    "source": "https://hilleberg.com/eng/about-us/our-history"
+  },
+  {
+    "country": "SE",
+    "id": "kustenrettung",
+    "recipe": "raft",
+    "name": "Küstenrettung · RescYou Coastal",
+    "nameEn": "Coastal rescue · RescYou Coastal liferaft",
+    "category": "Geräte und Systeme",
+    "size": [
+      2.23,
+      2.45,
+      1.58
+    ],
+    "description": "Typstudie mit zwei dunklen Auftriebsringen, gelbgrünem Dach, breitem Einstieg und Ballastsäcken. Die Maße gelten für den ausgestellten Entwurf mit hängenden Säcken.",
+    "descriptionEn": "Type study with two dark buoyancy tubes, a yellow-green canopy, broad entrance and ballast bags. Dimensions describe the exhibit with its bags hanging down.",
+    "source": "https://www.viking-life.com/products/liferafts-and-accessories/liferafts/yachting/liferaft-viking-rescyou-coastal-ukcl-yachting-6-persons/"
+  },
+  {
+    "country": "ES",
+    "id": "juan-sebastian-de-elcano",
+    "recipe": "sail4",
+    "name": "Juan Sebastián de Elcano",
+    "nameEn": "Juan Sebastián de Elcano",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      23.8,
+      113.1,
+      49.9
+    ],
+    "description": "Wasserlinienmodell im Hafen mit geborgenen Segeln. Vier Masten und vier Rahen am vorderen Mast. Die Rumpfbreite beträgt rund 13,15 m, die geschätzte Breite über Rahen 23,8 m.",
+    "descriptionEn": "Waterline study under bare poles in harbour. Four masts and four yards on the foremast. Hull beam is about 13.15 m, estimated width over the yards is 23.8 m.",
+    "source": "https://armada.defensa.gob.es/archivo/rgm/2009/06/cap11.pdf"
+  },
+  {
+    "country": "ES",
+    "id": "s-81-isaac-peral",
+    "recipe": "sub",
+    "name": "S-81 Isaac Peral · U-Boot",
+    "nameEn": "S-81 Isaac Peral · submarine",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      11.68,
+      80.81,
+      13
+    ],
+    "description": "Der schmale Rundrumpf geht in einen flachen Rücken über. Der Turm sitzt im vorderen Drittel und trägt die breiten seitlichen Flossen. Die Höhe ist geschätzt.",
+    "descriptionEn": "A narrow round hull blends into a low casing. The sail and broad side planes sit in the forward third. Height is estimated.",
+    "source": "https://www.navantia.es/en/news/press-releases/navantia-closes-the-resistant-hull-of-s81-isaac-peral-submarine/"
+  },
+  {
+    "country": "ES",
+    "id": "p-41-meteoro",
+    "recipe": "patrol",
+    "name": "P-41 Meteoro",
+    "nameEn": "P-41 Meteoro",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      14.3,
+      94,
+      27
+    ],
+    "description": "Hinter dem kompakten Mast liegt der Hangar mit abgesenktem Transportdeck am Heck. Auf dem erhöhten Deck ist der helle Kreis sichtbar. Die Höhe ist geschätzt.",
+    "descriptionEn": "A compact mast leads back to the hangar, raised deck circle and lower cargo deck at the stern. Height is estimated.",
+    "source": "https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/buquessuperficie/prefLang-en/10buques-accion-maritima--01buque-accion-maritima-meteoro-p-41"
+  },
+  {
+    "country": "ES",
+    "id": "l-51-galicia",
+    "recipe": "landing",
+    "name": "L-51 Galicia",
+    "nameEn": "L-51 Galicia",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      23,
+      160,
+      39
+    ],
+    "description": "Die hohe Brücke steht vor den abgestuften Aufbauten. Hinter der geraden Hangarwand nimmt das freie Achterdeck mehr als ein Drittel der Länge ein. Die Höhe ist geschätzt.",
+    "descriptionEn": "A tall bridge steps down through the superstructure to the straight hangar wall. The low open afterdeck fills over a third of the length. Height is estimated.",
+    "source": "https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/buquessuperficie/prefLang-es/03Buquesanfibios"
+  },
+  {
+    "country": "ES",
+    "id": "uro-vamtac",
+    "recipe": "scout",
+    "name": "URO VAMTAC ST5",
+    "nameEn": "URO VAMTAC ST5",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.175,
+      4.845,
+      1.9
+    ],
+    "description": "Geschlossene ST5-Karosserie mit vier Türen, kurzen Eckkotflügeln und abfallendem Heck nach dem Foto der Brigada de La Legión. Die Maßstudie endet an der Dachkante.",
+    "descriptionEn": "Enclosed four-door ST5 body with separate corner fenders and a sloping rear, based on the Brigada de La Legión photograph. The scale study ends at the roofline.",
+    "source": "https://ejercito.defensa.gob.es/unidades/Almeria/brileg/Organizacion/materiales/index.html"
+  },
+  {
+    "country": "ES",
+    "id": "pegaso-bmr-600",
+    "recipe": "apc6",
+    "name": "Pegaso BMR-600",
+    "nameEn": "Pegaso BMR-600",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.5,
+      6.15,
+      2.36
+    ],
+    "description": "Eine versetzte Frontscheibe und abgeschrägte Schultern gliedern den Bug des niedrigen Dreiachsers. Die Kataloghöhe von 2,36 m schließt den geschätzten Spiegelüberstand ein.",
+    "descriptionEn": "An offset windscreen and bevelled shoulders shape the nose of this low six-wheeler. The 2.36 m catalogue height includes an estimated mirror projection.",
+    "source": "https://ejercito.defensa.gob.es/materiales/Armamento_pesado_veh_combate/BMR.html"
+  },
+  {
+    "country": "ES",
+    "id": "toa-m113",
+    "recipe": "ifvbox",
+    "name": "TOA M113",
+    "nameEn": "TOA M113",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      2.69,
+      4.86,
+      2.5
+    ],
+    "description": "Hohe kastenförmige Heckwanne, niedrige Bugschräge und abgesetzte Dachluke.",
+    "descriptionEn": "Tall squared rear hull, sloped bow and separate roof hatch.",
+    "source": "https://www.20minutos.es/noticia/5099408/0/los-blindados-oruga-que-espana-ha-enviado-a-ucrania-asi-son-los-m-113-toa/"
+  },
+  {
+    "country": "ES",
+    "id": "pegaso-3046",
+    "recipe": "cargo",
+    "name": "Pegaso 3046 · Transportlastwagen",
+    "nameEn": "Pegaso 3046 · cargo truck",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.35,
+      6.15,
+      2.74
+    ],
+    "description": "Zweiteilige Scheibe, Stoffverdeck und hohe Heckklappe nach dem Pegaso im Madrider Museum. Eine Bordwand ist für die Ausstellung abgeklappt.",
+    "descriptionEn": "Split windscreen, canvas hood and tall tailgate after the Madrid museum’s Pegaso. One drop side is lowered as displayed.",
+    "source": "https://www.fahrzeugbilder.de/bild/militaerfahrzeuge~spanien~radfahrzeuge/187149/dieser-pegaso-3046-militaerlastkraftwagen-ist-teil.html"
+  },
+  {
+    "country": "ES",
+    "id": "ume",
+    "recipe": "fire",
+    "name": "UME · Waldbrand-Tanklöschfahrzeug",
+    "nameEn": "UME wildland fire engine",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.51,
+      7.8,
+      3.41
+    ],
+    "description": "Zweiachsiges Waldbrandfahrzeug mit hoher Mannschaftskabine, gelbem Seitenband und kurzem rotem Tankaufbau.",
+    "descriptionEn": "Two-axle wildfire engine with a tall crew cab, yellow side stripe and compact red tank body.",
+    "source": "https://www.epe.es/es/madrid/20250812/veinticuatro-horas-angustia-ceniza-soto-vinuelas-incendio-tres-cantos-dv-120571306"
+  },
+  {
+    "country": "ES",
+    "id": "renfe-252",
+    "recipe": "train",
+    "name": "Renfe 252 · Elektrolokomotive",
+    "nameEn": "Renfe 252 · electric locomotive",
+    "category": "Radfahrzeuge",
+    "size": [
+      3,
+      20.38,
+      4.31
+    ],
+    "description": "Dunkle, gewölbte Frontmaske mit geteilten Scheiben, Doppelspitzenlicht und zwei violetten Zierlinien. 20,38 m Länge über Puffer.",
+    "descriptionEn": "Wraparound cab mask with divided glazing, twin upper lamps and two purple body stripes. Length over buffers is 20.38 m.",
+    "source": "https://vialibre-ffe.com/pdf/5934_Locomotora_252.pdf"
+  },
+  {
+    "country": "ES",
+    "id": "ef-18m-hornet",
+    "recipe": "jet",
+    "name": "EF-18M Hornet",
+    "nameEn": "EF-18M Hornet",
+    "category": "Flugzeuge",
+    "size": [
+      12.3,
+      17.1,
+      4.66
+    ],
+    "description": "Spanische 46-09 im Landeanflug mit sichtbarem Fahrwerk, grauen Unterflügelbehältern und nach außen geneigtem Doppelleitwerk.",
+    "descriptionEn": "Spanish 46-09 on approach with extended gear, grey underwing tanks and paired outward-canted fins.",
+    "source": "https://www.posterazzi.com/ef-18m-hornet-from-the-spanish-air-force-landing-poster-print-by-riccardo-niccoli-stocktrek-images-item-varpstrcn100188m/"
+  },
+  {
+    "country": "ES",
+    "id": "pilatus-pc-21",
+    "recipe": "single",
+    "name": "Pilatus PC-21 · Formación Mirlo",
+    "nameEn": "Pilatus PC-21 · Formación Mirlo",
+    "category": "Flugzeuge",
+    "size": [
+      9.11,
+      11.23,
+      3.75
+    ],
+    "description": "Tandemhaube, Fünfblattpropeller und rot-gelbe Lackierung der Formación Mirlo. Gezeigt in Standkonfiguration.",
+    "descriptionEn": "Tandem canopy, five-bladed propeller and red-and-yellow Formación Mirlo markings. Shown with landing gear down.",
+    "source": "https://www.libertaddigital.com/defensa/2025-10-01/la-formacion-mirlo-se-estrenara-en-la-fiesta-nacional-como-sustituta-de-la-patrulla-aguila-sin-banderas-en-el-cielo-7302715/"
+  },
+  {
+    "country": "ES",
+    "id": "casa-c-295",
+    "recipe": "twinprop",
+    "name": "CASA C-295 · T.21 Transport",
+    "nameEn": "CASA C-295 · T.21 transport",
+    "category": "Flugzeuge",
+    "size": [
+      25.81,
+      24.5,
+      8.66
+    ],
+    "description": "Graue Transportausführung mit langem Fensterband, hochliegender Tragfläche, zwei Sechsblattpropellern und ansteigendem Heck.",
+    "descriptionEn": "Grey transport version with a long row of cabin windows, high wing, two six-bladed propellers and an upswept rear fuselage.",
+    "source": "https://www.flugzeug-bild.de/bild/flughaefen~spanien~arrecife-lanzarote-ace/77382/spain---air-force-t21-08-casa.html"
+  },
+  {
+    "country": "ES",
+    "id": "nh90",
+    "recipe": "helo",
+    "name": "NH90 · Ejército del Aire y del Espacio",
+    "nameEn": "NH90 · Ejército del Aire y del Espacio",
+    "category": "Hubschrauber",
+    "size": [
+      16.3,
+      19.56,
+      5.31
+    ],
+    "description": "Graue 803-16 mit breiten Fahrwerkssponsons, zwei oberen Abgashauben und Fensterpaar an der seitlichen Schiebetür. Der Grundriss enthält die Modellrotoren.",
+    "descriptionEn": "Grey 803-16 with broad gear sponsons, two upper exhaust cowls and paired sliding-door windows. Footprint includes the model rotors.",
+    "source": "https://www.libertaddigital.com/defensa/2025-10-22/el-gobierno-destina-2-260-millones-para-la-compra-de-helicopteros-nh90-h135-y-h175-para-las-fuerzas-armadas-7311105/"
+  },
+  {
+    "country": "ES",
+    "id": "casa-c-101-aviojet",
+    "recipe": "jettrainer",
+    "name": "CASA C-101 · Patrulla Águila",
+    "nameEn": "CASA C-101 · Patrulla Águila",
+    "category": "Flugzeuge",
+    "size": [
+      10.6,
+      12.5,
+      4.25
+    ],
+    "description": "Tandemkanzel, seitliche Einlässe und rotes Heck mit gelber Blitzkante in der Lackierung der Patrulla Águila.",
+    "descriptionEn": "Stepped tandem canopy, side intakes and a red tail with a yellow lightning edge in Patrulla Águila colours.",
+    "source": "https://www.flugzeug-bild.de/bild/flughaefen~spanien~girona-gro/84363/spain---air-force-e25-62-casa.html"
+  },
+  {
+    "country": "ES",
+    "id": "guardia-real",
+    "recipe": "guard",
+    "name": "Guardia Real · Paradeuniform",
+    "nameEn": "Royal Guard · ceremonial uniform",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.95
+    ],
+    "description": "Hohe Kopfbedeckung, Paradegurt und kontrastierende Schulterpartien.",
+    "descriptionEn": "Tall ceremonial headwear, dress belt and contrasting shoulders.",
+    "source": "https://telegraf.com.ua/lifestyle/2023-10-07/5812024-koroleva-letitsiya-blistala-v-elegantnom-plate-na-prisyage-docheri-foto-s-roskoshnoy-tseremonii"
+  },
+  {
+    "country": "ES",
+    "id": "ume-fireman",
+    "recipe": "fireman",
+    "name": "UME · Waldbrandtrupp",
+    "nameEn": "UME wildfire crew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Maske, Helm und außen befestigte Atemluftflasche sind einzeln modelliert.",
+    "descriptionEn": "Face mask, helmet and external breathing cylinder are separate shapes.",
+    "source": "https://www.telecinco.es/noticias/sociedad/20250815/ume-despliega-militares-lucha-fuego-espana_18_016370134.html"
+  },
+  {
+    "country": "ES",
+    "id": "greim",
+    "recipe": "climber",
+    "name": "GREIM · Bergretter in Dienstkleidung",
+    "nameEn": "GREIM mountain rescuer in service uniform",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Grünes Kurzarmhemd, schräges Barett und hinter dem Körper geführte Arme nach dem Dienstporträt.",
+    "descriptionEn": "Green short-sleeved shirt, tilted beret and arms held behind the body in the service portrait.",
+    "source": "https://www.heraldo.es/noticias/sociedad/2022/09/04/santiago-gomez-rivas-grupo-rescate-especial-intervencion-montana-premios-heraldo-1597345.html"
+  },
+  {
+    "country": "ES",
+    "id": "practico",
+    "recipe": "dock",
+    "name": "Práctico · Hafenlotse beim Übersteigen",
+    "nameEn": "Harbour pilot · boarding transfer",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Der Lotse trägt eine rote Schirmkappe, weiße kurze Ärmel, eine rote Weste mit schwarzem Gurtzeug und dunkle Hosen. Arm- und Beinhaltung folgen dem Übersteigen im Verbandsfoto. Figurenhöhe geschätzt.",
+    "descriptionEn": "Red peaked cap, white short sleeves, red vest with black straps and dark trousers. The raised hand and bent leg follow the transfer pictured by the Spanish pilots’ association. Figure height is estimated.",
+    "source": "https://www.practicosdepuerto.es/es"
+  },
+  {
+    "country": "ES",
+    "id": "sanitatsdienst",
+    "recipe": "medic",
+    "name": "Spanischer Rettungsdienst · Einsatzjacke",
+    "nameEn": "Spanish emergency nurse in a response jacket",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Gelbe Jacke mit dunkler Schulterpartie, Reflexstreifen, Brille und dunkler Einsatzhose.",
+    "descriptionEn": "Yellow jacket with a dark shoulder yoke, reflective bands, glasses and dark trousers.",
+    "source": "https://www.codem.es/actualidad/aunque-tengamos-que-repartir-comida-o-quitar-lodo-si-buscamos-en-clasificacion-intervenciones-enfermeria-nic-encontraremos-un-codigo-para"
+  },
+  {
+    "country": "ES",
+    "id": "torre-de-hercules",
+    "recipe": "squarelight",
+    "name": "Torre de Hércules · A Coruña",
+    "nameEn": "Torre de Hércules · A Coruña",
+    "category": "Gebäude",
+    "size": [
+      12.17,
+      12.17,
+      55
+    ],
+    "description": "Das umlaufende schräge Steinband folgt der früheren Außenrampe. Über dem rund 11,75 m breiten Vierkantschaft stehen zwei achteckige Geschosse, Galerie und Laterne. Die Modellhülle schließt das Gesims ein.",
+    "descriptionEn": "The sloping masonry band traces the former exterior ramp. Two octagonal stages, gallery and lantern crown the square shaft, about 11.75 m across. The model envelope includes its cornice.",
+    "source": "https://whc.unesco.org/en/list/1312/"
+  },
+  {
+    "country": "ES",
+    "id": "la-mancha",
+    "recipe": "windcap",
+    "name": "La Mancha · Windmühle",
+    "nameEn": "La Mancha windmill",
+    "category": "Gebäude",
+    "size": [
+      13,
+      12,
+      12
+    ],
+    "description": "Vier Gitterflügel drehen vor einer abgesetzten Kappe über dem Mühlenkörper.",
+    "descriptionEn": "Four lattice sails stand before a separate cap above the mill body.",
+    "source": "https://www.kimkim.com/c/spain-off-the-beaten-path-road-trip-madrid-to-la-mancha-8-days"
+  },
+  {
+    "country": "ES",
+    "id": "galicischer-horreo",
+    "recipe": "granary",
+    "name": "Berdeogas · Hórreo der Rectoral",
+    "nameEn": "Berdeogas rectory granary",
+    "category": "Gebäude",
+    "size": [
+      2.3,
+      24,
+      3.77
+    ],
+    "description": "24 m langer Granitspeicher mit versetzten Lüftungsfugen, Dachziegeln und 15 bzw. 16 Stützen je Längsseite. Höhe und Breite sind geschätzt.",
+    "descriptionEn": "24 m granite granary with staggered ventilation slots, roof tiles and 15 or 16 supports per side. Height and width are estimates.",
+    "source": "https://dumbria.gal/gl/node?page=19"
+  },
+  {
+    "country": "ES",
+    "id": "kantabrischer-fischereischuppen",
+    "recipe": "boathouse",
+    "name": "Kantabrischer Fischereischuppen",
+    "nameEn": "Cantabrian fishing shed",
+    "category": "Gebäude",
+    "size": [
+      9.2,
+      16,
+      7
+    ],
+    "description": "Überhängendes Satteldach mit wasserseitigem Tor und hölzernem Vorbau.",
+    "descriptionEn": "Overhanging gable roof, water-facing door and a timber landing.",
+    "source": "https://whichmuseum.com/place/argonos-15828"
+  },
+  {
+    "country": "ES",
+    "id": "andalusische-lokremise",
+    "recipe": "depot",
+    "name": "Los Prados · Lokremise",
+    "nameEn": "Los Prados locomotive shed",
+    "category": "Gebäude",
+    "size": [
+      24,
+      45,
+      10
+    ],
+    "description": "Geschätzte Werkstatthalle mit Blechgiebel, vermauertem Torfeld, zweiflügeligem Tor und seitlichem Anbau.",
+    "descriptionEn": "Shed with estimated dimensions, a sheet-metal gable, infilled opening, double door and side annex.",
+    "source": "https://www.eldiario.es/economia/renfe-empieza-pagar-muertes-amianto_1_3800385.html"
+  },
+  {
+    "country": "ES",
+    "id": "kastilisches-stadthaus",
+    "recipe": "terrace",
+    "name": "Chinchilla · Häuserzeile bei Casa Cincilia",
+    "nameEn": "Chinchilla street frontage near Casa Cincilia",
+    "category": "Gebäude",
+    "size": [
+      17.2,
+      9,
+      8.61
+    ],
+    "description": "Zweigeschossige Fassadenstudie mit breiten Holztoren, unterschiedlichen Fensterhöhen und durchlaufender Traufe. Maße sind geschätzt.",
+    "descriptionEn": "Two-storey frontage study with broad timber doors, varied window heights and a continuous eave. Dimensions are estimates.",
+    "source": "https://www.booking.com/hotel/es/casa-cincilia.es.html"
+  },
+  {
+    "country": "ES",
+    "id": "waldbrandpumpe-auf-rahmen",
+    "recipe": "pump",
+    "name": "Vallfirest · BH2-21 Waldbrandpumpe",
+    "nameEn": "Vallfirest · BH2-21 wildfire pump",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.66,
+      0.87,
+      0.5
+    ],
+    "description": "Dunkle gerundete Motorhaube, langes Schutzblech, seitliche Anschlüsse und Manometer innerhalb der Rohrkufen. Die Außenmaße sind geschätzt.",
+    "descriptionEn": "Dark moulded cover, long shroud, side ports and gauge within the tubular skids. External dimensions are estimated.",
+    "source": "https://www.vallfirest.com/en/portable-fire-pumps/2-stage-pump/portable-fire-pump-black-hawk-2-21"
+  },
+  {
+    "country": "ES",
+    "id": "mobiler-einsatzscheinwerfer",
+    "recipe": "beacon",
+    "name": "Himoinsa Apolo BOX · Lichtmast",
+    "nameEn": "Himoinsa Apolo BOX · lighting tower",
+    "category": "Geräte und Systeme",
+    "size": [
+      2.649,
+      2.619,
+      9.717
+    ],
+    "description": "Roter Gerätesockel auf vier Stützen. Ausgefahrener Teleskopmast mit vier Leuchten.",
+    "descriptionEn": "Red generator housing on four stabilisers, with an extended telescopic mast and four floodlights.",
+    "source": "https://shop.batiexport.com/himoinsa-box-lighting-tower"
+  },
+  {
+    "country": "ES",
+    "id": "atlantik",
+    "recipe": "buoy",
+    "name": "Atlantik · Ansteuerungstonne",
+    "nameEn": "Atlantic approach buoy",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.65,
+      1.65,
+      3.22
+    ],
+    "description": "Rote Ansteuerungstonne mit niedrigem Schwimmer, durchbrochenem Tagzeichen und kegelförmigem Toppzeichen.",
+    "descriptionEn": "Red approach buoy with a low float, open daymark and conical topmark.",
+    "source": "https://www.cadenadesuministro.es/noticias/el-primer-dia-mundial-de-las-ayudas-a-la-navegacion-maritima-se-celebrara-en-espana_1299803_102.html"
+  },
+  {
+    "country": "ES",
+    "id": "vorfeld",
+    "recipe": "stairs",
+    "name": "Vorfeld · Fahrbare Fluggasttreppe",
+    "nameEn": "Apron passenger steps",
+    "category": "Geräte und Systeme",
+    "size": [
+      2.32,
+      7.88,
+      4.86
+    ],
+    "description": "Mobile Treppe mit Fahrerkabine, hohem Anschlusspodest, geschlossenen Seitenwangen und sichtbaren Stufen. Maße sind für den ausgefahrenen Zustand geschätzt.",
+    "descriptionEn": "Mobile stairs with a driving cab, raised boarding platform, enclosed sides and visible treads. Dimensions are estimated in the deployed position.",
+    "source": "https://50skyshades.com/news/maintenance-trainings/tarmac-aerosave-welcomes-its-2000th-aircraft-strengthens-its-position-as-european-leader-in-aircraft-storage-and-maintenance"
+  },
+  {
+    "country": "ES",
+    "id": "seenotrettungsinsel",
+    "recipe": "raft",
+    "name": "Seenotrettungsinsel",
+    "nameEn": "Sea rescue liferaft",
+    "category": "Geräte und Systeme",
+    "size": [
+      2.95,
+      3.22,
+      1.57
+    ],
+    "description": "Schwarze umlaufende Auftriebsschläuche unter einem niedrigen orangefarbenen Verdeck mit Stirnöffnung.",
+    "descriptionEn": "Black perimeter tubes beneath a low orange canopy with an open end.",
+    "source": "https://x.com/salvamentogob/status/1981253399468290114"
+  },
+  {
+    "country": "ES",
+    "id": "pyrenaen",
+    "recipe": "stretcher",
+    "name": "Pyrenäen · Korbtrage",
+    "nameEn": "Pyrenees basket stretcher",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.65,
+      2.19,
+      0.29
+    ],
+    "description": "Tragewanne mit Haltegurten und gesondertem Randrahmen.",
+    "descriptionEn": "Rigid bed with restraint straps and a distinct perimeter frame.",
+    "source": "https://www.heraldo.es/noticias/aragon/teruel/2019/11/25/la-guardia-civil-cerro-el-verano-con-un-9-menos-de-rescates-en-el-pirineo-pero-con-los-mismos-20-fallecidos-del-ano-pasado-1345755.html"
+  },
+  {
+    "country": "ES",
+    "id": "ume-tent",
+    "recipe": "tent",
+    "name": "UME · Gruppenunterstand in Gijón",
+    "nameEn": "UME · group shelter in Gijón",
+    "category": "Geräte und Systeme",
+    "size": [
+      4.8,
+      6.2,
+      3.25
+    ],
+    "description": "Steile Stoffwände, flaches Giebeldach und offener Eingang nach der Aufnahme des UME-Lagers in Gijón.",
+    "descriptionEn": "Upright fabric walls, shallow gable roof and open entrance after the photograph of the UME camp in Gijón.",
+    "source": "https://www.lne.es/fotos/gijon/2023/05/10/campamento-ume-parque-hermanos-castro-87126711.html"
+  },
+  {
+    "country": "PT",
+    "id": "nrp-bartolomeu-dias",
+    "recipe": "frigate",
+    "name": "NRP Bartolomeu Dias",
+    "nameEn": "NRP Bartolomeu Dias",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      14.4,
+      122.3,
+      38
+    ],
+    "description": "Gestaffelte Brücke mit hohem, mehrfach verjüngtem Mast und seitlichen Plattformen.",
+    "descriptionEn": "Stepped bridge with a tall tapering mast and outboard platforms.",
+    "source": "https://www.globalsecurity.org/military/world/europe/nrp-bartolomeu-dias-pics.htm"
+  },
+  {
+    "country": "PT",
+    "id": "nrp-d-carlos-i",
+    "recipe": "survey",
+    "name": "NRP D. Carlos I",
+    "nameEn": "NRP D. Carlos I",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      13.1,
+      68.3,
+      22
+    ],
+    "description": "Weißer Aufbau mit gestaffelter Brückenfront und gelbem Schornstein.",
+    "descriptionEn": "White superstructure with a stepped bridge front and a yellow funnel.",
+    "source": "https://marinhaportuguesa.blogspot.com/2008/05/nrp-d-carlos-i.html"
+  },
+  {
+    "country": "PT",
+    "id": "nrp-sagres",
+    "recipe": "sail3",
+    "name": "NRP Sagres · Segelschulschiff",
+    "nameEn": "NRP Sagres · sail training ship",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      23.4,
+      89.5,
+      46
+    ],
+    "description": "Dreimastbark mit geblähten Rahsegeln und roten Kreuzen. 89,5 m Länge und 12 m Rumpfbreite laut Marinha. Die Modellbreite umfasst die ausladenden Rahen.",
+    "descriptionEn": "Three-masted barque with billowing square sails and red crosses. The Navy gives 89.5 m length and 12 m hull beam. Model width includes the projecting yards.",
+    "source": "https://www.marinha.pt/pt/os_meios/veleiros/Paginas/nrp-sagres.aspx"
+  },
+  {
+    "country": "PT",
+    "id": "barco-rabelo",
+    "recipe": "lug",
+    "name": "Barco Rabelo · Douro",
+    "nameEn": "Douro rabelo cargo boat",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      4.3,
+      27.55,
+      3.82
+    ],
+    "description": "Historisches Douro-Frachtboot auf Talfahrt mit niedergelegtem Rigg, zwei Lagen quer gestauter Weinfässer und erhöhter Steuerplattform. Das Modellrichtmaß umfasst den etwa 20,5 m langen Rumpf und das auskragende Steuerruder.",
+    "descriptionEn": "Historic Douro cargo boat heading downstream with the rig struck, two tiers of casks stowed athwartship and a raised steering platform. The design envelope includes the approximately 20.5 m hull and projecting steering oar.",
+    "source": "https://www.visitportugal.com/en/node/329677"
+  },
+  {
+    "country": "PT",
+    "id": "leopard-2a6",
+    "recipe": "tank",
+    "name": "Leopard 2A6",
+    "nameEn": "Leopard 2A6",
+    "category": "Kettenfahrzeuge",
+    "size": [
+      3.75,
+      10.97,
+      3.03
+    ],
+    "description": "Der flache Turm des portugiesischen 2A6 trägt vorn zwei breite keilförmige Wangen.",
+    "descriptionEn": "Two broad wedge-shaped cheeks give the Portuguese 2A6 turret its distinctive forward profile.",
+    "source": "https://x.com/Defence360/status/1203604962032472064"
+  },
+  {
+    "country": "PT",
+    "id": "chaimite-v-200",
+    "recipe": "apc4",
+    "name": "Chaimite V-200 · Museumsstudie",
+    "nameEn": "Chaimite V-200 · museum study",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.26,
+      5.6,
+      2.39
+    ],
+    "description": "Vier freistehende Räder, mehrfach gefaltete Seitenflächen und ein außen am Bug befestigtes Reserverad am Lissabonner Museumsfahrzeug.",
+    "descriptionEn": "Four exposed wheels, multi-faceted sides and an external nose-mounted spare follow the Lisbon museum vehicle.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABravia_Chaimite_V-200_APC_%E2%80%98MX-57-43%E2%80%99_at_the_Museu_do_Combatente_in_Lisbon._17-9-2022_%2853694958325%29.jpg"
+  },
+  {
+    "country": "PT",
+    "id": "uro-vamtac-st5",
+    "recipe": "scout",
+    "name": "URO VAMTAC ST5",
+    "nameEn": "URO VAMTAC ST5",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.2,
+      5.1,
+      2.1
+    ],
+    "description": "Flache Haube, geteilte Frontverglasung und offene Ladepritsche am portugiesischen ST5.",
+    "descriptionEn": "Low bonnet, divided windscreen and open cargo bed on the Portuguese ST5.",
+    "source": "https://x.com/Exercito_pt/status/1762963051643273447"
+  },
+  {
+    "country": "PT",
+    "id": "unimog-1300l",
+    "recipe": "cargo",
+    "name": "Unimog 1300L · Transporte",
+    "nameEn": "Unimog 1300L · cargo carrier",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.3,
+      5.6,
+      2.82
+    ],
+    "description": "Kurze Motorhaube mit waagerechtem Kühlergrill, Winde und offene Pritsche nach der Aufnahme der portugiesischen Militärverwaltung.",
+    "descriptionEn": "Short bonnet with a horizontal grille, front winch and open cargo bed after the Portuguese military administration’s photograph.",
+    "source": "https://recrutamentomilitar.bud.gov.pt/meios-terrestres"
+  },
+  {
+    "country": "PT",
+    "id": "bombeiros",
+    "recipe": "fire",
+    "name": "Bombeiros · Waldbrand-Tanklöschfahrzeug",
+    "nameEn": "Bombeiros wildland fire engine",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.5,
+      7.4,
+      3.23
+    ],
+    "description": "Im roten Heckaufbau liegen Schlauchhaspel, Gerätestücke und metallene Griffe offen. Die Heckansicht folgt dem Einsatzfoto.",
+    "descriptionEn": "The red rear body contains a visible hose reel, equipment and metal grips. The rear view follows the field photograph.",
+    "source": "https://www.digitaltrends.com/cars/portugals-jacinto-firetruck-give-romanias-ghe-o-rescue-run-money/"
+  },
+  {
+    "country": "PT",
+    "id": "lisboa",
+    "recipe": "tram",
+    "name": "Lisboa · Remodelado-Straßenbahn",
+    "nameEn": "Lisbon Remodelado tram",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.4,
+      8.38,
+      3.6
+    ],
+    "description": "Gelber Remodelado mit gerundeten Endplattformen, schmalen Fenstersprossen und Stirnleuchten.",
+    "descriptionEn": "A yellow Remodelado with curved end platforms, narrow window posts and end lamps.",
+    "source": "https://www.skr.de/lissabon-reisen/sehenswuerdigkeiten/strassenbahn-lissabon/"
+  },
+  {
+    "country": "PT",
+    "id": "cp-1400",
+    "recipe": "train",
+    "name": "CP 1400 · Diesellokomotive",
+    "nameEn": "CP 1400 · diesel locomotive",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.8,
+      13.5,
+      4.25
+    ],
+    "description": "Schmale Vorbauten, seitliche Umläufe, außermittiger Führerstand und zweiachsige Drehgestelle.",
+    "descriptionEn": "Narrow hoods, side walkways, offset cab and two-axle bogies.",
+    "source": "https://mark5812.smugmug.com/PortugalStockClassOrder/Class-1400"
+  },
+  {
+    "country": "PT",
+    "id": "douro",
+    "recipe": "tractor",
+    "name": "Douro · Weinbergtraktor",
+    "nameEn": "Douro vineyard tractor",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.25,
+      3.2,
+      2.18
+    ],
+    "description": "Schmaler Weinbergtraktor mit offenem Fahrerplatz und hohem Schutzdach. Modellmaße geschätzt.",
+    "descriptionEn": "A narrow vineyard tractor with an open driving position and tall canopy. Model dimensions are estimated.",
+    "source": "https://www.jn.pt/nacional/artigo/milhares-de-agricultores-sem-habilitacoes-legais-para-conduzir-tratores/17833610"
+  },
+  {
+    "country": "PT",
+    "id": "eh101-merlin",
+    "recipe": "helo",
+    "name": "EH101 Merlin",
+    "nameEn": "EH101 Merlin",
+    "category": "Hubschrauber",
+    "size": [
+      18.59,
+      22.83,
+      6.65
+    ],
+    "description": "Breite, tiefe Kabine, seitliche Fahrwerkskörper, fünf Hauptrotorblätter und oliv-sandfarbene Außenflächen.",
+    "descriptionEn": "Wide, deep cabin, side gear fairings, five main rotor blades and olive-and-sand external paint.",
+    "source": "https://www.aplace2land.com/portuguese-air-force-esquadra-751-pumas/"
+  },
+  {
+    "country": "PT",
+    "id": "p-3c-orion",
+    "recipe": "fourpatrol",
+    "name": "P-3C Orion",
+    "nameEn": "P-3C Orion",
+    "category": "Flugzeuge",
+    "size": [
+      30.38,
+      35.61,
+      10.27
+    ],
+    "description": "Tief angesetzter Tragflügel mit vier Propellern, schlanker Heckausleger und rot abgesetztes Seitenleitwerk der fotografierten Maschine.",
+    "descriptionEn": "Low wing with four propellers, a slender tail extension and red fin markings from the photographed aircraft.",
+    "source": "https://www.emfa.pt/noticia-2681-p3c-cup-em-operacao-sea-guardian-da-nato"
+  },
+  {
+    "country": "PT",
+    "id": "dhc-1-chipmunk",
+    "recipe": "high",
+    "name": "DHC-1 Chipmunk",
+    "nameEn": "DHC-1 Chipmunk",
+    "category": "Flugzeuge",
+    "size": [
+      10.46,
+      7.75,
+      2.13
+    ],
+    "description": "Helle Zelle mit abgesetzter Tandemhaube, orangefarbener Nase und Leitwerk sowie zwei festen Haupträdern und Spornrad.",
+    "descriptionEn": "A pale airframe with framed tandem canopy, orange nose and tail, fixed main wheels and tailwheel.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ADe_Havilland_Canada_DHC-1_Chipmunk%2C_Portugal_-_Air_Force_JP170210.jpg"
+  },
+  {
+    "country": "PT",
+    "id": "alpha-jet",
+    "recipe": "jettrainer",
+    "name": "Alpha Jet · Asas de Portugal",
+    "nameEn": "Alpha Jet · Asas de Portugal",
+    "category": "Flugzeuge",
+    "size": [
+      9.11,
+      12.29,
+      4.19
+    ],
+    "description": "Spitzer Bug mit schwarzweißem Schachbrett, getrennte Kabinenbögen und geschwungene rot-weiße Rumpfzeichnung.",
+    "descriptionEn": "Pointed nose with a black-and-white checkerboard, separate canopy hoops and a red-and-white fuselage pattern.",
+    "source": "https://portosantoplanes.blogspot.com/2012/10/alpha-jet-no-porto-santo.html"
+  },
+  {
+    "country": "PT",
+    "id": "guarda-nacional-republicana",
+    "recipe": "guard",
+    "name": "Guarda Nacional Republicana · Ehrenwache",
+    "nameEn": "Republican National Guard · honour guard",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.95
+    ],
+    "description": "Dunkler Paradefrack, helle Reithose, Schärpe und hoher Helm mit Busch.",
+    "descriptionEn": "Dark dress tunic, pale riding breeches, crossbelt and a plumed helmet.",
+    "source": "https://www.ourportugaljourney.com/p/portugal-changing-of-guard-ceremony"
+  },
+  {
+    "country": "PT",
+    "id": "bombeiro",
+    "recipe": "fireman",
+    "name": "Bombeiro · Waldbrand",
+    "nameEn": "Bombeiro wildfire firefighter",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Maske, Helm und außen befestigte Atemluftflasche sind einzeln modelliert.",
+    "descriptionEn": "Face mask, helmet and external breathing cylinder are separate shapes.",
+    "source": "https://www.cmjornal.pt/sociedade/detalhe/protecao-civil-alerta-para-perigo-de-incendio-rural-muito-elevado-a-maximo-no-interior-norte-centro-e-algarve"
+  },
+  {
+    "country": "PT",
+    "id": "nadador-salvador",
+    "recipe": "lifeguard",
+    "name": "Nadador-salvador · Rettungsschwimmer",
+    "nameEn": "Nadador-salvador · lifeguard",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Gelbes Kurzarmshirt und orange Badeshorts lassen Arme und Unterschenkel frei.",
+    "descriptionEn": "A yellow short-sleeved top and orange shorts leave forearms and calves exposed.",
+    "source": "https://www.regiaonline.pt/l/nova-lei-de-bases-da-prevencao-do-afogamento-visa-resolver-problemas-nas-praias/"
+  },
+  {
+    "country": "PT",
+    "id": "bergrettung",
+    "recipe": "climber",
+    "name": "Bergrettung · Serra da Estrela",
+    "nameEn": "Serra da Estrela mountain rescuer",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Die Figur greift rote Jacke, dunkle Hose und Rucksack einer Person im Gruppenbild aus der Serra da Estrela auf.",
+    "descriptionEn": "The red jacket, dark trousers and backpack follow one person in the Serra da Estrela group photograph.",
+    "source": "https://www.rtp.pt/noticias/pais/montanhista-resgatado-na-serra-da-estrela-e-transportado-para-hospital-com-um-traumatismo_n1550085"
+  },
+  {
+    "country": "PT",
+    "id": "torre-de-belem",
+    "recipe": "battlement",
+    "name": "Torre de Belém · Lissabon",
+    "nameEn": "Belém Tower · Lisbon",
+    "category": "Gebäude",
+    "size": [
+      33,
+      31,
+      30
+    ],
+    "description": "Abgewinkelte Bastion, auskragende Wachhäuschen und offene Loggia am Turm.",
+    "descriptionEn": "An angular bastion, projecting bartizans and an open tower loggia.",
+    "source": "https://lisbonlisboaportugal.com/belem-lisbon/torre-de-bel%C3%A9m-belem-tower-lisbon.html"
+  },
+  {
+    "country": "PT",
+    "id": "farol-do-cabo-da-roca",
+    "recipe": "lightwing",
+    "name": "Farol do Cabo da Roca",
+    "nameEn": "Farol do Cabo da Roca",
+    "category": "Gebäude",
+    "size": [
+      45,
+      29,
+      22
+    ],
+    "description": "Der 22 m hohe viereckige Leuchtturm überragt den rot gedeckten Hof. Die Ausdehnung der Nebengebäude ist geschätzt.",
+    "descriptionEn": "The 22 m square lighthouse rises above the red roofs of a courtyard. Outbuilding dimensions are estimated.",
+    "source": "https://www.amn.pt/DF/Paginas/FaroldoCabodaRoca.aspx"
+  },
+  {
+    "country": "PT",
+    "id": "espigueiro",
+    "recipe": "granary",
+    "name": "Espigueiro · Getreidespeicher",
+    "nameEn": "Espigueiro granite granary",
+    "category": "Gebäude",
+    "size": [
+      3.4,
+      8.2,
+      5.5
+    ],
+    "description": "Erhöhter Speicherkasten über Steinpfeilern mit vorspringenden Deckplatten.",
+    "descriptionEn": "Elevated grain store on stone piers with projecting capstones.",
+    "source": "https://www.idealista.pt/en/news/lifestyle-in-portugal/2026/10/01/77746-6-places-to-visit-in-portugal-in-october-fairs-villages-and-islands"
+  },
+  {
+    "country": "PT",
+    "id": "costa-nova",
+    "recipe": "striped",
+    "name": "Costa Nova · Palheiro",
+    "nameEn": "Costa Nova striped palheiro",
+    "category": "Gebäude",
+    "size": [
+      7.1,
+      10.3,
+      7.8
+    ],
+    "description": "Helle senkrechte Streifen an einem farbigen Giebelhaus aus Küstenholz.",
+    "descriptionEn": "Pale vertical stripes on a colourful timber gable house.",
+    "source": "https://www.airbnb.es/rooms/1163858"
+  },
+  {
+    "country": "PT",
+    "id": "azulejo-bahnhof",
+    "recipe": "depot",
+    "name": "Aveiro · Alter Bahnhof",
+    "nameEn": "Aveiro · old station",
+    "category": "Gebäude",
+    "size": [
+      13.5,
+      31,
+      8.4
+    ],
+    "description": "Helle Putzwände mit geschweiften blauen Bildfeldern, abgesetzte Satteldächer und ein höherer Mittelteil.",
+    "descriptionEn": "Light render with shaped blue tile panels, separate gabled roofs and a taller central block.",
+    "source": "https://brainybackpackers.com/things-to-do-in-aveiro-portugal/"
+  },
+  {
+    "country": "PT",
+    "id": "douro-boathouse",
+    "recipe": "boathouse",
+    "name": "Douro · Bootswerft in Vila Nova de Gaia",
+    "nameEn": "Douro · boatyard in Vila Nova de Gaia",
+    "category": "Gebäude",
+    "size": [
+      16,
+      27,
+      8
+    ],
+    "description": "Offener hölzerner Bootsrumpf mit ansteigenden Steven vor der Werkstattfassade in Gaia.",
+    "descriptionEn": "An open timber hull with rising stems in front of the boatyard facade in Gaia.",
+    "source": "https://eco.sapo.pt/reportagem/aqui-os-barcos-ainda-sao-feitos-a-mao-a-paixao-e-o-segredo-para-resistir-a-um-seculo-de-historia/"
+  },
+  {
+    "country": "PT",
+    "id": "bombeiros-pump",
+    "recipe": "pump",
+    "name": "Bombeiros · Tragkraftspritze",
+    "nameEn": "Bombeiros portable fire pump",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.72,
+      1.1,
+      0.86
+    ],
+    "description": "Historische Tragpumpe auf Kufen mit roter Abdeckung und offenem Aggregat. Österreichisches Typfoto.",
+    "descriptionEn": "Historic skid-mounted portable pump with a red cover and exposed motor. Austrian type reference.",
+    "source": "https://ff-wolfsbach.at/ausruestung/ehemalige-fahrzeuge-und-geraete/"
+  },
+  {
+    "country": "PT",
+    "id": "tejo",
+    "recipe": "buoy",
+    "name": "Tejo · Fahrwassertonne",
+    "nameEn": "Tagus channel buoy",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.65,
+      1.65,
+      3.22
+    ],
+    "description": "Schwimmkörper mit Auftriebsschulter, Gitteraufsatz und kleiner Leuchte.",
+    "descriptionEn": "Shouldered float, lattice top and small navigation light.",
+    "source": "https://www.hidrografico.pt/noticias/noticias-do-antigo-site/levantamento-hidrografico-na-golada-do-bugio/"
+  },
+  {
+    "country": "PT",
+    "id": "rettungsinsel-mit-sonnendach",
+    "recipe": "raft",
+    "name": "Rettungsinsel mit Sonnendach",
+    "nameEn": "Canopied liferaft",
+    "category": "Geräte und Systeme",
+    "size": [
+      2.95,
+      3.22,
+      1.57
+    ],
+    "description": "Gelbes, kantig gefaltetes Zeltdach über einem flachen Schwimmring.",
+    "descriptionEn": "A yellow, faceted tent canopy sits on a low flotation collar.",
+    "source": "https://www.aeroexpo.online/prod/survitec-group-limited/product-182079-22829.html"
+  },
+  {
+    "country": "PT",
+    "id": "douro-winch",
+    "recipe": "winch",
+    "name": "Douro · Kaiwinde",
+    "nameEn": "Douro quay winch",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.15,
+      1.24,
+      2.15
+    ],
+    "description": "Hoher offener Seilbügel, seitliches Handrad und niedriger Trommelbock. Typstudie nach einem Gerät am Tejo. Modellmaße geschätzt.",
+    "descriptionEn": "Raised open cable guide, side handwheel and low drum stand. Type study after a winch on the Tagus. Estimated model dimensions.",
+    "source": "https://www.indefiniteadventure.com/lisbons-south-side-river-tejo-3-hour-walking-tour/"
+  },
+  {
+    "country": "PT",
+    "id": "vorfeld",
+    "recipe": "stairs",
+    "name": "Jormax · Wartungsbühne am Flugzeugbug",
+    "nameEn": "Jormax · aircraft nose maintenance stand",
+    "category": "Geräte und Systeme",
+    "size": [
+      2.5,
+      4.3,
+      2.65
+    ],
+    "description": "Rollbarer Wartungsstand mit offener Trittstufe, Treppe, Geländern und schmalen Rollen. Jormax-Typfoto.",
+    "descriptionEn": "Mobile access platform with an open step, stair flight, rails and small castors. Jormax type photograph.",
+    "source": "https://jormax.com/solucoes-aeronauticas/"
+  },
+  {
+    "country": "PT",
+    "id": "seenotrettung",
+    "recipe": "stretcher",
+    "name": "Seenotrettung · Korbtrage",
+    "nameEn": "Coastal rescue basket stretcher",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.65,
+      2.19,
+      0.29
+    ],
+    "description": "Flache orange Korbschale mit umlaufendem Rand und schlanker Innenmulde.",
+    "descriptionEn": "A shallow orange basket stretcher with a continuous rim and recessed bed.",
+    "source": "https://www.amn.pt/Media/Paginas/DetalheNoticia.aspx?nid=3470"
+  },
+  {
+    "country": "PT",
+    "id": "mobiler-einsatzlichtmast",
+    "recipe": "beacon",
+    "name": "Turbomar · LED-Lichtmast",
+    "nameEn": "Turbomar · LED lighting tower",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.32,
+      1.4,
+      2.31
+    ],
+    "description": "Vier breit gefasste LED-Flächen über einem grünen Geräteschrank. Der Mast ist wie auf der portugiesischen Vermieteraufnahme eingefahren.",
+    "descriptionEn": "Four broad LED panels over a green equipment cabinet. The mast is retracted as in the Portuguese hire company’s photograph.",
+    "source": "https://www.turbomar.pt/pt/aluguer-de-equipamentos/aluguer-de-torres-de-iluminacao"
+  },
+  {
+    "country": "LU",
+    "id": "ms-princesse-marie-astrid",
+    "recipe": "river",
+    "name": "MS Princesse Marie-Astrid · Mosel",
+    "nameEn": "MS Princesse Marie-Astrid · Moselle",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      11.4,
+      60,
+      9
+    ],
+    "description": "Die Mosel-Ausführung von 2010 hat zwei übereinanderliegende Panoramasalons, gerundete Bugfronten und ein offenes Sonnendeck. Die Länge und Breite stammen vom Betreiber. Die Höhe ist geschätzt.",
+    "descriptionEn": "The 2010 Moselle vessel carries two stacked panorama saloons with rounded fronts below an open sun deck. Length and beam are operator figures. Height is estimated.",
+    "source": "https://www.visitluxembourg.com/fr/gastronomie/bateau-de-plaisance-ms-princesse-marie-astrid"
+  },
+  {
+    "country": "LU",
+    "id": "sankta-maria-ii",
+    "recipe": "ferry",
+    "name": "Sankta Maria II · Moselfähre",
+    "nameEn": "Sankta Maria II · Moselle ferry",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      12.7,
+      28,
+      7.1
+    ],
+    "description": "Doppelendfähre mit weißen Seitenbögen, seitlichem Steuerhaus, zwei Rampen und freier Mitte. Richtmaße.",
+    "descriptionEn": "Double-ended ferry with white side arches, an offset wheelhouse, two ramps and a clear central lane. Estimated envelope.",
+    "source": "https://transports.public.lu/en/se-deplacer/voyages-fluviaux/bateau-navette-moselle.html"
+  },
+  {
+    "country": "LU",
+    "id": "mosel",
+    "recipe": "barge",
+    "name": "Mosel · Gütermotorschiff",
+    "nameEn": "Moselle inland cargo barge",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      11.4,
+      85,
+      7
+    ],
+    "description": "Mosel-Frachterstudie nach der in Mertert fotografierten DENISE. Der Laderaum ist offen, mit rotbraunem Süll und einem weißen Steuerhaus achtern. Richtmaße.",
+    "descriptionEn": "Moselle cargo study informed by DENISE photographed at Mertert. An open hold has a reddish coaming and white aft wheelhouse. Estimated envelope.",
+    "source": "https://commons.wikimedia.org/wiki/File:%22DENISE%22_Cargo_ship_in_Mertert,_LU.jpg"
+  },
+  {
+    "country": "LU",
+    "id": "obersauer-stausee",
+    "recipe": "solar",
+    "name": "Obersauer-Stausee · Solarboot",
+    "nameEn": "Upper Sûre reservoir solar boat",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      4.9,
+      14.5,
+      3.5
+    ],
+    "description": "Zwei weiße Rümpfe mit Scheuerleisten tragen die vorn verglaste Kabine und den offenen hinteren Sitzbereich. Das Solardach teilt sich über dem Mittelgang. Die Außenmaße sind geschätzt.",
+    "descriptionEn": "Two white hulls with rubbing strips carry a glazed forward cabin and open aft seating. The solar canopy splits above the central passage. Exterior dimensions are estimates.",
+    "source": "https://www.visitluxembourg.com/place/das-solarboot-in-lultzhausen"
+  },
+  {
+    "country": "LU",
+    "id": "sauer",
+    "recipe": "canoe",
+    "name": "Sauer · Zweier-Wanderkanu",
+    "nameEn": "Sûre two-seat touring canoe",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      0.93,
+      4.7,
+      0.52
+    ],
+    "description": "Flach auslaufende Bootsenden mit offenem Innenraum und einzelnen Sitzbänken.",
+    "descriptionEn": "Tapering ends surround an open interior with separate thwarts.",
+    "source": "https://www.visitluxembourg.com/fr/attraction/canoe-et-kayak-dillingen"
+  },
+  {
+    "country": "LU",
+    "id": "cgdis",
+    "recipe": "rib",
+    "name": "CGDIS · Schlauchbootstudie",
+    "nameEn": "CGDIS inflatable rescue boat study",
+    "category": "Wasserfahrzeuge",
+    "size": [
+      2.3,
+      5.5,
+      1.73
+    ],
+    "description": "Rotes umlaufendes Schlauchband, Halteschlaufen und schwarzer Außenborder nach einem Luxemburger CGDIS-Boot. Steuerstand als Typstudie.",
+    "descriptionEn": "Red perimeter tubes, grab loops and a black outboard follow a Luxembourg CGDIS boat. The helm is interpreted.",
+    "source": "https://www.fahrzeugbilder.de/bild/haenger~anhaenger~sonstige/193554/rettungsboot-auf-dem-anhaenger-gezogen-von.html"
+  },
+  {
+    "country": "LU",
+    "id": "luxtram",
+    "recipe": "tram",
+    "name": "Luxtram · Urbos",
+    "nameEn": "Luxtram · Urbos",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.65,
+      45.41,
+      3.6
+    ],
+    "description": "Siebenteiliger Niederflurtram mit acht Doppeltüren pro Seite. Eine dunkle, gerundete Stirnmaske verbindet Frontscheibe und paarige Lichtbänder. Stromabnehmer in Ruhestellung.",
+    "descriptionEn": "Seven-section low-floor tram with eight double doors per side. A rounded dark cab mask frames the windscreen and paired light strips. Pantograph shown folded.",
+    "source": "https://www.luxtram.lu/de/bau-der-fahrzeuge/"
+  },
+  {
+    "country": "LU",
+    "id": "cfl-4000",
+    "recipe": "train",
+    "name": "CFL 4000 · Elektrolokomotive",
+    "nameEn": "CFL 4000 · electric locomotive",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.98,
+      18.9,
+      4.3
+    ],
+    "description": "Zwei Drehgestelle, loktypische Stirnfenster und eine gegliederte Dachausrüstung.",
+    "descriptionEn": "Twin bogies, distinctive cab glazing and segmented roof equipment.",
+    "source": "https://groupe.cfl.lu/en-gb/amenities/detail/locomotive-serie-4000"
+  },
+  {
+    "country": "LU",
+    "id": "cgdis-fire",
+    "recipe": "fire",
+    "name": "CGDIS · Hilfeleistungslöschfahrzeug",
+    "nameEn": "CGDIS rescue pumper",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.52,
+      8.4,
+      3.32
+    ],
+    "description": "Zweiachsiges Löschfahrzeug mit Mannschaftskabine, drei seitlichen Rollläden, gelben Streifen und Heckschraffur. Typstudie.",
+    "descriptionEn": "Two-axle fire appliance with crew cab, three side lockers, yellow stripes and rear chevrons. Type study.",
+    "source": "https://112.public.lu/fr/actualites/2020/nouvellegenerationvehiculesCGDIS.html"
+  },
+  {
+    "country": "LU",
+    "id": "samu",
+    "recipe": "rescue",
+    "name": "SAMU · Rettungstransporter",
+    "nameEn": "SAMU emergency response van",
+    "category": "Radfahrzeuge",
+    "size": [
+      2.12,
+      6.6,
+      2.86
+    ],
+    "description": "Studie eines Luxemburger Rettungstransporters mit kurzem Vorbau, geschlossenem Koffer und zweiflügeligem Heck mit Warnschraffur.",
+    "descriptionEn": "Luxembourg emergency van study with a short bonnet, enclosed box and two rear doors with warning chevrons.",
+    "source": "https://112.public.lu/fr/actualites/2018/SAMUCGDIS.html"
+  },
+  {
+    "country": "LU",
+    "id": "forstverwaltung",
+    "recipe": "pickup",
+    "name": "Forstverwaltung · Doppelkabiner",
+    "nameEn": "Forestry service crew-cab pickup",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.91,
+      5.3,
+      1.89
+    ],
+    "description": "Dunkler Doppelkabiner mit getrennter offener Pritsche. Typvergleich mit dem Forst-Nissan aus Montabaur. Das Foto belegt keine Luxemburger Fahrzeugzuordnung.",
+    "descriptionEn": "Dark crew cab with an open bed. Type reference from the Montabaur forestry service in Germany. Luxembourg fleet identification is unconfirmed.",
+    "source": "https://www.ak-kurier.de/akkurier/www/newspictures.php?idn=148279&pic=29"
+  },
+  {
+    "country": "LU",
+    "id": "mosel-tractor",
+    "recipe": "tractor",
+    "name": "Mosel · Schmalspurtraktor",
+    "nameEn": "Moselle narrow vineyard tractor",
+    "category": "Radfahrzeuge",
+    "size": [
+      1.43,
+      3.85,
+      2.42
+    ],
+    "description": "Typstudie eines modernen Schmalspur-Weinbergtraktors mit schmaler Haube, verglaster Kabine und größeren Hinterrädern. Richtmaße.",
+    "descriptionEn": "Type study of a modern narrow vineyard tractor with a slim bonnet, glazed cab and larger rear wheels. Estimated envelope.",
+    "source": "https://www.agindustrial.com/product/7"
+  },
+  {
+    "country": "LU",
+    "id": "cargolux-boeing-747-8f",
+    "recipe": "jumbo",
+    "name": "Cargolux Boeing 747-8F",
+    "nameEn": "Cargolux Boeing 747-8F",
+    "category": "Flugzeuge",
+    "size": [
+      68.45,
+      76.25,
+      19.4
+    ],
+    "description": "Über der gerundeten Frachtnase sitzt das erhöhte Cockpit mit wenigen Fenstern im kurzen Oberdeck. Unter dem geschlossenen Hauptrumpf stehen vier vierrädrige Hauptfahrwerksböcke. Vier Triebwerke und die rot-blauen Seitenlinien prägen die Seitenansicht.",
+    "descriptionEn": "The raised cockpit and a few upper-deck windows sit above a rounded cargo nose. Four four-wheel main bogies support the windowless main deck. Four underwing engines and red and blue side stripes define the profile.",
+    "source": "https://www.cargolux.com/fleet-equipment/aircraft/747-8f-specifications/"
+  },
+  {
+    "country": "LU",
+    "id": "luxair-boeing-737-800",
+    "recipe": "jetliner",
+    "name": "Luxair Boeing 737-800",
+    "nameEn": "Luxair Boeing 737-800",
+    "category": "Flugzeuge",
+    "size": [
+      35.8,
+      39.5,
+      12.5
+    ],
+    "description": "Zwei Unterflügeltriebwerke, Pfeilflügel, Fensterband und hochgezogene Flügelspitzen.",
+    "descriptionEn": "Twin underwing engines, swept wings, cabin windows and upturned wingtips.",
+    "source": "https://www.luxair.lu/en/offers/our-fleet/"
+  },
+  {
+    "country": "LU",
+    "id": "luxair-dhc-8-q400",
+    "recipe": "dash",
+    "name": "Luxair DHC-8 Q400",
+    "nameEn": "Luxair DHC-8 Q400",
+    "category": "Flugzeuge",
+    "size": [
+      28.4,
+      32.8,
+      8.36
+    ],
+    "description": "Schlanker Regionalrumpf, große Sechsblattpropeller und T-Leitwerk.",
+    "descriptionEn": "Slim regional fuselage, large six-bladed propellers and a T-tail.",
+    "source": "https://www.luxair.lu/en/offers/our-fleet/"
+  },
+  {
+    "country": "LU",
+    "id": "luxembourg-air-rescue",
+    "recipe": "business",
+    "name": "Luxembourg Air Rescue · Learjet 45XR",
+    "nameEn": "Luxembourg Air Rescue · Learjet 45XR",
+    "category": "Flugzeuge",
+    "size": [
+      14.56,
+      17.68,
+      4.31
+    ],
+    "description": "Blau abgesetzter Bug, rote seitliche Hecktriebwerke und weißes T-Leitwerk nach dem fotografierten Learjet. Die Kabinenfenster sind stilisiert.",
+    "descriptionEn": "Blue nose, red rear-mounted engines and white T-tail after the photographed air ambulance. Cabin windows are stylised.",
+    "source": "https://lar.lu/en/activities/repatriation-patients-aircraft"
+  },
+  {
+    "country": "LU",
+    "id": "useldingen",
+    "recipe": "glider",
+    "name": "Useldingen · Vereinssegler",
+    "nameEn": "Useldange club glider study",
+    "category": "Flugzeuge",
+    "size": [
+      15,
+      6.7,
+      1.4
+    ],
+    "description": "Sehr große Spannweite, schmaler Kabinenrumpf und einzelnes zentrales Rad.",
+    "descriptionEn": "Long-span wing, narrow canopy fuselage and a single central wheel.",
+    "source": "https://www.clvv.lu/about/"
+  },
+  {
+    "country": "LU",
+    "id": "cgdis-fireman",
+    "recipe": "fireman",
+    "name": "CGDIS · Atemschutz",
+    "nameEn": "CGDIS firefighter with breathing apparatus",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Maske, Helm und außen befestigte Atemluftflasche sind einzeln modelliert.",
+    "descriptionEn": "Face mask, helmet and external breathing cylinder are separate shapes.",
+    "source": "https://today.rtl.lu/news/luxembourg/fires-break-out-across-luxembourg-as-temperatures-soar-1942751"
+  },
+  {
+    "country": "LU",
+    "id": "cgdis-lifeguard",
+    "recipe": "lifeguard",
+    "name": "CGDIS · Wasserrettung",
+    "nameEn": "CGDIS water rescuer",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Roter Tauchanzug, gelbe Haube, dunkle Maske und Rückenflasche nach einem Foto der Luxemburger Wasserrettung.",
+    "descriptionEn": "Red dive suit, yellow hood, dark mask and back cylinder follow a photograph of Luxembourg water rescue.",
+    "source": "https://today.rtl.lu/news/luxembourg/cgdis-recruits-volunteers-for-water-rescue-operations-2007301"
+  },
+  {
+    "country": "LU",
+    "id": "naturverwaltung",
+    "recipe": "forester",
+    "name": "Naturverwaltung · Forstdienst",
+    "nameEn": "Nature and Forest Agency · ranger",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Forstarbeiterstudie mit olivgrüner Arbeitskleidung, Gehörschutz und Werkzeugtasche. Die gezeigte PSA ist eine Arbeitsvariante.",
+    "descriptionEn": "Forestry worker study with olive workwear, ear defenders and a tool pouch. The protective equipment is an illustrative work variant.",
+    "source": "https://www.mersch.lu/mediatheque/fichemedia/2025-04-26/holzstee-2025"
+  },
+  {
+    "country": "LU",
+    "id": "luftrettung",
+    "recipe": "pilot",
+    "name": "Luftrettung · Flugbesatzung",
+    "nameEn": "Air rescue flight crew",
+    "category": "Figuren",
+    "size": [
+      0.58,
+      0.42,
+      1.78
+    ],
+    "description": "Blauer Fluganzug nach dem Besatzungsfoto von Luxembourg Air Rescue. Der Flughelm ist eine stilisierte Ausstattungsvariante.",
+    "descriptionEn": "Blue flight suit informed by Luxembourg Air Rescue’s crew photograph. The helmet depicts an illustrative equipment option.",
+    "source": "https://www.linkedin.com/posts/luxembourg-air-rescue_weflyforyourlife-activity-6771077596793905152-SNDp"
+  },
+  {
+    "country": "LU",
+    "id": "fort-thungen",
+    "recipe": "battlement",
+    "name": "Fort Thüngen · Dräi Eechelen",
+    "nameEn": "Fort Thüngen · Three Acorns",
+    "category": "Gebäude",
+    "size": [
+      42,
+      68,
+      16
+    ],
+    "description": "Die beiden äußeren Rundtürme flankieren den Brückenzugang. Der kleinere mittlere Turm liegt zurückgesetzt vor dem begrünten pfeilförmigen Reduit. Die drei steinernen Eicheln sind ausgeformt. Die Außenmaße sind geschätzt.",
+    "descriptionEn": "Two round towers flank the entrance bridge. The smaller middle turret sits farther back on the grass-covered arrow-shaped redoubt. Stone acorns crown all three towers. Exterior dimensions are estimates.",
+    "source": "https://m3e.public.lu/en/forts/fort-thuengen.html"
+  },
+  {
+    "country": "LU",
+    "id": "belval",
+    "recipe": "saw",
+    "name": "Belval · Industriehallenstudie",
+    "nameEn": "Belval industrial shed study",
+    "category": "Gebäude",
+    "size": [
+      32,
+      48,
+      16
+    ],
+    "description": "Industriehallenstudie nach der Möllerei in Belval. Ziegelfelder, Stahlraster, durchgehende Fensterbänder und langes Satteldach. Die Modellhülle ist geschätzt.",
+    "descriptionEn": "Industrial hall study after the Möllerei in Belval, with brick panels, a steel grid, continuous glazing bands and a long gabled roof. Estimated envelope.",
+    "source": "https://www.visitluxembourg.com/place/le-fonds-belval-moellerei-building"
+  },
+  {
+    "country": "LU",
+    "id": "mosel-lock",
+    "recipe": "lock",
+    "name": "Stadtbredimus · Schleusenleitstand",
+    "nameEn": "Stadtbredimus · lock control building",
+    "category": "Gebäude",
+    "size": [
+      10,
+      7,
+      5.3
+    ],
+    "description": "Auskragendes Obergeschoss, dunkles Fensterband und flaches Dach nach der Aufnahme der Moselschleuse. Maße geschätzt.",
+    "descriptionEn": "Overhanging upper storey, dark window band and flat roof after the Moselle lock photograph. Dimensions estimated.",
+    "source": "https://www.binnenvaartinbeeld.com/nl/moezel/sluis_stadtbredimus"
+  },
+  {
+    "country": "LU",
+    "id": "altstadt",
+    "recipe": "terrace",
+    "name": "Altstadt · Schieferdachhaus",
+    "nameEn": "Old-town slate-roofed house",
+    "category": "Gebäude",
+    "size": [
+      9,
+      14,
+      14
+    ],
+    "description": "Schmaler hoher Baukörper, gereihte Fensterachsen und eigener Giebelabschluss.",
+    "descriptionEn": "Narrow tall body, ranked windows and a distinct gable.",
+    "source": "https://commons.wikimedia.org/wiki/File%3ARue_Munster_Luxembourg_City_2012-04_A.JPG"
+  },
+  {
+    "country": "LU",
+    "id": "osling",
+    "recipe": "barn",
+    "name": "Ösling · Ardennenscheune",
+    "nameEn": "Éislek Ardennes barn",
+    "category": "Gebäude",
+    "size": [
+      10.2,
+      17,
+      8.8
+    ],
+    "description": "Regionale Scheunenstudie mit Schieferdach und Holztor. Der Bauernhof in Binsfeld dient als baulicher Vergleich.",
+    "descriptionEn": "Regional barn study with a slate roof and timber gate. The Binsfeld farm museum provides an architectural comparison.",
+    "source": "https://www.museebinsfeld.lu/museum/philosophie/"
+  },
+  {
+    "country": "LU",
+    "id": "cgdis-pump",
+    "recipe": "pump",
+    "name": "CGDIS · Mobile Hochwasserpumpe",
+    "nameEn": "CGDIS portable flood pump",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.72,
+      1.1,
+      0.86
+    ],
+    "description": "Tragkraftspritzenstudie mit Tragerahmen, dunkler Motorhaube und zwei vorderen Kupplungen. Die Vergleichspumpe ist eine Rosenbauer Otter.",
+    "descriptionEn": "Portable pump study with carrying frame, dark engine cover and two front couplings. The comparison is a Rosenbauer Otter.",
+    "source": "https://www.veljeksetkulmala.fi/tuotteet/rosenbauer-otter/"
+  },
+  {
+    "country": "LU",
+    "id": "mosel-buoy",
+    "recipe": "buoy",
+    "name": "Mosel · Fahrwassermarke",
+    "nameEn": "Moselle channel marker",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.35,
+      1.35,
+      1.1
+    ],
+    "description": "Grüne Fahrwassertonne mit breitem schwimmendem Fuß und kurzem konischem Oberteil. Typvergleich mit einer an der Mosel fotografierten beschädigten Tonne. Richtmaße.",
+    "descriptionEn": "Green channel buoy with a broad float and short tapered top. Compared with a damaged buoy photographed on the Moselle. Estimated envelope.",
+    "source": "https://www.presseportal.de/blaulicht/pm/117719/5509879"
+  },
+  {
+    "country": "LU",
+    "id": "mobiler-beleuchtungsmast",
+    "recipe": "beacon",
+    "name": "Mobiler Beleuchtungsmast",
+    "nameEn": "Mobile incident lighting mast",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.53,
+      2.26,
+      5.68
+    ],
+    "description": "Roter Einachsanhänger mit Teleskopmast, vier Scheinwerfern und ausgeklappten Stützen. Typvorbild Feuerwehr Willich, Deutschland.",
+    "descriptionEn": "Red single-axle trailer with telescopic mast, four floodlights and support legs. German type reference from Willich fire brigade.",
+    "source": "https://www.feuerwehr-willich.de/joomla2015/index.php/loeschzuege/lz-cloerath/fahrzeuge/anhaenger"
+  },
+  {
+    "country": "LU",
+    "id": "luftrettung-stretcher",
+    "recipe": "stretcher",
+    "name": "Luftrettung · Korbtrage",
+    "nameEn": "Air rescue basket stretcher",
+    "category": "Geräte und Systeme",
+    "size": [
+      0.65,
+      2.19,
+      0.29
+    ],
+    "description": "Typstudie einer orangefarbenen Korbtrage mit dunkler Liegefläche, seitlichen Grifföffnungen und zwei Gurten.",
+    "descriptionEn": "Orange basket stretcher type study with a dark pad, side handholds and two straps.",
+    "source": "https://www.ferno.com.au/products/emergency-and-rescue/rescue-stretchers/basket-stretchers/ferno-71-and-ferno-71s-basket-stretcher/"
+  },
+  {
+    "country": "LU",
+    "id": "moselkai",
+    "recipe": "winch",
+    "name": "Moselkai · Vertäuspill",
+    "nameEn": "Moselle quay capstan",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.15,
+      1.24,
+      1.32
+    ],
+    "description": "Taillierter Gusskörper mit Längsrippen und zweistufigem Kopfkranz. Typbild aus Southampton, örtliche Ausführung offen.",
+    "descriptionEn": "Waisted ribbed casting with a two-tier top flange. Southampton type reference, local configuration unconfirmed.",
+    "source": "https://commons.wikimedia.org/wiki/File:Quayside_Capstan_at_Ocean_Village_-_geograph.org.uk_-_5911350.jpg"
+  },
+  {
+    "country": "LU",
+    "id": "cfl",
+    "recipe": "trolley",
+    "name": "CFL · Gepäckwagen",
+    "nameEn": "CFL station baggage trolley",
+    "category": "Geräte und Systeme",
+    "size": [
+      1.18,
+      2.8,
+      1.02
+    ],
+    "description": "Flacher Holzboden, einseitiges Stirngitter und Zugdeichsel nach dem deutschen Museumswagen. Die CFL-Ausführung ist unbelegt.",
+    "descriptionEn": "Flat timber platform, single end frame and drawbar after the German museum wagon. The CFL version is unconfirmed.",
+    "source": "https://www.foerderherzen-wismar.de/project/restaurierung-eines-elektrokarren-gepaeckanhaengers/"
+  },
+  {
+    "country": "LU",
+    "id": "bevolkerungsschutz",
+    "recipe": "tent",
+    "name": "Bevölkerungsschutz · Sanitätszelt",
+    "nameEn": "Civil protection medical tent",
+    "category": "Geräte und Systeme",
+    "size": [
+      4.5,
+      5.2,
+      2.65
+    ],
+    "description": "Sanitätszeltstudie mit hohen Seitenwänden und gebogenen orangefarbenen Stoffbahnen nach einer Luxemburger Übung.",
+    "descriptionEn": "Medical tent study with vertical sidewalls and an orange arched canopy, based on a Luxembourg exercise.",
+    "source": "https://today.rtl.lu/news/luxembourg/cgdis-cfl-and-chdn-prepare-for-train-accident-emergencies-2285616"
+  }
+]

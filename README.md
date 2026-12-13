@@ -1,5 +1,7 @@
 # battledrones-cc — a Command & Conquer look for Battle Drones
 
+[XR-Modelle und Assets / XR models and assets](art/xr/README.md) · Modelle, Quellen und Offline-Kataloge / Models, sources and offline catalogues.
+
 > **Battle Drones was created by [Simon Willison](https://github.com/simonw) ([simonw/battledrones](https://github.com/simonw/battledrones), Apache-2.0).**
 > The game, its simulation, balance, art, multiplayer and replays are his work. This repository
 > only adds a visual layer on top of his `v14`. To play or contribute to the original game, go to

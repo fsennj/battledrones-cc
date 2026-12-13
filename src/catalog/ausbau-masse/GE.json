@@ -1,0 +1,227 @@
+{
+  "studie-ferry": [
+    28,
+    190.8,
+    30
+  ],
+  "studie-tug": [
+    7.5,
+    24,
+    10
+  ],
+  "studie-trawler": [
+    6,
+    23,
+    12
+  ],
+  "studie-raft": [
+    2.1,
+    4.5,
+    0.8
+  ],
+  "studie-rowing": [
+    2.65,
+    7.6,
+    2.48
+  ],
+  "studie-electric": [
+    3.16,
+    16.4,
+    5.1
+  ],
+  "studie-emu": [
+    3.4,
+    25,
+    5.24
+  ],
+  "studie-metro": [
+    2.7,
+    19.2,
+    3.65
+  ],
+  "studie-lorry": [
+    2.5,
+    5.15,
+    2.5
+  ],
+  "studie-diesel": [
+    3.12,
+    17.2,
+    4.6
+  ],
+  "studie-suv": [
+    1.8,
+    4.7,
+    2.06
+  ],
+  "studie-snowcat": [
+    2.8,
+    5.5,
+    2.7
+  ],
+  "studie-airliner": [
+    35.8,
+    33.6,
+    12.5
+  ],
+  "studie-regional": [
+    21.2,
+    26.8,
+    6.2
+  ],
+  "studie-mi8": [
+    19.41,
+    24.2,
+    5.6
+  ],
+  "studie-biplane": [
+    18.2,
+    12.4,
+    4.1
+  ],
+  "studie-jettrain": [
+    9.46,
+    12.13,
+    4.77
+  ],
+  "studie-trainer": [
+    9.3,
+    7.75,
+    2.7
+  ],
+  "studie-tower": [
+    5,
+    5,
+    23
+  ],
+  "studie-church": [
+    29,
+    32,
+    22
+  ],
+  "studie-timber": [
+    10,
+    16,
+    7
+  ],
+  "studie-mill": [
+    11,
+    19,
+    9
+  ],
+  "studie-lodge": [
+    10,
+    19,
+    6.7
+  ],
+  "studie-slip": [
+    10,
+    17,
+    6
+  ],
+  "studie-climber": [
+    0.699,
+    0.576,
+    1.81
+  ],
+  "studie-skier": [
+    0.754,
+    1.801,
+    1.83
+  ],
+  "studie-watercrew": [
+    0.68,
+    0.503,
+    1.76
+  ],
+  "studie-marshaller": [
+    0.797,
+    0.514,
+    1.8
+  ],
+  "studie-pilot": [
+    0.709,
+    0.451,
+    1.78
+  ],
+  "studie-windsock": [
+    2.6,
+    0.8,
+    4.8
+  ],
+  "studie-rope": [
+    0.65,
+    0.8,
+    0.5
+  ],
+  "studie-snowlitter": [
+    0.69,
+    2.25,
+    0.55
+  ],
+  "studie-lifering": [
+    0.98,
+    0.32,
+    1.65
+  ],
+  "studie-reel": [
+    0.86,
+    1.02,
+    1.05
+  ],
+  "studie-tent": [
+    5,
+    7,
+    3.1
+  ],
+  "ochamchire": [
+    6.4,
+    33.53,
+    11.6
+  ],
+  "didgori": [
+    2.4,
+    6.55,
+    2.82
+  ],
+  "waldbrand": [
+    2.43,
+    6.8,
+    3.05
+  ],
+  "cessna": [
+    10.16,
+    7.34,
+    2.59
+  ],
+  "h145": [
+    9.842,
+    13.357,
+    3.95
+  ],
+  "halle": [
+    26,
+    19,
+    8.2
+  ],
+  "station": [
+    15,
+    9,
+    6.5
+  ],
+  "technik": [
+    0.726,
+    0.525,
+    1.78
+  ],
+  "personal": [
+    0.699,
+    0.576,
+    1.81
+  ],
+  "trage": [
+    0.65,
+    2.05,
+    0.32
+  ]
+}

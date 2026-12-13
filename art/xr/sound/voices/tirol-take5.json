@@ -1,0 +1,10 @@
+{
+  "clips": {
+    "de-AT.wasp.select": {"speaker": "Hanna", "region": "Tannheimer Tal", "start": 5.26, "end": 6.34, "text": "Grüß dich.", "context": "Direkte Begrüßung beim Anwählen"},
+    "de-AT.wasp.move": {"speaker": "Hanna", "region": "Tannheimer Tal", "file": "pendeln_hanna.mp3", "start": 5.19, "end": 8.31, "text": "Ja, genau. Ich fahre jetzt nach Landeck mit dem Zug.", "context": "Ankündigung einer unmittelbar bevorstehenden Fahrt", "source": "https://padlet.com/faal/taldgb5gzljbbn6/wish/3308801159"},
+    "de-AT.condor.ready": {"speaker": "Stimme im Busdialog", "region": "Innsbrucker Verkehrsraum", "file": "ticketkauf_hoertext.mp3", "start": 11.87, "end": 13.16, "text": "Ja, das ist fein.", "context": "Bestätigung, dass alles passt", "source": "https://padlet.com/faal/taldgb5gzljbbn6/wish/3308792825"},
+    "de-AT.condor.move": {"speaker": "Stimme im Busdialog", "region": "Innsbrucker Verkehrsraum", "file": "ticketkauf_hoertext.mp3", "start": 19.75, "end": 21.62, "text": "Am gscheitsten beim Finanzamt.", "context": "Konkrete Wegauskunft mit Ziel", "source": "https://padlet.com/faal/taldgb5gzljbbn6/wish/3308792825"},
+    "de-AT.relay.radio": {"speaker": "Stimme im Busdialog", "region": "Innsbrucker Verkehrsraum", "file": "ticketkauf_hoertext.mp3", "start": 21.82, "end": 23.83, "text": "Okay, Haltestelle Finanzamt.", "context": "Bestätigung mit Wiederholung des genannten Ziels", "source": "https://padlet.com/faal/taldgb5gzljbbn6/wish/3308792825"},
+    "de-AT.command.complete": {"speaker": "FREIRAD-Moderation", "region": "Produktion aus Innsbruck", "file": "cba-791567.mp3", "start": 3521.30, "end": 3524.22, "text": "Wir hoffen, euch hat die Folge gefallen. Danke.", "context": "Vollständige Verabschiedung mit Dank am Sendungsende", "source": "https://cba.media/791567", "credit": "Stimmen des Schreibens · FREIRAD · Gestaltung Oxana, Rebecca und Leonie · CC BY 4.0 · gekürzt", "licenseSource": "https://creativecommons.org/licenses/by/4.0/deed.de"}
+  }
+}

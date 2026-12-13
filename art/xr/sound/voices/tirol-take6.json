@@ -1,0 +1,17 @@
+{
+  "clips": {
+    "de-AT.command.complete": {
+      "speaker": "Petra Schattanek",
+      "region": "Rum und Fulpmes, Nordtirol",
+      "file": "vielfalter-erhebung.wav",
+      "start": 688.78,
+      "end": 692.25,
+      "text": "So, und somit hast du die erste Erhebung schon gemacht.",
+      "context": "Abschluss der praktischen Tagfalter-Erhebung im Viel-Falter-Schulungsvideo",
+      "source": "https://www.youtube.com/watch?v=EG5LRDzHCQk&t=688s",
+      "speakerSource": "https://www.zobodat.at/pdf/ENTAU_0024_0209-0212.pdf",
+      "credit": "[VielFalter] Erhebungsvideo · Viel-Falter-UIBK-Innsbruck / iMooX · CC BY 4.0 · gekürzt, Blenden und Pegel angepasst",
+      "licenseSource": "https://creativecommons.org/licenses/by/4.0/deed.de"
+    }
+  }
+}
