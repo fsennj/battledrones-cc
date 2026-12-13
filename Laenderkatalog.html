@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Länderkatalog · Battle Drones</title>
+<style>
+:root{color-scheme:dark;font-family:"Segoe UI",sans-serif;background:#17211f;color:#f0f3ef}
+body{max-width:70rem;margin:auto;padding:clamp(1rem,4vw,3.5rem)}
+header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;border-bottom:1px solid #54645e}
+h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:650;letter-spacing:-.045em;margin:0 0 1rem}
+nav{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap;margin:1.5rem 0}
+label{display:grid;gap:.25rem}select,input{font:inherit;border:1px solid #63766c;color:inherit;background:#25352e;padding:.5rem .7rem;border-radius:.3rem}
+ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:0 1.2rem;list-style:none;margin:0;padding:0}
+a{color:#ebeee8;text-decoration:none;display:flex;align-items:center;gap:.8rem;border-top:1px solid #40514a;padding:.85rem .3rem}
+a:hover,a:focus-visible{color:#ffcc86;background:#27352f}a small{width:1.8rem;color:#d6ad77;font-size:.74rem}
+output{margin-left:auto;align-self:center;color:#c2cdc7}[hidden]{display:none}
+</style>
+<header><h1 data-en="Country catalogues">Länderkataloge</h1><label><span data-en="Language">Sprache</span><select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></label></header>
+<nav><label><span data-en="Search countries">Land suchen</span><input id="query" type="search" autocomplete="off"></label><label><span data-en="Region">Region</span><select id="region"><option value="" data-en="All countries">Alle Länder</option><option value="eu" data-en="European Union">Europäische Union</option><option value="other" data-en="Other European countries">Übriges Europa</option><option value="world" data-en="Outside Europe">Außerhalb Europas</option></select></label><output aria-live="polite" id="count"></output></nav>
+<ul id="list"><li data-de="Albanien" data-en="Albania" data-code="AL" data-region="other"><a href="Albanien-Designstudien.html" data-file="Albanien-Designstudien.html"><small>AL</small><span data-en="Albania">Albanien</span></a></li>
+<li data-de="Andorra" data-en="Andorra" data-code="AD" data-region="other"><a href="AD-Designstudien.html" data-file="AD-Designstudien.html"><small>AD</small><span data-en="Andorra">Andorra</span></a></li>
+<li data-de="Armenien" data-en="Armenia" data-code="AM" data-region="other"><a href="AM-Designstudien.html" data-file="AM-Designstudien.html"><small>AM</small><span data-en="Armenia">Armenien</span></a></li>
+<li data-de="Aserbaidschan" data-en="Azerbaijan" data-code="AZ" data-region="other"><a href="AZ-Designstudien.html" data-file="AZ-Designstudien.html"><small>AZ</small><span data-en="Azerbaijan">Aserbaidschan</span></a></li>
+<li data-de="Belarus" data-en="Belarus" data-code="BY" data-region="other"><a href="BY-Designstudien.html" data-file="BY-Designstudien.html"><small>BY</small><span data-en="Belarus">Belarus</span></a></li>
+<li data-de="Belgien" data-en="Belgium" data-code="BE" data-region="eu"><a href="BE-Designstudien.html" data-file="BE-Designstudien.html"><small>BE</small><span data-en="Belgium">Belgien</span></a></li>
+<li data-de="Bosnien und Herzegowina" data-en="Bosnia & Herzegovina" data-code="BA" data-region="other"><a href="Bosnien-Herzegowina-Designstudien.html" data-file="Bosnien-Herzegowina-Designstudien.html"><small>BA</small><span data-en="Bosnia & Herzegovina">Bosnien und Herzegowina</span></a></li>
+<li data-de="Bulgarien" data-en="Bulgaria" data-code="BG" data-region="eu"><a href="BG-Designstudien.html" data-file="BG-Designstudien.html"><small>BG</small><span data-en="Bulgaria">Bulgarien</span></a></li>
+<li data-de="China" data-en="China" data-code="CN" data-region="world"><a href="CN-Designstudien.html" data-file="CN-Designstudien.html"><small>CN</small><span data-en="China">China</span></a></li>
+<li data-de="Dänemark" data-en="Denmark" data-code="DK" data-region="eu"><a href="DK-Designstudien.html" data-file="DK-Designstudien.html"><small>DK</small><span data-en="Denmark">Dänemark</span></a></li>
+<li data-de="Deutschland" data-en="Germany" data-code="DE" data-region="eu"><a href="Bundeswehr-Designstudien.html" data-file="Bundeswehr-Designstudien.html"><small>DE</small><span data-en="Germany">Deutschland</span></a></li>
+<li data-de="Estland" data-en="Estonia" data-code="EE" data-region="eu"><a href="EE-Designstudien.html" data-file="EE-Designstudien.html"><small>EE</small><span data-en="Estonia">Estland</span></a></li>
+<li data-de="Finnland" data-en="Finland" data-code="FI" data-region="eu"><a href="FI-Designstudien.html" data-file="FI-Designstudien.html"><small>FI</small><span data-en="Finland">Finnland</span></a></li>
+<li data-de="Frankreich" data-en="France" data-code="FR" data-region="eu"><a href="Frankreich-Designstudien.html" data-file="Frankreich-Designstudien.html"><small>FR</small><span data-en="France">Frankreich</span></a></li>
+<li data-de="Georgien" data-en="Georgia" data-code="GE" data-region="other"><a href="GE-Designstudien.html" data-file="GE-Designstudien.html"><small>GE</small><span data-en="Georgia">Georgien</span></a></li>
+<li data-de="Griechenland" data-en="Greece" data-code="GR" data-region="eu"><a href="Griechenland-Designstudien.html" data-file="Griechenland-Designstudien.html"><small>GR</small><span data-en="Greece">Griechenland</span></a></li>
+<li data-de="Irland" data-en="Ireland" data-code="IE" data-region="eu"><a href="IE-Designstudien.html" data-file="IE-Designstudien.html"><small>IE</small><span data-en="Ireland">Irland</span></a></li>
+<li data-de="Island" data-en="Iceland" data-code="IS" data-region="other"><a href="IS-Designstudien.html" data-file="IS-Designstudien.html"><small>IS</small><span data-en="Iceland">Island</span></a></li>
+<li data-de="Italien" data-en="Italy" data-code="IT" data-region="eu"><a href="Italien-Designstudien.html" data-file="Italien-Designstudien.html"><small>IT</small><span data-en="Italy">Italien</span></a></li>
+<li data-de="Kasachstan" data-en="Kazakhstan" data-code="KZ" data-region="other"><a href="KZ-Designstudien.html" data-file="KZ-Designstudien.html"><small>KZ</small><span data-en="Kazakhstan">Kasachstan</span></a></li>
+<li data-de="Kosovo" data-en="Kosovo" data-code="XK" data-region="other"><a href="XK-Designstudien.html" data-file="XK-Designstudien.html"><small>XK</small><span data-en="Kosovo">Kosovo</span></a></li>
+<li data-de="Kroatien" data-en="Croatia" data-code="HR" data-region="eu"><a href="Kroatien-Designstudien.html" data-file="Kroatien-Designstudien.html"><small>HR</small><span data-en="Croatia">Kroatien</span></a></li>
+<li data-de="Lettland" data-en="Latvia" data-code="LV" data-region="eu"><a href="LV-Designstudien.html" data-file="LV-Designstudien.html"><small>LV</small><span data-en="Latvia">Lettland</span></a></li>
+<li data-de="Liechtenstein" data-en="Liechtenstein" data-code="LI" data-region="other"><a href="Liechtenstein-Designstudien.html" data-file="Liechtenstein-Designstudien.html"><small>LI</small><span data-en="Liechtenstein">Liechtenstein</span></a></li>
+<li data-de="Litauen" data-en="Lithuania" data-code="LT" data-region="eu"><a href="LT-Designstudien.html" data-file="LT-Designstudien.html"><small>LT</small><span data-en="Lithuania">Litauen</span></a></li>
+<li data-de="Luxemburg" data-en="Luxembourg" data-code="LU" data-region="eu"><a href="LU-Designstudien.html" data-file="LU-Designstudien.html"><small>LU</small><span data-en="Luxembourg">Luxemburg</span></a></li>
+<li data-de="Malta" data-en="Malta" data-code="MT" data-region="eu"><a href="MT-Designstudien.html" data-file="MT-Designstudien.html"><small>MT</small><span data-en="Malta">Malta</span></a></li>
+<li data-de="Monaco" data-en="Monaco" data-code="MC" data-region="other"><a href="MC-Designstudien.html" data-file="MC-Designstudien.html"><small>MC</small><span data-en="Monaco">Monaco</span></a></li>
+<li data-de="Montenegro" data-en="Montenegro" data-code="ME" data-region="other"><a href="Montenegro-Designstudien.html" data-file="Montenegro-Designstudien.html"><small>ME</small><span data-en="Montenegro">Montenegro</span></a></li>
+<li data-de="Niederlande" data-en="Netherlands" data-code="NL" data-region="eu"><a href="NL-Designstudien.html" data-file="NL-Designstudien.html"><small>NL</small><span data-en="Netherlands">Niederlande</span></a></li>
+<li data-de="Nordmazedonien" data-en="North Macedonia" data-code="MK" data-region="other"><a href="MK-Designstudien.html" data-file="MK-Designstudien.html"><small>MK</small><span data-en="North Macedonia">Nordmazedonien</span></a></li>
+<li data-de="Norwegen" data-en="Norway" data-code="NO" data-region="other"><a href="NO-Designstudien.html" data-file="NO-Designstudien.html"><small>NO</small><span data-en="Norway">Norwegen</span></a></li>
+<li data-de="Österreich" data-en="Austria" data-code="AT" data-region="eu"><a href="Bundesheer-Designstudien.html" data-file="Bundesheer-Designstudien.html"><small>AT</small><span data-en="Austria">Österreich</span></a></li>
+<li data-de="Polen" data-en="Poland" data-code="PL" data-region="eu"><a href="Polen-Designstudien.html" data-file="Polen-Designstudien.html"><small>PL</small><span data-en="Poland">Polen</span></a></li>
+<li data-de="Portugal" data-en="Portugal" data-code="PT" data-region="eu"><a href="PT-Designstudien.html" data-file="PT-Designstudien.html"><small>PT</small><span data-en="Portugal">Portugal</span></a></li>
+<li data-de="Republik Moldau" data-en="Moldova" data-code="MD" data-region="other"><a href="MD-Designstudien.html" data-file="MD-Designstudien.html"><small>MD</small><span data-en="Moldova">Republik Moldau</span></a></li>
+<li data-de="Rumänien" data-en="Romania" data-code="RO" data-region="eu"><a href="RO-Designstudien.html" data-file="RO-Designstudien.html"><small>RO</small><span data-en="Romania">Rumänien</span></a></li>
+<li data-de="Russland" data-en="Russia" data-code="RU" data-region="other"><a href="RU-Designstudien.html" data-file="RU-Designstudien.html"><small>RU</small><span data-en="Russia">Russland</span></a></li>
+<li data-de="San Marino" data-en="San Marino" data-code="SM" data-region="other"><a href="SM-Designstudien.html" data-file="SM-Designstudien.html"><small>SM</small><span data-en="San Marino">San Marino</span></a></li>
+<li data-de="Schweden" data-en="Sweden" data-code="SE" data-region="eu"><a href="SE-Designstudien.html" data-file="SE-Designstudien.html"><small>SE</small><span data-en="Sweden">Schweden</span></a></li>
+<li data-de="Schweiz" data-en="Switzerland" data-code="CH" data-region="other"><a href="Schweiz-Designstudien.html" data-file="Schweiz-Designstudien.html"><small>CH</small><span data-en="Switzerland">Schweiz</span></a></li>
+<li data-de="Serbien" data-en="Serbia" data-code="RS" data-region="other"><a href="Serbien-Designstudien.html" data-file="Serbien-Designstudien.html"><small>RS</small><span data-en="Serbia">Serbien</span></a></li>
+<li data-de="Slowakei" data-en="Slovakia" data-code="SK" data-region="eu"><a href="Slowakei-Designstudien.html" data-file="Slowakei-Designstudien.html"><small>SK</small><span data-en="Slovakia">Slowakei</span></a></li>
+<li data-de="Slowenien" data-en="Slovenia" data-code="SI" data-region="eu"><a href="Slowenien-Designstudien.html" data-file="Slowenien-Designstudien.html"><small>SI</small><span data-en="Slovenia">Slowenien</span></a></li>
+<li data-de="Spanien" data-en="Spain" data-code="ES" data-region="eu"><a href="ES-Designstudien.html" data-file="ES-Designstudien.html"><small>ES</small><span data-en="Spain">Spanien</span></a></li>
+<li data-de="Tschechien" data-en="Czechia" data-code="CZ" data-region="eu"><a href="Tschechien-Designstudien.html" data-file="Tschechien-Designstudien.html"><small>CZ</small><span data-en="Czechia">Tschechien</span></a></li>
+<li data-de="Türkei" data-en="Türkiye" data-code="TR" data-region="other"><a href="TR-Designstudien.html" data-file="TR-Designstudien.html"><small>TR</small><span data-en="Türkiye">Türkei</span></a></li>
+<li data-de="Ukraine" data-en="Ukraine" data-code="UA" data-region="other"><a href="UA-Designstudien.html" data-file="UA-Designstudien.html"><small>UA</small><span data-en="Ukraine">Ukraine</span></a></li>
+<li data-de="Ungarn" data-en="Hungary" data-code="HU" data-region="eu"><a href="Ungarn-Designstudien.html" data-file="Ungarn-Designstudien.html"><small>HU</small><span data-en="Hungary">Ungarn</span></a></li>
+<li data-de="Vatikanstadt" data-en="Vatican City" data-code="VA" data-region="other"><a href="VA-Designstudien.html" data-file="VA-Designstudien.html"><small>VA</small><span data-en="Vatican City">Vatikanstadt</span></a></li>
+<li data-de="Vereinigte Staaten" data-en="United States" data-code="US" data-region="world"><a href="USA-Designstudien.html" data-file="USA-Designstudien.html"><small>US</small><span data-en="United States">Vereinigte Staaten</span></a></li>
+<li data-de="Vereinigtes Königreich" data-en="United Kingdom" data-code="GB" data-region="other"><a href="Grossbritannien-Designstudien.html" data-file="Grossbritannien-Designstudien.html"><small>GB</small><span data-en="United Kingdom">Vereinigtes Königreich</span></a></li>
+<li data-de="Zypern" data-en="Cyprus" data-code="CY" data-region="eu"><a href="CY-Designstudien.html" data-file="CY-Designstudien.html"><small>CY</small><span data-en="Cyprus">Zypern</span></a></li></ul>
+<script>
+const language=document.querySelector("#lang"), region=document.querySelector("#region"), query=document.querySelector("#query"), list=document.querySelector("#list");
+const entries=[...list.children], text=[...document.querySelectorAll("span[data-en],h1[data-en],option[data-en]")];
+for(const el of text)el.dataset.de=el.textContent;
+language.value=new URLSearchParams(location.search).get("lang")==="en"?"en":"de";
+function normal(value){return value.normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase();}
+function update(){
+  const lang=language.value;document.documentElement.lang=lang;document.title=lang==="en"?"Country catalogues · Battle Drones":"Länderkataloge · Battle Drones";
+  for(const el of text)el.textContent=el.dataset[lang];
+  const search=normal(query.value.trim()),matches=[];
+  for(const item of entries){
+    const a=item.firstElementChild;
+    a.href=a.dataset.file+"?lang="+lang;
+    item.hidden=Boolean(region.value && region.value!==item.dataset.region)||!normal(item.dataset.de+" "+item.dataset.en+" "+item.dataset.code).includes(search);
+    if(!item.hidden)matches.push(item);
+  }
+  for(const item of matches.sort((a,b)=>a.dataset[lang].localeCompare(b.dataset[lang],lang)))list.append(item);
+  document.querySelector("#count").textContent=lang==="en"?matches.length+" of "+entries.length+" countries":matches.length+" von "+entries.length+" Ländern";
+}
+language.onchange=region.onchange=query.oninput=update;update();
+</script>
+</html>
