@@ -83,7 +83,7 @@ export default defineConfig({
         records: "record-viewer.html",
         probe: "radio-probe.html"
       },
-      output: { manualChunks: { three: ["three"] } }
+      output: { manualChunks: (id) => (id.includes("/node_modules/three/") ? "three" : undefined) }
     }
   },
   plugins: [
