@@ -257,24 +257,44 @@ export class WreckRenderer {
     const ground = this.v.terrain.surfaceAt(r.x, r.y);
     // a slight twist: it slewed as it died; aircraft come down nose-first and broken
     const face = r.facing + (rnd(r.id, 1) - 0.5) * 0.5;
+    // One scorched side, reused for the turret, aura and smoulder below
+    // (and re-derived in update from the same seeds) so the burn stays put.
+    const hotX = (rnd(r.id, 15) - 0.5) * 0.35;
+    const hotZ = (rnd(r.id, 16) - 0.5) * 0.35;
+    // Deterministic crumple: one side settles more than the other, so no
+    // two hulls list the same way and none sits toy-flat on the ground.
     m.body.rotation.order = "YXZ";
-    m.body.rotation.set(air ? -0.25 : (rnd(r.id, 9) - 0.5) * 0.12, -face, air ? (rnd(r.id, 10) - 0.5) * 0.7 : (rnd(r.id, 11) - 0.5) * 0.15);
-    m.root.scale.setScalar(unitScale(r.kind) * 0.95);
+    m.body.rotation.set(air ? -0.25 : (rnd(r.id, 9) - 0.5) * 0.18, -face, air ? (rnd(r.id, 10) - 0.5) * 0.7 : (rnd(r.id, 11) - 0.5) * 0.24);
+    const base = unitScale(r.kind) * 0.95;
+    m.root.scale.set(base * (0.96 + rnd(r.id, 13) * 0.06), base * (air ? 0.97 + rnd(r.id, 14) * 0.04 : 0.88 + rnd(r.id, 14) * 0.08), base * (0.94 + rnd(r.id, 17) * 0.08));
     m.root.position.set(r.x, ground - (air ? 0.06 : 0.02), r.y);
-    for (const ro of m.rotors) ro.obj.visible = rnd(r.id, 12) < 0.5;
+    for (let i = 0; i < m.rotors.length; i++) {
+      const ro = m.rotors[i]!;
+      // Per-rotor, not one shared roll: some survive, some don't, and a
+      // survivor droops instead of sitting level like a parked craft.
+      ro.obj.visible = rnd(r.id, 35 + i) < 0.55;
+      if (ro.obj.visible) {
+        ro.obj.rotation.set((rnd(r.id, 36 + i * 2) - 0.5) * 0.4, ro.obj.rotation.y, (rnd(r.id, 37 + i * 2) - 0.5) * 0.4);
+        ro.obj.position.y -= rnd(r.id, 38 + i) * 0.02;
+      }
+    }
     if (m.turret) {
-      // turret blown off its ring: tossed a little way, knocked askew
+      // Turret blown off its ring: tossed a little way, knocked askew and
+      // settled into the hull — still parented to the body, so it stays
+      // attached when the body lists.
       const a = rnd(r.id, 4) * Math.PI * 2;
       const d = 0.1 + rnd(r.id, 5) * 0.08;
-      m.turret.position.x += Math.sin(a) * d;
-      m.turret.position.z += Math.cos(a) * d;
-      m.turret.position.y -= 0.03;
-      m.turret.rotation.set((rnd(r.id, 7) - 0.5) * 0.7, (rnd(r.id, 6) - 0.5) * 2.4, (rnd(r.id, 8) - 0.5) * 0.7);
+      m.turret.position.x += Math.sin(a) * d + hotX * 0.25;
+      m.turret.position.z += Math.cos(a) * d + hotZ * 0.25;
+      m.turret.position.y -= 0.03 + rnd(r.id, 21) * 0.025;
+      m.turret.rotation.set((rnd(r.id, 7) - 0.5) * 0.85, (rnd(r.id, 6) - 0.5) * 2.6, (rnd(r.id, 8) - 0.5) * 0.85);
+      m.turret.scale.setScalar(0.96 + rnd(r.id, 22) * 0.04);
     }
     const auraMat = discMat(0xffb53d, 0);
     const aura = new THREE.Mesh(auraGeo, auraMat);
-    aura.scale.setScalar(1.2);
-    aura.position.set(r.x, ground + 0.05, r.y);
+    // Elliptical, not a perfect disc, and centred on the scorched side.
+    aura.scale.set(1.2 * (0.92 + rnd(r.id, 23) * 0.24), 1.2 * (0.92 + rnd(r.id, 24) * 0.24), 1);
+    aura.position.set(r.x + hotX * 0.35, ground + 0.05, r.y + hotZ * 0.35);
     aura.renderOrder = 3;
     this.group.add(m.root, aura);
     const v: WreckView = {
@@ -305,13 +325,15 @@ export class WreckRenderer {
   private createPile(r: Wreck): WreckView {
     const m = instance(pileDef(r.faction, r.id));
     const ground = this.v.terrain.surfaceAt(r.x, r.y);
-    m.body.rotation.y = rnd(r.id, 1) * Math.PI * 2;
-    m.root.scale.setScalar(0.85 + rnd(r.id, 2) * 0.3);
-    m.root.position.set(r.x, ground - 0.02, r.y);
+    m.body.rotation.order = "YXZ";
+    m.body.rotation.set((rnd(r.id, 25) - 0.5) * 0.1, rnd(r.id, 1) * Math.PI * 2, (rnd(r.id, 26) - 0.5) * 0.14);
+    const heap = 0.85 + rnd(r.id, 2) * 0.3;
+    m.root.scale.set(heap * (0.92 + rnd(r.id, 27) * 0.16), heap * (0.9 + rnd(r.id, 28) * 0.12), heap * (0.92 + rnd(r.id, 29) * 0.16));
+    m.root.position.set(r.x, ground - 0.02 - rnd(r.id, 30) * 0.02, r.y);
     const auraMat = discMat(0xffb53d, 0);
     const aura = new THREE.Mesh(auraGeo, auraMat);
-    aura.scale.setScalar(1.4);
-    aura.position.set(r.x, ground + 0.05, r.y);
+    aura.scale.set(1.4 * (0.9 + rnd(r.id, 31) * 0.26), 1.4 * (0.9 + rnd(r.id, 32) * 0.26), 1);
+    aura.position.set(r.x + (rnd(r.id, 33) - 0.5) * 0.1, ground + 0.05, r.y + (rnd(r.id, 34) - 0.5) * 0.1);
     aura.renderOrder = 3;
     this.group.add(m.root, aura);
     const v: WreckView = {
@@ -459,12 +481,18 @@ export class WreckRenderer {
       v.smokeT -= dtMs;
       if (v.smokeT <= 0) {
         v.smokeT = hot ? 200 + rnd(v.id, w.tick) * 120 : 600 + age * 110;
-        const sx = v.x + (rnd(v.id, w.tick + 1) - 0.5) * 0.28;
-        const sy = v.y + (rnd(v.id, w.tick + 2) - 0.5) * 0.22;
+        // Smoke, flame and embers cluster on the one scorched side (the
+        // hot spot chosen in create, re-derived from the same seeds) with
+        // only narrow jitter, so the burn reads as a patch, not a uniform haze.
+        const sx = v.x + (rnd(v.id, 15) - 0.5) * 0.35 + (rnd(v.id, w.tick + 1) - 0.5) * 0.16;
+        const sy = v.y + (rnd(v.id, 16) - 0.5) * 0.35 + (rnd(v.id, w.tick + 2) - 0.5) * 0.14;
         this.v.particles.emit(SMOKE, sx, sy, h, 1);
         if (hot) {
           this.v.particles.emit(FLAMES, sx, sy, h - 0.08, 1 + Math.round(rnd(v.id, w.tick + 3)));
           if (rnd(v.id, w.tick + 4) < 0.35) this.v.particles.emit(EMBERS, sx, sy, h, 1);
+        } else if (age < 3.5 && rnd(v.id, w.tick + 4) < 0.18) {
+          // A few subdued embers from the same spot after the flames die.
+          this.v.particles.emit(EMBERS, sx, sy, h - 0.06, 1);
         }
       }
     }
