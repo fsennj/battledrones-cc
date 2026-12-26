@@ -63,6 +63,65 @@ for side in (-1, 1):
         H.append(box((0.059, 0.053, 0.083), (inner - side * 0.016, 2.92, z),
                      AMBER, bevel=0, grade=0))
 
+
+# --- Service access: outer ladders, inner/end cross-bracing, height bands, cable duct ---
+for side in (-1, 1):
+    x, inner, outer = (side * v for v in (1.291, 1.194, 1.393))
+    # Ladder on the outer face, +z half so the crane cab at -z stays clear.
+    for zr in (0.48, 0.72):
+        H.append(box((0.035, 2.80, 0.035), (side * 1.445, 1.88, zr), GM_D, 0.005))
+    for i in range(7):
+        H.append(box((0.03, 0.03, 0.20), (side * 1.445, 0.62 + i * 0.36, 0.60), STEEL, 0.003))
+    for y in (1.271, 2.348):
+        H.append(box((0.08, 0.04, 0.04), (side * 1.42, y, 0.48), GM_D, 0.004))
+        H.append(box((0.08, 0.04, 0.04), (side * 1.42, y, 0.72), GM_D, 0.004))
+    # Inner-face diagonals run opposite to the outer-face diagonals above.
+    for i in range(5):
+        y = 0.525 + i * 0.489
+        z0, z1 = (0.857, -0.857) if i % 2 else (-0.857, 0.857)
+        H.append(beam((inner, y, z0), (inner, y + 0.489, z1), 0.036, 0.036, GM if i % 2 else GM_D))
+    # X-brace on both end faces, middle bay only; the open centre bay stays clear.
+    y = 0.525 + 2 * 0.489
+    for z in (-0.868, 0.868):
+        H.append(beam((inner, y, z), (outer, y + 0.489, z), 0.034, 0.034, GM_D))
+        H.append(beam((outer, y, z), (inner, y + 0.489, z), 0.034, 0.034, GM))
+    # Height bands read as stripes on the outer face at the existing levels.
+    for k, y in enumerate((0.525, 1.271, 2.348)):
+        H.append(box((0.02, 0.07, 1.82), (side * 1.435, y, 0), T_LIGHT if k == 1 else T_DARK, 0.003))
+    # Cable duct on the outer face, -z side opposite the ladder, clamped at band levels.
+    H.append(box((0.04, 2.60, 0.09), (side * 1.445, 1.76, -0.55), GM_D, 0.006))
+    for y in (0.525, 1.271, 2.348, 3.095):
+        H.append(box((0.07, 0.05, 0.13), (side * 1.44, y, -0.55), STEEL, 0.004))
+    # Mid service deck on the -z side, ending before the ladder; railed on the outer edge.
+    H.append(box((0.16, 0.03, 1.05), (side * 1.47, 2.37, -0.35), STEEL, 0.006))
+    for z in (-0.75, 0.05):
+        H.append(box((0.14, 0.04, 0.04), (side * 1.43, 2.37, z), GM_D, 0.004))
+    for z in (-0.82, -0.35, 0.12):
+        H.append(box((0.03, 0.32, 0.03), (side * 1.53, 2.53, z), GM_D, 0.003))
+    H.append(box((0.03, 0.03, 1.05), (side * 1.53, 2.70, -0.35), STEEL, 0.003))
+    H.append(box((0.03, 0.03, 1.05), (side * 1.53, 2.53, -0.35), GM_D, 0.003))
+    for z in (-0.85, 0.15):
+        H.append(box((0.16, 0.03, 0.03), (side * 1.42, 2.70, z), STEEL, 0.003))
+    # Top service deck on the tower cap, with plank grooves and an outer steel edge.
+    H.append(box((0.38, 0.03, 1.98), (x, 3.18, 0), GM_L, 0.006))
+    for z in (-0.70, -0.23, 0.23, 0.70):
+        H.append(box((0.30, 0.012, 0.05), (x, 3.20, z), RECESS, 0.002))
+    H.append(box((0.03, 0.05, 1.98), (side * 1.50, 3.19, 0), STEEL, 0.004))
+    # Railing on the outer edge only; the inner edge stays open over the bay.
+    for z in (-0.85, 0.0, 0.85):
+        H.append(box((0.03, 0.34, 0.03), (side * 1.50, 3.40, z), GM_D, 0.003))
+    H.append(box((0.03, 0.03, 1.78), (side * 1.50, 3.58, 0), STEEL, 0.003))
+    H.append(box((0.03, 0.03, 1.78), (side * 1.50, 3.41, 0), GM_D, 0.003))
+    for z in (-0.85, 0.85):
+        H.append(box((0.16, 0.03, 0.03), (side * 1.42, 3.58, z), STEEL, 0.003))
+    # Lift motor and winding drum on the +z end face, above the end X-brace.
+    H.append(box((0.20, 0.18, 0.16), (x, 2.90, 0.97), GM_D, 0.008))
+    H.append(cyl(0.085, 0.085, 0.22, 10, (x, 2.90, 1.02), STEEL, rot=(0, 0, math.pi / 2)))
+    for dx in (-0.115, 0.115):
+        H.append(cyl(0.10, 0.10, 0.02, 10, (x + dx, 2.90, 1.02), GM_D, rot=(0, 0, math.pi / 2)))
+    H.append(box((0.05, 0.50, 0.05), (x, 2.55, 0.92), GM_D, 0.004))
+    H.append(light((x, 3.02, 1.05), 0.035))
+
 # Crane cab and bearing meet the animated jib root exactly at (1.3, 3.84, -0.72).
 H.extend([
     cyl(0.112, 0.132, 0.06, 12, (1.3, 3.197, -0.72), GM_D, bevel=0.008),
@@ -84,6 +143,19 @@ for x in (-1.38, 1.38):
         H.append(light((x, 0.213, z), 0.05))
 for x in (-0.145, 0.145):
     H.append(rim(0.086, 0.11, 0.174, T_DARK, centre=(x, 1.104), steps=12))
+
+
+# Utility cabinets on the +z base apron, outside the tower feet and corner lights;
+# smaller junction boxes on the -z apron. Nothing enters the central bay.
+for side in (-1, 1):
+    H.append(box((0.30, 0.80, 0.22), (side * 1.30, 0.55, 1.30), GM, 0.012))
+    H.append(box((0.24, 0.66, 0.015), (side * 1.30, 0.55, 1.415), T_DARK, 0.004))
+    H.append(box((0.24, 0.06, 0.015), (side * 1.30, 0.32, 1.415), RECESS, 0.003))
+    H.append(box((0.05, 0.80, 0.05), (side * 1.16, 0.55, 1.30), GM_D, 0.004))
+    H.append(light((side * 1.185, 0.88, 1.415), 0.035))
+    H.append(box((0.24, 0.34, 0.20), (side * 1.30, 0.32, -1.30), GM_D, 0.010))
+    H.append(box((0.18, 0.04, 0.16), (side * 1.30, 0.50, -1.30), T_DARK, 0.004))
+    H.append(light((side * 1.30, 0.53, -1.415), 0.03))
 
 join(H, "hull", ao=(0.235, 0.32))
 export_building("gantry")
