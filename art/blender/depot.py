@@ -83,5 +83,89 @@ for x in (-0.861, 0.861):
         H.append(box((0.054, 0.104, 0.054), (x, 0.194, z), GM_D, 0.007))
         H.append(light((x, 0.257, z), 0.036))
 
+# Ribbed gantry over the inlet, posts kept inside the silo line so the side lanes stay open.
+for side in (-1, 1):
+    H.append(box((0.13, 0.03, 0.13), (side * 0.62, 0.163, 0.0), GM_D, 0.006))
+    H.append(box((0.07, 1.02, 0.07), (side * 0.62, 0.66, 0.0), GM_D, 0.008))
+    H.append(beam((side * 0.62, 0.68, 0.0), (side * 0.38, 1.15, 0.0), 0.03, 0.03, GM_L))
+    H.append(beam((side * 0.62, 0.80, 0.0), (side * 0.62, 1.15, 0.10), 0.028, 0.028, GM_L))
+H.extend([
+    box((1.31, 0.09, 0.11), (0, 1.20, 0.0), GM_D, 0.01),
+    box((1.31, 0.07, 0.08), (0, 1.20, -0.10), GM_L, 0.008),
+    box((1.31, 0.022, 0.10), (0, 1.256, -0.05), T_MAIN, 0.004),
+    box((1.31, 0.03, 0.03), (0, 1.285, -0.14), GM_L, 0.003),
+    box((0.30, 0.055, 0.012), (0, 1.20, 0.061), T_MAIN, 0.003),
+    cyl(0.06, 0.06, 0.22, 10, (0, 1.06, 0.0), GM_D, rot=(0, 0, math.pi / 2)),
+    cyl(0.078, 0.078, 0.02, 10, (-0.12, 1.06, 0.0), GM_L, rot=(0, 0, math.pi / 2)),
+    cyl(0.078, 0.078, 0.02, 10, (0.12, 1.06, 0.0), GM_L, rot=(0, 0, math.pi / 2)),
+    cyl(0.008, 0.008, 0.26, 6, (0, 0.87, 0.0), GM_D),
+    light((0, 1.28, -0.05), 0.04),
+])
+for rx in (-0.44, 0.0, 0.44):
+    H.append(box((0.035, 0.08, 0.24), (rx, 1.20, -0.05), STEEL, 0.004))
+
+# Reinforced stacking cage around the bay castings: three sides only, front left open.
+for px, pz in ((-0.53, 0.27), (0.53, 0.27), (-0.53, 0.48), (0.53, 0.48), (-0.53, 0.68), (0.53, 0.68)):
+    H.append(box((0.035, 0.32, 0.035), (px, 0.34, pz), GM_D, 0.005))
+H.extend([
+    box((1.10, 0.04, 0.04), (0, 0.505, 0.27), T_MAIN, 0.005),
+    box((0.04, 0.04, 0.44), (-0.53, 0.505, 0.475), GM_L, 0.005),
+    box((0.04, 0.04, 0.44), (0.53, 0.505, 0.475), GM_L, 0.005),
+    box((1.06, 0.028, 0.028), (0, 0.36, 0.27), GM_L, 0.003),
+    box((0.028, 0.028, 0.44), (-0.53, 0.36, 0.475), GM_L, 0.003),
+    box((0.028, 0.028, 0.44), (0.53, 0.36, 0.475), GM_L, 0.003),
+    box((0.05, 0.02, 0.05), (-0.53, 0.525, 0.68), T_MAIN, 0.004),
+    box((0.05, 0.02, 0.05), (0.53, 0.525, 0.68), T_MAIN, 0.004),
+])
+for bx in (-0.26, 0.0, 0.26):
+    H.append(box((0.018, 0.28, 0.018), (bx, 0.34, 0.27), STEEL, 0.0))
+for side in (-1, 1):
+    H.append(box((0.018, 0.28, 0.018), (side * 0.53, 0.34, 0.475), STEEL, 0.0))
+
+# Slatted louvres on the silo backs and on the front face of the belt cover.
+for x in (-0.437, 0.437):
+    H.append(box((0.42, 0.28, 0.02), (x, 0.42, -0.775), RECESS, 0.005))
+    for side in (-1, 1):
+        H.append(box((0.025, 0.32, 0.035), (x + side * 0.215, 0.42, -0.785), GM_D, 0.004))
+    for i in range(4):
+        H.append(box((0.36, 0.018, 0.06), (x, 0.315 + i * 0.07, -0.795), STEEL, 0.0, rot=(-0.55, 0, 0)))
+for i in range(3):
+    H.append(box((0.72, 0.014, 0.05), (0, 0.615 + i * 0.035, 0.282 - i * 0.012), STEEL, 0.0, rot=(0.42, 0, 0)))
+
+# Tiny handrails on the belt-cover walkway and on the service bridge.
+for side in (-1, 1):
+    for hz in (-0.10, 0.22):
+        H.append(box((0.022, 0.17, 0.022), (side * 0.46, 0.82, hz), GM_D, 0.003))
+    H.append(beam((side * 0.46, 0.905, -0.16), (side * 0.46, 0.905, 0.28), 0.02, 0.02, GM_L))
+    H.append(beam((side * 0.46, 0.83, -0.16), (side * 0.46, 0.83, 0.28), 0.02, 0.02, GM_L))
+    for hz in (-0.412, -0.192):
+        H.append(box((0.02, 0.11, 0.02), (side * 0.20, 0.57, hz), GM_D, 0.003))
+    H.append(beam((side * -0.20, 0.63, -0.412), (side * 0.20, 0.63, -0.412), 0.02, 0.02, GM_L))
+    H.append(beam((side * -0.20, 0.63, -0.192), (side * 0.20, 0.63, -0.192), 0.02, 0.02, GM_L))
+
+# Fuel transfer lines: twin rear mains with couplings, risers to each silo,
+# and a manifold drop forward to a valved outlet. Front and side lanes stay clear.
+H.extend([
+    tube(0.028, 1.06, 10, (0, 0.30, -0.785), GM_D, rot=(0, math.pi / 2, 0)),
+    tube(0.02, 1.06, 8, (0, 0.22, -0.785), STEEL, rot=(0, math.pi / 2, 0)),
+    tube(0.036, 0.07, 10, (-0.25, 0.30, -0.785), HAZ_D, rot=(0, math.pi / 2, 0)),
+    tube(0.036, 0.07, 10, (0.25, 0.30, -0.785), HAZ_D, rot=(0, math.pi / 2, 0)),
+    tube(0.026, 0.06, 8, (0.0, 0.22, -0.785), GM_L, rot=(0, math.pi / 2, 0)),
+    cyl(0.032, 0.032, 0.34, 10, (0, 0.55, -0.43), GM_D),
+    cyl(0.045, 0.045, 0.03, 10, (0, 0.40, -0.43), HAZ_D),
+    tube(0.032, 0.38, 10, (0, 0.22, -0.24), GM_D),
+    tube(0.04, 0.07, 10, (0, 0.22, -0.24), HAZ_D),
+    box((0.09, 0.09, 0.09), (0, 0.22, -0.02), GM_L, 0.008),
+    cyl(0.012, 0.012, 0.08, 8, (0, 0.30, -0.02), STEEL),
+    torus(0.045, 0.012, (0, 0.36, -0.02), HAZ_D, seg=10),
+    box((0.09, 0.014, 0.014), (0, 0.36, -0.02), HAZ_D, 0.0),
+    box((0.18, 0.18, 0.12), (0, 0.22, -0.87), GM_D, 0.01),
+    box((0.14, 0.02, 0.13), (0, 0.315, -0.87), HAZ, 0.004),
+])
+for x in (-0.437, 0.437):
+    H.append(cyl(0.028, 0.028, 0.30, 10, (x, 0.32, -0.72), GM_D))
+    H.append(cyl(0.04, 0.04, 0.025, 10, (x, 0.22, -0.72), HAZ_D))
+    H.append(tube(0.028, 0.12, 10, (x, 0.30, -0.75), GM_D))
+
 join(H, "hull", ao=(0.24, 0.32))
 export_building("depot")
