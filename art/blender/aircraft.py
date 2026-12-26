@@ -68,9 +68,16 @@ def wings(outline, y, thickness, colour):
 def fan(radius, axial=False):
     if axial:
         hub = a.tube(radius * 0.2, 0.025, 10, (0, 0, 0), a.GM_L)
+        pieces = [hub,
+                  a.cone(radius * 0.19, 0.045, 10, (0, 0, -0.032), a.GM_D, rot=(-math.pi / 2, 0, 0), grade=0),
+                  a.tube(radius * 0.13, 0.032, 10, (0, 0, 0.018), a.GM_D),
+                  a.torus(radius * 0.21, radius * 0.035, (0, 0, 0.012), a.T_MAIN, seg=12)]
     else:
         hub = a.cyl(radius * 0.2, radius * 0.22, 0.025, 10, (0, 0, 0), a.GM_L)
-    pieces = [hub]
+        pieces = [hub,
+                  a.drum(radius * 0.14, radius * 0.16, 0.014, 10, (0, 0.019, 0), a.GM_D),
+                  a.cyl(radius * 0.30, radius * 0.30, 0.006, 12, (0, -0.0155, 0), a.GM_L, grade=0),
+                  a.torus(radius * 0.22, 0.006, (0, 0.012, 0), a.T_MAIN, seg=12, rot=(math.pi / 2, 0, 0))]
     for i in range(5):
         angle = math.tau * i / 5
         x, ortho = math.cos(angle) * radius * 0.52, math.sin(angle) * radius * 0.52
@@ -78,6 +85,20 @@ def fan(radius, axial=False):
         pos = (x, ortho, 0) if axial else (x, 0, ortho)
         rotation = (0, 0, angle + 0.22) if axial else (0, -angle - 0.22, 0)
         pieces.append(a.box(size, pos, ALLOY, bevel=0.003, rot=rotation))
+        if axial:
+            pieces.append(a.box((radius * 0.28, radius * 0.20, 0.014),
+                                (math.cos(angle) * radius * 0.18, math.sin(angle) * radius * 0.18, 0),
+                                a.GM_D, bevel=0.002, rot=(0, 0, angle + 0.22)))
+            pieces.append(a.box((radius * 0.15, radius * 0.15, 0.011),
+                                (math.cos(angle) * radius * 0.90, math.sin(angle) * radius * 0.90, 0),
+                                a.T_LIGHT, bevel=0.001, rot=(0, 0, angle + 0.22)))
+        else:
+            pieces.append(a.box((radius * 0.28, 0.014, radius * 0.20),
+                                (math.cos(angle) * radius * 0.18, 0, math.sin(angle) * radius * 0.18),
+                                a.GM_D, bevel=0.002, rot=(0, -angle - 0.22, 0)))
+            pieces.append(a.box((radius * 0.15, 0.011, radius * 0.15),
+                                (math.cos(angle) * radius * 0.90, 0, math.sin(angle) * radius * 0.90),
+                                a.T_LIGHT, bevel=0.001, rot=(0, -angle - 0.22, 0)))
     a.join(pieces, "rotor")
 
 
@@ -111,6 +132,40 @@ def condor():
         hull.append(a.box((0.018, 0.072, 0.026), (side * 0.153, -0.223, 0.12), a.GM_L))
     hull.append(a.light((0, -0.078, -0.725), 0.027))
     hull.append(a.light((0, 0.082, 0.346), 0.023))
+    # Reinforced bay entrance around the ramp (z=0): jambs/header/sill stay
+    # x-clear of the ramp rails and y-clear of its swing about the origin.
+    for side in (-1, 1):
+        hull.append(a.box((0.016, 0.132, 0.034), (side * 0.145, 0.06, 0), a.GM_D, bevel=0.004))
+        hull.append(a.box((0.02, 0.01, 0.038), (side * 0.145, 0.13, 0), a.T_MAIN, bevel=0.002))
+        hull.append(a.box((0.012, 0.01, 0.26), (side * 0.145, 0.11, 0), a.GM_L, bevel=0.001))
+        hull.append(a.light((side * 0.145, 0.06, 0.018), 0.012))
+        hull.append(a.box((0.006, 0.025, 0.4), (side * 0.172, -0.143, 0.015), a.T_MAIN, bevel=0.001))
+        hull.append(a.box((0.025, 0.047, 0.09), (side * 0.375, -0.098, -0.12), a.T_LIGHT, bevel=0.004))
+        hull.append(a.box((0.16, 0.03, 0.05), (side * 0.36, -0.06, -0.08), a.GM_D, bevel=0.005))
+        hull.append(a.drum(0.045, 0.045, 0.02, 10, (side * 0.45, -0.03, -0.08), a.GM_L))
+        hull.append(a.box((0.014, 0.075, 0.014), (side * 0.135, -0.20, 0.09), a.GM_D, rot=(0.45, 0, -side * 0.35)))
+        hull.append(a.box((0.03, 0.01, 0.05), (side * 0.153, -0.19, 0.12), a.GM_L, bevel=0.001))
+    hull.append(a.box((0.306, 0.022, 0.034), (0, 0.132, 0), a.GM_D, bevel=0.004))
+    hull.append(a.box((0.306, 0.006, 0.036), (0, 0.144, 0), a.T_MAIN, bevel=0.001))
+    hull.append(a.box((0.306, 0.012, 0.04), (0, -0.018, 0), a.GM_D, bevel=0.003))
+    hull.append(a.box((0.306, 0.004, 0.042), (0, -0.025, 0), a.HAZ, bevel=0.001))
+    # Engine cooling: rear-deck grille following the crown, side louvers, chin intake.
+    for width, y, z in [(0.20, 0.071, 0.26), (0.18, 0.074, 0.32), (0.14, 0.076, 0.38), (0.10, 0.078, 0.44), (0.07, 0.080, 0.50)]:
+        hull.append(a.box((width, 0.008, 0.018), (0, y, z), a.GM_D, bevel=0.001))
+    for side in (-1, 1):
+        for x, z in [(0.125, 0.28), (0.105, 0.36), (0.085, 0.44)]:
+            hull.append(a.box((0.01, 0.035, 0.05), (side * x, 0.04, z), a.GM_D, bevel=0.002))
+    hull.append(a.box((0.14, 0.05, 0.02), (0, -0.115, -0.665), a.TRACK, bevel=0.004, rot=(-0.35, 0, 0)))
+    hull.append(a.box((0.11, 0.006, 0.01), (0, -0.10, -0.658), a.GM_L, bevel=0.001, rot=(-0.35, 0, 0)))
+    hull.append(a.tube(0.003, 0.06, 6, (0, -0.06, -0.77), a.GM_D))
+    # Canopy brow and side pillars.
+    hull.append(a.box((0.09, 0.012, 0.02), (0, 0.065, -0.22), a.GM_D, bevel=0.003, rot=(-0.2, 0, 0)))
+    for side in (-1, 1):
+        hull.append(a.box((0.01, 0.04, 0.07), (side * 0.038, 0.045, -0.18), a.GM_D, rot=(0, 0, side * 0.15)))
+    # Nose landing gear: strut, axle and wheel under the forward belly.
+    hull.append(a.box((0.02, 0.09, 0.022), (0, -0.21, -0.48), a.GM_L, bevel=0.004))
+    hull.append(a.box((0.05, 0.012, 0.012), (0, -0.245, -0.48), a.GM_D, bevel=0.001))
+    hull.append(a.cyl(0.038, 0.038, 0.03, 10, (0, -0.245, -0.48), RUBBER, rot=(0, 0, math.pi / 2), grade=0))
     a.join(hull, "hull", ao=(0.07, 0.15))
     ramp = [a.box((0.264, 0.12, 0.023), (0, 0.06, 0), a.GM, bevel=0.006)]
     for y in (0.022, 0.047, 0.072, 0.097):
@@ -118,6 +173,10 @@ def condor():
     for x in (-0.111, 0.111):
         ramp.append(a.box((0.022, 0.106, 0.007), (x, 0.058, 0.015), a.HAZ, bevel=0.002))
         ramp.append(a.light((x, 0.112, -0.012), 0.016))
+    for y in (0.03, 0.06, 0.09):
+        ramp.append(a.box((0.20, 0.01, 0.004), (0, y, 0.013), a.GM_L, bevel=0.001))
+    for x in (-0.111, 0.111):
+        ramp.append(a.cyl(0.009, 0.009, 0.04, 8, (x, 0.117, 0), a.GM_D, rot=(0, 0, math.pi / 2)))
     a.join(ramp, "ramp")
     fan(0.129)
 
@@ -134,6 +193,34 @@ def wasp():
     for x in (-0.34, 0.34):
         hull.append(a.light((x, 0.012, 0.085), 0.017))
     hull.append(a.light((0, -0.005, -0.324), 0.02))
+    # Armoured canopy: brow, roof cap, side cheeks and windscreen divider.
+    hull.append(a.box((0.088, 0.014, 0.018), (0, 0.068, -0.205), a.GM_D, bevel=0.003, rot=(-0.35, 0, 0)))
+    hull.append(a.drum(0.036, 0.032, 0.014, 12, (0, 0.075, -0.12), a.GM_D, bevel=0.003))
+    hull.append(a.box((0.008, 0.05, 0.012), (0, 0.05, -0.185), a.GM_D, rot=(-0.2, 0, 0)))
+    for side in (-1, 1):
+        hull.append(a.box((0.01, 0.03, 0.09), (side * 0.04, 0.045, -0.13), a.GM_D, bevel=0.003, rot=(0, 0, side * 0.1)))
+        hull.append(a.box((0.02, 0.025, 0.04), (side * 0.055, -0.015, -0.20), a.GM_D, bevel=0.003))
+        hull.append(a.box((0.012, 0.015, 0.006), (side * 0.055, -0.015, -0.222), GLASS))
+        hull.append(a.box((0.08, 0.02, 0.12), (side * 0.06, -0.01, -0.10), a.GM_L, bevel=0.005))
+    # Nose optics: housing, lens tube, rim and central splitter.
+    hull.append(a.box((0.05, 0.035, 0.06), (0, -0.028, -0.265), a.GM_D, bevel=0.005))
+    hull.append(a.tube(0.014, 0.03, 10, (0, -0.028, -0.30), GLASS, grade=0))
+    hull.append(a.torus(0.015, 0.005, (0, -0.028, -0.312), a.GM_L, seg=10))
+    hull.append(a.cone(0.012, 0.03, 8, (0, -0.028, -0.285), a.GM_L, rot=(-math.pi / 2, 0, 0), grade=0))
+    # Tail boom extension, fin, stabilizer and skid.
+    hull.append(a.box((0.025, 0.03, 0.12), (0, 0.03, 0.32), a.GM_D, bevel=0.004))
+    hull.append(a.box((0.012, 0.09, 0.09), (0, 0.07, 0.26), a.GM_D, bevel=0.004, rot=(0.15, 0, 0)))
+    hull.append(a.box((0.014, 0.012, 0.08), (0, 0.116, 0.255), a.T_MAIN, bevel=0.002, rot=(0.15, 0, 0)))
+    hull.extend(wings([(0.02, -0.02), (0.09, 0.02), (0.085, 0.05), (0.02, 0.04)], 0.03, 0.012, a.GM_D))
+    hull.append(a.box((0.012, 0.04, 0.03), (0, -0.005, 0.36), a.GM_D, bevel=0.002))
+    hull.append(a.light((0, 0.03, 0.385), 0.012))
+    # Landing skids with struts and upturned fronts.
+    for side in (-1, 1):
+        hull.append(a.tube(0.011, 0.36, 8, (side * 0.095, -0.09, 0.0), RUBBER))
+        for z in (-0.08, 0.10):
+            hull.append(a.box((0.014, 0.06, 0.014), (side * 0.085, -0.06, z), a.GM_L, rot=(0.3, 0, side * 0.3)))
+        hull.append(a.box((0.014, 0.04, 0.014), (side * 0.095, -0.07, -0.185), RUBBER, rot=(-0.6, 0, 0)))
+    hull.append(a.box((0.19, 0.012, 0.012), (0, -0.082, 0.0), a.GM_D, bevel=0.001))
     a.join(hull, "hull", ao=(0.04, 0.21))
     fan(0.072, axial=True)
 
@@ -154,9 +241,35 @@ def raptor():
         hull.append(a.tube(0.027, 0.051, 10, (x, 0.015, -0.334), a.GM_D))
         hull.append(a.tube(0.029, 0.021, 10, (x, 0.016, 0.419), a.GM_D))
         hull.append(a.tube(0.015, 0.004, 8, (x, 0.016, 0.431), a.EXHAUST, grade=0))
+        # Recessed intake mouth behind a lip ring, with central splitter and grille.
+        hull.append(a.torus(0.032, 0.007, (x, 0.015, -0.364), a.GM_D, seg=12))
+        hull.append(a.tube(0.024, 0.006, 10, (x, 0.015, -0.362), a.TRACK, grade=0))
+        hull.append(a.cone(0.012, 0.03, 8, (x, 0.015, -0.355), a.GM_L, rot=(-math.pi / 2, 0, 0), grade=0))
+        for width, y, z in [(0.055, 0.036, -0.34), (0.07, 0.042, -0.32), (0.08, 0.05, -0.30)]:
+            hull.append(a.box((width, 0.006, 0.014), (x, y, z), a.GM_D, bevel=0.001))
+        hull.append(a.box((0.008, 0.03, 0.08), (x + side * 0.054, 0.01, -0.30), a.GM_D, bevel=0.002))
+        # Layered exhaust: heat shroud, mid nozzle, ring and dark bore around the glow tip.
+        hull.append(a.tube(0.035, 0.035, 10, (x, 0.016, 0.405), a.GM_L))
+        hull.append(a.tube(0.023, 0.014, 10, (x, 0.016, 0.424), a.GM_D))
+        hull.append(a.torus(0.017, 0.004, (x, 0.016, 0.433), a.GM_L, seg=12))
+        hull.append(a.tube(0.011, 0.006, 8, (x, 0.016, 0.434), a.TRACK, grade=0))
+        # Fin cap, tip lamp and leading-edge trim on the existing fin.
+        hull.append(a.box((0.026, 0.012, 0.135), (x + side * 0.013, 0.141, 0.325), a.T_LIGHT, bevel=0.002, rot=(0.25, 0, -side * 0.28)))
+        hull.append(a.light((x + side * 0.013, 0.148, 0.385), 0.012))
+        hull.append(a.box((0.008, 0.09, 0.014), (x + side * 0.02, 0.08, 0.268), a.GM_D, bevel=0.002, rot=(0.25, 0, -side * 0.28)))
         hull.append(a.box((0.02, 0.113, 0.123), (x + side * 0.013, 0.081, 0.325), a.T_MAIN,
                           rot=(0.25, 0, -side * 0.28), taper=0.65, bevel=0.005))
         hull.append(a.light((side * 0.507, -0.001, 0.046), 0.018))
+        hull.append(a.box((0.025, 0.041, 0.08), (side * 0.518, -0.044, 0.04), a.T_LIGHT, bevel=0.004))
+    hull.append(a.box((0.08, 0.012, 0.02), (0, 0.082, -0.28), a.GM_D, bevel=0.003, rot=(-0.3, 0, 0)))
+    hull.append(a.drum(0.034, 0.03, 0.012, 12, (0, 0.086, -0.18), a.GM_D, bevel=0.002))
+    for side in (-1, 1):
+        hull.append(a.box((0.01, 0.028, 0.07), (side * 0.045, 0.06, -0.19), a.GM_D, bevel=0.003, rot=(0, 0, side * 0.1)))
+    hull.append(a.tube(0.003, 0.05, 6, (0, -0.01, -0.545), a.GM_D))
+    hull.append(a.box((0.10, 0.03, 0.02), (0, -0.035, -0.48), a.TRACK, bevel=0.003, rot=(-0.25, 0, 0)))
+    hull.append(a.box((0.06, 0.015, 0.28), (0, 0.052, 0.0), a.GM_L, bevel=0.004))
+    hull.append(a.box((0.02, 0.006, 0.24), (0, 0.061, 0.0), a.T_MAIN, bevel=0.001))
+    hull.append(a.box((0.40, 0.008, 0.05), (0, 0.044, 0.342), a.T_MAIN, bevel=0.002))
     a.join(hull, "hull", ao=(0.04, 0.21))
 
 
