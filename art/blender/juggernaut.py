@@ -138,6 +138,44 @@ for side in (1, -1):
 for sx in (-0.3, -0.1, 0.1, 0.3):
     for sz in (-0.5, 0.0):
         H.append(cyl(0.012, 0.02, (sx, 0.415, sz), GM_L, "z", 6))                      # rivets
+
+# --- finer suspension: bearing caps, piston boots, paired line runs ---
+for side in (1, -1):
+    for z in (-0.62, -0.31, 0.0, 0.31, 0.62):                                   # road-wheel bearing caps
+        H.append(cyl(0.024, 0.02, (side * 0.706, 0.12, z), GM_L, "x", 8))
+    for z in (-0.74, 0.74):                                                      # idler / sprocket bearing caps
+        H.append(cyl(0.028, 0.02, (side * 0.696, 0.15, z), GM_L, "x", 8))
+    for z in (-0.46, 0.46):                                                      # piston boots on the fenders
+        H.append(cyl(0.055, 0.02, (side * 0.60, 0.315, z), GM_D, "z", 10))       # base cap
+        H.append(cyl(0.042, 0.09, (side * 0.60, 0.37, z), GM_D, "z", 10))        # boot
+        H.append(cyl(0.024, 0.08, (side * 0.60, 0.455, z), GM_L, "z", 8))        # rod
+    H.append(cyl(0.011, 1.15, (side * 0.455, 0.355, 0), GM_D, "y", 8))           # paired line run (lower)
+    H.append(cyl(0.011, 1.15, (side * 0.455, 0.41, 0), BARREL, "y", 8))          # paired line run (upper)
+    for z in (-0.42, 0.0, 0.42):                                                 # line clamps, tied to the hull side
+        H.append(box((0.05, 0.08, 0.04), (side * 0.45, 0.382, z), GM_D, 0.006))
+    for z in (-0.58, 0.58):                                                      # line-run end elbows
+        H.append(box((0.04, 0.04, 0.06), (side * 0.45, 0.382, z), GM_L, 0.005))
+# --- layered upper deck armour, front deck ---
+H.append(box((0.78, 0.04, 0.42), (0, 0.425, -0.42), GM, 0.02))                   # lower deck plate
+H.append(box((0.70, 0.035, 0.32), (0, 0.455, -0.42), GM_D, 0.015))               # mid deck plate
+H.append(box((0.60, 0.03, 0.22), (0, 0.485, -0.42), GM_L, 0.012))                # upper deck plate
+H.append(box((0.72, 0.03, 0.18), (0, 0.35, -0.63), GM_L, 0.012, rot=(0.5, 0, 0)))  # nose layer over the glacis
+for side in (1, -1):
+    H.append(box((0.06, 0.07, 0.34), (side * 0.36, 0.44, -0.42), GM_D, 0.01))    # deck cheek layer
+    H.append(box((0.14, 0.015, 0.26), (side * 0.23, 0.505, -0.42), T_MAIN, 0.004))  # team deck strip
+    H.append(box((0.14, 0.03, 0.28), (side * 0.32, 0.425, 0.5), GM_D, 0.01))      # engine side layer
+    H.append(box((0.10, 0.025, 0.20), (side * 0.32, 0.455, 0.5), GM_L, 0.008))   # engine side top layer
+# --- rear ammunition saddle ---
+H.append(box((0.52, 0.035, 0.26), (0, 0.385, 0.728), GM_D, 0.012))               # saddle tray
+H.append(box((0.54, 0.025, 0.025), (0, 0.45, 0.85), GM_L, 0.008))                # retaining lip
+H.append(box((0.16, 0.02, 0.02), (0, 0.405, 0.60), T_MAIN, 0.004))               # team panel on the tray front
+for side in (1, -1):
+    H.append(box((0.04, 0.10, 0.05), (side * 0.20, 0.36, 0.64), GM_D, 0.008))    # tray bracket on the rear face
+    H.append(box((0.03, 0.11, 0.26), (side * 0.26, 0.43, 0.728), GM, 0.01))      # saddle cheek
+for i, z in enumerate((0.65, 0.728, 0.806)):                                      # shell rows, seated in the tray
+    H.append(cyl(0.038, 0.44, (0, 0.425, z), GM_D if i % 2 else BARREL, "x", 10))
+    for side in (1, -1):
+        H.append(cyl(0.042, 0.02, (side * 0.235, 0.425, z), GM_L, "x", 8))       # shell end caps
 hull = join(H, "hull")
 
 # ---------------------------------------------------------------- turret ---
@@ -184,6 +222,12 @@ T.append(barrel_seg(0.155, 0.02, 0.87, GM_L))
 T.append(barrel_seg(0.155, 0.02, 0.93, GM_L))
 T.append(barrel_seg(0.08, 0.006, 0.97, TRACK))                                          # bore
 T.append(tbox((0.3, 0.16, 0.2), (0, 0.17, -0.06), GM_D, 0.03))                         # cradle
+
+T.append(tbox((0.56, 0.06, 0.05), (0, 0.16, -0.235), GM_D, 0.012))              # shield brow layer
+for side in (1, -1):
+    T.append(tbox((0.04, 0.10, 0.28), (side * 0.395, 0.13, 0.04), GM_D, 0.01))   # side armour layer
+    T.append(cyl(0.065, 0.02, t_at((side * 0.155, 0.17, -0.06)), GM_D, "x", 10))  # cradle bearing ring
+    T.append(cyl(0.05, 0.03, t_at((side * 0.17, 0.17, -0.06)), GM_L, "x", 10))   # cradle bearing cap
 turret = join(T, "turret", shift=MOUNT)
 
 # --------------------------------------------------------------- export ---
