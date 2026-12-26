@@ -2,7 +2,7 @@
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
-from building_detail import CONCRETE, RECESS, STEEL, beam, export_building, grille, marking, rim, threshold
+from building_detail import CONCRETE, RECESS, STEEL, beam, cooling_fan, export_building, grille, marking, rim, threshold
 
 
 def trooper(x, y, z, scale=1, legs=True):
@@ -106,6 +106,72 @@ H.extend([
     box((0.111, 0.049, 0.056), (0.71, 0.32, 0.606), GM_L, 0.006, rot=(0.19, -0.4, 0.09)),
     light((-0.86, 0.18, 0.724), 0.041),
 ])
+
+
+# --- Roof service gantry: posts, crossbeam, braces, trolley hoist and lamps. ---
+for sx in (-1, 1):
+    H.append(box((0.13, 0.025, 0.15), (sx * 0.78, 0.806, -0.86), GM_D, 0.006))
+    H.append(box((0.07, 0.34, 0.09), (sx * 0.78, 0.964, -0.86), GM_D, 0.008))
+    H.append(beam((sx * 0.78, 0.84, -0.86), (sx * 0.58, 1.13, -0.86), 0.035, 0.035, STEEL))
+H.extend([
+    box((1.63, 0.09, 0.11), (0, 1.16, -0.86), T_DARK, 0.01),
+    box((1.47, 0.03, 0.05), (0, 1.22, -0.86), STEEL, 0.005),
+    box((1.63, 0.025, 0.15), (0, 1.105, -0.86), GM_D, 0.005),
+    box((0.9, 0.02, 0.012), (0, 1.185, -0.80), T_LIGHT, bevel=0),
+    light((0, 1.16, -0.80), 0.03),
+    box((0.16, 0.09, 0.14), (-0.25, 1.10, -0.86), GM_L, 0.008),
+    cyl(0.045, 0.045, 0.11, 10, (-0.25, 1.03, -0.86), GM_D, rot=(0, 0, math.pi / 2)),
+    cyl(0.007, 0.007, 0.16, 6, (-0.25, 0.93, -0.86), GM_D),
+    box((0.045, 0.04, 0.035), (-0.25, 0.83, -0.86), GM_D, 0.005),
+])
+
+# Inset roof fans on the clear side strips, clear of the bay grilles and posts.
+H.extend(cooling_fan(0.79, 0.792, -0.68, 0.11))
+H.extend(cooling_fan(-0.79, 0.792, -0.68, 0.11))
+
+# Low machine covers between the roof grilles, with latches on the front face.
+for cx in (-0.265, 0.265):
+    H.append(box((0.20, 0.04, 0.34), (cx, 0.814, -0.68), GM_L, 0.008))
+    H.append(box((0.16, 0.03, 0.28), (cx, 0.849, -0.68), GM_D, 0.006))
+    for side in (-1, 1):
+        H.append(box((0.03, 0.025, 0.015), (cx + side * 0.05, 0.835, -0.505), STEEL, 0.003))
+
+# Ribbed roller door on the +X wall face: frame, header, slats, handle, step.
+H.extend([
+    box((0.05, 0.56, 0.07), (0.875, 0.44, -0.97), GM_D, 0.008),
+    box((0.05, 0.56, 0.07), (0.875, 0.44, -0.39), GM_D, 0.008),
+    box((0.05, 0.07, 0.65), (0.875, 0.67, -0.68), GM_D, 0.008),
+    box((0.025, 0.52, 0.54), (0.882, 0.44, -0.68), GM_D, 0.005),
+    box((0.04, 0.04, 0.56), (0.885, 0.185, -0.68), HAZ_D, 0.005),
+    box((0.03, 0.03, 0.12), (0.905, 0.44, -0.55), GM_L, 0.005),
+    light((0.885, 0.61, -0.68), 0.035),
+    box((0.08, 0.036, 0.62), (0.90, 0.163, -0.68), GM_D, 0.006),
+])
+for i in range(6):
+    H.append(box((0.035, 0.018, 0.54), (0.885, 0.21 + i * 0.085, -0.68),
+                 T_MAIN if i == 2 else GM_L, bevel=0))
+
+# Power cabinets on the platform, each with door, vents, lamp and team top.
+for x in (-0.68, 0.68):
+    H.append(box((0.11, 0.36, 0.24), (x, 0.325, 0.37), GM_D, 0.008))
+    H.append(box((0.13, 0.025, 0.26), (x, 0.5175, 0.37), T_MAIN, 0.005))
+    H.append(box((0.085, 0.30, 0.012), (x, 0.324, 0.496), GM_L, 0.004))
+    H.append(box((0.015, 0.10, 0.015), (x + (0.03 if x > 0 else -0.03), 0.324, 0.51), STEEL, 0.003))
+    for vy in (0.424, 0.439, 0.454):
+        H.append(box((0.07, 0.012, 0.012), (x, vy, 0.505), GM_D, bevel=0))
+    H.append(light((x, 0.545, 0.37), 0.03))
+    # Riser on the side conduit and a connector from the cabinet side to it.
+    H.append(cyl(0.016, 0.016, 0.29, 8, ((1 if x > 0 else -1) * 0.88, 0.29, 0.37), GM_D))
+    H.append(tube(0.016, 0.15, 8, ((1 if x > 0 else -1) * 0.8075, 0.435, 0.37), GM_D,
+                  rot=(0, math.pi / 2, 0)))
+
+# Grounded side conduits on the deck top, on clamp brackets, with earth rods.
+for sx in (-1, 1):
+    H.append(tube(0.016, 0.86, 8, (sx * 0.88, 0.16, 0.0), GM_D))
+    for bz in (-0.36, -0.12, 0.12, 0.36):
+        H.append(box((0.05, 0.03, 0.045), (sx * 0.88, 0.16, bz), GM_D, 0.004))
+    H.append(cyl(0.04, 0.045, 0.014, 10, (sx * 0.86, 0.152, 0.40), STEEL))
+    H.append(cyl(0.011, 0.011, 0.18, 6, (sx * 0.86, 0.09, 0.40), GM_D))
 
 join(H, "hull", ao=(0.23, 0.3))
 export_building("assembly-bay")
