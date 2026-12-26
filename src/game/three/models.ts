@@ -705,6 +705,13 @@ const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
     b.block(0.85, 0.07, 0.85, [0, 0.62, 0], t.dark, { bevel: 0.035 });
     for (const x of [-0.23, 0.23]) for (const z of [-0.23, 0.23])
       b.block(0.34, 0.045, 0.34, [x, 0.675, z], t.main, { bevel: 0.03 });
+    // modular concrete: slab joints and a recessed track on both faces, a steel rail on the cap edges
+    b.block(0.85, 0.03, 0.05, [0, 0.67, -0.4], GM_L, { bevel: 0.01 });
+    b.block(0.85, 0.03, 0.05, [0, 0.67, 0.4], GM_L, { bevel: 0.01 });
+    b.box(0.9, 0.03, 0.02, [0, 0.35, 0.465], GM_D);
+    b.box(0.9, 0.03, 0.02, [0, 0.35, -0.465], GM_D);
+    for (const x of [-0.25, 0.25]) b.box(0.02, 0.5, 0.02, [x, 0.33, 0.465], GM_D);
+    light(b, [0, 0.671, 0], 0.04);
     return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 0.72 };
   },
   gate: (t) => {
@@ -721,6 +728,11 @@ const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
       shutter.box(0.58, 0.08, 0.018, [0, 0.49, z], t.main);
       shutter.box(0.58, 0.06, 0.018, [0, 0.12, z], HAZ);
     }
+    // recessed shutter track on the base, steel guide rails, status lights on both pier faces
+    b.box(0.58, 0.02, 0.85, [0, 0.045, 0], GM_D);
+    for (const x of [-0.26, 0.26]) b.box(0.03, 0.015, 0.85, [x, 0.0625, 0], GM_L);
+    for (const x of [-0.39, 0.39]) light(b, [x, 0.9, 0.31], 0.065);
+    shutter.box(0.58, 0.07, 0.02, [0, 0.3, 0.085], GM_D);
     return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 1,
       parts: { shutter: { geo: shutter.build(), at: [0, 0, 0] } } };
   },
@@ -729,6 +741,13 @@ const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
     b.block(0.94, 0.15, 0.94, [0, 0.075, 0], GM_D, { bevel: 0.04 });
     b.drum(0.32, 0.24, 0.77, 8, [0, 0.52, 0], GM, { bevel: 0.03 });
     b.cyl(0.29, 0.29, 0.11, 8, [0, 0.88, 0], t.main);
+    // lattice fire-control platform: deck, corner posts and a guard rail, optics and an ammunition case
+    b.drum(0.42, 0.4, 0.05, 8, [0, 0.8, 0], GM_D, { bevel: 0.015 });
+    for (const [x, z] of [[-0.36, 0], [0.36, 0], [0, -0.36], [0, 0.36]] as [number, number][])
+      b.box(0.035, 0.09, 0.035, [x, 0.87, z], GM_D);
+    b.torus(0.37, 0.015, [0, 0.92, 0], GM_L, { rot: [Math.PI / 2, 0, 0], seg: 16 });
+    b.box(0.14, 0.06, 0.1, [0, 0.855, -0.34], GLASS, { glow: 0.6 });
+    b.block(0.12, 0.09, 0.12, [0.3, 0.87, 0], HAZ_D, { bevel: 0.015 });
     const head = partB();
     head.block(0.40, 0.26, 0.34, [0, 0.14, 0], GM_L, { bevel: 0.05 });
     const pitch = 0.55;
@@ -742,6 +761,11 @@ const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
     b.drum(0.33, 0.26, 0.09, 8, [0, 0.05, 0], GM_D, { bevel: 0.02 });
     b.drum(0.23, 0.19, 0.06, 8, [0, 0.12, 0], t.main, { bevel: 0.018 });
     for (const x of [-0.12, 0.12]) light(b, [x, 0.155, 0], 0.048);
+    // low pressure plate: wide base plate, steel centre pad and radial locking fins
+    b.drum(0.38, 0.36, 0.035, 8, [0, 0.018, 0], GM_D, { bevel: 0.01 });
+    b.drum(0.2, 0.2, 0.015, 8, [0, 0.157, 0], GM_L, { bevel: 0.005 });
+    for (const x of [-0.36, 0.36]) b.box(0.1, 0.045, 0.04, [x, 0.022, 0], GM_L);
+    for (const z of [-0.36, 0.36]) b.box(0.04, 0.045, 0.1, [0, 0.022, z], GM_L);
     return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 0.19 };
   },
   hq: (t) => {
