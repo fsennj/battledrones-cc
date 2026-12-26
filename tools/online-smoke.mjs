@@ -31,7 +31,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../dist");
 const SHOT_DIR = process.env.SMOKE_SHOT_DIR ?? "/tmp";
-const ORIGIN = "https://simonw.github.io";
+const ORIGIN = process.env.SMOKE_ORIGIN ?? "https://simonw.github.io";
 const BASE = `${ORIGIN}/battledrones/`;
 const MIME = {
   ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
@@ -164,7 +164,7 @@ await host.page.locator("#play-online").tap();
 await host.page.waitForSelector(".duel-invite-url", { timeout: 30000 });
 const invite = await host.page.locator(".duel-invite-url").inputValue();
 log(`invite: ${invite}`);
-check(/^https:\/\/simonw\.github\.io\/battledrones\/#vs=[0-9A-HJKMNP-TV-Z]{8}$/.test(invite), `the invite link: ${invite}`);
+check(invite.startsWith(BASE) && /^#vs=[0-9A-HJKMNP-TV-Z]{8}$/.test(invite.slice(BASE.length)), `the invite link: ${invite}`);
 check(/open the link/.test(await text(host, ".duel-status")), "the host doesn't say it waits for the friend to open the link");
 check((await host.page.locator(".duel-noise").count()) === 0, "the online lobby shows the sound warning");
 await host.page.locator("[data-act=copy]").tap();
@@ -201,7 +201,7 @@ await goTo("the match goes on", 2 * D + 1);
 
 await host.page.locator("#btn-menu").tap();
 const pauseLine = await text(host, "#pause .time");
-check(/vs your friend · 🌐 \d+ ms/.test(pauseLine), `the pause line: "${pauseLine}"`);
+check(/vs your friend · 🌐 \d+ ms/i.test(pauseLine), `the pause line: "${pauseLine}"`);
 await shot(host, "2-paused");
 await host.page.locator("#p-resume").tap();
 
@@ -232,7 +232,7 @@ const synced = await run(15000, async () => (await both((p) => text(p, ".duel-sy
   check(synced && res.every((r) => r?.endCheck === "ok"), `the end check: ${JSON.stringify(res.map((r) => r?.endCheck))}`);
   const heads = await both((p) => text(p, ".aar-head"));
   check(/VICTORY/.test(heads[0]) && /DEFEAT/.test(heads[1]), "the report's headline isn't VICTORY / DEFEAT");
-  for (const h of heads) check(/vs your friend · Riverlands · .* · online/.test(h), `the report's line: "${h}"`);
+  for (const h of heads) check(/vs your friend · Riverlands · .* · online/i.test(h), `the report's line: "${h}"`);
   for (const p of [host, guest]) {
     check(/Online duel/i.test(await text(p, ".duel-h")), `the ${p.name}'s report section isn't "Online duel"`);
     check(/Your record/.test(await text(p, ".duel-rec")), `the ${p.name}'s report keeps no record`);

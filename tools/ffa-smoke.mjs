@@ -32,7 +32,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../dist");
 const SHOT_DIR = process.env.SMOKE_SHOT_DIR ?? "/tmp";
-const ORIGIN = "https://simonw.github.io";
+const ORIGIN = process.env.SMOKE_ORIGIN ?? "https://simonw.github.io";
 const BASE = `${ORIGIN}/battledrones/`;
 const MIME = {
   ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
@@ -161,7 +161,7 @@ log("1. the lobby");
 await host.page.goto(BASE, { waitUntil: "networkidle" });
 await host.page.locator("#more-options-toggle").tap();
 await host.page.waitForSelector("#play-online:not([disabled])", { timeout: 30000 });
-check(/up to 4/.test(await text(host, "#play-online")), `the online button on Compass Rose: "${await text(host, "#play-online")}"`);
+check(/up to 4/i.test(await text(host, "#play-online")), `the online button on Compass Rose: "${await text(host, "#play-online")}"`);
 await tap(host, "#play-online");
 await host.page.waitForSelector(".ffa-sheet #ffa-seats .ffa-seat", { timeout: 30000 });
 const code = (await text(host, ".ffa-lbl b")).trim();
@@ -207,7 +207,7 @@ await goTo("the battle starts", 20);
 
 await red.page.locator("#btn-menu").tap();
 const pauseLine = await text(red, "#pause .time");
-check(/vs your friends · 🌐 \d+ ms/.test(pauseLine), `the pause line: "${pauseLine}"`);
+check(/vs your friends · 🌐 \d+ ms/i.test(pauseLine), `the pause line: "${pauseLine}"`);
 const before = (await ticks())[1];
 await stepAll();
 await stepAll();
@@ -252,7 +252,7 @@ check(await run(60000, async () => (await each((p) => p.page.locator("#again").i
   log(`reports: ${heads.map((h) => JSON.stringify(h.replace(/\s+/g, " "))).join(" | ")}`);
   const places = { host: "2nd of 4", red: "3rd of 4", green: "4th of 4" };
   all.forEach((p, i) => {
-    check(/DEFEAT/.test(heads[i]) && heads[i].includes(places[p.name]) && /online/.test(heads[i]), `${p.name}'s report: "${heads[i]}"`);
+    check(/DEFEAT/.test(heads[i]) && heads[i].toLowerCase().includes(places[p.name]) && /online/i.test(heads[i]), `${p.name}'s report: "${heads[i]}"`);
     check(/Purple · Balanced AI|Purple/.test(heads[i]), `${p.name}'s placings name purple`);
   });
   check(/Blue · Host/.test(heads[1]) && /Green · Bo/.test(heads[1]), `red's placings don't name the players: "${heads[1]}"`);

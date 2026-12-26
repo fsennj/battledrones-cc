@@ -17,8 +17,8 @@ export const FOV = 15;
 /** Pitch (degrees below the horizon) zoomed all the way out / all the way in. */
 const PITCH_FAR = 74;
 const PITCH_NEAR = 40;
-const ZOOM_FAR = 20;
-const ZOOM_NEAR = 110;
+const ZOOM_FAR = 12;
+const ZOOM_NEAR = 94;
 const FAR_CLIP = 600;
 
 export interface Pt {

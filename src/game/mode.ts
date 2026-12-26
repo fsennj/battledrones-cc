@@ -102,7 +102,9 @@ export function matchOptions(): MatchOptions {
   };
 }
 
-const KEY = "battledrones.settings";
+// A preview link must not overwrite the regular game's map and difficulty.
+const KEY = typeof location !== "undefined" && location.pathname.startsWith("/v2.5/")
+  ? "battledrones.v2.5.settings" : "battledrones.settings";
 
 export function loadSettings(): void {
   try {

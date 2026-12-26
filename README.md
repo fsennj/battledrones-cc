@@ -340,6 +340,12 @@ every order, note and radio line, in the [battle record viewer](https://simonw.g
   spikes, and topples when it dies, and the Gantry builds it in stages you
   can watch. Turn and zoom every model, beside its card and with its
   animations, on the [3D models page](https://simonw.github.io/battledrones/models.html).
+  In v2.5, open `models.html#buildings` or `models.html#units` to compare
+  the original portraits against the new ones. The HD link opens
+  `?map=archipelago&graphics=hd`. Pause and select **Graphics** to switch
+  between adaptive rendering and HD. The opening camera fits the starting
+  force inside the HUD, and the wheel zooms towards the pointer. Explored
+  terrain stays lighter while unseen terrain remains covered.
   The landscape is a heightfield draped with each map's painted terrain — rock
   outcrops rise into mesas whose cliffs and crags are textured with the
   painted stone of their biome, rivers and lava cut real channels under

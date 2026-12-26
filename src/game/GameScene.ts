@@ -4,7 +4,7 @@ import { BUILDINGS, ECONOMY, GOLIATH, TICK_RATE, UNITS } from "../sim/balance";
 import { canPlaceBuilding, nearestReachableResource } from "../sim/economy";
 import { isExplored, isVisible, tickFog } from "../sim/fog";
 import { unitSeenBy } from "../sim/infantry";
-import { createMapWorld, isExpandedMap, mapById } from "../sim/maps";
+import { createMapWorld, mapById } from "../sim/maps";
 import { OPENERS, OPENER_IDS, allowedOpener, applyOpener, openerBlocked, pickAiOpener, type OpenerId } from "../sim/openers";
 import { step } from "../sim/sim";
 import type { Building, Command, Faction, FxEvent, PerSide, Unit, World } from "../sim/types";
@@ -45,7 +45,7 @@ import { showOpenerPicker } from "../ui/openers";
 import { createPowerPanel, type PowerPanel } from "../ui/powers";
 import { createObjectivePill, type ObjectivePill } from "../ui/objectives";
 import { mountCineToggle, type CineToggle } from "../ui/cinecam";
-import { fitCamera, homeBox, hudPlayArea, startBox, type Box } from "./framing";
+import { fitCamera, homeBox, hudPlayArea, openingScale, startBox, wheelFactor, type Box } from "./framing";
 import { Stage } from "./three/stage";
 import { Terrain3D, type TerrainArt } from "./three/terrain";
 import { installWorldProps } from "./three/props";
@@ -248,6 +248,7 @@ export class GameScene {
     // ---- the 3D view
     this.stage = new Stage(parent, dpr);
     this.stage.setBiome(this.world.biome);
+    if (new URLSearchParams(location.search).get("graphics") === "hd") this.stage.setHD(true);
     this.terrain = new Terrain3D(this.world, PLAYER, art, { uncharted });
     this.stage.scene.add(this.terrain.group);
     installWorldProps(this.terrain.group, this.world, this.terrain);
@@ -695,17 +696,11 @@ export class GameScene {
     return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
   }
 
-  private openingZoom(): number {
-    const { x0, y0, x1, y1 } = this.playArea;
-    // Leave at least a local sector around the base, even on a small phone.
-    return Math.min(isExpandedMap(this.world.mapId) ? 42 : 32, (x1 - x0) / 17, (y1 - y0) / 16);
-  }
-
   /** Fit the whole battlefield clear of the HUD, with room around its edges. */
   private fitOverview(): void {
     const rig = this.stage.rig;
     this.playArea = hudPlayArea(rig.width, rig.height);
-    const zoom = this.openingZoom();
+    const zoom = openingScale(this.playArea);
     if (!fitCamera(rig, rig.bounds, this.playArea, zoom)) {
       // On a very small window the HUD may leave too little room for a centered fit.
       fitCamera(rig, rig.bounds, { x0: 0, y0: 0, x1: rig.width, y1: rig.height }, zoom);
@@ -718,12 +713,12 @@ export class GameScene {
     const rig = this.stage.rig;
     const focus = gameMode.op?.focus;
     if (focus) {
-      rig.zoom = this.openingZoom();
+      rig.zoom = openingScale(this.playArea);
       const c = this.playCentre();
       rig.placeAt(focus.x, focus.y, c.x, c.y);
     } else if (!gameMode.spectator) {
       const box = startBox(this.world, PLAYER);
-      if (box) fitCamera(rig, box, this.playArea, this.openingZoom());
+      if (box) fitCamera(rig, box, this.playArea, openingScale(this.playArea));
     }
     this.targetZoom = rig.zoom;
   }
@@ -1764,7 +1759,7 @@ export class GameScene {
         if (hit.kind === "ownUnit" || hit.kind === "ownBuilding") hit = { kind: "ground" };
         this.ctrl.tapWorld(p.x, p.y, hit);
       },
-      onWheel: (deltaY, sx, sy) => this.zoomBy(deltaY > 0 ? 0.85 : 1.18, sx, sy)
+      onWheel: (deltaY, sx, sy, mode) => this.zoomBy(wheelFactor(deltaY, mode), sx, sy)
     });
 
     const canvas = this.stage.canvas;
@@ -1839,7 +1834,7 @@ export class GameScene {
       e.preventDefault();
       if (this.finale) return;
       const r = canvas.getBoundingClientRect();
-      this.gest.wheel(e.deltaY, e.clientX - r.left, e.clientY - r.top);
+      this.gest.wheel(e.deltaY, e.clientX - r.left, e.clientY - r.top, e.deltaMode);
     };
     canvas.addEventListener("pointerdown", down);
     canvas.addEventListener("pointermove", move);

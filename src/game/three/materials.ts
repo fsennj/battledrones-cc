@@ -109,11 +109,9 @@ const fragCode = (clouds: boolean) => /* glsl */ `
         fw = min( 1.0, fw + mist * 0.45 * smoothstep( 0.5, 0.6, fw ) * ( 1.0 - smoothstep( 0.86, 0.94, fw ) ) );
       }
       fw = fw * fw * ( 3.0 - 2.0 * fw );
-      // at every fog level the ground shows through no more than under the old flat darkening:
-      // explored ground is greyed to the same half brightness, and the shroud then covers it
-      // at least as fast as the darkening did
+      // Keep explored roads legible while the opaque shroud still covers unseen terrain.
       vec3 col = gl_FragColor.rgb;
-      vec3 memory = mix( col, dot( col, vec3( 0.3, 0.59, 0.11 ) ) * uFowMemory, 0.5 ) * 0.5;
+      vec3 memory = mix( col, dot( col, vec3( 0.3, 0.59, 0.11 ) ) * uFowMemory, 0.56 ) * 0.71;
       float shroud = clamp( fw * 2.2 - 1.1, 0.0, 1.0 );
       col = mix( col, memory, min( 1.0, fw * 2.0 ) );
       col = mix( col, mix( uFowColor, uFowWisp, mist ), shroud );

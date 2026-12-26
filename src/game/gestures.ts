@@ -32,7 +32,7 @@ export interface GestureCallbacks {
   /** Relative zoom factor since the previous pinch event, centred on (cx, cy). */
   onPinch(scale: number, cx: number, cy: number): void;
   onRightClick(x: number, y: number): void;
-  onWheel(deltaY: number, x: number, y: number): void;
+  onWheel(deltaY: number, x: number, y: number, deltaMode: number): void;
 }
 
 export const TAP_SLOP_PX = 8;
@@ -280,8 +280,8 @@ export class GestureRecognizer {
     this.lastTapTime = -Infinity;
   }
 
-  wheel(deltaY: number, x: number, y: number): void {
-    this.cb.onWheel(deltaY, x, y);
+  wheel(deltaY: number, x: number, y: number, deltaMode = 0): void {
+    this.cb.onWheel(deltaY, x, y, deltaMode);
   }
 
   /** Call every frame: fires the long-press box start while holding still. */

@@ -274,6 +274,8 @@ describe("mouse gestures", () => {
 
   it("wheel zooms", () => {
     g.wheel(-120, 300, 200);
-    expect(cb.onWheel).toHaveBeenCalledWith(-120, 300, 200);
+    expect(cb.onWheel).toHaveBeenCalledWith(-120, 300, 200, 0);
+    g.wheel(3, 110, 150, 1);
+    expect(cb.onWheel).toHaveBeenCalledWith(3, 110, 150, 1);
   });
 });

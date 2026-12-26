@@ -7,6 +7,18 @@ import { VitePWA } from "vite-plugin-pwa";
 import { MAP_ART } from "./src/game/map-art";
 import { duelHash, ffaHash, simHash } from "./tools/arena/files";
 
+const preview = process.env.VITE_BATTLEDRONES_PREVIEW === "1";
+const cachePrefix = preview ? "battledrones-v2.5" : "battledrones";
+
+/** Unchanged portraits stay out of the side-by-side catalogue. */
+function upgradedModels(): string[] {
+  const dir = fileURLToPath(new URL("public/assets", import.meta.url));
+  return readdirSync(join(dir, "v1"))
+    .filter((name) => name.endsWith(".webp") &&
+      !readFileSync(join(dir, "v1", name)).equals(readFileSync(join(dir, "icons", name))))
+    .map((name) => name.slice(0, -5));
+}
+
 /**
  * Each map's terrain revision: a hash of its painted chunks (art/terrain.py
  * writes a folder of them per map). The game asks for `t_C_R.webp?v=<revision>`
@@ -59,6 +71,7 @@ export default defineConfig({
   define: {
     __TERRAIN_REVS__: JSON.stringify(terrainRevisions()),
     __MODEL_REVS__: JSON.stringify(modelRevisions()),
+    __UPGRADED_MODELS__: JSON.stringify(upgradedModels()),
     // the sim this build plays: the battle viewer checks a record played by other code before it vouches for it
     __SIM_HASH__: JSON.stringify(simHash(fileURLToPath(new URL(".", import.meta.url)))),
     // a sound duel pairs only two phones running the same sim and duel code (SOUND-DUEL.md)
@@ -94,6 +107,7 @@ export default defineConfig({
       // (a few MB per map) is cached on first play instead.
       includeAssets: ["assets/icons/*", "assets/icons/red/*", "assets/icons/green/*", "assets/icons/purple/*", "assets/ui/covers/*.webp", "assets/audio/radio-en-*.mp3", "assets/maps/*/thumb.webp", "assets/textures/rock-*.webp", "icons/*"],
       workbox: {
+        cleanupOutdatedCaches: !preview,
         // There are no client-side routes. Exact precached URLs still work
         // offline, but /v1/ etc. must reach their own game and service worker.
         navigateFallback: null,
@@ -107,7 +121,7 @@ export default defineConfig({
             urlPattern: MAP_ART,
             handler: "CacheFirst",
             options: {
-              cacheName: "battledrones-maps",
+              cacheName: `${cachePrefix}-maps`,
               // Measured in the tree: 425 terrain chunks + 16 thumbnails = 441 entries for the
               // 16 built-in maps (each grid comes from terrainChunks()), and the biggest maps
               // read 49 of them in one match. Below that population, workbox's LRU drops chunks
@@ -122,13 +136,13 @@ export default defineConfig({
             // The versioned model URL is the cache key, so new art updates and offline rematches keep their geometry.
             urlPattern: ({ sameOrigin, url }) => sameOrigin && /\/assets\/models\/[^/]+\.glb$/.test(url.pathname),
             handler: "CacheFirst",
-            options: { cacheName: "battledrones-models", expiration: { maxEntries: 64 } }
+            options: { cacheName: `${cachePrefix}-models`, expiration: { maxEntries: 64 } }
           },
           {
             // (served from the cache, refreshed behind it: a re-tuned texture reaches players next game)
             urlPattern: /\/assets\/textures\/.*\.webp$/,
             handler: "StaleWhileRevalidate",
-            options: { cacheName: "battledrones-textures", expiration: { maxEntries: 16 } }
+            options: { cacheName: `${cachePrefix}-textures`, expiration: { maxEntries: 16 } }
           }
         ]
       },

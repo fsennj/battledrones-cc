@@ -148,7 +148,7 @@ const LOOK: Record<Biome, BiomeLook> = {
   tropical: {
     shallow: 0x46e0d2, deep: 0x0b6f86, abyss: 0x062a48, farSea: true, liquid: 0, rock: 0xb4b0a2, bridge: 0x8a735a, steel: false,
     detail: [0.2, 2.8, 0.6],
-    grade: [0.78, 0.78, 0.65, 0.19],
+    grade: [0.65, 0.58, 0.41, 0.16],
     stone: { wall: 4.5, crag: 3.5, contrast: 1.4, lift: 1.2, foot: 0.5, rough: 0.85 }
   }
 };
@@ -890,6 +890,30 @@ export class Terrain3D {
           s: 0.75 + hash(i, 30 + k) * 0.45,
           r: hash(i, 40 + k) * Math.PI * 2,
           v: Math.floor(hash(i, 50 + k) * 6)
+        });
+      }
+    }
+    // Low shoreline scrub uses the same thinning as full-size trees near units.
+    if (w.biome === "tropical" || w.biome === "temperate") {
+      for (let i = 0; i < w.terrain.length; i++) {
+        const t = w.terrain[i];
+        if ((t !== Terrain.Ground && t !== Terrain.Rough) || hash(i, 90) >= 0.22) continue;
+        const tx = i % this.W, ty = Math.floor(i / this.W);
+        if (tx < 4 || ty < 4 || tx >= this.W - 4 || ty >= this.H - 4) continue;
+        const block = Math.floor(tx / 4) * 157 + Math.floor(ty / 4) * 311;
+        if (hash(block, 91) >= 0.24) continue;
+        let near = false;
+        for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) {
+          const n = this.tile(tx + dx, ty + dy);
+          near ||= n === Terrain.Water || n === Terrain.Shallows || n === Terrain.Forest;
+        }
+        if (!near) continue;
+        spots.push({
+          x: tx + 0.3 + hash(i, 95) * 0.4,
+          y: ty + 0.3 + hash(i, 96) * 0.4,
+          s: 0.34 + hash(i, 94) * 0.18,
+          r: hash(i, 97) * Math.PI * 2,
+          v: Math.floor(hash(i, 93) * 6)
         });
       }
     }

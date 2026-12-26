@@ -1,4 +1,8 @@
 import {additionalCountries} from "./catalog/ausbau";
+import { installPreview } from "./catalog/preview";
+declare const __UPGRADED_MODELS__: string[];
+// The catalogue can be mounted in front of a versioned game build.
+const catalogueRoot = document.documentElement.dataset.gameRoot ?? "./";
 import { animationName, catalogLanguage, displayStudy, groupName, installCatalogLanguage, tr } from "./catalog/catalog-language";
 import { localizeGameCards } from "./catalog/game-cards-de";
 // Standalone 3D models page (models.html): every unit's card (unit-info.ts)
@@ -713,8 +717,8 @@ installCatalogLanguage();
 const [GRID, FADE] = padTextures();
 
 const dpr = Math.min(2, Math.max(matchMedia("(pointer: coarse)").matches ? 1 : 1.5, window.devicePixelRatio || 1));
-let comparison=true;
-try { comparison=localStorage.getItem("battledrones.catalog.scale")!=="solo"; } catch { /* Storage is optional. */ }
+let comparison=false;
+try { comparison=localStorage.getItem("battledrones.catalog.scale")==="compare"; } catch { /* Storage is optional. */ }
 const modeSwitch=document.querySelector<HTMLElement>("#model-scale-mode")!;
 modeSwitch.setAttribute("aria-label",tr("Darstellung der 3D-Modelle","3D model display"));
 function setComparison(on:boolean):void {
@@ -1008,8 +1012,12 @@ type Tab = keyof typeof TABS;
 
 for (const [tab, t] of Object.entries(TABS) as [Tab, (typeof TABS)[Tab]][]) {
   const kinds = t.groups.flatMap((g) => g.kinds as string[]);
+  if (tab !== "studies") {
+    const panel = document.getElementById(`tab-${tab}`)!;
+    installPreview(panel, kinds.filter(k => __UPGRADED_MODELS__.includes(k)), t.name, tr, catalogueRoot);
+  }
   document.querySelector(`#tab-${tab} nav`)!.innerHTML = kinds
-    .map((k) => `<a href="#${k}">${tab === "studies" ? "" : `<img src="./assets/icons/${k}.webp" alt="" />`}${t.name(k)}</a>`)
+    .map((k) => `<a href="#${k}">${tab === "studies" ? "" : `<img src="${catalogueRoot}assets/icons/${k}.webp" alt="" />`}${t.name(k)}${__UPGRADED_MODELS__.includes(k) ? ' <small class="hd-badge">HD</small>' : ""}</a>`)
     .join("");
   document.querySelector(`#tab-${tab} .rows`)!.innerHTML = t.groups
     .map(
@@ -1069,7 +1077,7 @@ if (renderer) {
       const study = await loadStudy(kind);
       addViewer(el, () => study);
     } else {
-      await loadGlbModels(invalidateGlb, import.meta.env.BASE_URL, kind);
+      await loadGlbModels(invalidateGlb, catalogueRoot, kind);
       addViewer(el, (f, glows) => makeModel(kind as UnitKind | SiteKind, f, glows));
     }
   }

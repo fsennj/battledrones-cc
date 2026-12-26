@@ -319,6 +319,7 @@ function showMenu(linkedMap?: string | null): void {
     <div class="menu-shell">
       <header class="menu-brand">
         <h1 class="logo">BATTLE <span>DRONES</span></h1>
+        <a class="model-link" href="./models.html#buildings">v2.5 · 3D models</a>
         <p class="sub" id="sub"></p>
       </header>
       <main class="menu-inner" aria-labelledby="menu-heading">

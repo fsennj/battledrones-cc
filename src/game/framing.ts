@@ -12,6 +12,17 @@ export interface Box {
   y1: number;
 }
 
+/** CSS pixels per tile before fitting the opening force between the HUD edges. */
+export function openingScale(area: Box): number {
+  return Math.min(84, (area.x1 - area.x0) / 14, (area.y1 - area.y0) / 12);
+}
+
+/** Three wheel lines and a 100 px detent feel alike. Trackpads retain fractional motion. */
+export function wheelFactor(deltaY: number, deltaMode: number): number {
+  const steps = deltaMode === 1 ? deltaY / 3 : deltaMode === 2 ? deltaY : deltaY / 100;
+  return 1.16 ** -Math.max(-1.5, Math.min(1.5, steps));
+}
+
 /** Screen space (CSS px) covered by HUD along each edge. */
 export interface Insets {
   top: number;
