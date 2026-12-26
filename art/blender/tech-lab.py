@@ -2,7 +2,7 @@
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
-from building_detail import CONCRETE, RECESS, STEEL, beam, export_building, grille, marking, threshold
+from building_detail import CONCRETE, HAZ, HAZ_D, RECESS, STEEL, beam, cooling_fan, export_building, grille, marking, threshold
 
 H = [
     box((1.94, 0.12, 1.94), (0, 0.06, 0), GM_D, bevel=0.034, taper=0.025),
@@ -67,6 +67,95 @@ H.extend([
     box((0.55, 0.034, 0.141), (0, 0.153, 0.889), GM_L, 0.005),
 ])
 H.extend(threshold(0, 0.169, 0.921, 0.54, 0.096, 4))
+
+
+# Segmented bulkhead ribs: face fins and a collar of alternating rib blocks.
+for i in range(8):
+    a = i * math.pi / 4
+    if i == 2:
+        continue  # front face stays clear for the entrance canopy
+    H.append(box((0.07, 0.26, 0.16), (0.83 * math.cos(a), 0.26, 0.83 * math.sin(a)), GM_D,
+                 bevel=0.008, rot=(0, math.pi / 2 - a, 0)))
+for i in range(8):
+    a = math.pi / 8 + i * math.pi / 4
+    H.append(box((0.055, 0.22, 0.055), (0.84 * math.cos(a), 0.58, 0.84 * math.sin(a)),
+                 GM_L if i % 2 else GM_D, bevel=0.005, rot=(0, math.pi / 2 - a, 0)))
+
+# Insulated perimeter line on standoffs, with risers banded in steel up to the dome.
+_ring = [(0.95 * math.cos(i * math.pi / 4), 0.19, 0.95 * math.sin(i * math.pi / 4)) for i in range(8)]
+for start, end in zip(_ring, _ring[1:] + _ring[:1]):
+    H.append(beam(start, end, 0.05, 0.05, CONCRETE))
+    H.append(box((0.06, 0.05, 0.06), (start[0], 0.155, start[2]), GM_D, bevel=0.004))
+for i in range(8):
+    if i == 2:
+        continue
+    a = i * math.pi / 4
+    px, pz = 0.95 * math.cos(a), 0.95 * math.sin(a)
+    H.extend([
+        cyl(0.032, 0.032, 0.62, 10, (px, 0.41, pz), CONCRETE),
+        cyl(0.038, 0.038, 0.035, 10, (px, 0.30, pz), STEEL),
+        cyl(0.038, 0.038, 0.035, 10, (px, 0.52, pz), STEEL),
+    ])
+    H.append(beam((px, 0.60, pz), (0.47 * math.cos(a), 0.80, 0.47 * math.sin(a)), 0.028, 0.028, CONCRETE))
+
+# Reinforced containment glass: intermediate mullions, diagonal braces and a seal ring.
+_profile = ((0.467, 0.78), (0.402, 0.956), (0.301, 1.067), (0.214, 1.134), (0.107, 1.182))
+for i in range(8):
+    a = math.pi / 8 + i * math.pi / 4
+    rail = [(r * math.cos(a), y, r * math.sin(a)) for r, y in _profile]
+    for start, end in zip(rail, rail[1:]):
+        H.append(beam(start, end, 0.013, 0.013, GM_D))
+for i in range(8):
+    a0, a1 = i * math.pi / 4, (i + 1) * math.pi / 4
+    H.append(beam((_profile[0][0] * math.cos(a0), _profile[0][1], _profile[0][0] * math.sin(a0)),
+                  (_profile[1][0] * math.cos(a1), _profile[1][1], _profile[1][0] * math.sin(a1)),
+                  0.012, 0.012, GM_D))
+H.append(torus(0.46, 0.012, (0, 0.79, 0), AMBER, seg=24, rot=(math.pi / 2, 0, 0), grade=0))
+H.append(torus(0.472, 0.014, (0, 0.79, 0), GM_D, seg=24, rot=(math.pi / 2, 0, 0)))
+
+# Warning marker panels flanking the entrance, plus one on the rear bulkhead.
+# Panels sit on the diagonal octagon faces (face distance ~0.80), team strip above each.
+H.extend(pair_box((0.22, 0.035, 0.02), (0.555, 0.59, 0.555), T_MAIN, bevel=0.005, rot=(0, math.pi / 4, 0)))
+for s in (-1, 1):
+    cx, cz = s * 0.555, 0.555
+    H.append(box((0.22, 0.30, 0.02), (cx, 0.42, cz), HAZ_D, bevel=0.005, rot=(0, s * math.pi / 4, 0)))
+    for j in range(3):
+        off = -0.055 + j * 0.055
+        H.append(box((0.07, 0.18, 0.008),
+                     (cx + s * 0.01 + off * math.cos(s * math.pi / 4), 0.42, cz + 0.01 - off * math.sin(s * math.pi / 4)),
+                     HAZ, bevel=0, rot=(0, s * math.pi / 4, 0.55)))
+    H.append(light((cx, 0.30, cz), 0.03))
+H.append(box((0.30, 0.30, 0.02), (0, 0.45, -0.785), HAZ_D, bevel=0.005))
+for j in range(4):
+    H.append(box((0.07, 0.18, 0.008), (-0.105 + j * 0.07, 0.45, -0.80), HAZ, bevel=0, rot=(0, 0, -0.55)))
+
+# Rooftop cooling plant on the deck annulus, ducted to the containment base.
+for x, z in ((0, -0.58), (-0.55, 0.15), (0.55, 0.15)):
+    H.append(box((0.34, 0.07, 0.34), (x, 0.71, z), GM_D, bevel=0.008))
+    H.extend(cooling_fan(x, 0.75, z, 0.19))
+    H.append(beam((x, 0.77, z), (x * 0.5, 0.74, z * 0.5), 0.09, 0.09, CONCRETE))
+
+# Louvred generators flanking the entrance, with exhaust stacks and fuel lines.
+for s in (-1, 1):
+    x, z = s * 0.88, 0.52
+    H.extend([
+        box((0.20, 0.46, 0.32), (x, 0.37, z), GM_D, bevel=0.012),
+        box((0.22, 0.05, 0.34), (x, 0.615, z), T_DARK, bevel=0.008),
+        box((0.16, 0.03, 0.26), (x, 0.645, z), GM_L, bevel=0.005),
+        cyl(0.032, 0.038, 0.16, 8, (x - s * 0.05, 0.73, z - 0.08), GM_D),
+        cyl(0.045, 0.045, 0.02, 8, (x - s * 0.05, 0.815, z - 0.08), GM_L),
+        light((x + s * 0.06, 0.66, z + 0.10), 0.03),
+        cyl(0.022, 0.022, 0.38, 8, (x - s * 0.11, 0.19, z + 0.10), CONCRETE),
+        cyl(0.028, 0.028, 0.03, 8, (x - s * 0.11, 0.28, z + 0.10), STEEL),
+        box((0.14, 0.05, 0.08), (x, 0.115, z - 0.11), GM_D, bevel=0.004),
+        box((0.14, 0.05, 0.08), (x, 0.115, z + 0.11), GM_D, bevel=0.004),
+    ])
+    for j in range(5):
+        H.append(box((0.012, 0.035, 0.24), (x + s * 0.104, 0.26 + j * 0.075, z), STEEL, bevel=0, rot=(0, 0, 0.55)))
+
+# Team-colour apron strips, readable from directly above.
+H.extend(pair_box((0.10, 0.024, 0.36), (0.88, 0.145, 0), T_MAIN, bevel=0.005))
+H.append(box((0.36, 0.024, 0.10), (0, 0.145, -0.88), T_MAIN, bevel=0.005))
 
 join(H, "hull", ao=(0.24, 0.32))
 export_building("tech-lab")
