@@ -108,6 +108,23 @@ for z, hexc, w in ((-0.36, a.T_MAIN, 1.8), (-0.12, a.GM_D, 0.8), (0.12, a.GM_D, 
     bpy.ops.object.transform_apply(scale=True)
     H.append(a._finish(o, hexc, (0, Y, z), (0, 0, 0), 0))
 
+# restrained armour ribs between the existing bands, riding the envelope
+for z, w in ((-0.50, 0.55), (-0.24, 0.6), (0.0, 0.6), (0.24, 0.6), (0.50, 0.55)):
+    bpy.ops.mesh.primitive_torus_add(major_radius=RX * rad(z) + 0.004, minor_radius=0.007,
+                                     major_segments=18, minor_segments=5)
+    o = bpy.context.object
+    o.rotation_euler = a._AXIS_Z.to_euler()  # ring around the game z axis
+    bpy.ops.object.transform_apply(rotation=True)
+    o.scale = (1.0, w, RY / RX)  # blender y = game z (rib width), blender z = game y (flatten)
+    bpy.ops.object.transform_apply(scale=True)
+    H.append(a._finish(o, a.GM_D, (0, Y, z), (0, 0, 0), 0))
+
+# longitudinal hull seams on the flanks, following the envelope taper
+for z_mid in (-0.27, -0.09, 0.09, 0.27):
+    slope = RX * (-(z_mid / L ** 2) / rad(z_mid))  # dx/dz of the envelope at this station
+    H.extend(a.pair_box((0.012, 0.012, 0.19), (RX * rad(z_mid) - 0.004, Y, z_mid), a.GM_D,
+                        bevel=0, rot=(0, math.atan(slope), 0)))
+
 # the team stripe along the spine: b.fuselage over sections riding the envelope crown
 H.append(hull_shell([(z, 0.03, Y + RY * rad(z) + 0.004 - 0.03, Y + RY * rad(z) + 0.004)
                      for z in (-0.5, -0.36, -0.15, 0.05, 0.25, 0.42, 0.54)], a.T_MAIN))
@@ -115,6 +132,9 @@ H.append(hull_shell([(z, 0.03, Y + RY * rad(z) + 0.004 - 0.03, Y + RY * rad(z) +
 # nose sensor ball and the fore light
 H.append(a.sphere(0.05, (0, Y, -L + 0.02), a.GM_D, w=8, h=5))
 H.append(a.light((0, Y, -L - 0.03), 0.024))
+_crown35 = Y + RY * rad(0.35)
+H.append(a.cyl(0.003, 0.004, 0.09, 6, (0, _crown35 + 0.025, 0.35), a.GM_D))
+H.append(a.sphere(0.008, (0, _crown35 + 0.07, 0.35), a.AMBER, w=6, h=4))
 
 # cruciform tail fins (up, down, out both sides) and a nav light on each side tip
 fin = ((0.1, 0.4), (0.3, 0.56), (0.3, 0.68), (0.02, 0.64))
@@ -131,6 +151,25 @@ for z in (-0.1, 0.0, 0.1):
     H.append(a.tube(0.022, 0.1, 8, (0, Y - RY - 0.075, z), a.GM_D))
     H.append(a.sphere(0.022, (0, Y - RY - 0.075, z - 0.05), a.T_MAIN, w=6, h=4))
 
+# reinforced gondola: hull collar, end bulkheads, framed viewing ports and side rails
+H.append(a.box((0.10, 0.03, 0.26), (0, Y - RY + 0.003, 0), a.GM_L, bevel=0.008))
+for z in (-0.175, 0.175):
+    H.append(a.box((0.15, 0.09, 0.018), (0, Y - RY - 0.02, z), a.GM_L, bevel=0.006))
+    if z < 0:
+        H.append(a.box((0.06, 0.02, 0.008), (0, Y - RY - 0.01, z - 0.013), a.AMBER, bevel=0))
+    else:
+        H.append(a.box((0.06, 0.02, 0.008), (0, Y - RY - 0.01, z + 0.013), a.T_DARK, bevel=0))
+H.extend(a.pair_box((0.008, 0.006, 0.26), (0.068, Y - RY - 0.01 + 0.013, 0), a.GM_D, bevel=0))
+H.extend(a.pair_box((0.008, 0.006, 0.26), (0.068, Y - RY - 0.01 - 0.013, 0), a.GM_D, bevel=0))
+for z in (-0.08, 0.0, 0.08):
+    H.extend(a.pair_box((0.008, 0.026, 0.012), (0.068, Y - RY - 0.01, z), a.GM_D, bevel=0))
+H.extend(a.pair_box((0.018, 0.025, 0.30), (0.072, Y - RY - 0.035, 0), a.GM_D, bevel=0.006))
+for z in (-0.12, 0.12):
+    H.extend(a.pair_box((0.02, 0.09, 0.03), (0.055, Y - RY + 0.06, z), a.GM_D, bevel=0.004))
+# short belly keels fore and aft of the gondola, riding the envelope underside
+for z in (-0.31, 0.31):
+    H.append(a.box((0.034, 0.016, 0.10), (0, Y - RY * rad(z) + 0.002, z), a.GM_D, bevel=0))
+
 # two engine pods on outriggers with team cowlings, spinners and prop pivots behind them
 for s in (1, -1):
     x = s * 0.35
@@ -139,6 +178,22 @@ for s in (1, -1):
     H.append(a.tube(0.042, 0.17, 8, (x, y, 0.14), a.GM))
     H.append(a.tube(0.045, 0.03, 8, (x, y, 0.08), a.T_MAIN))
     H.append(a.cone(0.03, 0.04, 6, (x, y, 0.24), a.GM_D, rot=(math.pi / 2, 0, 0)))
+    # intake lip with recessed dark mouth and grille bars, crown slats, team/rear bands
+    H.append(a.tube(0.044, 0.014, 10, (x, y, 0.068), a.GM_D))
+    H.append(a.tube(0.034, 0.01, 10, (x, y, 0.066), a.TRACK))
+    H.append(a.box((0.01, 0.076, 0.01), (x, y, 0.061), a.GM_L, bevel=0))
+    for dx in (-0.02, 0.02):
+        H.append(a.box((0.01, 0.068, 0.01), (x + dx, y, 0.061), a.GM_L, bevel=0))
+    for sz in (0.082, 0.102, 0.122):
+        H.append(a.box((0.04, 0.006, 0.012), (x, y + 0.04, sz), a.GM_D, bevel=0))
+    H.append(a.box((0.006, 0.014, 0.06), (x + s * 0.043, y, 0.11), a.GM_D, bevel=0))
+    H.append(a.tube(0.044, 0.018, 10, (x, y, 0.16), a.T_MAIN))
+    H.append(a.tube(0.046, 0.014, 10, (x, y, 0.21), a.GM_D))
+    H.append(a.box((0.008, 0.032, 0.07), (x, y + 0.049, 0.15), a.GM_D, bevel=0.003))
+    # angled exhaust tube out of the outer flank, embedded root -> tip, dark mouth disk
+    H.append(a.tube(0.011, 0.07, 8, (x + s * 0.047, y - 0.024, 0.208), a.GM_D, rot=(0.45, 0, 0)))
+    H.append(a.tube(0.013, 0.016, 8, (x + s * 0.056, y - 0.035, 0.235), a.GM_L, rot=(0.45, 0, 0)))
+    H.append(a.tube(0.009, 0.004, 8, (x + s * 0.058, y - 0.037, 0.242), a.TRACK, rot=(0.45, 0, 0)))
 
 hull = a.join(H, "hull", ao=(0.07, 0.15))
 
