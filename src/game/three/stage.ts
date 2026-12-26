@@ -55,32 +55,32 @@ interface Look {
 const LOOKS: Record<Biome, Look> = {
   temperate: {
     bg: 0x0b100c, sky: 0xbccfff, ground: 0x767764, hemi: 0.66, sun: 0xffeed0, sunI: 4.05, exposure: 1.06, reflection: 0.27,
-    shade: 0.66, penumbra: 2.2, haze: 0x27384e, hazeK: 0.0034,
+    shade: 0.84, penumbra: 2.2, haze: 0x27384e, hazeK: 0.0034,
     sunGlow: 0x9d7f5c, cloud: 0x1b2637, stars: 0.6, grade: [0x0d1826, 0x241a10, 0xb9906a],
     fog: { shroud: 0x0b1219, wisp: 0x1c2a35, memory: [0.86, 0.96, 1.12], cloud: [1, 0.92, 0.8] }
   },
   desert: {
     bg: 0x15110b, sky: 0xc7ddff, ground: 0xb09060, hemi: 0.62, sun: 0xffe4b8, sunI: 4.15, exposure: 1.05, reflection: 0.22,
-    shade: 0.7, penumbra: 2.2, haze: 0x4a3a28, hazeK: 0.0042,
+    shade: 0.87, penumbra: 2.2, haze: 0x4a3a28, hazeK: 0.0042,
     sunGlow: 0xc79968, cloud: 0x392f24, stars: 0.42, grade: [0x1a1a22, 0x2a1c0e, 0xd8a86a],
     fog: { shroud: 0x16130f, wisp: 0x342e27, memory: [1.06, 0.97, 0.84], cloud: [1, 0.9, 0.78] }
   },
   arctic: {
     bg: 0x10161e, sky: 0xbaccff, ground: 0xa8b4c4, hemi: 0.64, sun: 0xf7f4ff, sunI: 4.0, exposure: 1.06, reflection: 0.33,
-    shade: 0.6, penumbra: 2.4, haze: 0x54688a, hazeK: 0.0045,
+    shade: 0.75, penumbra: 2.4, haze: 0x54688a, hazeK: 0.0045,
     sunGlow: 0xa9bcd6, cloud: 0x35445e, stars: 0.75, grade: [0x101c2e, 0x1b2433, 0xa9c4e8],
     fog: { shroud: 0x0c1420, wisp: 0x21334a, memory: [0.88, 0.97, 1.14], cloud: [1, 0.9, 0.72] }
   },
   volcanic: {
     bg: 0x120b0a, sky: 0xb1b8da, ground: 0x805643, hemi: 0.66, sun: 0xffd2b0, sunI: 4.1, exposure: 1.06, reflection: 0.2,
-    shade: 0.62, penumbra: 2.2, haze: 0x54301f, hazeK: 0.0050,
+    shade: 0.77, penumbra: 2.2, haze: 0x54301f, hazeK: 0.0050,
     sunGlow: 0xd06a34, cloud: 0x291915, stars: 0.85, grade: [0x1c1016, 0x2c1408, 0xe08048],
     fog: { shroud: 0x141012, wisp: 0x302727, memory: [1.1, 0.94, 0.86], cloud: [1, 1, 1] }
   },
-  // high noon over the reef: a white-gold sun, cool sea-glass bounce light, a night-ocean shroud
+  // afternoon over the reef: a white-gold sun, cool sea-glass bounce light, a night-ocean shroud
   tropical: {
     bg: 0x05202b, sky: 0xc4ecff, ground: 0x9cc4b0, hemi: 0.62, sun: 0xfff6e2, sunI: 4.15, exposure: 1.04, reflection: 0.3,
-    shade: 0.66, penumbra: 2.2, haze: 0x2e6b78, hazeK: 0.0036,
+    shade: 0.84, penumbra: 2.2, haze: 0x2e6b78, hazeK: 0.0036,
     sunGlow: 0xc7b183, cloud: 0x1f4b58, stars: 0.35, grade: [0x06222e, 0x123024, 0xe0c896],
     fog: { shroud: 0x061a20, wisp: 0x15363c, memory: [0.84, 1.0, 1.1], cloud: [1, 0.93, 0.8] }
   }
@@ -305,6 +305,10 @@ class Sky {
   }
 
   /** Stars, drifting haze and the cloud strips: the first thing to go when the frame runs short. */
+  get detailed(): boolean {
+    return this.u.uDetail.value === 1;
+  }
+
   detail(on: boolean): void {
     this.u.uDetail.value = on ? 1 : 0;
     for (const m of this.clouds) m.visible = on;
@@ -400,15 +404,20 @@ const rgba = (hex: number, a: number) =>
 
 /**
  * Direction the sunlight comes FROM: north-west (the painted art's upper-left
- * light), ~48° up — low enough that units cast a shadow you can see at phone size.
+ * light), ~34° up — low enough that units cast a shadow you can see at phone size.
  */
-export const SUN_DIR = new THREE.Vector3(-0.62, 0.92, -0.55).normalize();
+export const SUN_DIR = new THREE.Vector3(-0.85, 0.69, -0.54).normalize();
 
 /**
  * The tone curve the game's plain path renders with, for the asset page (models.html) to match:
  * a model judged under Neutral reads brighter and flatter than it does in the real frame.
  */
 export const GAME_TONE = { mapping: THREE.ACESFilmicToneMapping, exposure: 1.05 };
+
+/** Supersample standard displays, with a 4K pixel budget for high-density screens. */
+export function hdPixelRatio(width: number, height: number, dpr: number): number {
+  return Math.min(2, Math.max(1.5, dpr), Math.sqrt((3840 * 2160) / (width * height)));
+}
 
 export class Stage {
   readonly renderer: THREE.WebGLRenderer;
@@ -429,6 +438,7 @@ export class Stage {
   private pen = 1.7;
   /** Adaptive resolution: the 3D view's current pixel ratio and the controller's state. */
   private ratio: number;
+  private autoSettings?: { ratio: number; shadows: boolean; size: number; sky: boolean };
   private ema = 16;
   private slowFor = 0;
   private slowFrames = 0;
@@ -485,8 +495,8 @@ export class Stage {
     // enough to float the sample off the ground it lies on (no acne on the terrain, and clear of
     // the kernel's own spread), little enough that a tank's shadow still starts at its tracks
     // (no peter-panning)
-    sun.shadow.bias = -0.00035;
-    sun.shadow.normalBias = 0.08;
+    sun.shadow.bias = -0.00018;
+    sun.shadow.normalBias = 0.036;
     sun.shadow.camera.near = 1;
     sun.shadow.camera.far = 140;
     this.scene.add(sun, sun.target);
@@ -520,6 +530,15 @@ export class Stage {
     return this.renderer.domElement;
   }
 
+  /** HUD portrait export needs a solid black or white backdrop to recover alpha. */
+  setStudioBackground(color: string): void {
+    this.sky.group.visible = false;
+    this.gradeEl.style.display = "none";
+    this.canvas.style.filter = "none";
+    this.scene.fog = null;
+    this.scene.background = new THREE.Color(color);
+  }
+
   setBiome(b: Biome): void {
     const l = LOOKS[b];
     this.scene.background = new THREE.Color(l.bg);
@@ -550,6 +569,10 @@ export class Stage {
   resize(): void {
     const w = this.parent.clientWidth || window.innerWidth;
     const h = this.parent.clientHeight || window.innerHeight;
+    if (this.hd) {
+      this.ratio = hdPixelRatio(w, h, this.dpr);
+      if (this.renderer.getPixelRatio() !== this.ratio) this.renderer.setPixelRatio(this.ratio);
+    }
     this.renderer.setSize(w, h, false);
     this.post?.setSize(w, h, this.ratio);
     this.rig.setViewport(w, h);
@@ -574,6 +597,34 @@ export class Stage {
     for (const p of this.renderer.info.programs ?? []) p.getUniforms();
   }
 
+  get hd(): boolean {
+    return this.autoSettings !== undefined;
+  }
+
+  /** Local to this match. Switching back resumes the adaptive settings that were in use. */
+  setHD(enabled: boolean): void {
+    if (enabled === this.hd) return;
+    const saved = this.autoSettings;
+    if (saved) {
+      this.autoSettings = undefined;
+      this.setShadowSize(saved.size);
+      this.setShadows(saved.shadows);
+      this.sky.detail(saved.sky);
+      this.setRatio(saved.ratio);
+    } else {
+      this.autoSettings = {
+        ratio: this.ratio, shadows: this.renderer.shadowMap.enabled,
+        size: this.sun.shadow.mapSize.x, sky: this.sky.detailed
+      };
+      this.setShadowSize(2048);
+      this.setShadows(true);
+      this.sky.detail(true);
+      this.resize();
+    }
+    this.slowFor = this.slowFrames = this.fastFor = 0;
+    this.settle = 1500;
+  }
+
   /**
    * Adaptive resolution. Fed every frame's real interval: when the view runs
    * slow for a while, the 3D canvas renders fewer pixels (fill cost scales
@@ -582,6 +633,7 @@ export class Stage {
    * the resolution creeps back up. The HUD and overlay stay crisp.
    */
   adapt(frameMs: number): void {
+    if (this.hd) return;
     const ms = Math.min(1500, Math.max(1, frameMs));
     this.ema += (ms - this.ema) * 0.2;
     this.settle = Math.max(0, this.settle - ms);
@@ -620,11 +672,7 @@ export class Stage {
       this.setRatio(Math.max(1, this.ratio * k));
       if (this.ratio <= 1.01) this.sky.detail(false); // at 1× the sky's noise is pure fill cost
     } else if (this.renderer.shadowMap.enabled && shadow.mapSize.x > 1024) {
-      shadow.mapSize.set(1024, 1024);
-      this.applyPenumbra(); // fewer texels, so the soft edge keeps the same width in world units
-      shadow.map?.dispose();
-      shadow.map = null;
-      this.shadowHalf = 0;
+      this.setShadowSize(1024);
     } else if (this.renderer.shadowMap.enabled) this.setShadows(false);
     else if (this.ratio > 0.5) this.setRatio(Math.max(0.5, this.ratio * k));
   }
@@ -636,7 +684,18 @@ export class Stage {
     this.ema = 30;
   }
 
+  private setShadowSize(size: number): void {
+    const shadow = this.sun.shadow;
+    if (shadow.mapSize.x === size) return;
+    shadow.mapSize.set(size, size);
+    this.applyPenumbra();
+    shadow.map?.dispose();
+    shadow.map = null;
+    this.shadowHalf = 0;
+  }
+
   private setShadows(on: boolean): void {
+    if (this.renderer.shadowMap.enabled === on) return;
     this.renderer.shadowMap.enabled = on;
     this.sun.castShadow = on;
     this.scene.traverse((o) => {

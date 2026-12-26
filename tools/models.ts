@@ -36,9 +36,9 @@ import { UNITS } from "../src/sim/balance";
 import type { Faction, UnitKind } from "../src/sim/types";
 
 // Blender models replace the procedural ones (as in the game, src/game/assets.ts)
-await loadGlbModels(invalidateGlb, "../"); // (this page lives in tools/)
-
 const q = new URLSearchParams(location.search);
+const icon = q.get("icon");
+await loadGlbModels(invalidateGlb, "../", icon ?? undefined);
 const stage = new Stage(document.getElementById("game")!, Math.min(2, devicePixelRatio));
 stage.setBiome((q.get("biome") as "temperate") ?? "temperate");
 const plate = new THREE.Mesh(new THREE.PlaneGeometry(40, 34), new THREE.MeshLambertMaterial({ color: 0x5b6b3a }));
@@ -47,7 +47,6 @@ plate.position.set(9, 0, 2);
 plate.receiveShadow = true;
 stage.scene.add(plate);
 
-const icon = q.get("icon");
 /** ?turn=rad: a portrait's model turned clockwise (seen from above) from its resting pose. */
 const turn = Number(q.get("turn") ?? 0);
 /** ?head=rad: a turret or radar head turned clockwise on its mount (the Radar's dish faces the viewer so). */
@@ -152,7 +151,7 @@ facs.forEach((f, fi) => {
       iconRoot = u.root;
     }
     plate.visible = false;
-    stage.scene.background = new THREE.Color(q.get("bg") ?? "#000000");
+    stage.setStudioBackground(q.get("bg") ?? "#000000");
     return;
   }
   if (only === "goliath") {
@@ -392,15 +391,19 @@ const loop = () => {
   if (freeze === null && anim !== "still") at(now + Math.min(50, t - last));
   last = t;
   stage.render();
-  requestAnimationFrame(loop);
+  if (!icon || freeze === null) requestAnimationFrame(loop);
 };
 loop();
-addEventListener("resize", () => stage.resize());
+addEventListener("resize", () => {
+  stage.resize();
+  if (iconRoot && q.get("zoom") === null) frameIcon(iconRoot);
+  if (icon && freeze !== null) stage.render();
+});
 const gallery = {
   at,
   background(hex: string): void {
     if (!icon) return;
-    stage.scene.background = new THREE.Color(hex);
+    stage.setStudioBackground(hex);
     stage.render();
   }
 };

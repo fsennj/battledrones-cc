@@ -19,12 +19,13 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GantryView, type GoliathHost } from "./game/render/goliath";
 import {
-  buildingDef, chuteGeometry, CRAWLER_LEGS, crateDef, instance, modelMesh, rubbleGeometry, unitDef, unitScale, uplinkDef
+  buildingDef, chuteGeometry, CRAWLER_LEGS, crateDef, instance, invalidateGlb, modelMesh, rubbleGeometry, unitDef, unitScale, uplinkDef
 } from "./game/three/models";
+import { loadGlbModels } from "./game/three/glb-models";
 import { GoliathRig, type GoliathGun, type GoliathPose } from "./game/three/goliath";
 import { baySeats, SquadRig, type BotKind } from "./game/three/infantry";
 import { discMat, fowUniforms, glowMat, setVariant } from "./game/three/materials";
-import { SUN_DIR } from "./game/three/stage";
+import { GAME_TONE, SUN_DIR } from "./game/three/stage";
 import { discTexture } from "./game/three/textures";
 import { Ease } from "./game/three/tween";
 import { HOVER_H } from "./game/three/view";
@@ -660,8 +661,8 @@ try {
 }
 const scene = new THREE.Scene();
 // lit as on a temperate map (stage.ts LOOKS): mostly sun, a sky/ground fill and a little studio environment
-const hemi = new THREE.HemisphereLight(0xc6d8ff, 0x8a8a6a, 1.45);
-const sun = new THREE.DirectionalLight(0xfff0d8, 3.7);
+const hemi = new THREE.HemisphereLight(0xc6d8ff, 0x8a8a6a, 0.94);
+const sun = new THREE.DirectionalLight(0xffeed0, 4.05);
 sun.castShadow = true;
 sun.shadow.mapSize.set(1024, 1024);
 sun.shadow.bias = -0.0004;
@@ -670,7 +671,8 @@ sun.shadow.radius = 3;
 scene.add(hemi, sun, sun.target);
 if (renderer) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMapping = GAME_TONE.mapping;
+  renderer.toneMappingExposure = GAME_TONE.exposure;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.setClearColor(0x000000, 0);
@@ -710,7 +712,7 @@ function padTextures(): [THREE.CanvasTexture, THREE.CanvasTexture] {
 installCatalogLanguage();
 const [GRID, FADE] = padTextures();
 
-const dpr = Math.min(2, window.devicePixelRatio || 1);
+const dpr = Math.min(2, Math.max(matchMedia("(pointer: coarse)").matches ? 1 : 1.5, window.devicePixelRatio || 1));
 let comparison=true;
 try { comparison=localStorage.getItem("battledrones.catalog.scale")!=="solo"; } catch { /* Storage is optional. */ }
 const modeSwitch=document.querySelector<HTMLElement>("#model-scale-mode")!;
@@ -833,7 +835,7 @@ class Viewer {
     const sphere=this.composition;
     const vf=THREE.MathUtils.degToRad(this.camera.fov/2);
     const hf=Math.atan(Math.tan(vf)*aspect);
-    const direction=new THREE.Vector3(.39,.56,-.92).normalize();
+    const direction=comparison ? new THREE.Vector3(.39,.56,-.92).normalize() : new THREE.Vector3(.74,.49,-.87).normalize();
     const right=new THREE.Vector3().crossVectors(this.camera.up,direction).normalize();
     const up=new THREE.Vector3().crossVectors(direction,right);
     let distance=.15;
@@ -843,7 +845,7 @@ class Viewer {
       distance=Math.max(distance,depth+Math.abs(delta.dot(right))/Math.tan(hf),
         depth+Math.abs(delta.dot(up))/Math.tan(vf));
     }
-    const d=distance*1.15;
+    const d=distance*(comparison ? 1.15 : 1.07);
     this.controls.target.copy(sphere.center);
     this.camera.position.copy(sphere.center).addScaledVector(direction,d);
     this.camera.near=Math.min(.05,d/1000);
@@ -1060,10 +1062,21 @@ showTab(location.hash);
 if (renderer) {
   const r = renderer;
   const viewers = new Map<Element, Viewer>();
-  const startedStudies = new WeakSet<Element>();
+  const started = new WeakSet<Element>();
+  async function loadViewer(el: HTMLElement): Promise<void> {
+    const kind = el.dataset.kind!;
+    if (Object.hasOwn(STUDIES, kind)) {
+      const study = await loadStudy(kind);
+      addViewer(el, () => study);
+    } else {
+      await loadGlbModels(invalidateGlb, import.meta.env.BASE_URL, kind);
+      addViewer(el, (f, glows) => makeModel(kind as UnitKind | SiteKind, f, glows));
+    }
+  }
   function addViewer(el: HTMLElement, make: (faction: Faction, glows: Glows) => Model): void {
     const viewer = new Viewer(make, el.querySelector("canvas")!, el.querySelector(".controls")!);
     viewers.set(el, viewer);
+    seen.unobserve(el);
     seen.observe(el);
     el.querySelector(".controls")!.addEventListener("click", (e) => {
       const act = (e.target as HTMLElement).closest("button")?.dataset.act;
@@ -1080,12 +1093,9 @@ if (renderer) {
           continue;
         }
         const el = e.target as HTMLElement;
-        if (!e.isIntersecting || startedStudies.has(el)) continue;
-        startedStudies.add(el);
-        void loadStudy(el.dataset.kind!).then(model => {
-          seen.unobserve(el);
-          addViewer(el, () => model);
-        }).catch(() => {
+        if (!e.isIntersecting || started.has(el)) continue;
+        started.add(el);
+        void loadViewer(el).catch(() => {
           seen.unobserve(el);
           el.innerHTML = '<p class="nogl">'+tr('Das 3D-Modell konnte nicht geladen werden.','The 3D model could not be loaded.')+'</p>';
         });
@@ -1093,11 +1103,7 @@ if (renderer) {
     },
     { rootMargin: "100px" }
   );
-  for (const el of document.querySelectorAll<HTMLElement>(".viewer")) {
-    const kind = el.dataset.kind!;
-    if (Object.hasOwn(STUDIES, kind)) seen.observe(el);
-    else addViewer(el, (f, glows) => makeModel(kind as UnitKind | SiteKind, f, glows));
-  }
+  for (const el of document.querySelectorAll<HTMLElement>(".viewer")) seen.observe(el);
   let last = performance.now();
   const loop = (now: number) => {
     const dt = Math.min(0.05, (now - last) / 1000);

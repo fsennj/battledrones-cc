@@ -126,7 +126,7 @@ const ROCK_TINT_LUM = 0.5;
 const LOOK: Record<Biome, BiomeLook> = {
   temperate: {
     shallow: 0x4fa8b8, deep: 0x123f5c, liquid: 0, rock: 0x7c7b77, bridge: 0x8a7a64, steel: false, detail: [0.22, 2.6, 0.55],
-    grade: [0.88, 0.90, 0.76, 0.36],
+    grade: [0.76, 0.81, 0.64, 0.26],
     stone: { wall: 5, crag: 4, contrast: 1.5, lift: 1.15, foot: 0.35, rough: 0.75 }
   },
   desert: {
@@ -148,7 +148,7 @@ const LOOK: Record<Biome, BiomeLook> = {
   tropical: {
     shallow: 0x46e0d2, deep: 0x0b6f86, abyss: 0x062a48, farSea: true, liquid: 0, rock: 0xb4b0a2, bridge: 0x8a735a, steel: false,
     detail: [0.2, 2.8, 0.6],
-    grade: [0.94, 0.94, 0.82, 0.28],
+    grade: [0.78, 0.78, 0.65, 0.19],
     stone: { wall: 4.5, crag: 3.5, contrast: 1.4, lift: 1.2, foot: 0.5, rough: 0.85 }
   }
 };

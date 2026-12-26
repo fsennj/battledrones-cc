@@ -3,7 +3,7 @@ import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from lib import _finish
-from building_detail import CONCRETE, RECESS, STEEL, beam, export_building, grille, threshold
+from building_detail import CONCRETE, RECESS, STEEL, beam, cooling_fan, export_building, grille, threshold
 
 
 def dome(radius, base):
@@ -15,7 +15,7 @@ def dome(radius, base):
         mesh.verts.remove(vertex)
     mesh.to_mesh(obj.data)
     mesh.free()
-    return _finish(obj, STEEL, (0, base, 0), (0, 0, 0), 0, grade=0.35)
+    return _finish(obj, 0x597475, (0, base, 0), (0, 0, 0), 0, grade=0.35)
 
 
 H = [
@@ -23,17 +23,31 @@ H = [
     octo(2.86, 2.86, 0.045, 0, (0, 0.145, 0), CONCRETE),
     box((2.29, 0.41, 2.29), (0, 0.367, 0), GM, 0.05, taper=0.05),
     box((2.24, 0.08, 2.24), (0, 0.571, 0), RECESS, 0.018),
-    octo(2.16, 2.16, 0.046, 0.025, (0, 0.62, 0), GM_L),
+    octo(2.16, 2.16, 0.046, 0.025, (0, 0.62, 0), 0x807E6F),
 ]
 
 # Broad team shoulders and raised walkways surround the dome.
 for side in (-1, 1):
-    H.append(box((0.26, 0.052, 1.34), (side * 0.91, 0.646, 0), T_MAIN, 0.009))
+    H.append(box((0.26, 0.052, 1.34), (side * 0.91, 0.646, 0), GM_D, 0.009))
+    for i in range(-2, 3):
+        H.append(box((0.269, 0.038, 0.246), (side * 0.907, 0.688, i * 0.26),
+                     T_MAIN if abs(i) == 2 else 0x96917B, 0.006))
+    H.extend(cooling_fan(side * 0.91, 0.727, 0, 0.149))
+    for z in (-0.26, 0.26):
+        H.extend(grille(side * 0.91, 0.714, z, 0.2, 0.17, 4))
+    # Safety rails run between the observation towers.
+    for z in (-0.62, 0, 0.62):
+        H.append(box((0.024, 0.154, 0.024), (side * 1.092, 0.695, z), GM_D, 0))
+    H.append(box((0.025, 0.021, 1.28), (side * 1.092, 0.775, 0), HAZ, 0))
     H.append(box((0.04, 0.034, 1.18), (side * 1.06, 0.681, 0), T_DARK, 0.004))
-    H.append(box((1.34, 0.052, 0.26), (0, 0.646, side * 0.91), T_MAIN, 0.009))
+    H.append(box((1.34, 0.052, 0.26), (0, 0.646, side * 0.91), GM_D, 0.009))
+    for i in range(-1, 2):
+        H.append(box((0.271, 0.041, 0.234), (i * 0.284, 0.688, side * 0.91),
+                     T_MAIN if i == 0 else 0x96917B, 0.006))
+    H.extend(threshold(0, 0.712, side * 1.038, 0.82, 0.045, 8))
     H.append(box((1.18, 0.034, 0.04), (0, 0.681, side * 1.06), T_DARK, 0.004))
     for x in (-0.54, 0.54):
-        H.extend(grille(x, 0.665, side * 0.9, 0.21, 0.14, 3))
+        H.extend(grille(x, 0.682, side * 0.9, 0.21, 0.14, 3))
 
 # Armoured security towers with raised observation rooms and independent service hatches.
 for sx in (-1, 1):
@@ -46,8 +60,12 @@ for sx in (-1, 1):
             drum(0.257, 0.29, 0.11, 8, (x, 0.742, z), RECESS, 0.012),
             cyl(0.28, 0.28, 0.048, 8, (x, 0.803, z), AMBER, grade=0),
             drum(0.32, 0.255, 0.095, 8, (x, 0.869, z), T_MAIN, 0.021),
-            cyl(0.126, 0.142, 0.04, 8, (x, 0.925, z), GM_D),
-            light((x, 0.954, z), 0.055),
+            cyl(0.201, 0.211, 0.04, 8, (x, 0.925, z), GM_D),
+            drum(0.176, 0.145, 0.068, 8, (x, 0.966, z), 0x908C76, 0.006),
+            box((0.18, 0.049, 0.126), (x, 1.012, z), RECESS, 0.007),
+            box((0.134, 0.029, 0.018), (x, 1.014, z + sz * 0.069), AMBER, 0),
+            cyl(0.029, 0.034, 0.17, 8, (x + sx * 0.16, 0.989, z), GM_D),
+            light((x + sx * 0.16, 1.091, z), 0.045),
             box((0.14, 0.26, 0.033), (x, 0.24, z + sz * 0.289), T_DARK, 0.008),
             box((0.03, 0.1, 0.21), (x + sx * 0.268, 0.52, z), GM_D, 0.006),
         ])

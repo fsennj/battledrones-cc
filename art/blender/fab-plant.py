@@ -2,7 +2,7 @@
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
-from building_detail import CONCRETE, RECESS, STEEL, beam, export_building, grille, marking, rim, threshold
+from building_detail import CONCRETE, RECESS, STEEL, beam, cooling_fan, export_building, marking, rim, threshold
 
 H = [
     octo(1.94, 1.94, 0.115, 0.035, (0, 0.0575, 0), GM_D),
@@ -22,10 +22,15 @@ for i in range(3):
     centre = (back + front) / 2
     for j in range(4):
         x = (j - 1.5) * 0.405
-        color = STEEL if (i + j) % 3 == 0 else GM_L
+        color = 0x9C957E if (i + j) % 3 == 0 else 0x797664
         H.append(box((0.398, 0.033, 0.461), (x, 0.826, centre), color, 0.006, rot=(pitch, 0, 0)))
-        H.append(box((0.324, 0.108, 0.022), (x, 0.82, front + 0.009), AMBER,
-                     0.004, grade=0))
+        for offset in (-0.126, 0, 0.126):
+            H.append(box((0.014, 0.021, 0.406), (x + offset, 0.848, centre), CONCRETE,
+                         0, rot=(pitch, 0, 0)))
+        H.append(box((0.324, 0.108, 0.022), (x, 0.82, front + 0.009), 0x344946, 0.004))
+        for offset in (-0.108, 0, 0.108):
+            H.append(box((0.089, 0.057, 0.012), (x + offset, 0.835, front + 0.022),
+                         AMBER if i == 2 else 0x839D98, 0, grade=0))
         H.append(box((0.042, 0.152, 0.026), (x + 0.2, 0.818, front + 0.02), GM_D, bevel=0))
     H.append(box((1.71, 0.043, 0.057), (0, 0.914, front + 0.006), T_MAIN, 0.008))
     H.append(box((1.62, 0.011, 0.021), (0, 0.937, front + 0.006), T_LIGHT, bevel=0))
@@ -65,12 +70,25 @@ for x, z, stack_top in ((0.60, -0.66, 1.412), (0.34, -0.68, 1.25)):
     H.extend([
         cyl(0.124, 0.137, 0.07, 12, (x, 0.9, z), GM_D),
         drum(0.092, 0.076, stack_top - 0.9, 12, (x, (stack_top + 0.9) / 2, z), GM, 0.005),
-        cyl(0.105, 0.093, 0.052, 12, (x, stack_top - 0.082, z), T_DARK),
+        cyl(0.105, 0.093, 0.052, 12, (x, stack_top - 0.082, z), 0xB97534),
+        cyl(0.101, 0.097, 0.032, 12, (x, stack_top - 0.146, z), STEEL),
+        cyl(0.112, 0.112, 0.03, 12, (x, 0.985, z), GM_D),
         cyl(0.106, 0.092, 0.029, 12, (x, stack_top - 0.019, z), RECESS),
         rim(0.066, 0.108, stack_top, STEEL, centre=(x, z), steps=12),
         cyl(0.053, 0.053, 0.006, 12, (x, stack_top - 0.003, z), EXHAUST, grade=0),
     ])
-H.extend(grille(0.34, 0.897, -0.11, 0.27, 0.17, 4))
+H.append(box((0.68, 0.092, 0.329), (0.36, 0.916, -0.179), GM_D, 0.011))
+for x in (0.202, 0.518):
+    H.extend(cooling_fan(x, 0.98, -0.179, 0.14))
+# Steam pipes run on saddles over each roof ridge and return into the boiler room.
+for z in (-0.41, 0.02, 0.45):
+    H.append(box((0.231, 0.054, 0.069), (-0.32, 0.944, z), GM_D, 0.006))
+for x in (-0.37, -0.27):
+    H.append(tube(0.034, 1.226, 8, (x, 0.987, -0.163), 0xAF7341))
+    for z in (-0.776, 0.45):
+        H.append(cyl(0.039, 0.039, 0.27, 8, (x, 0.882, z), 0xAF7341))
+    for z in (-0.41, 0.02, 0.45):
+        H.append(tube(0.044, 0.05, 8, (x, 0.987, z), GM_D))
 
 # Overhead service crane, with an open truss, trolley, cable and a suspended hook block.
 x = -0.64

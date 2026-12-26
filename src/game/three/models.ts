@@ -1673,6 +1673,8 @@ export function unitDef(kind: UnitKind, f: Faction): ModelDef {
     const rotor = g.rotor && paint(g.rotor);
     const hull = paint(g.hull);
     const turret = g.turret ? paint(g.turret) : d.turret;
+    // These meshes already include the rails, lamps and armour around the turret.
+    if (kind === "stinger" || kind === "mastodon") return { ...d, hull, turret };
     // Fit the extra armour, lamps and rails onto the shipped model's own skin.
     const hb = partB();
     unitDress(kind, TEAMS[f], skinOf(`u/${f}/${kind}`, hull), hb);
@@ -1703,6 +1705,7 @@ export function buildingDef(kind: BuildingKind, f: Faction): ModelDef {
     // a Blender model replaces the building's shape; mount, muzzle and height stay as modelled in code
     const paint = (geo: THREE.BufferGeometry) => (f === "blue" ? geo : recolor(geo, TEAMS.blue, TEAMS[f]));
     const hull = paint(g.hull);
+    if (kind === "hq" || kind === "fab-plant") return { ...d, hull };
     // the parapet, buttresses, bands and lamps of the procedural model, on the shipped skin
     const hb = siteB();
     bldDress(TEAMS[f], skinOf(`b/${f}/${kind}`, hull), hb);

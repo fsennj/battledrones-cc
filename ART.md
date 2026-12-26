@@ -81,6 +81,22 @@ a wedge), `rocket-squad` (three heavy robots with shoulder tubes), `sniper`
 troop bay, two wingtip ducted fans); and the 2×2 `assembly-bay`. Since the
 portraits became model shots (below) nothing uses them, but they are kept.
 
+### Browser graphics
+
+The pause menu switches between Auto and HD for the current match. Auto adapts to frame
+time. HD uses 1.5× to 2× resolution up to a 3840 × 2160 pixel budget and a 2048² shadow
+map. Switching back restores the previous settings. The camera can zoom to 180 pixels
+per tile. The quality setting belongs to the local player and stays out of battle records.
+
+The model catalogue loads each visible GLB from the same revision as the battlefield.
+The Stinger and Mastodon share running gear, optics and gun fittings in
+`art/blender/armour.py`. The HQ and fabrication plant share the roof fans in
+`art/blender/building_detail.py`. These four exports include their own trim.
+Run Blender from the repository root for each changed kind, for example
+`blender -b --factory-startup --python-exit-code 1 -P art/blender/stinger.py -- /tmp/bd-stinger 4`.
+Inspect the tank previews and copy the exported GLB into `public/assets/models/`.
+Regenerate the corresponding portraits for blue, red, green and purple.
+
 ### HUD portraits: shots of the 3D models
 
 The painted portraits came from the 2D era and drifted from the 3D models

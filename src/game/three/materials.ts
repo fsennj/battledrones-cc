@@ -193,6 +193,24 @@ export const eliteUniform = { value: 0.12 };
 /** …scaled up into the elite sheen's colour. */
 const ELITE_SHEEN = 6;
 
+/** Mipmapped paint grain. One shared 16 KiB noise tile keeps distant units stable. */
+function paintGrain(): THREE.DataTexture {
+  const pixels = new Uint8Array(128 * 128);
+  let state = 0x61b121;
+  for (let i = 0; i < pixels.length; i++) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    pixels[i] = state >>> 24;
+  }
+  const tex = new THREE.DataTexture(pixels, 128, 128, THREE.RedFormat);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+  return tex;
+}
+const grain = paintGrain();
+
 function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = false): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({
     vertexColors: true,
@@ -215,6 +233,7 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
     uDesat: { value: v.desat ?? 0 },
     uSheen: elite ? eliteUniform : { value: v.sheen ?? 0 },
     uSurfaceFinish: { value: canopy || v.ghost || v.roughness !== undefined ? 0 : 1 },
+    uPaintGrain: { value: grain },
     uSheenColor: { value: new THREE.Color(v.sheenColor ?? 0xffffff).multiplyScalar(elite ? ELITE_SHEEN : 1) }
   };
   return fogged(m, {
@@ -224,13 +243,17 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
       // a fog-free twin: the same program, its own switch held off (see clearMat)
       if (clear) s.uniforms.uFowOn = CLEAR_FOW;
       s.vertexShader = s.vertexShader
-        .replace("#include <common>", `#include <common>\nattribute float glow;\nvarying float vGlow;${canopy ? CANOPY_VERT_DECL : ""}`)
-        .replace("#include <color_vertex>", `#include <color_vertex>\nvGlow = glow;${canopy ? CANOPY_VERT : ""}`);
+        .replace("#include <common>", `#include <common>\nattribute float glow;\nvarying float vGlow; varying vec2 vPaint;${canopy ? CANOPY_VERT_DECL : ""}`)
+        .replace("#include <color_vertex>", `#include <color_vertex>
+          vPaint = position.xz + position.y * vec2(0.73, -0.61);
+          vGlow = glow;${canopy ? CANOPY_VERT : ""}`);
       s.fragmentShader = s.fragmentShader
         .replace(
           "#include <common>",
           `#include <common>
           varying float vGlow;${canopy ? CANOPY_FRAG_DECL : ""}
+          varying vec2 vPaint;
+          uniform sampler2D uPaintGrain;
           uniform vec3 uTint; uniform float uFlash; uniform vec3 uFlashColor; uniform float uGlowK; uniform float uBleach;
           uniform float uFlashLit; uniform float uDesat; uniform float uSheen; uniform vec3 uSheenColor;
           uniform float uSurfaceFinish;`
@@ -241,6 +264,15 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
           `#include <color_fragment>${canopy ? CANOPY_FRAG : ""}
           diffuseColor.rgb = mix( diffuseColor.rgb, vec3( dot( diffuseColor.rgb, vec3( 0.3, 0.59, 0.11 ) ) ), uDesat ) * uTint;
           vec3 glowBase = diffuseColor.rgb;
+          // Local coordinates keep wear attached to moving hulls and rotating turrets.
+          float wear = 0.0;
+          if (uSurfaceFinish > 0.0) {
+            float patches = texture2D(uPaintGrain, vPaint * 0.075).r - 0.5;
+            float grain = texture2D(uPaintGrain, vPaint * 0.58).r - 0.5;
+            float grit = texture2D(uPaintGrain, vPaint * 2.4).r - 0.5;
+            wear = (0.32 * patches + 0.40 * grain + 0.38 * grit) * (1.0 - min(1.0, vGlow));
+            diffuseColor.rgb *= 0.94 + wear;
+          }
           diffuseColor.rgb *= 1.0 - min( 1.0, vGlow * uGlowK ) * 0.8;`
         )
         .replace(
@@ -251,7 +283,7 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
           float chroma = ( brightest - min( glowBase.r, min( glowBase.g, glowBase.b ) ) ) / max( brightest, 0.01 );
           float steel = uSurfaceFinish * ( 1.0 - smoothstep( 0.18, 0.52, chroma ) )
             * smoothstep( 0.028, 0.18, brightest ) * ( 1.0 - min( 1.0, vGlow ) );
-          roughnessFactor = clamp( roughnessFactor + 0.035 * uSurfaceFinish - 0.30 * steel, 0.44, 1.0 );`
+          roughnessFactor = clamp( roughnessFactor + 0.035 * uSurfaceFinish - 0.30 * steel - 0.32 * wear, 0.40, 1.0 );`
         )
         .replace(
           "#include <metalnessmap_fragment>",

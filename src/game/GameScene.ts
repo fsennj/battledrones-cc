@@ -63,7 +63,7 @@ const TICK_MS = 1000 / TICK_RATE;
 /** A watched match keeps its chronicle every this many ticks, as the replay viewer keeps the world (game/replay.ts KEYFRAME_TICKS). */
 const CHRONICLE_EVERY = 30 * TICK_RATE;
 /** Zoom range in CSS px per tile at the look-at point. */
-const MAX_ZOOM = 110;
+const MAX_ZOOM = 180;
 const DEFAULT_ZOOM = 42;
 /** The look-at point may wander this far past the map edge (tiles). */
 const EDGE_PAD = 2;
@@ -438,6 +438,7 @@ export class GameScene {
       }
     this.hud = createHud({
       world: this.world,
+      graphics: this.stage,
       ctrl: this.ctrl,
       viewQuad: () => rig.viewQuad(),
       // (the HQ-kill cinematic owns the camera: minimap, toasts, banners and zoom buttons wait)
@@ -924,7 +925,7 @@ export class GameScene {
     v.particles.update(delta * slow);
     this.juice.update(fxDt);
     this.place.update(delta);
-    if (render && !this.stage.renderer.shadowMap.enabled) this.entities.contactShadows(v.ground, this.viewBox);
+    if (render) this.entities.contactShadows(v.ground, this.viewBox);
     this.drawWorldMarks();
     if (render) {
       v.ground.flush();

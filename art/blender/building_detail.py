@@ -66,6 +66,25 @@ def grille(x, y, z, width, depth, slats):
     return parts
 
 
+def cooling_fan(x, y, z, radius):
+    """Recessed rooftop impeller with a bolted steel collar and two guard rails."""
+    from lib import cyl
+    r = radius
+    parts = [
+        cyl(r, r, 0.045, 16, (x, y, z), RECESS),
+        rim(r * 0.86, r, y + 0.025, STEEL, centre=(x, z), steps=16),
+        cyl(r * 0.22, r * 0.26, 0.025, 8, (x, y + 0.039, z), STEEL),
+    ]
+    for i in range(8):
+        a = i * math.pi / 4
+        parts.append(box((r * 0.59, 0.011, r * 0.18),
+                         (x + r * 0.51 * math.cos(a), y + 0.03, z - r * 0.51 * math.sin(a)),
+                         CONCRETE, 0, rot=(0, a + 0.31, 0)))
+    for side in (-1, 1):
+        parts.append(box((0.014, 0.014, r * 1.8), (x + side * r * 0.4, y + 0.048, z), GM_D, 0))
+    return parts
+
+
 def export_building(name):
     # The renderer builds flat normals on load and uses only positions and palette colours.
     bpy.ops.export_scene.gltf(filepath=os.path.join(os.path.abspath(OUT), f'{name}.glb'),

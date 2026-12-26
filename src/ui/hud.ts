@@ -857,6 +857,7 @@ if (typeof document !== "undefined") mountHudLook();
 
 export interface HudApi {
   world: World;
+  graphics?: { readonly hd: boolean; setHD(enabled: boolean): void };
   ctrl: Controller;
   /** The ground the camera sees (tiles; a trapezoid under the tilted view), outlined on the minimap. */
   viewQuad(): { x: number; y: number }[];
@@ -1853,12 +1854,26 @@ export function createHud(api: HudApi): Hud {
         ${pauseRulesHtml(w)}
         <button class="cta" id="p-resume">▶ Resume</button>
         <div id="p-sound"></div>
+        ${api.graphics ? '<button class="cta alt" id="p-quality" aria-label="HD graphics"></button>' : ""}
         <button class="cta alt" id="p-help" aria-expanded="false" aria-controls="p-helptext">How to play</button>
         ${uncharted || duel ? "" : `<button class="cta alt" id="p-fog">${api.ctrl.showFog ? "Reveal map (debug)" : "Restore fog of war"}</button>`}
         ${duel ? `<div id="p-duel" class="p-duel"></div>` : `<button class="cta alt" id="p-quit">Quit to menu</button>`}
         <div id="p-helptext" class="help" hidden>${HELP_HTML}</div>
       </div>`;
     offToggles = mountAudioToggles(pauseEl.querySelector<HTMLElement>("#p-sound")!);
+    const graphics = api.graphics;
+    if (graphics) {
+      const quality = pauseEl.querySelector<HTMLButtonElement>("#p-quality")!;
+      const showQuality = () => {
+        quality.textContent = graphics.hd ? "Graphics · HD" : "Graphics · Auto";
+        quality.setAttribute("aria-pressed", String(graphics.hd));
+      };
+      quality.addEventListener("click", () => {
+        graphics.setHD(!graphics.hd);
+        showQuality();
+      });
+      showQuality();
+    }
     const resume = pauseEl.querySelector<HTMLButtonElement>("#p-resume")!;
     resume.addEventListener("click", togglePause);
     resume.focus({ preventScroll: true });

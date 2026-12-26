@@ -1,40 +1,53 @@
-"""Mastodon (heavy twin-barrel tank). See lib.py for how to run."""
-import sys, os, math
+"""Mastodon twin-gun heavy tank with layered glacis and a full-width turret bustle."""
+import os
+import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lib import *
+from lib import T_MAIN, T_DARK, T_LIGHT, BARREL, box, drum, light, join, export_and_preview
+from armour import OLIVE, SAGE, SHADE, IRON, RIM, DUST, running_gear, cannon, cupola, engine_deck
 
-H = tracks(0.37, 0.21, 0.21, 0.5, z=-0.27) + tracks(0.37, 0.21, 0.21, 0.5, z=0.27)
-H.append(box((0.6, 0.22, 1.02), (0, 0.27, 0), GM, 0.045, taper=0.12))
-H.append(box((0.56, 0.09, 0.2), (0, 0.25, -0.53), GM_D, 0.02, rot=(0.5, 0, 0)))
-H += pair_box((0.04, 0.12, 0.92), (0.475, 0.22, 0), T_MAIN, bevel=0.012)
-H += pair_box((0.03, 0.08, 0.8), (0.495, 0.22, 0), T_DARK, bevel=0.008)                    # skirt shadow plate
-H += pair_box((0.15, 0.025, 0.2), (0.14, 0.39, -0.34), T_MAIN, bevel=0.012)
-H.append(box((0.4, 0.05, 0.2), (0, 0.4, 0.38), GM_D, 0.015))
-for x in (-0.12, 0, 0.12):
-    H.append(box((0.07, 0.02, 0.16), (x, 0.43, 0.38), BARREL, 0.005))
-for z in (0.33, 0.43):
-    H.append(box((0.4, 0.012, 0.015), (0, 0.428, z), GM_L, 0.003))
-for sx in (-0.2, -0.07, 0.07, 0.2):
-    for sz in (-0.1, 0.1):
-        H.append(cyl(0.012, 0.012, 0.015, 6, (sx, 0.385, sz), GM_L, grade=0))              # rivets
-H.append(light((0.2, 0.26, -0.57)))
-H.append(light((-0.2, 0.26, -0.57)))
+H = running_gear(0.36, 0.209, 0.204, 1.078, 7)
+H += [
+    box((0.59, 0.22, 1.02), (0, 0.219, 0), IRON, 0.042),
+    box((0.691, 0.151, 0.99), (0, 0.298, 0), OLIVE, 0.034, taper=0.13),
+    box((0.63, 0.09, 0.245), (0, 0.277, -0.449), SHADE, 0.015, rot=(-0.52, 0, 0)),
+    drum(0.25, 0.245, 0.035, 16, (0, 0.379, 0.06), IRON),
+]
+H += engine_deck(0.38, 0.397, 0.413, 0.147)
+for s in (-1, 1):
+    for i, paint in enumerate([SAGE, T_MAIN, OLIVE]):
+        H.append(box((0.092, 0.035, 0.21), (s * (0.054 + 0.1 * i), 0.326, -0.47), paint,
+                     0.006, rot=(-0.52, 0, 0)))
+    H += [
+        box((0.067, 0.06, 0.081), (s * 0.287, 0.29, -0.505), IRON, 0.01),
+        light((s * 0.287, 0.29, -0.542), 0.038),
+        box((0.086, 0.066, 0.167), (s * 0.306, 0.36, 0.369), BARREL, 0.007),
+    ]
+    for i in range(4):
+        z = -0.312 + i * 0.206
+        H.append(box((0.115, 0.086, 0.198), (s * 0.368, 0.296, z),
+                     T_DARK if i == 1 else OLIVE, 0.008, taper=0.12))
+        H.append(box((0.054, 0.014, 0.043), (s * 0.373, 0.34, z), RIM, 0.003))
 hull = join(H, "hull")
 
-MOUNT = (0, 0.39, 0.06)
-def at(p): return (p[0] + MOUNT[0], p[1] + MOUNT[1], p[2] + MOUNT[2])
 T = [
-    box((0.44, 0.17, 0.46), at((0, 0.085, 0.05)), GM, 0.04, taper=0.18),
-    box((0.3, 0.13, 0.09), at((0, 0.09, -0.2)), GM_D, 0.02),
-    box((0.24, 0.022, 0.24), at((0, 0.18, 0.09)), T_MAIN, 0.012),
-    cyl(0.06, 0.07, 0.05, 6, at((0.1, 0.205, 0.15)), GM_L),
-    light(at((-0.12, 0.18, -0.12)), 0.03),
-    cyl(0.012, 0.012, 0.22, 6, at((-0.17, 0.27, 0.2)), GM_D),                              # antenna
+    box((0.49, 0.171, 0.49), (0, 0.48, 0.104), SHADE, 0.026, taper=0.21),
+    box((0.371, 0.03, 0.326), (0, 0.559, 0.104), SAGE, 0.012),
+    box((0.43, 0.128, 0.12), (0, 0.476, 0.33), IRON, 0.014),
+    box((0.293, 0.126, 0.115), (0, 0.49, -0.126), BARREL, 0.015),
 ]
-for x in (-0.075, 0.075):
-    T.append(barrel(at((x, 0.095, -0.22)), 0.035, 0.56, 0.01, BARREL))
-    T.append(tube(0.05, 0.08, 6, at((x, 0.1, -0.78)), GM_D))
-    T.append(torus(0.045, 0.01, at((x, 0.097, -0.45)), GM_L))
-T += pair_box((0.04, 0.09, 0.26), at((0.225, 0.08, 0.06)), T_MAIN, bevel=0.012)
-turret = join(T, "turret", shift=MOUNT)
-export_and_preview(hull, turret, "mastodon", ortho=2.3)
+for s in (-1, 1):
+    T += cannon(s * 0.075, 0.49, -0.148, -0.76, 0.034)
+    T += [
+        box((0.135, 0.144, 0.241), (s * 0.193, 0.484, -0.025), OLIVE, 0.015,
+            taper=0.18, rot=(0, s * 0.43, 0)),
+        box((0.076, 0.12, 0.19), (s * 0.236, 0.482, 0.158), T_MAIN, 0.009),
+        box((0.072, 0.007, 0.036), (s * 0.236, 0.543, 0.148), T_LIGHT, 0.001),
+        box((0.165, 0.067, 0.108), (s * 0.095, 0.536, 0.329), DUST, 0.012),
+    ]
+    for x in (0.048, 0.134):
+        T.append(box((0.012, 0.01, 0.105), (s * x, 0.569, 0.329), IRON, 0))
+    for z in (-0.065, 0, 0.065):
+        T.append(box((0.05, 0.023, 0.041), (s * 0.188, 0.547, z), SAGE, 0.004))
+T += cupola(0.091, 0.576, 0.147, 0.079)
+turret = join(T, "turret", shift=(0, 0.39, 0.06))
+export_and_preview(hull, turret, "mastodon", ortho=2.15)

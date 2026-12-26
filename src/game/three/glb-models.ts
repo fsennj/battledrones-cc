@@ -93,14 +93,15 @@ export function recolor(geo: THREE.BufferGeometry, from: Team, to: Team): THREE.
 }
 
 /**
- * Load every GLB model; `onLoaded` fires per kind (unit or building) so cached procedural defs
- * can be dropped.
+ * The battlefield preloads every model. The catalogue requests one visible kind at a time.
+ * Drop the cached procedural definition only when its replacement is available.
  */
-export async function loadGlbModels(onLoaded: (kind: UnitKind | BuildingKind) => void, base = ""): Promise<void> {
+export async function loadGlbModels(onLoaded: (kind: UnitKind | BuildingKind) => void, base = "", only?: string): Promise<void> {
   const loader = new GLTFLoader();
   const all = [...(Object.entries(GLB_UNITS) as [UnitKind, string][]), ...(Object.entries(GLB_BUILDINGS) as [BuildingKind, string][])];
   await Promise.all(
     all.map(async ([kind, url]) => {
+      if (only !== undefined && only !== kind) return;
       try {
         const rev = MODEL_REVS[url];
         const gltf = await loader.loadAsync(`${base}${url}${rev ? `?v=${rev}` : ""}`);
