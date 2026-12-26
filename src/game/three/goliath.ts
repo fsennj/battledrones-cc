@@ -165,45 +165,115 @@ function buildParts(t: Team): Part[] {
   for (const sx of [-1, 1]) {
     const L = sx < 0 ? "L" : "R";
     b = pb();
-    b.sphere(0.13, [0, 0, 0], GM_D, { w: 8, h: 6 });
-    b.block(0.26, 0.5, 0.3, [0, -0.3, 0], GM, { taper: -0.12, bevel: 0.04 });
-    b.block(0.06, 0.42, 0.32, [sx * 0.15, -0.3, 0], GM_L, { bevel: 0.02, edge: 1.35 });
-    b.block(0.065, 0.1, 0.33, [sx * 0.158, -0.13, 0], t.main, { bevel: 0.015, edge: 1.4 });
+    b.sphere(0.14, [0, 0, 0], GM_D, { w: 8, h: 6 });
+    // hip bearing covers: a light ring and a team cap outside the outer plate
+    b.cyl(0.15, 0.15, 0.04, 10, [sx * 0.22, 0, 0], GM_L, { rot: [0, 0, HALF] });
+    b.cyl(0.075, 0.075, 0.05, 10, [sx * 0.25, 0, 0], t.main, { rot: [0, 0, HALF] });
+    b.block(0.3, 0.52, 0.36, [0, -0.29, 0], GM, { taper: -0.12, bevel: 0.04 });
+    b.block(0.07, 0.46, 0.38, [sx * 0.17, -0.29, 0], GM_L, { bevel: 0.02, edge: 1.35 });
+    b.block(0.07, 0.11, 0.39, [sx * 0.18, -0.12, 0], t.main, { bevel: 0.015, edge: 1.4 });
+    // layered frontal armour flanking the exposed front piston, team brow strip, paired inspection lamps
+    b.block(0.26, 0.22, 0.06, [0, -0.16, -0.2], GM_L, { rot: [-0.05, 0, 0], bevel: 0.025, edge: 1.4 });
+    b.block(0.2, 0.07, 0.02, [0, -0.16, -0.24], t.main, { rot: [-0.05, 0, 0], bevel: 0.01 });
+    lamp(b, [-0.09, -0.16, -0.245], 0.03);
+    lamp(b, [0.09, -0.16, -0.245], 0.03);
+    b.block(0.26, 0.14, 0.06, [0, -0.48, -0.2], GM, { rot: [-0.05, 0, 0], bevel: 0.02 });
+    for (const d of [-1, 1]) b.block(0.07, 0.28, 0.05, [d * 0.12, -0.36, -0.2], GM_L, { rot: [-0.05, 0, 0], bevel: 0.015, edge: 1.35 });
     b.cyl(0.034, 0.034, 0.42, 6, [0, -0.3, -0.17], BARREL);
+    // rear heat shroud with a recessed intake grille, and a service hatch on the outer plate
+    b.block(0.22, 0.36, 0.05, [0, -0.3, 0.2], GM_D, { bevel: 0.015 });
+    b.box(0.16, 0.2, 0.02, [0, -0.3, 0.23], 0x141518);
+    for (let i = 0; i < 4; i++) b.box(0.13, 0.018, 0.015, [0, -0.39 + i * 0.06, 0.245], TRACK);
+    b.block(0.025, 0.13, 0.18, [sx * 0.21, -0.44, 0.02], GM_D, { bevel: 0.01 });
+    b.box(0.015, 0.04, 0.06, [sx * 0.225, -0.44, 0.02], GM_L);
     add(`thigh${L}` as GoliathJoint, "legs", b);
     b = pb();
-    b.cyl(0.11, 0.11, 0.3, 8, [0, 0, 0], GM_D, { rot: [0, 0, HALF] });
-    b.block(0.27, 0.2, 0.12, [0, 0.02, -0.15], GM_L, { rot: [-0.25, 0, 0], bevel: 0.035, edge: 1.4 });
-    b.block(0.1, 0.035, 0.1, [0, 0.13, -0.15], t.main, { rot: [-0.25, 0, 0], bevel: 0.01 });
-    b.block(0.3, 0.5, 0.32, [0, -0.32, 0.02], GM, { taper: 0.12, bevel: 0.04 });
-    b.block(0.24, 0.4, 0.07, [0, -0.3, -0.16], GM_L, { rot: [-0.1, 0, 0], bevel: 0.02, edge: 1.3 });
+    b.cyl(0.12, 0.12, 0.32, 8, [0, 0, 0], GM_D, { rot: [0, 0, HALF] });
+    // knee bearing covers, one peeking out of each side of the knee drum
+    for (const d of [-1, 1]) b.cyl(0.13, 0.13, 0.04, 10, [d * 0.17, 0, 0], GM_L, { rot: [0, 0, HALF] });
+    b.block(0.29, 0.22, 0.13, [0, 0.02, -0.16], GM_L, { rot: [-0.25, 0, 0], bevel: 0.035, edge: 1.4 });
+    b.block(0.11, 0.035, 0.11, [0, 0.13, -0.15], t.main, { rot: [-0.25, 0, 0], bevel: 0.01 });
+    b.block(0.34, 0.52, 0.36, [0, -0.32, 0.02], GM, { taper: 0.12, bevel: 0.04 });
+    // layered frontal armour with a recessed intake grille and paired inspection lamps
+    b.block(0.26, 0.44, 0.08, [0, -0.31, -0.19], GM_L, { rot: [-0.08, 0, 0], bevel: 0.02, edge: 1.3 });
+    b.block(0.2, 0.2, 0.05, [0, -0.4, -0.24], GM, { rot: [-0.08, 0, 0], bevel: 0.015 });
+    b.box(0.14, 0.1, 0.02, [0, -0.4, -0.27], 0x141518);
+    for (let i = 0; i < 2; i++) b.box(0.11, 0.016, 0.015, [0, -0.43 + i * 0.06, -0.285], TRACK);
+    lamp(b, [-0.09, -0.16, -0.25], 0.03);
+    lamp(b, [0.09, -0.16, -0.25], 0.03);
+    // calf armour: side plates and rear cheeks flanking the exposed calf piston, heat shroud over its top
+    for (const d of [-1, 1]) {
+      b.block(0.05, 0.4, 0.3, [d * 0.19, -0.32, 0.02], GM, { bevel: 0.015 });
+      b.block(0.07, 0.42, 0.09, [d * 0.15, -0.32, 0.21], GM_L, { bevel: 0.015, edge: 1.3 });
+    }
+    b.block(0.15, 0.13, 0.07, [0, -0.13, 0.22], GM_D, { bevel: 0.012 });
     b.cyl(0.04, 0.04, 0.4, 6, [0, -0.3, 0.19], BARREL);
-    b.sphere(0.1, [0, -D.shin, 0], GM_D, { w: 8, h: 5 });
+    b.sphere(0.11, [0, -D.shin, 0], GM_D, { w: 8, h: 5 });
+    // ankle bearing covers and a service hatch on the outer calf plate
+    for (const d of [-1, 1]) {
+      b.cyl(0.12, 0.12, 0.04, 10, [d * 0.18, -D.shin, 0], GM_L, { rot: [0, 0, HALF] });
+      b.cyl(0.07, 0.07, 0.05, 8, [d * 0.21, -D.shin, 0], t.main, { rot: [0, 0, HALF] });
+    }
+    b.block(0.025, 0.14, 0.18, [sx * 0.22, -0.44, 0.02], GM_D, { bevel: 0.01 });
+    b.box(0.015, 0.04, 0.06, [sx * 0.235, -0.44, 0.02], GM_L);
     add(`shin${L}` as GoliathJoint, "legs", b);
     b = pb();
     const y0 = -D.ankle;
-    b.block(0.42, 0.1, 0.64, [0, y0 + 0.05, -0.08], GM_D, { bevel: 0.02 });
-    b.block(0.34, 0.11, 0.44, [0, y0 + 0.15, -0.04], GM, { taper: 0.3, bevel: 0.03 });
-    for (const x of [-0.14, 0, 0.14]) b.block(0.11, 0.08, 0.17, [x, y0 + 0.045, -0.46], GM_L, { taper: 0.25, bevel: 0.02 });
-    b.block(0.16, 0.09, 0.16, [0, y0 + 0.05, 0.3], GM_D, { bevel: 0.02 });
-    lamp(b, [sx * 0.175, y0 + 0.12, -0.3], 0.035);
+    for (const d of [-1, 1]) b.cyl(0.12, 0.12, 0.04, 10, [d * 0.18, 0, 0], GM_L, { rot: [0, 0, HALF] });
+    b.block(0.46, 0.11, 0.68, [0, y0 + 0.055, -0.09], GM_D, { bevel: 0.02 });
+    b.block(0.38, 0.12, 0.48, [0, y0 + 0.16, -0.04], GM, { taper: 0.3, bevel: 0.03 });
+    for (const x of [-0.15, 0, 0.15]) b.block(0.12, 0.09, 0.18, [x, y0 + 0.045, -0.5], GM_L, { taper: 0.25, bevel: 0.02 });
+    b.block(0.42, 0.09, 0.05, [0, y0 + 0.055, -0.6], GM_L, { bevel: 0.015, edge: 1.35 });
+    b.block(0.18, 0.1, 0.18, [0, y0 + 0.05, 0.34], GM_D, { bevel: 0.02 });
+    // heel service hatch and an outer side vent
+    b.block(0.18, 0.06, 0.12, [0, y0 + 0.13, 0.3], GM_L, { bevel: 0.012 });
+    b.box(0.06, 0.02, 0.03, [0, y0 + 0.165, 0.3], GM_D);
+    b.box(0.015, 0.07, 0.16, [sx * 0.24, y0 + 0.09, 0.05], 0x141518);
+    // paired inspection lamps on the front face, plus the original outer lamp
+    lamp(b, [-0.13, y0 + 0.13, -0.3], 0.032);
+    lamp(b, [0.13, y0 + 0.13, -0.3], 0.032);
+    lamp(b, [sx * 0.195, y0 + 0.12, -0.3], 0.035);
     add(`foot${L}` as GoliathJoint, "legs", b);
   }
 
   // ---- pelvis: hip actuators with team hub caps, a hazard-striped codpiece, the rear power pack, the waist ring
   b = pb();
-  b.block(0.64, 0.3, 0.5, [0, 0, 0], GM_D, { bevel: 0.04 });
+  b.block(0.72, 0.34, 0.56, [0, 0, 0], GM_D, { bevel: 0.04 });
   for (const sx of [-1, 1]) {
-    b.cyl(0.15, 0.15, 0.2, 10, [sx * 0.36, 0, 0], GM, { rot: [0, 0, HALF] });
-    b.cyl(0.12, 0.12, 0.04, 10, [sx * 0.465, 0, 0], t.main, { rot: [0, 0, HALF] });
-    b.box(0.12, 0.1, 0.5, [sx * 0.52, -0.02, 0], GM_D);
+    b.cyl(0.16, 0.16, 0.24, 10, [sx * 0.38, 0, 0], GM, { rot: [0, 0, HALF] });
+    b.cyl(0.13, 0.13, 0.04, 10, [sx * 0.57, 0, 0], t.main, { rot: [0, 0, HALF] });
+    // hip bearing cover ring outside the team hub cap, skirt beyond it
+    b.cyl(0.17, 0.17, 0.04, 10, [sx * 0.54, 0, 0], GM_L, { rot: [0, 0, HALF] });
+    b.box(0.1, 0.11, 0.54, [sx * 0.6, -0.04, 0], GM_D);
+    // team side panel on the rear flank and a service hatch on the front flank
+    b.block(0.03, 0.12, 0.12, [sx * 0.365, 0.03, 0.22], t.main, { bevel: 0.01 });
+    b.block(0.03, 0.12, 0.16, [sx * 0.375, -0.02, -0.22], GM_L, { bevel: 0.01 });
   }
-  b.block(0.42, 0.28, 0.1, [0, -0.06, -0.28], GM, { rot: [0.2, 0, 0], taper: -0.15, bevel: 0.03 });
-  for (let i = 0; i < 4; i++) b.box(0.07, 0.18, 0.012, [-0.135 + i * 0.09, -0.07, -0.336], i % 2 ? HAZ_D : HAZ, { rot: [0.2, 0, 0] });
-  b.block(0.5, 0.24, 0.18, [0, 0.03, 0.3], GM, { bevel: 0.03 });
-  lamp(b, [0.18, 0.1, 0.395], 0.03);
-  lamp(b, [-0.18, 0.1, 0.395], 0.03);
-  b.drum(0.26, 0.24, 0.1, 10, [0, 0.19, 0], GM_D, { bevel: 0.02 });
+  // layered frontal armour: a light brow plate with a team strip and paired inspection lamps over the hazard codpiece
+  b.block(0.56, 0.14, 0.05, [0, 0.11, -0.3], GM_L, { rot: [0.12, 0, 0], bevel: 0.02, edge: 1.4 });
+  b.block(0.3, 0.05, 0.02, [0, 0.11, -0.33], t.main, { rot: [0.12, 0, 0] });
+  lamp(b, [0.18, 0.11, -0.34], 0.032);
+  lamp(b, [-0.18, 0.11, -0.34], 0.032);
+  b.block(0.48, 0.32, 0.12, [0, -0.07, -0.3], GM, { rot: [0.18, 0, 0], taper: -0.15, bevel: 0.03 });
+  for (let i = 0; i < 4; i++) b.box(0.07, 0.18, 0.012, [-0.135 + i * 0.09, -0.08, -0.368], i % 2 ? HAZ_D : HAZ, { rot: [0.18, 0, 0] });
+  // rear power pack: layered plate, recessed vent grille, paired lamps, side heat shrouds
+  b.block(0.56, 0.28, 0.22, [0, 0.03, 0.34], GM, { bevel: 0.03 });
+  b.block(0.48, 0.22, 0.05, [0, 0.03, 0.47], GM_L, { bevel: 0.02, edge: 1.35 });
+  b.box(0.34, 0.14, 0.02, [0, 0.03, 0.5], 0x141518);
+  for (let i = 0; i < 3; i++) b.box(0.3, 0.018, 0.015, [0, -0.02 + i * 0.05, 0.515], TRACK);
+  lamp(b, [0.21, 0.11, 0.5], 0.03);
+  lamp(b, [-0.21, 0.11, 0.5], 0.03);
+  for (const sx of [-1, 1]) b.block(0.04, 0.2, 0.16, [sx * 0.3, 0.03, 0.34], GM_L, { bevel: 0.015 });
+  // service ladder down the rear, standoffs braced to the power-pack plate
+  for (const lx of [-0.26, -0.16]) {
+    b.box(0.025, 0.42, 0.025, [lx, -0.12, 0.53], GM_L);
+    for (const ly of [0.05, -0.28]) b.box(0.025, 0.025, 0.06, [lx, ly, 0.51], GM_D);
+  }
+  for (let i = 0; i < 4; i++) b.box(0.1, 0.025, 0.025, [-0.21, -0.3 + i * 0.09, 0.53], TRACK);
+  // waist ring with a light bearing cover and a team hatch on top
+  b.drum(0.28, 0.26, 0.12, 10, [0, 0.2, 0], GM_D, { bevel: 0.02 });
+  b.drum(0.2, 0.18, 0.05, 10, [0, 0.29, 0], GM_L, { bevel: 0.015 });
+  b.block(0.16, 0.05, 0.12, [0.16, 0.26, 0.08], t.main, { bevel: 0.01 });
   add("pelvis", "pelvis", b);
 
   // ---- stabiliser spikes: a sleeve on a knuckle at each hip corner, hazard-banded, its rod and point telescoping out of it
