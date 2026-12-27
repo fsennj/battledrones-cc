@@ -264,23 +264,100 @@ function leaf(b: ModelBuilder, at: Vec3, a: number, l: number, w: number, rise: 
 }
 
 function palm(b: ModelBuilder, v: number, tropical: boolean): void {
-  const size = tropical ? 1 + v * 0.025 : 0.86 + v * 0.022;
-  const lean = (v % 2 ? -1 : 1) * 0.2;
-  const bark = tropical ? [0x786754, 0x9c8469] : [0x8b6b49, 0xa68a60];
-  let foot: Vec3 = [0, 0, 0];
-  for (let i = 1; i <= 5; i++) {
-    const f = i / 5;
-    const joint: Vec3 = [lean * f * f, f * size, -0.035 * f];
-    branch(b, foot, joint, 0.056 - (i - 1) * 0.0045, 0.056 - i * 0.0045, bark[i % 2]!);
-    foot = joint;
+  const size = tropical ? 1.02 + v * 0.022 : 0.88 + v * 0.02;
+  const lean = (v % 2 ? -1 : 1) * (0.17 + hash(v, 101) * 0.05);
+  const barkLight = tropical ? 0x9c8469 : 0xa68a60;
+  const barkDark = tropical ? 0x786754 : 0x8b6b49;
+  const SEG = 7;
+  const joints: Vec3[] = [];
+  const radii: number[] = [];
+  const rBase = tropical ? 0.064 : 0.06;
+  const rTop = 0.034;
+  for (let i = 0; i <= SEG; i++) {
+    const f = i / SEG;
+    joints.push([lean * f * f, f * size, -0.035 * f + 0.04 * Math.sin(f * Math.PI + v * 1.1) * f]);
+    let r = rBase + (rTop - rBase) * f;
+    if (i > 0 && i < SEG) r += i % 2 === 0 ? 0.007 : -0.002;
+    radii.push(r);
   }
-  const count = tropical ? 9 : 7;
-  for (let i = 0; i < count; i++) {
-    const f = hash(v, i + 3);
-    leaf(b, foot, i * Math.PI * 2 / count + v, 0.35 + f * 0.22, 0.15 + f * 0.05, 0.1 + f * 0.055, -0.14 + f * 0.15,
-      (tropical ? [0x416d43, 0x517d43, 0x668b48] : [0x636b3c, 0x737d44, 0x899152])[i % 3]!);
+  for (let i = 1; i <= SEG; i++) {
+    branch(b, joints[i - 1]!, joints[i]!, radii[i - 1]!, radii[i]!, i % 2 === 0 ? barkLight : barkDark, 5);
   }
-  tuft(b, 0.064, foot, 0x625239, [1, 0.83, 1]);
+  // Ring collars: short fat bands at alternate joints, so the trunk reads as stacked palm rings.
+  for (const idx of [2, 4, 6]) {
+    const jp = joints[idx]!;
+    branch(b, [jp[0], jp[1] - 0.02, jp[2]], [jp[0], jp[1] + 0.02, jp[2]], radii[idx]! + 0.011, radii[idx]! + 0.011, barkDark, 6);
+  }
+  // Buttress flare at the foot.
+  for (let i = 0; i < 3; i++) {
+    const a = i * Math.PI * 2 / 3 + v * 0.8;
+    branch(b, [Math.cos(a) * 0.02, 0.1, Math.sin(a) * 0.02], [Math.cos(a) * 0.14, 0.008, Math.sin(a) * 0.14], 0.02, 0.011, barkDark, 4);
+  }
+  const foot = joints[SEG]!;
+  // Shadowed crown core under the fronds.
+  tuft(b, 0.15, [foot[0], foot[1] - 0.015, foot[2]], tropical ? 0x2c4a30 : 0x424b2c, [1.15, 0.5, 1.1]);
+  const greens = tropical
+    ? [0x3d6b38, 0x517f3e, 0x6a9047, 0x2c4f30, 0x243d28]
+    : [0x5a6138, 0x6e7442, 0x828a4e, 0x4a5230, 0x3d4428];
+  // [fronds, length, rise, droop, width, root drop, hex a, hex b, azimuth offset]
+  const whorls: number[][] = [
+    [6, tropical ? 0.52 : 0.45, 0.21, 0.12, 0.095, 0, 0, 2, 0.35],
+    [6, tropical ? 0.5 : 0.43, 0.12, 0.26, 0.088, 0.02, 1, 0, 0.35 + Math.PI / 6],
+    [4, tropical ? 0.44 : 0.38, 0.03, 0.42, 0.08, 0.055, 3, 4, 0.35 + Math.PI / 3]
+  ];
+  const widths = [0.15, 1, 0.3, 0.9, 0.28, 0];
+  for (let wIdx = 0; wIdx < whorls.length; wIdx++) {
+    const wh = whorls[wIdx]!;
+    const count = wh[0]!;
+    const lenBase = wh[1]!;
+    const riseBase = wh[2]!;
+    const droopBase = wh[3]!;
+    const width = wh[4]!;
+    const rootDrop = wh[5]!;
+    const hexA = greens[wh[6]!]!;
+    const hexB = greens[wh[7]!]!;
+    const azOff = wh[8]!;
+    for (let i = 0; i < count; i++) {
+      const broken = wIdx === 2 && i === 0;
+      let len = lenBase * (0.9 + hash(v, 210 + wIdx * 20 + i) * 0.2);
+      let rise = riseBase * (0.85 + hash(v, 230 + wIdx * 20 + i) * 0.3);
+      let droop = droopBase * (0.9 + hash(v, 250 + wIdx * 20 + i) * 0.25);
+      if (broken) { len *= 0.82; rise *= 0.4; droop *= 1.25; }
+      const a = azOff + i * Math.PI * 2 / count + v * 0.55 + (hash(v, 270 + wIdx * 20 + i) - 0.5) * 0.22;
+      const root: Vec3 = [foot[0] + Math.cos(a) * 0.02, foot[1] - rootDrop, foot[2] + Math.sin(a) * 0.02];
+      const cx: number[] = [];
+      const cy: number[] = [];
+      for (let s = 0; s < 6; s++) {
+        const t = s / 5;
+        cx.push(t * len);
+        cy.push(rise * Math.sin(Math.PI * Math.min(1, t * 1.22)) - droop * t * t * t);
+      }
+      const edges: Vec3[][] = [];
+      for (const side of [-1, 1]) {
+        const sideEdges: Vec3[] = [];
+        for (let s = 0; s < 6; s++) {
+          const wf = widths[s]!;
+          const shrink = wIdx === 2 && side === 1 && hash(v, 300 + i) < 0.5 ? 0.55 : 1;
+          sideEdges.push([cx[s]! - 0.055 * wf, cy[s]! - 0.045 * wf - 0.01, side * width * wf * shrink]);
+        }
+        edges.push(sideEdges);
+      }
+      const pos: number[] = [];
+      for (const sideEdges of edges) {
+        for (let s = 0; s < 5; s++) {
+          pos.push(cx[s]!, cy[s]!, 0, cx[s + 1]!, cy[s + 1]!, 0, sideEdges[s + 1]![0], sideEdges[s + 1]![1], sideEdges[s + 1]![2]);
+          pos.push(cx[s]!, cy[s]!, 0, sideEdges[s + 1]![0], sideEdges[s + 1]![1], sideEdges[s + 1]![2], sideEdges[s]![0], sideEdges[s]![1], sideEdges[s]![2]);
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      b.add(geo, root, i % 2 === 0 ? hexA : hexB, { rot: [0, -a, 0] });
+    }
+  }
+  if (tropical) {
+    tuft(b, 0.04, [foot[0] + 0.05, foot[1] - 0.055, foot[2] + 0.03], 0x6b5438, [1, 0.85, 1]);
+    tuft(b, 0.04, [foot[0] - 0.045, foot[1] - 0.065, foot[2] - 0.035], 0x5e4830, [1, 0.85, 1]);
+  }
 }
 
 /** A ring of flat moss pads at a trunk's foot (the temperate/alpine woods). */
@@ -294,22 +371,29 @@ function mossRing(b: ModelBuilder, v: number, r: number, hex: number): void {
 
 function conifer(b: ModelBuilder, v: number, snow: boolean): void {
   const height = 0.88 + v * 0.04;
-  branch(b, [0, 0, 0], [0.035, height * 0.7, 0], 0.064, 0.024, snow ? 0x534538 : 0x695542);
-  const greens = snow ? [0x2e4840, 0x3a5144, 0x4a604c] : [0x314e38, 0x45603e, 0x5c7046];
-  // a shaded inner canopy under the skirts, so the tree reads layered, not hollow
-  tuft(b, 0.15, [0.07, height * 0.33, -0.05], greens[0]!, [1.1, 0.5, 1.05]);
-  tuft(b, 0.11, [-0.06, height * 0.52, 0.05], greens[0]!, [1.05, 0.48, 1.1]);
+  const bark = snow ? 0x534538 : 0x695542;
+  branch(b, [0, 0, 0], [0.02, height * 0.35, -0.01], 0.064, 0.042, bark, 5);
+  branch(b, [0.02, height * 0.35, -0.01], [0.04, height * 0.72, -0.02], 0.042, 0.024, bark, 5);
+  const greens = snow ? [0x2e4840, 0x3a5144, 0x4a604c, 0x5a6b5a] : [0x314e38, 0x45603e, 0x5c7046, 0x6e814f];
+  const snowCols = [0x9daeb4, 0xb8c7ca, 0xd5e0df, 0xe6eeee];
+  // A shaded inner canopy under the skirts, so the tree reads layered, not hollow.
+  tuft(b, 0.16, [0.06, height * 0.3, -0.04], greens[0]!, [1.15, 0.5, 1.05]);
+  tuft(b, 0.13, [-0.05, height * 0.5, 0.05], greens[0]!, [1.05, 0.48, 1.1]);
+  tuft(b, 0.11, [0.03, height * 0.68, -0.03], greens[0]!, [1.0, 0.45, 1.05]);
   if (!snow) mossRing(b, v, 0.14, 0x4c5f36);
-  for (let level = 0; level < 3; level++) {
-    const r = 0.32 - level * 0.071;
-    const y = height * (0.25 + level * 0.22);
+  const radii = [0.34, 0.27, 0.2, 0.135];
+  const ys = [0.22, 0.44, 0.64, 0.82];
+  const apexH = [0.32, 0.28, 0.25, 0.2];
+  for (let level = 0; level < 4; level++) {
+    const r = radii[level]!;
+    const y = height * ys[level]!;
     const tips: Vec3[] = [];
     const shoulder: Vec3[] = [];
-    const apex: Vec3 = [0.033, y + height * 0.34, -0.025];
+    const apex: Vec3 = [0.038, y + height * apexH[level]!, -0.02];
     for (let i = 0; i < 8; i++) {
-      const a = (i * Math.PI / 4) + level * 0.35 + v;
-      const q = (i % 2 ? 0.66 : 1) * (0.96 + hash(v * 3 + level, i) * 0.13);
-      tips.push([Math.cos(a) * r * q, y + (i % 2 ? 0.025 : -0.02), Math.sin(a) * r * q]);
+      const a = i * Math.PI / 4 + level * 0.35 + v;
+      const q = (i % 2 ? 0.68 : 1) * (0.95 + hash(v * 3 + level, i) * 0.13);
+      tips.push([Math.cos(a) * r * q, y + (i % 2 ? 0.02 : -0.025) + (hash(v, 90 + level * 8 + i) - 0.5) * 0.02, Math.sin(a) * r * q]);
       shoulder.push([Math.cos(a) * r * q * 0.73, y + height * 0.09, Math.sin(a) * r * q * 0.73]);
     }
     const skirt: number[] = [];
@@ -319,21 +403,53 @@ function conifer(b: ModelBuilder, v: number, snow: boolean): void {
       skirt.push(...tips[i]!, ...shoulder[i]!, ...shoulder[j]!, ...tips[i]!, ...shoulder[j]!, ...tips[j]!);
       crown.push(...shoulder[i]!, ...apex, ...shoulder[j]!);
     }
-    for (const [pos, hex] of [[skirt, greens[level]!], [crown, snow ? [0x9daeb4, 0xb8c7ca, 0xd5e0df][level]! : greens[level]!]] as const) {
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-      b.add(g, [0, 0, 0], hex);
-    }
+    const skirtGeo = new THREE.BufferGeometry();
+    skirtGeo.setAttribute("position", new THREE.Float32BufferAttribute(skirt, 3));
+    b.add(skirtGeo, [0, 0, 0], greens[level]!);
+    const crownGeo = new THREE.BufferGeometry();
+    crownGeo.setAttribute("position", new THREE.Float32BufferAttribute(crown, 3));
+    b.add(crownGeo, [0, 0, 0], snow ? snowCols[level]! : greens[level]!);
   }
+  if (snow) tuft(b, 0.07, [0.038, height, -0.02], 0xdfe9ea, [1, 0.7, 1]);
+}
+
+/** A ragged fringe of leaves around a darker, solid crown. Built once per variant. */
+function leafSpray(b: ModelBuilder, at: Vec3, radius: Vec3, hex: number, rnd: () => number): void {
+  const pos: number[] = [];
+  const shade: number[] = [];
+  for (let i = 0; i < 37; i++) {
+    // Stratify the outer shell so the rim remains broken at tactical zoom.
+    const a = i * 2.39996 + rnd() * 0.39;
+    const c = Math.cos(a), s = Math.sin(a);
+    const y = rnd() * 1.48 - 0.46;
+    const dist = Math.sqrt(Math.max(0, 1 - y * y)) * (0.76 + rnd() * 0.26);
+    const x = c * dist, z = s * dist;
+    const half = 0.075 + rnd() * 0.14;
+    const dy = (rnd() - 0.5) * 0.32;
+    const tip = 0.13 + rnd() * 0.21;
+    const light = (0.47 + rnd() * 1.26) * (0.8 + y * 0.42);
+    pos.push(
+      x * 0.69, y - 0.18, z * 0.69,
+      x - s * half, y + dy, z + c * half,
+      x + c * tip, y + 0.12 - 0.28 * dist, z + s * tip
+    );
+    shade.push(light * 0.35, light * 0.85, light * 1.52);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute("shade", new THREE.Float32BufferAttribute(shade, 1));
+  b.add(geo, at, hex, { scale: radius });
 }
 
 function broadleaf(b: ModelBuilder, v: number, tropical: boolean): void {
   const mangrove = tropical && v === 2;
   const trunk = mangrove ? 0.33 : 0.47 + v * 0.025;
   const wood = tropical ? 0x82745b : 0x6f543c;
-  const base: Vec3 = [0, 0, 0];
+  const lean = v % 2 ? -1 : 1;
+  const mid: Vec3 = [0.02 * lean, trunk * 0.55, -0.014];
   const fork: Vec3 = [-0.025, trunk, 0.017];
-  branch(b, base, fork, 0.07, 0.039, wood, 6);
+  branch(b, [0, 0, 0], mid, 0.072, 0.052, wood, 6);
+  branch(b, mid, fork, 0.052, 0.039, wood, 6);
   const roots = mangrove ? 5 : 3;
   for (let i = 0; i < roots; i++) {
     const a = i * Math.PI * 2 / roots + v;
@@ -341,19 +457,36 @@ function broadleaf(b: ModelBuilder, v: number, tropical: boolean): void {
     branch(b, [Math.cos(a) * r, 0.01, Math.sin(a) * r], [0, mangrove ? 0.24 : 0.13, 0], 0.018, 0.027, 0x635240, 4);
   }
   const colors = tropical ? [0x304f3d, 0x42694a, 0x5c814b, 0x708c52] : [0x465a39, 0x566b3e, 0x6c7c49, 0x7f874e];
-  const lobes = tropical ? 4 : 3;
-  // shaded under-foliage first, so the crown layers over it
-  tuft(b, 0.16, [0.1, trunk + 0.02, -0.06], colors[0]!, [1.15, 0.5, 1.05]);
-  tuft(b, 0.13, [-0.09, trunk + 0.055, 0.08], colors[0]!, [1.1, 0.5, 1.1]);
+  // Shaded under-foliage first, so the crown layers over it.
+  tuft(b, 0.145, [0.09, trunk + 0.01, -0.05], colors[0]!, [1.15, 0.48, 1.05]);
+  tuft(b, 0.125, [-0.08, trunk + 0.05, 0.07], colors[0]!, [1.1, 0.48, 1.1]);
+  const lobes = 5;
+  const rnd = prng(3137 + v * 669);
   for (let i = 0; i < lobes; i++) {
-    const a = i * Math.PI * 2 / lobes + v;
+    const a = i * Math.PI * 2 / lobes + v * 0.9 + (hash(v, 31 + i) - 0.5) * 0.25;
     const q = hash(v + 17, i);
-    const reach = 0.12 + q * 0.085;
-    const at: Vec3 = [Math.cos(a) * reach, trunk + 0.11 + q * 0.09, Math.sin(a) * reach];
-    if (i % 2 === 0) branch(b, fork, at, 0.033, 0.018, wood, 4);
-    tuft(b, 0.219 + q * 0.038, at, colors[i]!, [1.12, tropical ? 0.53 : 0.79, 0.97]);
+    const reach = (tropical ? 0.16 : 0.13) + q * 0.09;
+    const at: Vec3 = [Math.cos(a) * reach, trunk + 0.1 + hash(v, 47 + i) * (tropical ? 0.13 : 0.18), Math.sin(a) * reach];
+    branch(b, fork, at, 0.032, 0.017, wood, 4);
+    branch(b, at, [at[0] + Math.cos(a) * 0.06, at[1] + 0.055, at[2] + Math.sin(a) * 0.06], 0.017, 0.009, wood, 4);
+    tuft(b, 0.155 + hash(v, 63 + i) * 0.035, at, colors[i % colors.length]!, [1.12, tropical ? 0.6 : 0.75, 0.98]);
+    leafSpray(b, at, [0.218, tropical ? 0.134 : 0.159, 0.192], colors[(i % 3) + 1]!, rnd);
+    // Airy fringe: two folded leaves on the outer edge of the lobe.
+    for (let k = 0; k < 2; k++) {
+      const la = a + (k === 0 ? -0.55 : 0.55) + (hash(v, 71 + i * 2 + k) - 0.5) * 0.2;
+      leaf(b, [at[0] + Math.cos(la) * 0.11, at[1] + (k === 0 ? 0.03 : -0.02), at[2] + Math.sin(la) * 0.11], la,
+        0.13 + hash(v, 81 + i * 2 + k) * 0.06, 0.055 + hash(v, 91 + i * 2 + k) * 0.02,
+        0.03 + hash(v, 101 + i * 2 + k) * 0.025, -0.04 + hash(v, 111 + i * 2 + k) * 0.08,
+        k === 0 ? colors[2]! : colors[3]!);
+    }
   }
-  tuft(b, 0.23, [0.032, trunk + 0.255, -0.025], colors[2]!, [1.12, tropical ? 0.57 : 0.77, 1.09]);
+  tuft(b, 0.165, [0.03, trunk + 0.27, -0.02], colors[2]!, [1.1, tropical ? 0.58 : 0.72, 1.05]);
+  leafSpray(b, [0.03, trunk + 0.27, -0.02], [0.215, 0.143, 0.209], colors[3]!, rnd);
+  for (let i = 0; i < 3; i++) {
+    const a = i * Math.PI * 2 / 3 + v * 1.3;
+    leaf(b, [Math.cos(a) * 0.11, trunk + 0.27 + (i % 2 ? 0.03 : -0.01), Math.sin(a) * 0.11], a,
+      0.13 + hash(v, 121 + i) * 0.05, 0.06, 0.04, -0.03 + hash(v, 131 + i) * 0.07, colors[3]!);
+  }
   if (!tropical) mossRing(b, v, 0.17, 0x4f6136);
 }
 

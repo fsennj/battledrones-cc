@@ -3,7 +3,7 @@ import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from lib import _finish
-from building_detail import CONCRETE, RECESS, STEEL, beam, cooling_fan, export_building, grille, threshold
+from building_detail import CONCRETE, RECESS, STEEL, beam, cooling_fan, export_building, grille, marking, threshold
 
 
 def dome(radius, base):
@@ -15,7 +15,7 @@ def dome(radius, base):
         mesh.verts.remove(vertex)
     mesh.to_mesh(obj.data)
     mesh.free()
-    return _finish(obj, 0x597475, (0, base, 0), (0, 0, 0), 0, grade=0.35)
+    return _finish(obj, 0x527F87, (0, base, 0), (0, 0, 0), 0, grade=0.53)
 
 
 H = [
@@ -112,14 +112,57 @@ for i in range(5):
     H.append(box((0.91, 0.034, 0.037), (0, 0.223 + i * 0.06, 1.193), GM, 0.004))
 H.extend(threshold(0, 0.187, 1.364, 1.10, 0.14, 6))
 
-# A tilted comms dish sits over the roof on its own pedestal.
-position = (0.75, 0.755, -0.64)
-tilt = (-0.55, 0, -0.48)
-H.append(cyl(0.039, 0.075, 0.16, 8, position, RECESS))
-H.append(drum(0.09, 0.204, 0.07, 12, (0.75, 0.858, -0.65), STEEL, 0.009, rot=tilt))
-H.append(cyl(0.171, 0.171, 0.016, 12, (0.768, 0.894, -0.672), RECESS, rot=tilt))
-H.append(beam((0.773, 0.897, -0.674), (0.817, 0.998, -0.723), 0.028, 0.025, GM_L))
-H.append(light((0.817, 0.998, -0.723), 0.047))
+# A tracking dish on the rear tower, tilted toward the entrance. The feed
+# sits at the focus of the shallow paraboloid, supported by three struts.
+def panel_point(radius, angle, lift=0):
+    a = radius * math.cos(angle)
+    b = radius * math.sin(angle)
+    h = radius * radius * 0.67 + lift
+    return (-1.015 + 0.8*a - 0.36*b + 0.48*h, 1.49 + 0.8*b + 0.6*h,
+            -1.02 - 0.6*a - 0.48*b + 0.64*h)
+
+
+H.extend([
+    cyl(0.076, 0.12, 0.41, 10, (-1.05, 1.212, -1.05), GM_D),
+    cyl(0.19, 0.18, 0.05, 10, (-1.05, 1.155, -1.05), STEEL),
+    cyl(0.139, 0.152, 0.13, 10, (-1.05, 1.402, -1.05), T_MAIN),
+])
+feed = panel_point(0, 0, 0.373)
+for i in range(18):
+    a, b = math.tau*i/18, math.tau*(i+1)/18
+    vertices = [panel_point(0, 0)]
+    for r in (0.15, 0.29, 0.421):
+        vertices.extend((panel_point(r, a), panel_point(r, b)))
+    H.append(marking(vertices, [(0, 1, 2), (1, 3, 4, 2), (3, 5, 6, 4)],
+                     (0xBDBBA5, 0xD5D0BA, 0xC6C7BB)[i % 3]))
+    H.append(beam(vertices[5], vertices[6], 0.018, 0.024, STEEL))
+    if i % 6 == 0:
+        H.append(beam(vertices[5], feed, 0.019, 0.019, RECESS))
+H.append(sphere(0.052, feed, GM_D))
+H.append(light(panel_point(0, 0, 0.416), 0.042))
+
+# The opposing tower carries a triangulated radio mast and warning lamps.
+for floor in range(3):
+    y = 1.006 + floor * 0.248
+    r = 0.137 - 0.031 * floor
+    for side in (-1, 1):
+        H.append(beam((1.05 + side*r, y, -1.05), (1.05 + side*(r-0.031), y+0.248, -1.05),
+                      0.034, 0.04, STEEL if floor != 1 else 0xAB4925))
+        H.append(beam((1.05 + side*r, y, -1.05), (1.05 - side*(r-0.031), y+0.248, -1.05),
+                      0.018, 0.018, GM_L))
+H.append(box((0.36, 0.044, 0.085), (1.05, 1.749, -1.05), GM_D, 0.005))
+for x in (0.90, 1.20):
+    H.append(cyl(0.013, 0.017, 0.21, 6, (x, 1.855, -1.05), STEEL))
+    H.append(light((x, 1.971, -1.05), 0.055))
+
+# Copper service conduits frame the illuminated docking portal.
+for side in (-1, 1):
+    for offset in (0, 0.072):
+        x = side * (0.515 + offset)
+        H.append(cyl(0.028, 0.028, 0.36, 8, (x, 0.375, 1.237), 0xAB693A))
+        H.append(cyl(0.035, 0.035, 0.055, 8, (x, 0.289, 1.237), STEEL))
+    H.append(box((0.168, 0.047, 0.102), (0.553 * side, 0.556, 1.242), GM_D, 0.006))
+    H.append(light((side * 0.56, 0.56, 1.296), 0.044))
 
 join(H, "hull", ao=(0.24, 0.33))
 export_building("hq")

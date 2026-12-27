@@ -346,6 +346,9 @@ every order, note and radio line, in the [battle record viewer](https://simonw.g
   between adaptive rendering and HD. The opening camera fits the starting
   force inside the HUD, and the wheel zooms towards the pointer. Explored
   terrain stays lighter while unseen terrain remains covered.
+  In tropical and temperate clearings, trees fade above visible ground
+  units and buildings. The HQ carries a dish and radio mast, and a yellow
+  crane spans the fabrication plant roof.
   The landscape is a heightfield draped with each map's painted terrain — rock
   outcrops rise into mesas whose cliffs and crags are textured with the
   painted stone of their biome, rivers and lava cut real channels under

@@ -79,8 +79,8 @@ const LOOKS: Record<Biome, Look> = {
   },
   // afternoon over the reef: a white-gold sun, cool sea-glass bounce light, a night-ocean shroud
   tropical: {
-    bg: 0x05202b, sky: 0xc4ecff, ground: 0x9cc4b0, hemi: 0.62, sun: 0xfff6e2, sunI: 4.15, exposure: 1.04, reflection: 0.3,
-    shade: 0.84, penumbra: 2.2, haze: 0x2e6b78, hazeK: 0.0036,
+    bg: 0x05202b, sky: 0xb5cffb, ground: 0x8e926f, hemi: 0.54, sun: 0xffedc4, sunI: 4.35, exposure: 1.01, reflection: 0.25,
+    shade: 0.94, penumbra: 1.65, haze: 0x2e6b78, hazeK: 0.0036,
     sunGlow: 0xc7b183, cloud: 0x1f4b58, stars: 0.35, grade: [0x06222e, 0x123024, 0xe0c896],
     fog: { shroud: 0x061a20, wisp: 0x15363c, memory: [0.84, 1.0, 1.1], cloud: [1, 0.93, 0.8] }
   }

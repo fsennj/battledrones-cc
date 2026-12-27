@@ -6,7 +6,7 @@ import { isExpandedMap } from "../../sim/maps";
 import { Terrain, type Biome, type Faction, type World } from "../../sim/types";
 import { Canopy } from "./canopy";
 import { coverGeos, groundCoverMat } from "./ground-cover";
-import { canopyMat, fogged, fowUniforms, modelMat } from "./materials";
+import { canopyDepth, canopyMat, fogged, fowUniforms, modelMat } from "./materials";
 import { shoreDistance } from "./shore";
 import { patchCrag, patchGround, patchLiquid, type GroundUniforms, type LiquidUniforms, type RockUniforms, type SurfaceUniforms } from "./terrain-glsl";
 import { bridgeGeometry, type DeckSpan } from "./terrain-bridges";
@@ -215,13 +215,13 @@ interface Spot {
 
 // Keep scenery batches local so the camera can cull distant props as the map grows.
 const PROP_SECTOR = 16;
-const propSector = (x: number, y: number): string =>
-  `${Math.floor(x / PROP_SECTOR)},${Math.floor(y / PROP_SECTOR)}`;
+const propSector = (x: number, y: number, size = PROP_SECTOR): string =>
+  `${Math.floor(x / size)},${Math.floor(y / size)}`;
 
-function bySector<S extends { x: number; y: number }>(spots: S[]): S[][] {
+function bySector<S extends { x: number; y: number }>(spots: S[], size = PROP_SECTOR): S[][] {
   const sectors = new Map<string, S[]>();
   for (const spot of spots) {
-    const key = propSector(spot.x, spot.y);
+    const key = propSector(spot.x, spot.y, size);
     const batch = sectors.get(key);
     if (batch) batch.push(spot);
     else sectors.set(key, [spot]);
@@ -451,6 +451,7 @@ export class Terrain3D {
     const L = this.look;
     const uniforms: GroundUniforms = {
       ...this.edge,
+      uMeadow: { value: this.world.biome === "tropical" ? 1 : this.world.biome === "temperate" ? 0.58 : 0 },
       uDetail: { value: new THREE.Vector3(...L.detail) },
       uGroundGrade: { value: new THREE.Vector4(...L.grade) },
       uFarGround: { value: this.look.farSea ? new THREE.Color(this.look.abyss ?? this.look.deep) : this.openGround(painted) }
@@ -857,7 +858,9 @@ export class Terrain3D {
     const out: { mesh: THREE.InstancedMesh; spots: S[] }[] = [];
     geos.forEach((geo, v) => {
       const variant = spots.filter((p) => p.v % geos.length === v);
-      for (const batch of bySector(variant)) {
+      // Cull dense foliage in smaller groups than the low-detail props.
+      const sector = geo.getAttribute("position").count > 900 ? 8 : PROP_SECTOR;
+      for (const batch of bySector(variant, sector)) {
         const mesh = new THREE.InstancedMesh(geo, mat, batch.length);
         const m = new THREE.Matrix4();
         batch.forEach((p, i) => {
@@ -893,32 +896,38 @@ export class Terrain3D {
         });
       }
     }
-    // Low shoreline scrub uses the same thinning as full-size trees near units.
+    // Break up large clearings with solitary trees and shorter understory.
+    // Only public terrain drives placement, even on an unexplored map.
     if (w.biome === "tropical" || w.biome === "temperate") {
       for (let i = 0; i < w.terrain.length; i++) {
         const t = w.terrain[i];
-        if ((t !== Terrain.Ground && t !== Terrain.Rough) || hash(i, 90) >= 0.22) continue;
+        if (t !== Terrain.Ground && t !== Terrain.Rough) continue;
         const tx = i % this.W, ty = Math.floor(i / this.W);
-        if (tx < 4 || ty < 4 || tx >= this.W - 4 || ty >= this.H - 4) continue;
         const block = Math.floor(tx / 4) * 157 + Math.floor(ty / 4) * 311;
-        if (hash(block, 91) >= 0.24) continue;
+        const grove = hash(block, 91) < 0.34;
+        if (hash(i, 90) >= (grove ? 0.22 : 0.085)) continue;
         let near = false;
         for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) {
           const n = this.tile(tx + dx, ty + dy);
           near ||= n === Terrain.Water || n === Terrain.Shallows || n === Terrain.Forest;
         }
-        if (!near) continue;
+        const full = hash(i, 92) < (near ? 0.85 : 0.62);
+        const palm = w.biome === "tropical" && hash(i, 99) < (near ? 0.56 : 0.23);
+        const crown = hash(i, 93);
         spots.push({
           x: tx + 0.3 + hash(i, 95) * 0.4,
           y: ty + 0.3 + hash(i, 96) * 0.4,
-          s: 0.34 + hash(i, 94) * 0.18,
+          s: full ? 0.95 + hash(i, 94) * 0.69 : 0.38 + hash(i, 94) * 0.39,
           r: hash(i, 97) * Math.PI * 2,
-          v: Math.floor(hash(i, 93) * 6)
+          v: palm && full ? (crown < 0.5 ? 0 : 3) : (crown < 0.33 ? 1 : crown < 0.67 ? 2 : 4)
         });
       }
     }
-    // (thinned over squads in the woods: see thinCanopy)
-    if (spots.length) this.canopy = new Canopy(this.W, this.H, this.scatter(treeGeos(this.world.biome), spots, canopyMat()));
+    if (spots.length) {
+      const batches = this.scatter(treeGeos(w.biome), spots, canopyMat());
+      for (const { mesh } of batches) mesh.customDepthMaterial = canopyDepth;
+      this.canopy = new Canopy(this.W, this.H, batches);
+    }
   }
 
   /** Vegetation is visual only and stays clear of road and bridge decks. */
@@ -937,12 +946,13 @@ export class Terrain3D {
         wet ||= neighbor === Terrain.Water || neighbor === Terrain.Shallows;
         wood ||= neighbor === Terrain.Forest;
       }
-      const chance = wet ? 0.39 : wood ? 0.24 : t === Terrain.Rough ? 0.13 : 0.053;
+      const lush = w.biome === "tropical" || w.biome === "temperate";
+      const chance = lush ? (wet || wood ? 0.68 : 0.30) : wet ? 0.39 : wood ? 0.24 : t === Terrain.Rough ? 0.13 : 0.053;
       if (hash(i, 75) > chance * (dry ? 0.52 : 1)) continue;
       spots.push({
         x: x + 0.19 + hash(i, 76) * 0.62,
         y: y + 0.19 + hash(i, 77) * 0.62,
-        s: 0.72 + hash(i, 78) * 0.57,
+        s: (lush ? 1.12 : 0.72) + hash(i, 78) * (lush ? 1.08 : 0.57),
         r: hash(i, 79) * Math.PI * 2,
         v: wet && !dry ? 1 : 0,
         sink: 0.003
@@ -952,7 +962,7 @@ export class Terrain3D {
   }
 
   /**
-   * Thin the trees over squads on show at `points` (x, y pairs, tiles; `n` of
+   * Thin the trees over visible ground objects at `points` (x, y pairs, tiles; `n` of
    * them) so they aren't lost under the canopy, for a camera pitched at
    * `cot` (see Canopy.thin). Call every frame, with no points to let the
    * woods grow back.

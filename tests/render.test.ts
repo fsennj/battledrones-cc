@@ -9,7 +9,7 @@ import type { SquadRig } from "../src/game/three/infantry";
 import { UNITS } from "../src/sim/balance";
 import { step } from "../src/sim/sim";
 import type { Faction, FxEvent, Unit, World } from "../src/sim/types";
-import { createWorld, spawnUnit } from "../src/sim/world";
+import { createWorld, spawnBuilding, spawnUnit } from "../src/sim/world";
 
 // The entity renderer headless: a real scene graph, a stubbed view (flat ground), no WebGL. Its light
 // pools want a canvas texture: a do-nothing canvas stands in for the DOM.
@@ -23,7 +23,7 @@ interface Rig {
   w: World;
   /** Effect calls by name. */
   fx: Map<string, number>;
-  /** The squads the trees were last thinned over (x, y pairs). */
+  /** Ground positions the trees were last thinned over (x, y pairs). */
   thinned: number[];
   sync: (frames?: number) => void;
 }
@@ -240,6 +240,19 @@ describe("woods thinned over squads (Q2)", () => {
     expect(rig.thinned).toEqual([30, 30, 11, 15]);
   });
 
+  it("keeps the ground clear over vehicles and building footprints without revealing hidden enemies or tracking aircraft", () => {
+    const rig = setup();
+    spawnUnit(rig.w, "stinger", "blue", 7, 8);
+    spawnUnit(rig.w, "stinger", "red", 39, 39);
+    spawnUnit(rig.w, "condor", "blue", 9, 9);
+    spawnBuilding(rig.w, "fab-plant", "blue", 24, 25);
+    spawnBuilding(rig.w, "fab-plant", "red", 50, 50);
+    rig.sync();
+    const points = Array.from({ length: rig.thinned.length / 2 }, (_, i) => rig.thinned.slice(2 * i, 2 * i + 2));
+    expect(points).toHaveLength(5);
+    expect(points).toEqual(expect.arrayContaining([[7, 8], [24.5, 25.5], [25.5, 25.5], [24.5, 26.5], [25.5, 26.5]]));
+  });
+
   /** One tree per spot, as a single instanced mesh. */
   function woods(spots: { x: number; y: number; s: number }[]) {
     const mesh = new THREE.InstancedMesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial(), spots.length);
@@ -247,8 +260,19 @@ describe("woods thinned over squads (Q2)", () => {
     return { canopy, attr: mesh.geometry.getAttribute("canopy") as THREE.InstancedBufferAttribute };
   }
 
+  it("stops uploading a settled canopy over a stationary building", () => {
+    const { canopy, attr } = woods([{ x: 4, y: 4, s: 1 }]);
+    for (let frame = 0; frame < 180; frame++) canopy.thin([4, 4], 1, 0.7, FRAME);
+    const version = attr.version;
+    expect(attr.getX(0)).toBeGreaterThan(0.99);
+    canopy.thin([4, 4], 1, 0.7, FRAME);
+    expect(attr.version).toBe(version);
+    canopy.thin([], 0, 0.7, FRAME);
+    expect(attr.version).toBeGreaterThan(version);
+  });
+
   it("thins only the intended instance when multiple batches use the same tree variant", () => {
-    const geo = new THREE.BufferGeometry();
+    const geo = new THREE.BoxGeometry(0.5, 0.8, 0.5);
     const mat = new THREE.MeshBasicMaterial();
     const left = new THREE.InstancedMesh(geo, mat, 1);
     const right = new THREE.InstancedMesh(geo, mat, 1);
@@ -257,6 +281,8 @@ describe("woods thinned over squads (Q2)", () => {
       { mesh: right, spots: [{ x: 24, y: 24, s: 1 }] }
     ]);
     canopy.thin([4, 4], 1, 0.7, 1000);
+    expect(left.geometry.getAttribute("position")).toBe(right.geometry.getAttribute("position"));
+    expect(left.geometry.index).toBe(right.geometry.index);
     expect(left.geometry.getAttribute("canopy").getX(0)).toBeGreaterThan(0.99);
     expect(right.geometry.getAttribute("canopy").getX(0)).toBe(0);
   });

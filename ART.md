@@ -88,10 +88,15 @@ time. HD uses 1.5× to 2× resolution up to a 3840 × 2160 pixel budget and a 20
 map. Switching back restores the previous settings. The camera can zoom to 180 pixels
 per tile. The quality setting belongs to the local player and stays out of battle records.
 
+Tropical and temperate maps scatter deterministic groves and ground cover on clear terrain.
+The surface shader blends grass and bare earth into the painted roads and shoreline.
+Visible ground units and buildings thin the canopy and its shadows. Hidden enemies leave it unchanged.
+
 The model catalogue loads each visible GLB from the same revision as the battlefield.
 The Stinger and Mastodon share running gear, optics and gun fittings in
 `art/blender/armour.py`. The HQ and fabrication plant share the roof fans in
-`art/blender/building_detail.py`. These four exports include their own trim.
+`art/blender/building_detail.py`. The HQ carries a tracking dish and a radio mast.
+The plant has a diagonal service crane and two striped stacks.
 Run Blender from the repository root for each changed kind, for example
 `blender -b --factory-startup --python-exit-code 1 -P art/blender/stinger.py -- /tmp/bd-stinger 4`.
 Inspect the tank previews and copy the exported GLB into `public/assets/models/`.

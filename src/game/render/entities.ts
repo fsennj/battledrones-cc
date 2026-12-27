@@ -610,15 +610,24 @@ export class EntityRenderer {
       }
       this.views.delete(id);
     }
-    // the woods thin over squads on show (ours, and enemies we can see), so they aren't lost under the trees
+    // Clear foliage only for displayed objects. A hidden enemy never moves the canopy.
     const pts = this.inWoods;
     let n = 0;
-    for (const v of this.views.values())
-      if (v.kind === "unit" && v.squad && v.visible) {
+    for (const v of this.views.values()) {
+      if (!v.visible) continue;
+      if (v.kind === "unit" && !v.air) {
         pts[n * 2] = v.gx;
         pts[n * 2 + 1] = v.gy;
         n++;
+      } else if (v.kind === "building") {
+        for (let y = 0; y < v.size; y++)
+          for (let x = 0; x < v.size; x++) {
+            pts[n * 2] = v.tx + x + 0.5;
+            pts[n * 2 + 1] = v.ty + y + 0.5;
+            n++;
+          }
       }
+    }
     const rig = this.v.rig;
     this.v.terrain.thinCanopy(pts, n, 1 / Math.tan(rig.pitchFor(rig.zoom)), dtMs);
     // squads off the field: the wiped-out toppling, the boarding hopping up into the bay

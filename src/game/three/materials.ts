@@ -182,9 +182,19 @@ const VARIANTS: Record<Variant, VariantSpec> = {
 const CANOPY_VERT_DECL = `\nattribute float canopy;\nvarying float vCanopy;\nvarying float vTreeY;`;
 const CANOPY_VERT = `\nvCanopy = canopy;\nvTreeY = position.y;`;
 const CANOPY_FRAG_DECL = `\nvarying float vCanopy;\nvarying float vTreeY;`;
-const CANOPY_FRAG = `
+const CANOPY_CLIP = `
           diffuseColor.a *= 1.0 - vCanopy * smoothstep( 0.12, 0.2, vTreeY );
           if ( diffuseColor.a < 0.02 ) discard;`;
+const CANOPY_FRAG = `${CANOPY_CLIP}
+          // Break up green crowns into shadow pockets and pale sunlit tips.
+          float leaf = smoothstep(0.0,0.038,diffuseColor.g - diffuseColor.r * 0.72)
+            * smoothstep(0.12,0.26,vTreeY);
+          vec2 uvLeaf = vPaint * mat2(0.76, 0.47, -0.47, 0.76);
+          float bunch = texture2D(uPaintGrain, uvLeaf * 0.123).r;
+          float tip = texture2D(uPaintGrain, uvLeaf * 0.335).r;
+          float dapple = smoothstep(0.21,0.82,bunch*0.49+tip*0.51);
+          diffuseColor.rgb *= mix(vec3(1.),mix(vec3(0.18,0.23,0.20), vec3(1.81,1.46,0.93),dapple),leaf);
+          diffuseColor.rgb += leaf * smoothstep(0.66,0.9,tip) * vec3(0.068,0.068,0.018);`;
 
 /** The elite shimmer's strength (animated by the entity renderer, 0.04–0.16). */
 export const eliteUniform = { value: 0.12 };
@@ -356,15 +366,21 @@ export function clearOfFog(root: THREE.Object3D): void {
 
 let canopyMat_: THREE.MeshStandardMaterial | null = null;
 
-/**
- * The trees' material: the plain model material, plus an instanced `canopy`
- * attribute (0–1) that thins the tree away above a stump of its trunk — so
- * robots in the woods aren't lost under it (terrain.ts thins the trees
- * around squads on show).
- */
+/** The instanced canopy attribute fades each tree above its stump. */
 export function canopyMat(): THREE.MeshStandardMaterial {
   return (canopyMat_ ??= modelMaterial(VARIANTS.normal, false, true));
 }
+
+/** Clip the same crowns in the sun's depth pass as in the main view. */
+export const canopyDepth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+canopyDepth.onBeforeCompile = (s) => {
+  s.vertexShader = s.vertexShader
+    .replace("#include <common>", `#include <common>${CANOPY_VERT_DECL}`)
+    .replace("#include <begin_vertex>", `#include <begin_vertex>${CANOPY_VERT}`);
+  s.fragmentShader = s.fragmentShader
+    .replace("#include <common>", `#include <common>${CANOPY_FRAG_DECL}`)
+    .replace("#include <alphatest_fragment>", `#include <alphatest_fragment>${CANOPY_CLIP}`);
+};
 
 /** Swap every swappable mesh under `root` to a material variant (fog-free meshes to its fog-free twin). */
 export function setVariant(root: THREE.Object3D, v: Variant): void {

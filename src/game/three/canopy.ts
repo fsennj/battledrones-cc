@@ -20,12 +20,8 @@ const CLEAR_MS = 90;
 const GROW_MS = 260;
 
 /**
- * Woods thinned over infantry. Robots stand half a tree tall, so a squad in
- * the woods would all but vanish under the canopy (its ring too): the trees
- * whose canopy covers a squad on show — those right round it and in front of
- * it, toward the camera — dissolve to stumps of their trunks while it's
- * there (canopyMat) and grow back as it moves on. Only squads the player is
- * shown count: the trees never give away a Sniper Team hidden among them.
+ * Trees fade to stumps where their crowns would cover visible ground units
+ * or buildings. Hidden enemies never affect the fade.
  */
 export class Canopy {
   private readonly x: Float32Array;
@@ -66,12 +62,22 @@ export class Canopy {
     this.listed = new Uint8Array(n);
     const tileOf = new Int32Array(n);
     const count = new Int32Array(W * H + 1);
-    const geometries = new Set<THREE.BufferGeometry>();
+    const crowns = new Map<THREE.BufferGeometry, { radius: number; height: number }>();
     let i = 0;
     meshes.forEach(({ mesh, spots }, m) => {
-      // Batches can share a tree variant, but their per-instance fades belong to each batch.
-      if (geometries.has(mesh.geometry)) mesh.geometry = mesh.geometry.clone();
-      else geometries.add(mesh.geometry);
+      // Sectors share immutable vertex buffers for the lifetime of the map.
+      // Only their per-instance fade buffers need separate storage.
+      const source = mesh.geometry;
+      const crown = crowns.get(source);
+      if (crown) {
+        const geo = new THREE.BufferGeometry();
+        geo.setIndex(source.index);
+        for (const [name, buffer] of Object.entries(source.attributes))
+          if (name !== "canopy") geo.setAttribute(name, buffer);
+        geo.boundingSphere = source.boundingSphere;
+        geo.boundingBox = source.boundingBox;
+        mesh.geometry = geo;
+      }
       const attr = new THREE.InstancedBufferAttribute(new Float32Array(spots.length), 1);
       attr.setUsage(THREE.DynamicDrawUsage);
       mesh.geometry.setAttribute("canopy", attr);
@@ -81,9 +87,9 @@ export class Canopy {
       // Measure the widest part above the stump once per variant.
       const p = mesh.geometry.getAttribute("position");
       const vertices = p?.count ?? 0;
-      let radius = vertices ? 0 : DEFAULT_CROWN_R;
-      let height = DEFAULT_CROWN_H;
-      for (let j = 0; j < vertices; j++) {
+      let radius = crown?.radius ?? (vertices ? 0 : DEFAULT_CROWN_R);
+      let height = crown?.height ?? DEFAULT_CROWN_H;
+      for (let j = 0; !crown && j < vertices; j++) {
         const y = p.getY(j);
         if (y < 0.2) continue;
         const r = Math.hypot(p.getX(j), p.getZ(j));
@@ -92,6 +98,7 @@ export class Canopy {
           height = y;
         }
       }
+      if (!crown) crowns.set(source, { radius, height });
       spots.forEach((p, k) => {
         this.x[i] = p.x;
         this.z[i] = p.y;
@@ -115,7 +122,7 @@ export class Canopy {
   }
 
   /**
-   * Thin the trees over the squads at `points` (x, y pairs, tiles; `n` of
+   * Thin the trees over visible objects at `points` (x, y pairs, tiles; `n` of
    * them) for a camera pitched `cot` (cotangent of its angle below the
    * horizon: how far north a height shows on the ground), easing over `dtMs`.
    */
@@ -159,7 +166,8 @@ export class Canopy {
       const i = this.active[a]!;
       const to = want[i]!;
       const from = fade[i]!;
-      let f = from + (to - from) * (to > from ? clear : grow);
+      // Compare at the precision stored by the instance attribute.
+      let f = Math.fround(from + (to - from) * (to > from ? clear : grow));
       if (to === 0 && f < 0.01) f = 0;
       if (f !== from) {
         fade[i] = f;

@@ -66,11 +66,12 @@ for side in (-1, 1):
 H.extend(threshold(0, 0.184, 0.881, 1.11, 0.07, 7))
 
 # Furnace exhaust rises above the roof; the lip surrounds a dark opening.
-for x, z, stack_top in ((0.60, -0.66, 1.412), (0.34, -0.68, 1.25)):
+for x, z, stack_top in ((0.60, -0.66, 1.84), (0.34, -0.68, 1.57)):
     H.extend([
         cyl(0.124, 0.137, 0.07, 12, (x, 0.9, z), GM_D),
-        drum(0.092, 0.076, stack_top - 0.9, 12, (x, (stack_top + 0.9) / 2, z), GM, 0.005),
-        cyl(0.105, 0.093, 0.052, 12, (x, stack_top - 0.082, z), 0xB97534),
+        drum(0.092, 0.076, stack_top - 0.9, 12, (x, (stack_top + 0.9) / 2, z), 0xA8A598, 0.005),
+        cyl(0.105, 0.093, 0.084, 12, (x, stack_top - 0.082, z), 0xB54C2B),
+        cyl(0.095, 0.096, 0.078, 12, (x, stack_top - 0.281, z), 0xB54C2B),
         cyl(0.101, 0.097, 0.032, 12, (x, stack_top - 0.146, z), STEEL),
         cyl(0.112, 0.112, 0.03, 12, (x, 0.985, z), GM_D),
         cyl(0.106, 0.092, 0.029, 12, (x, stack_top - 0.019, z), RECESS),
@@ -90,22 +91,30 @@ for x in (-0.37, -0.27):
     for z in (-0.41, 0.02, 0.45):
         H.append(tube(0.044, 0.05, 8, (x, 0.987, z), GM_D))
 
-# Overhead service crane, with an open truss, trolley, cable and a suspended hook block.
-x = -0.64
+# A service crane with the jib angled across the roof and over the apron.
+x = -0.65
+def jib(t, y):
+    return (x + 0.86 * t, y, -0.04 + 0.51 * t)
+
+
 H.extend([
-    box((0.19, 0.05, 0.19), (x, 0.908, -0.02), GM_D, 0.008),
-    box((0.075, 0.36, 0.075), (x, 1.083, -0.02), GM_D, 0.01),
-    box((0.10, 0.047, 0.84), (x, 1.262, 0.242), HAZ, 0.006),
-    box((0.054, 0.045, 0.81), (x, 1.126, 0.242), GM_D, 0.004),
-    box((0.132, 0.095, 0.12), (x, 1.105, 0.552), GM, 0.007),
-    box((0.014, 0.255, 0.014), (x, 0.932, 0.552), RECESS, bevel=0),
-    box((0.09, 0.045, 0.05), (x, 0.794, 0.552), HAZ, 0.006),
-    light((x, 1.266, 0.672), 0.046),
+    box((0.24, 0.11, 0.24), jib(0, 0.929), GM_D, 0.008),
+    cyl(0.099, 0.137, 0.38, 8, jib(0, 1.162), HAZ),
+    cyl(0.14, 0.14, 0.072, 8, jib(0, 1.284), GM_D),
+    beam(jib(-0.25, 1.50), jib(1.38, 1.50), 0.089, 0.052, HAZ),
+    beam(jib(-0.25, 1.32), jib(1.38, 1.32), 0.063, 0.048, 0xAC702B),
+    box((0.187, 0.195, 0.202), jib(-0.237, 1.393), GM, 0.012),
+    box((0.145, 0.094, 0.12), jib(1.28, 1.291), RECESS, 0.007),
+    beam(jib(1.28, 1.29), jib(1.28, 0.886), 0.016, 0.016, RECESS),
+    box((0.107, 0.084, 0.065), jib(1.28, 0.874), HAZ, 0.006),
+    light(jib(1.38, 1.53), 0.049),
 ])
-for i in range(4):
-    z = -0.158 + i * 0.2
-    y0, y1 = (1.25, 1.135) if i % 2 else (1.135, 1.25)
-    H.append(beam((x, y0, z), (x, y1, z + 0.2), 0.029, 0.03, GM_L))
+for i in range(10):
+    t = -0.25 + i * 0.163
+    y0, y1 = (1.50, 1.32) if i % 2 else (1.32, 1.50)
+    H.append(beam(jib(t, y0), jib(t + 0.163, y1), 0.033, 0.035, HAZ))
+for t in (-0.25, 1.38):
+    H.append(beam(jib(t, 1.32), jib(t, 1.50), 0.047, 0.045, GM_D))
 
 join(H, "hull", ao=(0.24, 0.32))
 export_building("fab-plant")

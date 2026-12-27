@@ -150,6 +150,8 @@ export interface EdgeUniforms {
 }
 
 export interface GroundUniforms extends EdgeUniforms {
+  /** Coastal grass grows inland, leaving a continuous beach. */
+  uMeadow: { value: number };
   /** Grain contrast, north-west emboss of the grain, sharpening of the paint. */
   uDetail: { value: THREE.Vector3 };
   /** RGB paint multipliers and desaturation, per biome. */
@@ -235,11 +237,35 @@ const ROAD_WEAR = /* glsl */ `
         {
           vec4 sw = texture2D( uSurfaceMask, bdMirror( wp ) / ( uFowSize - 2.0 ) );
           float road = sw.b;
+          if ( uMeadow > 0.0 ) {
+            // Mix dry grass, damp moss and exposed soil at different scales. The
+            // painted tracks survive even where they extend past a road tile.
+            vec2 field = texture2D( uTNoise, wp * 0.031 + vec2(0.39, 0.07) ).rg;
+            vec2 broken = texture2D( uTNoise, wp * 0.137 ).rg;
+            float fleck = ( mdt.r - 0.5 ) * 0.5 + ( g0 - 0.5 ) * 0.42;
+            float scatter = field.r * 0.57 + broken.g * 0.31 + mdt.a * 0.12 + fleck * 0.45;
+            vec3 clay = diffuseColor.rgb;
+            float base = dot( clay, vec3( 0.28, 0.59, 0.13 ) );
+            float track = smoothstep(0.28,0.75,road+fleck*0.62+(broken.r-0.5)*0.22);
+            float fertile = smoothstep(0.28,0.78,sdd+0.12*(broken.r-0.5)) * (1.0-sw.a);
+            float soil = smoothstep(0.56,0.78,scatter);
+            vec3 turf = mix(vec3(0.095,0.112,0.046),vec3(0.174,0.163,0.082),
+              smoothstep(0.2,0.78,field.g*0.68+broken.r*0.32+fleck*0.68));
+            turf = mix(turf,vec3(0.172,0.125,0.073),soil);
+            // Keep painted highlights and cavities visible at every mip level.
+            float grain = texture2D(uSurfaceDetail,wp*0.21).r-0.5;
+            turf *= (0.84 + 0.63 * clamp(base,0.02,0.55)) *
+              clamp(0.93+(scatter-0.5)*0.55+fleck*0.65+(grain*1.2+gritLit*2.7)*dClose,0.50,1.54);
+            vec3 path = mix(vec3(0.184,0.135,0.093)*(0.98+fleck+gritLit*1.8),clay*vec3(0.85,0.93,1.03),0.42);
+            vec3 meadow = mix(turf,path,track);
+            float land = smoothstep(0.23,0.83,sw.r+sw.b+0.4*fleck);
+            diffuseColor.rgb = mix(clay,meadow,land * fertile * uMeadow);
+          }
           // the painted road ends on a hard tile edge; a thin shoulder of its own gravel, patchily
           // laid, breaks that edge up without drawing the road's outline in
           float rim = smoothstep( 0.22, 0.5, road ) * ( 1.0 - smoothstep( 0.5, 0.78, road ) );
           vec3 gravel = mix( diffuseColor.rgb, vec3( 0.38, 0.36, 0.33 ), 0.55 ) * ( 0.8 + 0.5 * mdt.r );
-          diffuseColor.rgb = mix( diffuseColor.rgb, gravel, rim * ( 0.2 + 0.24 * mdt.g ) * dClose );
+          diffuseColor.rgb = mix( diffuseColor.rgb, gravel, rim * ( 0.2 + 0.24 * mdt.g ) * dClose * (1.0-uMeadow) );
           // worn pale scuffs along the wear streaks (the paint is gone there), the road's tone flattened
           float scuff = smoothstep( 0.6, 0.92, mdt.g );
           float rl = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
@@ -294,6 +320,7 @@ export function patchGround(
       uniform sampler2D uDetail2;
       uniform vec3 uDetail;
       uniform vec4 uGroundGrade;
+      uniform float uMeadow;
       uniform vec3 uFarGround;
       varying float vContactShade;
       ${GRADE_DECL}`
