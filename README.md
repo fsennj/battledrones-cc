@@ -349,6 +349,8 @@ every order, note and radio line, in the [battle record viewer](https://simonw.g
   and **Detail** (Z) inspects a selected friendly building or the view centre.
   The catalogue and random map picker feature Coral Basin, Meadow Rings
   and Amber Gorge, three reproducible 108×108 skirmish seeds.
+  Built-in and random maps share the same biome textures for ground, gravel,
+  roads and water, ice or lava. Both graphics modes use the current 3D models.
   In a charted local skirmish, distant terrain remains visible in muted
   colours while enemy positions still require scouting. Uncharted matches
   keep the full shroud. At strategic zoom the renderer switches to simpler

@@ -118,6 +118,12 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {
+            // Fingerprinted terrain layers repeat across built-in and generated maps.
+            urlPattern: ({ sameOrigin, url }) => sameOrigin && /\/assets\/tex-[^/]+\.webp$/.test(url.pathname),
+            handler: "CacheFirst",
+            options: { cacheName: `${cachePrefix}-layers`, expiration: { maxEntries: 40 } }
+          },
+          {
             urlPattern: MAP_ART,
             handler: "CacheFirst",
             options: {

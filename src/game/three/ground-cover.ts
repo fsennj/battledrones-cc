@@ -162,6 +162,7 @@ let shared: THREE.MeshLambertMaterial | undefined;
 export function groundCoverMat(): THREE.MeshLambertMaterial {
   return (shared ??= fogged(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), {
     key: "ground-cover",
+    finish: "foliage",
     landscape: true,
     also: (s) => {
       s.vertexShader = s.vertexShader

@@ -287,8 +287,8 @@ export function groundSurfaceMask(world: World): THREE.DataTexture {
   const data = new Uint8Array(world.terrain.length * 4);
   world.terrain.forEach((tile, i) => {
     if (tile === Terrain.Ground || tile === Terrain.Forest) data[i * 4] = 255;
-    else if (tile === Terrain.Rough || tile === Terrain.Scrap) data[i * 4 + 1] = 255;
-    else if (tile === Terrain.Road) data[i * 4 + 2] = 255;
+    else if (tile === Terrain.Rough || tile === Terrain.Scrap || tile === Terrain.Crystal) data[i * 4 + 1] = 255;
+    else if (tile === Terrain.Road || tile === Terrain.Bridge) data[i * 4 + 2] = 255;
     if (tile === Terrain.Ground || tile === Terrain.Rough || tile === Terrain.Road) {
       const x = i % world.width + 0.5;
       const y = Math.floor(i / world.width) + 0.5;

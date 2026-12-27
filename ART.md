@@ -176,6 +176,15 @@ px per tile; the world is 64 px per tile, so sprites draw at 0.5×.
 
 ## 3. Terrain — `art/terrain.py`
 
+In v2.5 the renderer combines the painted map with five 1024 × 1024 colour textures per biome.
+Vite fingerprints the ground, ground2, rough, road and liquid WebPs in `art/raw`.
+Each match loads only its biome. Built-in and generated maps use the same material mask.
+World coordinates keep the detail continuous across painted chunks. The two ground layers
+use different rotations and scales. The rock shader handles cliffs, and the water shader
+adds the liquid layer to waves, ice or lava. Missing layers leave the underlying paint visible.
+Timber, foliage, stone and salvage use the shared grain texture in object coordinates.
+The map layout, collision grid and visibility rules are independent of these materials.
+
 Each map's grid (exported from `src/sim/maps.ts` by
 `tools/export-maps.ts`) is painted into a full-map image at **48 px per
 tile** where the map fits that, written as 1024 px WebP chunks

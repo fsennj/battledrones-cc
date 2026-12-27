@@ -161,7 +161,11 @@ export interface GroundUniforms extends EdgeUniforms {
 }
 
 export interface SurfaceUniforms {
-  uSurfaceDetail: { value: THREE.Texture };
+  uSurfaceDetail: { value: THREE.Texture | null };
+  uSoil: { value: THREE.Texture | null };
+  uSubsoil: { value: THREE.Texture | null };
+  uGravel: { value: THREE.Texture | null };
+  uRoad: { value: THREE.Texture | null };
   uSurfaceMask: { value: THREE.DataTexture };
   /**
    * Shore distance per tile, 0 at the water and 1 a tile inland (terrain-tex.ts: shoreMask).
@@ -228,6 +232,23 @@ const CLIFF_WALLS = /* glsl */ `
         }
       }`;
 
+// Keep the painted light and shadow, including the dark tracks under the road texture.
+// Coarse mip luminance separates broad changes in exposure from local surface relief.
+const LAYER_DECL = /* glsl */ `
+uniform sampler2D uSurfaceDetail, uSurfaceMask;
+uniform sampler2D uSoil, uSubsoil, uGravel, uRoad;
+vec3 bdLayer(sampler2D layer, vec2 uv, vec3 base, float weight) {
+  vec2 dx = dFdx(uv), dy = dFdy(uv);
+  if (weight < 0.003 || textureSize(layer, 0).x <= 1) return base;
+  const vec3 luma = vec3(0.28, 0.59, 0.13);
+  vec3 pigment = textureGrad(layer, uv, dx, dy).rgb;
+  float light = dot(textureLod(layer, uv, 6.0).rgb, luma);
+  float value = dot(base, luma);
+  vec3 balanced = (pigment + 0.025) * ((value + 0.015) / (light + 0.025));
+  return min(mix(balanced, pigment, 0.24), vec3(value * 2.3 + 0.06));
+}
+`;
+
 /**
  * Roads (ground shader, with the surface mask): the painted road ends on a hard tile edge, so its rim
  * becomes gravel, its asphalt scuffs along the wear streaks, and the aggregate polishes where traffic runs.
@@ -237,23 +258,23 @@ const ROAD_WEAR = /* glsl */ `
         {
           vec4 sw = texture2D( uSurfaceMask, bdMirror( wp ) / ( uFowSize - 2.0 ) );
           float road = sw.b;
+          vec2 field = texture2D( uTNoise, wp * 0.031 + vec2(0.39, 0.07) ).rg;
+          vec2 broken = texture2D( uTNoise, wp * 0.137 ).rg;
+          float fleck = ( mdt.r - 0.5 ) * 0.5 + ( g0 - 0.5 ) * 0.42;
+          float track = smoothstep(0.28,0.75,road+fleck*0.62+(broken.r-0.5)*0.22);
           if ( uMeadow > 0.0 ) {
             // Mix dry grass, damp moss and exposed soil at different scales. The
             // painted tracks survive even where they extend past a road tile.
-            vec2 field = texture2D( uTNoise, wp * 0.031 + vec2(0.39, 0.07) ).rg;
-            vec2 broken = texture2D( uTNoise, wp * 0.137 ).rg;
-            float fleck = ( mdt.r - 0.5 ) * 0.5 + ( g0 - 0.5 ) * 0.42;
             float scatter = field.r * 0.57 + broken.g * 0.31 + mdt.a * 0.12 + fleck * 0.45;
             vec3 clay = diffuseColor.rgb;
             float base = dot( clay, vec3( 0.28, 0.59, 0.13 ) );
-            float track = smoothstep(0.28,0.75,road+fleck*0.62+(broken.r-0.5)*0.22);
             float fertile = smoothstep(0.28,0.78,sdd+0.12*(broken.r-0.5)) * (1.0-sw.a);
             float soil = smoothstep(0.56,0.78,scatter);
             vec3 turf = mix(vec3(0.095,0.112,0.046),vec3(0.174,0.163,0.082),
               smoothstep(0.2,0.78,field.g*0.68+broken.r*0.32+fleck*0.68));
             turf = mix(turf,vec3(0.172,0.125,0.073),soil);
             // Keep painted highlights and cavities visible at every mip level.
-            float grain = texture2D(uSurfaceDetail,wp*0.21).r-0.5;
+            float grain = textureSize(uSurfaceDetail,0).x > 1 ? texture2D(uSurfaceDetail,wp*0.21).r-0.5 : 0.0;
             turf *= (0.84 + 0.63 * clamp(base,0.02,0.55)) *
               clamp(0.93+(scatter-0.5)*0.55+fleck*0.65+(grain*1.2+gritLit*2.7)*dClose,0.50,1.54);
             vec3 path = mix(vec3(0.265,0.183,0.113)*(0.98+fleck+gritLit*1.8),clay*vec3(0.97,0.89,0.78),0.36);
@@ -262,6 +283,25 @@ const ROAD_WEAR = /* glsl */ `
             float land = smoothstep(0.23,0.83,sw.r+sw.b+0.4*fleck);
             diffuseColor.rgb = mix(clay,meadow,land * fertile * uMeadow);
           }
+          // Two independently rotated fields break up mirrored repeats across chunk seams.
+          vec2 warped = wp + 0.56 * (field - 0.5) + 0.10 * (broken - 0.5);
+          vec2 uv = mat2(0.132,0.058,-0.058,0.132) * warped;
+          vec2 uv2 = mat2(-0.081,0.17,0.17,0.081) * warped + vec2(0.25,0.43);
+          float patches = smoothstep(0.32,0.71,field.g*0.58+broken.r*0.35+mdt.a*0.07+fleck*0.40);
+          vec3 paint = diffuseColor.rgb;
+          float rough = smoothstep(0.22,0.77,sw.g+fleck*0.58+(broken.g-0.5)*0.33);
+          float landMask = smoothstep(0.12,0.85,sw.r+sw.g+sw.b) * (1.0-sw.a);
+          float blend = landMask * (0.28+0.52*dClose) * (1.0-smoothstep(0.0,0.6,od))
+            * (1.0-smoothstep(0.09,0.23,groundPx));
+          float soilWeight = blend * (1.0-track) * (1.0-rough);
+          vec3 earth = mix(bdLayer(uSoil,uv,paint,soilWeight*(1.0-patches)),
+                           bdLayer(uSubsoil,uv2,paint,soilWeight*patches),patches);
+          vec3 rubble = bdLayer(uGravel,uv2*1.14,paint,rough*(1.0-track)*blend);
+          vec3 paving = bdLayer(uRoad,wp*0.19,paint,track*blend);
+          vec3 surface = mix(mix(earth,rubble,rough),paving,track);
+          diffuseColor.rgb = mix(paint,surface,blend);
+          // Only bare scree has stone joints. The snow, soil and roads keep their own grain.
+          diffuseColor.rgb *= 1.0 - seam * 0.23 * rough * dClose;
           // the painted road ends on a hard tile edge; a thin shoulder of its own gravel, patchily
           // laid, breaks that edge up without drawing the road's outline in
           float rim = smoothstep( 0.22, 0.5, road ) * ( 1.0 - smoothstep( 0.5, 0.78, road ) );
@@ -316,7 +356,7 @@ export function patchGround(
     .replace(
       "#include <fog_pars_fragment>",
       `#include <fog_pars_fragment>\n${EDGE_DECL}\n${FAR_FADE_DECL}\n${rock ? `${ROCK_DECL}\nvarying vec4 vStone;\nvarying float vSteep;` : ""}
-      ${surface ? "uniform sampler2D uSurfaceDetail;\nuniform sampler2D uSurfaceMask;" : ""}
+      ${surface ? LAYER_DECL : ""}
       uniform sampler2D uShore;
       uniform sampler2D uDetail2;
       uniform vec3 uDetail;
@@ -356,14 +396,14 @@ export function patchGround(
         vec2 detailUv = mat2( 0.238, 0.077, -0.077, 0.238 ) * vFowW.xz;
         vec2 detailDx = dFdx( detailUv );
         vec2 detailDy = dFdy( detailUv );
-        if ( closeDetail > 0.0 && od < 0.45 ) {
+        if ( closeDetail > 0.0 && od < 0.45 && textureSize(uSurfaceDetail,0).x > 1 ) {
           vec2 samplePoint = bdMirror( vFowW.xz );
           vec4 weights = textureLod( uSurfaceMask, samplePoint / ( uFowSize - 2.0 ), 0.0 );
           vec3 detail = textureGrad( uSurfaceDetail, detailUv, detailDx, detailDy ).rgb - 0.5;
           // The apron joints in the painted map line up with the tile grid.
           vec2 grid = abs( fract( samplePoint + 0.5 ) - 0.5 );
           float joint = 1.0 - smoothstep( 0.008, 0.026 + 0.5 * groundPx, min( grid.x, grid.y ) );
-          float grain = mix( dot( weights.rgb, detail ) * 1.65, detail.b * 0.55 - 0.17 * joint, weights.a );
+          float grain = mix( dot( weights.rgb, detail ) * 0.8, detail.b * 0.55 - 0.17 * joint, weights.a );
           diffuseColor.rgb *= 1.0 + grain * closeDetail * ( 1.0 - smoothstep( 0.0, 0.45, od ) );
         }` : ""}
       }
@@ -407,7 +447,6 @@ export function patchGround(
           diffuseColor.rgb *= 1.0 + pebLit * 2.6 * dClose;
           // the joints between the slabs of rock the ground is broken into
           float seam = 1.0 - smoothstep( 0.0, 0.03, mdt.b );
-          diffuseColor.rgb *= 1.0 - seam * 0.26 * dClose;
           // wet ground at the water line: darker and denser where the water has been, and a line of
           // flotsam — pale grit and shells — at the last wave's reach. (uShore defaults to a white
           // texel where no shore mask is wired, and then this is simply nothing.)
@@ -456,6 +495,7 @@ export function patchCrag(s: Shader, rock: RockUniforms): void {
 }
 
 export interface LiquidUniforms extends EdgeUniforms {
+  uLiquid: { value: THREE.Texture | null };
   uShallow: { value: THREE.Color };
   uDeep: { value: THREE.Color };
   /** The open sea's colour, far past the coastal shelf (only Terrain.Deep is that deep). */
@@ -487,7 +527,7 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
   if (!s.fragmentShader.includes(FOG_LOOKUP)) throw new Error("terrain: fog lookup not found");
   s.fragmentShader = s.fragmentShader
     .replace(FOG_LOOKUP, FOG_MIRRORED)
-    .replace("#include <common>", "#include <common>\nvarying float vDepth;\nvarying vec2 vXZ;")
+    .replace("#include <common>", "#include <common>\nvarying float vDepth;\nvarying vec2 vXZ;\nuniform sampler2D uLiquid;")
     .replace("#include <fog_pars_fragment>", `#include <fog_pars_fragment>\n${EDGE_DECL}\n${FAR_FADE_DECL}\nuniform vec3 uShallow; uniform vec3 uDeep; uniform vec3 uAbyss; uniform float uMode; uniform float uWT; uniform vec3 uSunWorld;`)
     .replace(
       "#include <color_fragment>",
@@ -688,6 +728,14 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
         vec3 solid = mix( vec3( 0.011, 0.009, 0.008 ), vec3( 0.075, 0.045, 0.03 ), clinker.g * ( 0.65 + 0.35 * h2.x ) ) * ( 0.6 + 0.8 * texture2D( uTNoise, vXZ * 1.5 + flow ).g );
         wc = mix( vec3( 0.008, 0.005, 0.004 ), solid, crust );
         alpha = 1.0;
+      }
+      // Drift the biome artwork with the waves. Ice floes and lava keep their procedural silhouettes.
+      if (textureSize(uLiquid, 0).x > 1) {
+        vec2 uv = mat2(0.118,0.061,-0.061,0.118) * vXZ + waterTilt*0.023 + vec2(0.004,-0.003)*uWT;
+        vec3 layer = texture2D(uLiquid,uv).rgb;
+        float contrast = dot(layer-textureLod(uLiquid,uv,5.0).rgb,vec3(0.28,0.59,0.13));
+        wc *= 1.0 + clamp(contrast*1.25,-0.25,0.32);
+        if (uMode == 1.0) lavaGlow += layer * vec3(0.48,0.20,0.06) * smoothstep(0.0,0.12,vDepth);
       }
       // (past the edge the water and ice thin away within a few tiles, so lakes don't double)
       if ( uMode < 0.5 || uMode > 1.5 ) alpha *= 1.0 - smoothstep( 0.5, 2.5, od );

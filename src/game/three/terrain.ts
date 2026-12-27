@@ -6,7 +6,7 @@ import { isExpandedMap } from "../../sim/maps";
 import { Terrain, type Biome, type Faction, type World } from "../../sim/types";
 import { Canopy } from "./canopy";
 import { coverGeos, groundCoverMat } from "./ground-cover";
-import { canopyDepth, canopyMat, fogged, fowUniforms, landscapeMat, modelMat } from "./materials";
+import { bridgeMat, canopyDepth, canopyMat, fogged, fowUniforms, landscapeMat, modelMat, salvageMat } from "./materials";
 import { shoreDistance } from "./shore";
 import { patchCrag, patchGround, patchLiquid, type GroundUniforms, type LiquidUniforms, type RockUniforms, type SurfaceUniforms } from "./terrain-glsl";
 import { bridgeGeometry, type DeckSpan } from "./terrain-bridges";
@@ -177,6 +177,8 @@ const isWet = (t: number): boolean =>
 /** Reflect a coordinate back into [0, L] across the map's edge. */
 const mirror = (v: number, L: number) => Math.min(L, Math.max(0, v < 0 ? -v : v > L ? 2 * L - v : v));
 
+export type TerrainLayers = Record<"ground" | "ground2" | "rough" | "road" | "liquid", THREE.Texture | null>;
+
 export interface TerrainArt {
   /** Painted chunks [row][col] (null = failed to load). */
   chunks: (THREE.Texture | null)[][];
@@ -184,6 +186,7 @@ export interface TerrainArt {
   rock: THREE.Texture | null;
   /** Tileable close-up detail for ground, rough terrain and roads. */
   surface?: THREE.Texture | null;
+  layers?: TerrainLayers;
   /** Painted px per tile and chunk size (px). */
   pxPerTile: number;
   chunk: number;
@@ -275,6 +278,7 @@ export class Terrain3D {
    */
   private stone: { walls: RockUniforms; crags: RockUniforms; tints: Float32Array } | null;
   private surface: SurfaceUniforms | null;
+  private layers?: TerrainLayers;
   private shore: THREE.DataTexture;
 
   /**
@@ -293,8 +297,13 @@ export class Terrain3D {
     this.buildLattice();
     const painted = art ? new PaintedColors(this.W, this.H, art.chunks, art.pxPerTile, art.chunk) : null;
     this.stone = art?.rock ? this.stoneUniforms(art.rock, painted) : null;
-    this.surface = art?.surface ? {
-      uSurfaceDetail: { value: art.surface },
+    this.layers = art?.layers;
+    this.surface = art?.surface || this.layers ? {
+      uSurfaceDetail: { value: art?.surface ?? null },
+      uSoil: { value: this.layers?.ground ?? null },
+      uSubsoil: { value: this.layers?.ground2 ?? null },
+      uGravel: { value: this.layers?.rough ?? null },
+      uRoad: { value: this.layers?.road ?? null },
       uSurfaceMask: { value: groundSurfaceMask(world) }
     } : null;
     // per-tile shore distance for the ground shader's wet band and flotsam line (terrain-tex.ts)
@@ -834,7 +843,8 @@ export class Terrain3D {
       uDeep: { value: new THREE.Color(L.deep) },
       uAbyss: { value: L.abyss !== undefined ? new THREE.Color(L.abyss) : new THREE.Color(L.deep).multiplyScalar(0.55) },
       uMode: { value: L.liquid },
-      uWT: this.waterTime
+      uWT: this.waterTime,
+      uLiquid: { value: this.layers?.liquid ?? null }
     };
     const water = fogged(mat, { key: `water${L.liquid}`, landscape: true, clouds: !lava, also: (s) => patchLiquid(s, uniforms) });
     const m = new THREE.Mesh(g, water);
@@ -850,7 +860,7 @@ export class Terrain3D {
     const { geo, spans } = bridgeGeometry(this.world, this.look.bridge, this.look.steel);
     this.spans = spans;
     if (!geo) return;
-    const m = new THREE.Mesh(geo, landscapeMat);
+    const m = new THREE.Mesh(geo, this.look.steel ? landscapeMat : bridgeMat);
     m.userData.model = true;
     m.castShadow = true;
     m.receiveShadow = true;
@@ -1101,7 +1111,7 @@ export class Terrain3D {
       else groups.set(key, { geo: set[variant]!, tiles: [i] });
     }
     for (const { geo, tiles } of groups.values()) {
-      const mesh = new THREE.InstancedMesh(geo, modelMat("normal"), tiles.length);
+      const mesh = new THREE.InstancedMesh(geo, salvageMat, tiles.length);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -1229,7 +1239,9 @@ export class Terrain3D {
     });
     for (const geometry of geometries) geometry.dispose();
     this.surface?.uSurfaceMask.value.dispose();
-    this.surface?.uSurfaceDetail.value.dispose();
+    this.surface?.uSurfaceDetail.value?.dispose();
+    if (this.layers) for (const texture of Object.values(this.layers)) texture?.dispose();
+    this.shore.dispose();
     this.fogTex.dispose();
     fowUniforms.uFowMap.value = null;
   }

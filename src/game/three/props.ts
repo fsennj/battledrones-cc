@@ -272,10 +272,16 @@ function getMats() {
   return (mats ??= {
     grass: plantMat(tuftTexture(), "props-grass"),
     flower: plantMat(flowerTexture(), "props-flower"),
-    stone: fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), { key: "props-stone", landscape: "scouted" }),
-    log: fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), { key: "props-log", landscape: "scouted" }),
-    sapling: fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), { key: "props-sapling", landscape: "scouted" }),
-    post: fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), { key: "props-post", landscape: "scouted" })
+    stone: propMat("stone"),
+    log: propMat("timber"),
+    sapling: propMat("foliage"),
+    post: propMat("timber")
+  });
+}
+
+function propMat(finish: "stone" | "timber" | "foliage"): THREE.MeshLambertMaterial {
+  return fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), {
+    key: "props", landscape: "scouted", finish
   });
 }
 

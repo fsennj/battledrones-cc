@@ -4,7 +4,7 @@ import { isRandomMapId } from "../sim/mapgen";
 import { mapById } from "../sim/maps";
 import { mapAssetBase, terrainChunkUrl } from "./map-art";
 import { paintMapPixels, paintTerrainArt } from "./terrain-paint";
-import type { TerrainArt } from "./three/terrain";
+import type { TerrainArt, TerrainLayers } from "./three/terrain";
 import { loadGlbModels } from "./three/glb-models";
 import { invalidateGlb } from "./three/models";
 
@@ -74,6 +74,31 @@ const loadSurface = (loader: THREE.TextureLoader, biome: Biome): Promise<THREE.T
     return null;
   });
 
+// Vite fingerprints the source artwork. Only the current biome is fetched.
+const artwork = import.meta.glob<string>("../../art/raw/tex-*-{ground,ground2,rough,road,liquid}.webp", {
+  eager: true, query: "?url", import: "default"
+});
+
+/** Leave the painted map and animated water usable when a layer is unavailable offline. */
+export async function loadTerrainLayers(loader: THREE.TextureLoader, biome: Biome): Promise<TerrainLayers> {
+  const load = async (name: keyof TerrainLayers) => {
+    const url = artwork[`../../art/raw/tex-${biome}-${name}.webp`];
+    const t = url ? await loader.loadAsync(url).catch(() => null) : null;
+    if (!t) {
+      console.warn("terrain layer failed:", biome, name);
+      return null;
+    }
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
+    t.anisotropy = 4;
+    return t;
+  };
+  const [ground, ground2, rough, road, liquid] = await Promise.all([
+    load("ground"), load("ground2"), load("rough"), load("road"), load("liquid")
+  ]);
+  return { ground, ground2, rough, road, liquid };
+}
+
 /**
  * Load a map's painted terrain chunks (draped over the 3D heightfield) and
  * its biome's rock material. A missing chunk loads as null — the terrain
@@ -89,21 +114,27 @@ export async function loadTerrainArt(
 ): Promise<TerrainArt> {
   const loader = new THREE.TextureLoader();
   if (isRandomMapId(mapId)) {
-    const [art, rock, surface] = await Promise.all([
-      paintTerrainArt(mapById(mapId), progress), loadRock(loader, biome), loadSurface(loader, biome), loadGlbModels(invalidateGlb)
+    const [art, rock, surface, layers] = await Promise.all([
+      paintTerrainArt(mapById(mapId), progress), loadRock(loader, biome), loadSurface(loader, biome),
+      loadTerrainLayers(loader, biome), loadGlbModels(invalidateGlb)
     ]);
-    return { ...art, rock, surface };
+    return { ...art, rock, surface, layers };
   }
   const n = terrainChunks(mapSize);
   const px = terrainPxPerTile(mapSize);
   const full = mapSize * px; // the painted image's edge, which the grid below tiles
   let done = 0;
-  const total = n * n + 2;
+  const total = n * n + 3;
   const chunks: (THREE.Texture | null)[][] = [];
   let rock: THREE.Texture | null = null;
   let surface: THREE.Texture | null = null;
+  let layers: TerrainLayers | undefined;
   const jobs: Promise<void>[] = [
     loadGlbModels(invalidateGlb),
+    loadTerrainLayers(loader, biome).then((loaded) => {
+      layers = loaded;
+      progress?.(++done / total);
+    }),
     loadRock(loader, biome).then((tex) => {
       rock = tex;
       progress?.(++done / total);
@@ -140,7 +171,7 @@ export async function loadTerrainArt(
     }
   }
   await Promise.all(jobs);
-  return { chunks, rock, surface, pxPerTile: terrainPxPerTile(mapSize), chunk: TERRAIN_CHUNK };
+  return { chunks, rock, surface, layers, pxPerTile: terrainPxPerTile(mapSize), chunk: TERRAIN_CHUNK };
 }
 
 /** Overview image size (px), as art/terrain.py writes the built-in maps' thumbs. */

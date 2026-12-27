@@ -3,11 +3,13 @@
  * the 3D ground lays them on (src/game/map-art.ts, src/game/three/terrain.ts).
  */
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
-import { TERRAIN_CHUNK, TERRAIN_MAX_EDGE, TERRAIN_PX, TERRAIN_PX_COARSE, TERRAIN_PX_MID, terrainChunks, terrainPxPerTile } from "../src/game/assets";
+import { describe, expect, it, vi } from "vitest";
+import { loadTerrainLayers, TERRAIN_CHUNK, TERRAIN_MAX_EDGE, TERRAIN_PX, TERRAIN_PX_COARSE, TERRAIN_PX_MID, terrainChunks, terrainPxPerTile } from "../src/game/assets";
 import { MAP_ART, terrainChunkUrl } from "../src/game/map-art";
 import { PAINT_CHUNK, PAINT_PX } from "../src/game/terrain-paint";
 import { Terrain3D } from "../src/game/three/terrain";
+import { groundSurfaceMask } from "../src/game/three/terrain-tex";
+import { Terrain } from "../src/sim/types";
 import { createMapWorld, isExpandedMap, PLAYABLE_MAPS } from "../src/sim/maps";
 
 // The terrain builds headless: a real scene graph, no WebGL. Its cloud shadows and the read-back of the
@@ -62,6 +64,53 @@ function webpSize(file: string): [number, number] {
   const bits = v.getUint32(21, true);
   return [1 + (bits & 0x3fff), 1 + ((bits >> 14) & 0x3fff)];
 }
+
+describe("biome textures", () => {
+  it.each([...new Set(PLAYABLE_MAPS.map(map => map.biome))])("loads only the %s layers at full resolution", async biome => {
+    const loader = new THREE.TextureLoader();
+    const load = vi.spyOn(loader, "loadAsync").mockImplementation(async () => new THREE.Texture());
+    const layers = await loadTerrainLayers(loader, biome);
+    expect(load).toHaveBeenCalledTimes(5);
+    for (const [name, texture] of Object.entries(layers)) {
+      const file = `tex-${biome}-${name}.webp`;
+      expect(load.mock.calls.some(([url]) => url.includes(file))).toBe(true);
+      expect(webpSize("art/raw/" + file)).toEqual([1024, 1024]);
+      expect(texture?.colorSpace).toBe(THREE.SRGBColorSpace);
+      expect(texture?.wrapS).toBe(THREE.MirroredRepeatWrapping);
+      expect(texture?.wrapT).toBe(THREE.MirroredRepeatWrapping);
+    }
+  });
+
+  it("keeps the other layers when one is missing offline", async () => {
+    const loader = new THREE.TextureLoader();
+    vi.spyOn(loader, "loadAsync").mockImplementation(async url => {
+      if (url.includes("-road.")) throw new Error("offline");
+      return new THREE.Texture();
+    });
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const layers = await loadTerrainLayers(loader, "arctic");
+      expect(layers.road).toBeNull();
+      expect(Object.values(layers).filter(Boolean)).toHaveLength(4);
+      expect(warn).toHaveBeenCalledWith("terrain layer failed:", "arctic", "road");
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it("uses gravel under both resources and continues the road to bridge decks", () => {
+    const world = createMapWorld("frostbite");
+    world.terrain.set([Terrain.Ground, Terrain.Forest, Terrain.Scrap, Terrain.Crystal, Terrain.Rough,
+      Terrain.Road, Terrain.Bridge, Terrain.Rock, Terrain.Water]);
+    const mask = groundSurfaceMask(world);
+    const channel = (i: number) => Array.from(mask.image.data!.slice(i * 4, i * 4 + 3));
+    for (const i of [0, 1]) expect(channel(i)).toEqual([255, 0, 0]);
+    for (const i of [2, 3, 4]) expect(channel(i)).toEqual([0, 255, 0]);
+    for (const i of [5, 6]) expect(channel(i)).toEqual([0, 0, 255]);
+    for (const i of [7, 8]) expect(channel(i)).toEqual([0, 0, 0]);
+    mask.dispose();
+  });
+});
 
 describe("the baked art in the tree", () => {
   for (const def of PLAYABLE_MAPS)

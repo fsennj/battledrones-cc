@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { discTexture } from "./textures";
+import { terrainDetail } from "./terrain-tex";
 import { POST } from "./post";
 
 /**
@@ -129,10 +130,36 @@ const fragCode = (clouds: boolean, landscape: boolean | "scouted") => /* glsl */
 
 type Shader = THREE.WebGLProgramParametersWithUniforms;
 
+/** Project grain in local space so it stays attached to swaying plants and shrinking resource piles. */
+const FINISH = {
+  foliage: `diffuseColor.rgb *= 0.62 + 0.48 * relief.r + 0.28 * relief.g;`,
+  timber: `diffuseColor.rgb *= 0.49 + 0.78 * relief.g + 0.24 * relief.r;`,
+  stone: `diffuseColor.rgb *= 0.68 + 0.49 * relief.r + 0.22 * relief.a
+    - 0.20 * (1.0 - smoothstep(0.0,0.025,relief.b));`,
+  salvage: `
+    float oxide = smoothstep(0.51,0.77,0.62*relief.a+0.38*relief.r) * (1.0-vGlow);
+    diffuseColor.rgb *= mix(vec3(1.0),vec3(1.16,0.60,0.31),oxide);
+    diffuseColor.rgb *= 0.57 + 0.62 * relief.r + 0.24 * relief.g;
+  `
+};
+
+function patchFinish(s: Shader, finish: keyof typeof FINISH): void {
+  s.uniforms.uGrain = { value: terrainDetail() };
+  s.vertexShader = s.vertexShader
+    .replace("#include <common>", "#include <common>\nvarying vec2 vGrain;")
+    .replace("#include <begin_vertex>", `#include <begin_vertex>
+      vGrain = position.xz + position.y * vec2(0.64,-0.83);`);
+  s.fragmentShader = s.fragmentShader
+    .replace("#include <common>", "#include <common>\nvarying vec2 vGrain; uniform sampler2D uGrain;")
+    .replace("#include <color_fragment>", `#include <color_fragment>
+      vec4 relief = texture2D(uGrain, vGrain * ${finish === "timber" ? "vec2(0.31,1.35)" : "0.91"});
+      ${FINISH[finish]}`);
+}
+
 /** Patch a material so the fog of war (and optionally cloud shadows) darken it. */
 export function fogged<T extends THREE.Material>(
   m: T,
-  o: { clouds?: boolean; landscape?: boolean | "scouted"; key?: string; also?: (s: Shader) => void } = {}
+  o: { clouds?: boolean; landscape?: boolean | "scouted"; finish?: keyof typeof FINISH; key?: string; also?: (s: Shader) => void } = {}
 ): T {
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, fowUniforms);
@@ -143,8 +170,9 @@ export function fogged<T extends THREE.Material>(
       .replace("#include <common>", `#include <common>\n${FRAG_DECL}`)
       .replace("#include <fog_fragment>", `#include <fog_fragment>\n${fragCode(o.clouds ?? true, o.landscape ?? false)}`);
     o.also?.(shader);
+    if (o.finish) patchFinish(shader, o.finish);
   };
-  m.customProgramCacheKey = () => `fow:${o.clouds ?? true}:${o.landscape ?? false}:${o.key ?? ""}`;
+  m.customProgramCacheKey = () => `fow:${o.clouds ?? true}:${o.landscape ?? false}:${o.key ?? ""}:${o.finish ?? ""}`;
   return m;
 }
 
@@ -224,7 +252,7 @@ function paintGrain(): THREE.DataTexture {
 }
 const grain = paintGrain();
 
-function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = false, landscape = false): THREE.MeshStandardMaterial {
+function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = false, finish?: "timber" | "stone" | "salvage"): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({
     vertexColors: true,
     roughness: v.roughness ?? 0.78,
@@ -250,7 +278,8 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
     uSheenColor: { value: new THREE.Color(v.sheenColor ?? 0xffffff).multiplyScalar(elite ? ELITE_SHEEN : 1) }
   };
   return fogged(m, {
-    landscape: canopy || landscape,
+    landscape: canopy || finish === "timber" || finish === "stone",
+    finish: canopy ? "foliage" : finish,
     key: `model${v.ghost ? "g" : ""}${canopy ? "c" : ""}`,
     also: (s) => {
       Object.assign(s.uniforms, uniforms);
@@ -371,7 +400,10 @@ export function clearOfFog(root: THREE.Object3D): void {
 }
 
 /** Only for fixed scenery with no ownership or live resource information. */
-export const landscapeMat = modelMaterial(VARIANTS.normal, false, false, false, true);
+export const landscapeMat = modelMaterial(VARIANTS.normal, false, false, false, "stone");
+export const bridgeMat = modelMaterial(VARIANTS.normal, false, false, false, "timber");
+/** Resource quantities are only visible under normal object fog. */
+export const salvageMat = modelMaterial(VARIANTS.normal, false, false, false, "salvage");
 
 let canopyMat_: THREE.MeshStandardMaterial | null = null;
 
