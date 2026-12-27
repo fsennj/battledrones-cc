@@ -17,6 +17,20 @@ export function openingScale(area: Box): number {
   return Math.min(84, (area.x1 - area.x0) / 14, (area.y1 - area.y0) / 12);
 }
 
+/** Leave room for a three-tile building and its roof above the bottom dock. */
+export function detailScale(area: Box): number {
+  return Math.min(196, (area.x1 - area.x0) / 4.7, (area.y1 - area.y0) / 5.2);
+}
+
+/** Project the footprint below centre so the roof and the gantry mast stay in frame. */
+export function buildingFrame(area: Box, gantry: boolean): { zoom: number; y: number } {
+  const h = area.y1 - area.y0;
+  return {
+    zoom: Math.min(detailScale(area), h / (gantry ? 7.8 : 5.2)),
+    y: area.y0 + h * (gantry ? 0.68 : 0.56)
+  };
+}
+
 /** Three wheel lines and a 100 px detent feel alike. Trackpads retain fractional motion. */
 export function wheelFactor(deltaY: number, deltaMode: number): number {
   const steps = deltaMode === 1 ? deltaY / 3 : deltaMode === 2 ? deltaY : deltaY / 100;

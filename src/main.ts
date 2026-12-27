@@ -5,6 +5,7 @@ import type { Biome } from "./sim/types";
 import { sfx } from "./game/audio";
 import { music } from "./game/music";
 import { loadTerrainArt, mapThumbUrl } from "./game/assets";
+import { FEATURED_MAPS } from "./game/featured-maps";
 import { GameScene, type MatchFeed } from "./game/GameScene";
 import { setLocalSide } from "./game/controller";
 import { activeMutators, duelSetup, gameMode, loadSettings, saveSettings, unchartedMatch, type GameType } from "./game/mode";
@@ -364,6 +365,9 @@ function showMenu(linkedMap?: string | null): void {
             </button>
           </div>
           <div class="rndpanel" id="rndpanel" hidden>
+            <div class="rndrecent" id="featured-maps" aria-label="Featured battlefields">
+              ${FEATURED_MAPS.map((m) => `<button class="rndchip" data-field="${m.id}" title="${m.en}">${m.name}</button>`).join("")}
+            </div>
             <div class="seg rndbiome" id="rndbiome">
               <button data-b="" title="Rerolls pick any biome">🎲 Any</button>
               ${BIOMES.map((b) => `<button data-b="${b}" title="${cap(b)}">${BIOME_ICON[b]}<span> ${cap(b)}</span></button>`).join("")}
@@ -538,6 +542,12 @@ function showMenu(linkedMap?: string | null): void {
       el.setAttribute("aria-checked", String(on));
     });
     menu.querySelector<HTMLElement>("#rndfull")!.hidden = blind;
+    menu.querySelector<HTMLElement>("#featured-maps")!.hidden = blind;
+    menu.querySelectorAll<HTMLElement>("[data-field]").forEach((el) => {
+      const active = el.dataset.field === randomId;
+      el.classList.toggle("on", active);
+      el.setAttribute("aria-pressed", String(active));
+    });
     menu.querySelector("#rndhint")!.textContent = blind
       ? "Go in blind: scout to reveal the map."
       : "Study the whole map first.";
@@ -681,6 +691,14 @@ function showMenu(linkedMap?: string | null): void {
     sfx.play("click", 0.5);
     sync();
   };
+  menu.querySelectorAll<HTMLElement>("[data-field]").forEach((el) =>
+    el.addEventListener("click", () => {
+      const id = el.dataset.field!;
+      rnd.biome = mapById(id).biome;
+      saveRandomPrefs(rnd);
+      pickRandom(id);
+    })
+  );
   menu.querySelectorAll<HTMLElement>("#rndbiome button").forEach((el) =>
     el.addEventListener("click", () => {
       const b = (el.dataset.b || null) as Biome | null;

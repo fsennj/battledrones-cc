@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { Terrain, type Biome, type World } from "../../sim/types";
-import { fogged } from "./materials";
+import { fogged, fowUniforms } from "./materials";
 import { hash } from "./terrain-props";
 
 /**
@@ -253,6 +253,7 @@ let mats: {
 function plantMat(map: THREE.Texture, key: string): THREE.MeshLambertMaterial {
   return fogged(new THREE.MeshLambertMaterial({ map, alphaTest: 0.5, side: THREE.DoubleSide }), {
     key,
+    landscape: "scouted",
     also: (s) => {
       s.vertexShader = s.vertexShader
         .replace("#include <common>", "#include <common>\nuniform float uTime;")
@@ -271,10 +272,10 @@ function getMats() {
   return (mats ??= {
     grass: plantMat(tuftTexture(), "props-grass"),
     flower: plantMat(flowerTexture(), "props-flower"),
-    stone: fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), { key: "props-stone" }),
-    log: fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), { key: "props-log" }),
-    sapling: fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), { key: "props-sapling" }),
-    post: fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), { key: "props-post" })
+    stone: fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), { key: "props-stone", landscape: "scouted" }),
+    log: fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), { key: "props-log", landscape: "scouted" }),
+    sapling: fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), { key: "props-sapling", landscape: "scouted" }),
+    post: fogged(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), { key: "props-post", landscape: "scouted" })
   });
 }
 
@@ -303,7 +304,8 @@ function addInstanced(
     mesh.setMatrixAt(i, _m);
     if (tint) mesh.setColorAt(i, tint(sp, i));
   });
-  mesh.castShadow = opts.shadows;
+  // The decoration follows spawn clearings. Its shadow must not mark them on the chart.
+  mesh.castShadow = opts.shadows && !fowUniforms.uChart.value;
   mesh.receiveShadow = false;
   mesh.computeBoundingSphere();
   scene.add(mesh);

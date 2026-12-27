@@ -166,6 +166,25 @@ def airpad():
     for gz in (0.60, 0.80):
         hull.append(a.box((0.03, 0.18, 0.03), (0.48, 0.28, gz), a.GM_D, bevel=0.005))
     hull.append(a.box((0.03, 0.03, 0.24), (0.48, 0.375, 0.70), STEEL, bevel=0.004))
+
+    # Windsock outside the landing circle, alongside the control room.
+    mx, mz = 0.92, -0.92
+    hull.append(a.box((0.11, 0.025, 0.11), (mx, 0.174, mz), a.GM_D, bevel=0.006))
+    hull.append(a.drum(0.030, 0.018, 1.18, 8, (mx, 0.76, mz), STEEL))
+    hull.append(a.cyl(0.040, 0.045, 0.035, 8, (mx, 0.205, mz), a.GM_D))
+    hull.append(a.cyl(0.026, 0.030, 0.04, 8, (mx, 1.32, mz), a.GM_D))
+    hull.append(beam((mx, 0.92, mz), (0.96, 0.175, -0.90), 0.014, 0.014, a.GM_D))
+    hull.append(beam((mx, 0.92, mz), (0.90, 0.175, -0.96), 0.014, 0.014, a.GM_D))
+    hull.append(a.tube(0.035, 0.09, 8, (mx, 1.36, mz + 0.045), STEEL))
+    hull.append(a.cone(0.075, 0.42, 10, (mx, 1.36, mz + 0.21), a.HAZ, rot=(math.pi / 2, 0, 0)))
+    hull.append(a.tube(0.052, 0.05, 8, (mx, 1.36, mz + 0.13), a.T_MAIN))
+    hull.append(beam((mx, 1.18, mz), (mx, 1.18, mz + 0.16), 0.012, 0.012, STEEL))
+    hull.append(a.box((0.10, 0.018, 0.17), (mx, 1.18, mz + 0.085), a.T_MAIN, bevel=0))
+    hull.append(beam((mx, 1.02, mz), (mx, 1.02, mz + 0.16), 0.012, 0.012, STEEL))
+    hull.append(a.box((0.10, 0.018, 0.17), (mx, 1.02, mz + 0.085), a.HAZ, bevel=0))
+    hull.append(a.cyl(0.008, 0.008, 0.07, 6, (mx, 1.375, mz), STEEL))
+    hull.append(a.light((mx, 1.42, mz), 0.04))
+
     a.join(hull, "hull", ao=(0.2, 0.28))
 
 
@@ -221,6 +240,27 @@ def radar():
         hull.append(a.box((0.012, 0.05, 0.012), (lx, 0.20, 0.43), STEEL, bevel=0.002))
     hull.append(a.box((0.20, 0.01, 0.01), (0, 0.224, 0.43), STEEL, bevel=0))
     hull.extend(grille(0, 0.182, -0.31, 0.27, 0.12, 3))
+
+    # Compact radio rack on the west deck, low enough to clear the dish
+    # sweep. Its aerial stands on the west edge, braced outward in the
+    # z plane, so the mast stays clear of the moving head at all yaw angles.
+    hull.append(a.box((0.18, 0.03, 0.44), (-0.355, 0.192, 0), STEEL, bevel=0.004))
+    hull.append(a.box((0.16, 0.20, 0.36), (-0.355, 0.307, 0), a.GM, bevel=0.01))
+    hull.append(a.box((0.18, 0.014, 0.38), (-0.355, 0.414, 0), STEEL, bevel=0.004))
+    hull.append(a.box((0.17, 0.012, 0.06), (-0.355, 0.423, 0.12), a.T_MAIN, bevel=0))
+    hull.append(a.box((0.01, 0.14, 0.30), (-0.439, 0.307, 0), RECESS, bevel=0))
+    for vy in (0.26, 0.30, 0.34):
+        hull.append(a.box((0.006, 0.014, 0.24), (-0.446, vy, 0), STEEL, bevel=0))
+    hull.append(a.light((-0.442, 0.38, 0.12), 0.02))
+    hull.append(a.cyl(0.032, 0.038, 0.04, 8, (-0.42, 0.225, 0), a.GM_D))
+    hull.append(a.drum(0.014, 0.009, 0.85, 8, (-0.42, 0.65, 0), STEEL))
+    hull.append(a.box((0.016, 0.016, 0.28), (-0.42, 0.95, 0), STEEL, bevel=0))
+    hull.append(a.box((0.016, 0.016, 0.20), (-0.42, 1.03, 0), STEEL, bevel=0))
+    hull.append(beam((-0.42, 0.85, 0), (-0.42, 0.19, 0.19), 0.014, 0.014, a.GM_D))
+    hull.append(beam((-0.42, 0.85, 0), (-0.42, 0.19, -0.19), 0.014, 0.014, a.GM_D))
+    hull.append(a.cyl(0.006, 0.006, 0.04, 6, (-0.42, 1.085, 0), STEEL))
+    hull.append(a.light((-0.42, 1.095, 0), 0.025))
+
     a.join(hull, "hull", ao=(0.2, 0.28))
 
     # The mesh uses the game's existing yaw pivot at y = 0.20.
@@ -262,6 +302,12 @@ def radar():
         head.append(a.box((0.014, 0.15, 0.01), (rx, 0.528, -0.095), RECESS, bevel=0, rot=tilt))
     for x in (-0.155, -0.103, -0.051, 0, 0.051, 0.103, 0.155):
         head.append(a.box((0.016, 0.11, 0.013), (x, 0.529, -0.124), RECESS, bevel=0, rot=tilt))
+
+    # Blue backing frame and light hub on the dish face, set behind the
+    # olive panel so the dish reads as a framed face at a distance.
+    head.append(a.box((0.54, 0.23, 0.02), (0, 0.528, -0.102), a.T_MAIN, bevel=0.008, rot=tilt))
+    head.append(a.cyl(0.045, 0.050, 0.025, 10, (0, 0.53, -0.13), a.T_LIGHT, rot=(-1.221, 0, 0)))
+
     a.join(head, "turret")
 
 

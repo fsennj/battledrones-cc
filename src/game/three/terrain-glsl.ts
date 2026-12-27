@@ -256,7 +256,8 @@ const ROAD_WEAR = /* glsl */ `
             float grain = texture2D(uSurfaceDetail,wp*0.21).r-0.5;
             turf *= (0.84 + 0.63 * clamp(base,0.02,0.55)) *
               clamp(0.93+(scatter-0.5)*0.55+fleck*0.65+(grain*1.2+gritLit*2.7)*dClose,0.50,1.54);
-            vec3 path = mix(vec3(0.184,0.135,0.093)*(0.98+fleck+gritLit*1.8),clay*vec3(0.85,0.93,1.03),0.42);
+            vec3 path = mix(vec3(0.265,0.183,0.113)*(0.98+fleck+gritLit*1.8),clay*vec3(0.97,0.89,0.78),0.36);
+            path *= 1.0 - 0.28 * smoothstep(0.24,0.48,road) * (1.0 - smoothstep(0.53,0.85,road));
             vec3 meadow = mix(turf,path,track);
             float land = smoothstep(0.23,0.83,sw.r+sw.b+0.4*fleck);
             diffuseColor.rgb = mix(clay,meadow,land * fertile * uMeadow);
@@ -572,7 +573,7 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
 
         // Foam collects in broken bands near shores and at the edge of a reef.
         float surfaceNoise = texture2D( uTNoise, vXZ * 0.34 + vec2( uWT * 0.013, -uWT * 0.009 ) ).r;
-        float lap = 0.040 + 0.020 * sin( swell + uWT * 0.9 );
+        float lap = 0.057 + 0.021 * sin( swell + uWT * 0.9 );
         float depthPx = min( 0.016, fwidth( vDepth ) );
         // The fine surface field mips flat at strategic zoom; break the foam there
         // with the broad wave fields instead, so the lap line stays ragged.
@@ -613,7 +614,9 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
           float mirror = smoothstep( 0.7, 0.985, az ) * smoothstep( 4.0, 18.0, dist );
           wc += vec3( 1.0, 0.88, 0.66 ) * mirror * ( 0.55 + 0.45 * n ) * dk * 0.055;
         }
-        wc = mix( wc, vec3( 0.84, 0.91, 0.92 ), foam );
+        wc *= mix(vec3(1.0), vec3(0.63,0.79,1.13), smoothstep(0.12,0.56,vDepth));
+        foam = min(1.0,foam * 1.25);
+        wc = mix( wc, vec3( 0.87, 0.94, 0.97 ), foam );
         alpha = max( alpha, foam * 0.76 );
         // shimmer skittering along the foam's edge: small sun sparkles, in broken light
         float shim = smoothstep( 0.6, 0.93, texture2D( uTNoise, vXZ * 1.7 - vec2( uWT * 0.07, uWT * 0.05 ) ).g );

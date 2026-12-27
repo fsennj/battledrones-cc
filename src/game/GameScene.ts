@@ -45,7 +45,7 @@ import { showOpenerPicker } from "../ui/openers";
 import { createPowerPanel, type PowerPanel } from "../ui/powers";
 import { createObjectivePill, type ObjectivePill } from "../ui/objectives";
 import { mountCineToggle, type CineToggle } from "../ui/cinecam";
-import { fitCamera, homeBox, hudPlayArea, openingScale, startBox, wheelFactor, type Box } from "./framing";
+import { buildingFrame, detailScale, fitCamera, homeBox, hudPlayArea, openingScale, startBox, wheelFactor, type Box } from "./framing";
 import { Stage } from "./three/stage";
 import { Terrain3D, type TerrainArt } from "./three/terrain";
 import { installWorldProps } from "./three/props";
@@ -63,7 +63,7 @@ const TICK_MS = 1000 / TICK_RATE;
 /** A watched match keeps its chronicle every this many ticks, as the replay viewer keeps the world (game/replay.ts KEYFRAME_TICKS). */
 const CHRONICLE_EVERY = 30 * TICK_RATE;
 /** Zoom range in CSS px per tile at the look-at point. */
-const MAX_ZOOM = 180;
+const MAX_ZOOM = 225;
 const DEFAULT_ZOOM = 42;
 /** The look-at point may wander this far past the map edge (tiles). */
 const EDGE_PAD = 2;
@@ -216,7 +216,7 @@ export class GameScene {
   private lastAlert = -1e9;
   /** Smooth-zoom target and its screen anchor point (CSS px). */
   private targetZoom = DEFAULT_ZOOM;
-  private zoomAnchor: { x: number; y: number } | null = null;
+  private zoomAnchor: { x: number; y: number; target?: { x: number; y: number } } | null = null;
   private playArea!: Box;
   /** The wide view and its zoom floor for the current HUD layout. */
   private overview!: { x: number; y: number; zoom: number };
@@ -249,9 +249,9 @@ export class GameScene {
     this.stage = new Stage(parent, dpr);
     this.stage.setBiome(this.world.biome);
     if (new URLSearchParams(location.search).get("graphics") === "hd") this.stage.setHD(true);
-    this.terrain = new Terrain3D(this.world, PLAYER, art, { uncharted });
+    this.terrain = new Terrain3D(this.world, PLAYER, art, { uncharted, chart: !feed && gameMode.mode === "skirmish" });
     this.stage.scene.add(this.terrain.group);
-    installWorldProps(this.terrain.group, this.world, this.terrain);
+    installWorldProps(this.terrain.smallProps, this.world, this.terrain);
     const particles = new Particles();
     this.stage.scene.add(particles.group);
     const heightAt = (x: number, y: number) => this.terrain.surfaceAt(x, y);
@@ -445,6 +445,7 @@ export class GameScene {
       // (the HQ-kill cinematic owns the camera: minimap, toasts, banners and zoom buttons wait)
       centerCamera: (wx, wy) => {
         if (this.finale) return;
+        this.zoomAnchor = null;
         this.cine?.hold();
         this.glide = null;
         const c = this.playCentre();
@@ -453,6 +454,7 @@ export class GameScene {
       zoomBy: (f) => {
         if (!this.finale) this.zoomBy(f);
       },
+      cameraPreset: (view) => this.cameraPreset(view),
       matchSeconds: () => this.simSeconds,
       wrecks: () => this.wrecks.dots(),
       targetChip: () => this.powerUi?.chip() ?? null,
@@ -494,7 +496,10 @@ export class GameScene {
       pulse: (x, y, col) => this.fx.pulse(x, y, col, 1.4),
       // (a duel: both phones at 1×, the feed's slack trim aside)
       fixedSpeed: interactive,
-      took: () => this.cine?.hold()
+      took: () => {
+        this.zoomAnchor = null;
+        this.cine?.hold();
+      }
     });
     if (gameMode.spectator) {
       // AI vs AI: the cinematic camera follows the action (on unless switched off before)
@@ -751,6 +756,40 @@ export class GameScene {
     announceRules(this.world); // (queued behind the roll-out)
   }
 
+  private cameraPreset(view: "map" | "base" | "detail"): void {
+    if (this.finale || this.ctrl.paused || this.holdStart) return;
+    this.cine?.hold();
+    this.glide = null;
+    this.zoomAnchor = null;
+    if (view === "map") {
+      this.targetZoom = this.overview.zoom;
+      if (this.stage.rig.zoom === this.targetZoom) this.stage.rig.centerOn(this.overview.x, this.overview.y);
+      return;
+    }
+    const rig = this.stage.rig;
+    const c = this.playCentre();
+    let target: { x: number; y: number } | undefined;
+    if (view === "base") {
+      const home = homeBox(this.world, PLAYER);
+      this.targetZoom = this.clampedZoom(openingScale(this.playArea));
+      if (home) target = { x: (home.x0 + home.x1) / 2, y: (home.y0 + home.y1) / 2 };
+    } else {
+      const selected = this.ctrl.selectedBuilding === null ? null : this.world.buildings.get(this.ctrl.selectedBuilding);
+      if (selected?.faction === PLAYER) {
+        target = buildingCenter(selected);
+        const frame = buildingFrame(this.playArea, selected.kind === "gantry");
+        c.y = frame.y;
+        this.targetZoom = this.clampedZoom(frame.zoom);
+      } else this.targetZoom = this.clampedZoom(detailScale(this.playArea));
+    }
+    // At overview scale the camera bounds can prevent centring an edge base.
+    // Keep its world coordinates until the last frame of the move.
+    if (target) {
+      if (rig.zoom === this.targetZoom) rig.placeAt(target.x, target.y, c.x, c.y);
+      else this.zoomAnchor = { ...c, target };
+    }
+  }
+
   /** Nudge the smooth-zoom target (zoom buttons, +/- keys, wheel). */
   zoomBy(factor: number, anchorX?: number, anchorY?: number): void {
     this.cine?.hold(); // (the player zooming takes the camera from the director for a while)
@@ -828,7 +867,8 @@ export class GameScene {
         rig.centerOn(rig.x + (this.overview.x - rig.x) * k, rig.y + (this.overview.y - rig.y) * k);
       } else {
         const a = this.zoomAnchor ?? this.playCentre();
-        rig.zoomAround(next, a.x, a.y);
+        rig.zoomAround(next, a.x, a.y, this.zoomAnchor?.target);
+        if (snap) this.zoomAnchor = null;
       }
     }
     if (this.finale) return; // the cinematic owns the camera (its pan and push-in): no keys, no momentum
@@ -843,6 +883,7 @@ export class GameScene {
     if (k.has("ArrowDown") || k.has("KeyS")) ky += 1;
     if (kx !== 0 || ky !== 0) {
       this.cine?.hold();
+      this.zoomAnchor = null;
       rig.pan(-kx * pan, -ky * pan);
       this.glide = null;
     }
@@ -910,7 +951,7 @@ export class GameScene {
     v.top.clear();
     const fxDt = frozen ? 0 : delta * slow;
     this.view.tweens.update(delta * slow);
-    this.terrain.update(delta * slow, this.ctrl.showFog);
+    this.terrain.update(delta * slow, this.ctrl.showFog, rig.zoom);
     this.entities.sync(alpha, this.prev, fxDt);
     this.wrecks.sync(fxDt);
     this.powerFx.sync(fxDt, alpha, this.powerUi?.preview() ?? null);
@@ -1729,6 +1770,7 @@ export class GameScene {
         else this.ctrl.selectUnits(ids);
       },
       onPan: (dx, dy) => {
+        this.zoomAnchor = null;
         this.cine?.hold();
         rig.pan(dx, dy);
         this.lastPan = { x: dx, y: dy };
@@ -1740,6 +1782,7 @@ export class GameScene {
       },
       onPinch: (scale, cx, cy) => {
         this.cine?.hold();
+        this.zoomAnchor = null;
         rig.zoomAround(this.clampedZoom(rig.zoom * scale), cx, cy);
         this.targetZoom = rig.zoom; // pinch is immediate; keep target in sync
       },
@@ -1877,6 +1920,10 @@ export class GameScene {
       if (this.finale || e.repeat) return; // (the cinematic: no zoom, squads or jumps)
       if (e.key === "+" || e.key === "=") this.zoomBy(1.3);
       else if (e.key === "-" || e.key === "_") this.zoomBy(1 / 1.3);
+      else if (e.key === "0" || e.key === "Home" || e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        this.cameraPreset(e.key === "0" ? "map" : e.key === "Home" ? "base" : "detail");
+      }
       else if (e.key === "q") this.ctrl.selectArmy();
       else if (e.key === "u") this.ctrl.unloadSelected();
       else if (e.key === "g") this.ctrl.toggleAnchor(); // selected Goliaths anchor, or pack up

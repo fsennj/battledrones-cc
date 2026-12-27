@@ -429,6 +429,7 @@ export class Stage {
   readonly sky = new Sky();
   /** The land's distance haze: the far ground dissolves into the sky's own band. */
   private haze = new THREE.FogExp2(0x000000, 0.002);
+  private biomeHaze = this.haze.density;
   private flashEl: HTMLDivElement;
   /** A still, cheap colour grade: the sky's tint above, the ground's bounce below, the sun's wash at the upper-left. */
   private gradeEl: HTMLDivElement;
@@ -553,7 +554,7 @@ export class Stage {
     this.scene.environmentIntensity = l.reflection;
     this.renderer.toneMappingExposure = l.exposure;
     this.haze.color.setHex(l.haze);
-    this.haze.density = l.hazeK;
+    this.biomeHaze = l.hazeK;
     this.sky.look(l);
     setPostGrade(l.haze);
     if (!POST) {
@@ -734,6 +735,9 @@ export class Stage {
   }
 
   render(): void {
+    // FogExp2 integrates the entire camera distance. Bound its contribution at
+    // the look-at point to about 3% even on a tall screen framing a large map.
+    this.haze.density = Math.min(this.biomeHaze, 0.18 / this.rig.distance);
     this.fitShadow();
     // the sky is a set of directions, not a place: keep its dome on the camera
     this.sky.placeAt(this.rig.camera.position);

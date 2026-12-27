@@ -863,6 +863,7 @@ export interface HudApi {
   viewQuad(): { x: number; y: number }[];
   centerCamera(wx: number, wy: number): void;
   zoomBy(factor: number): void;
+  cameraPreset(view: "map" | "base" | "detail"): void;
   matchSeconds(): number;
   /** Spectator mode: each side's AI strategy name (a four-player map's four), else null. */
   strategies: PerSide<string> | null;
@@ -1140,6 +1141,11 @@ export function createHud(api: HudApi): Hud {
       <span class="ret-dot"></span>
     </div>
     <div class="zoombtns">
+      <div class="camera-presets">
+        <button id="zoom-map" class="zb" title="Whole battlefield (0)">Map</button>
+        <button id="zoom-base" class="zb" title="Return to base (Home)">Base</button>
+        <button id="zoom-detail" class="zb" title="Inspect your selected building or view centre (Z)">Detail</button>
+      </div>
       <button id="zoom-in" class="zb" aria-label="Zoom in" title="Zoom in (+)">+</button>
       <button id="zoom-out" class="zb" aria-label="Zoom out" title="Zoom out (−)">−</button>
     </div>
@@ -1806,6 +1812,8 @@ export function createHud(api: HudApi): Hud {
     ["zoom-out", 1 / 1.45]
   ] as const)
     $(`#${id}`).addEventListener("click", () => api.zoomBy(factor));
+  for (const view of ["map", "base", "detail"] as const)
+    $(`#zoom-${view}`).addEventListener("click", () => api.cameraPreset(view));
 
   // (a four-player online battle: who plays which colour, the player's own side "You")
   const roster = api.duel?.names && sidesOf(w).length > 2 ? api.duel.names : null;
@@ -2546,7 +2554,7 @@ function cargoHtml(c: Unit): string {
 export const HELP_HTML = `
   <h3>Building</h3><p>Open <b>Base</b> and tap a structure to construct it. When it's ready, tap it again: a ghost appears on a free spot near your base. Tap the map (or drag the ghost) to move it, then tap the ghost or <b>✓ Place</b> to build. With a mouse, just click the spot. Build buttons marked ⚔ counter enemies you've seen; a tab marked <b>idle</b> has a factory doing nothing.</p>
   <h3>Army</h3><p>Tap a unit to select it, drag-hold (long-press) to box-select, double-tap to grab all of that type on screen. With a mouse, Shift+click adds a unit to the selection or takes it out. Tap the ground to attack-move, tap an enemy to attack. <b>Move only</b> retreats without stopping to fight. <b>💤 Idle</b> grabs units with no orders.</p>
-  <h3>Camera</h3><p>Drag to pan, pinch to zoom, tap the minimap to jump. Pulsing arrows at the screen edge point at fights you can't see (red: you're being hit) — tap one to fly there, or tap ⚡ to cycle through them. Watching AI vs AI, the 🎥 cinematic camera (key C) follows the action by itself; pan or zoom and it hands the camera to you, taking it back a few seconds later.</p>
+  <h3>Camera</h3><p>Map (0) fits the whole battlefield. Base (Home) returns to headquarters. Detail (Z) zooms in on your selected building or the centre of your view. Drag to pan, pinch to zoom or tap the minimap to jump. Pulsing arrows point at fights off screen. Tap one to fly there or tap ⚡ to cycle through them. Watching AI vs AI, the 🎥 cinematic camera (C) follows the action. Pan or zoom to take control for a few seconds.</p>
   <h3>Economy</h3><p>Harvesters mine scrap piles and glowing crystals (worth more) and haul them to your HQ, a Depot or an anchored Goliath. More harvesters, more scrap. Destroyed units leave glinting <b>wrecks</b> worth 30% of their cost (a Last Stand wave's only 5%) for a minute: roll any ground unit over one to salvage it.</p>
   <h3>Squads</h3><p>Hold a squad chip (<b>1</b>, <b>2</b>, <b>3</b>) to save the selected units into it. Tap it to select them again, double-tap to fly the camera there. It flashes red when a member is hit. Keys: 1–3 select, Ctrl+1–3 (or Shift+1–3) save.</p>
   <h3>Skirmish</h3><p>Destroy the enemy HQ and every Goliath it has. Protect yours: while a Goliath stands you aren't beaten, even with your HQ gone.</p>

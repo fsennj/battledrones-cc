@@ -125,6 +125,33 @@ H.extend([
     box((0.045, 0.04, 0.035), (-0.25, 0.83, -0.86), GM_D, 0.005),
 ])
 
+# Sawtooth clerestory behind the welding gantry.
+_cler_z = -0.90
+H.append(box((1.44, 0.035, 0.08), (0, 0.807, _cler_z), GM_D, 0.005))
+H.append(box((1.44, 0.018, 0.012), (0, 0.807, -0.854), T_MAIN, bevel=0))
+for _sx in (-1, 1):
+    H.append(box((0.12, 0.018, 0.012), (_sx * 0.66, 0.807, -0.854), HAZ, bevel=0))
+H.append(box((1.44, 0.16, 0.018), (0, 0.905, -0.875), T_LIGHT, 0.004))
+for _mx in (-0.576, -0.288, 0.0, 0.288, 0.576):
+    H.append(box((0.018, 0.16, 0.012), (_mx, 0.905, -0.860), STEEL, bevel=0))
+H.append(box((1.44, 0.016, 0.012), (0, 0.905, -0.860), T_DARK, bevel=0))
+H.append(box((1.44, 0.02, 0.01), (0, 0.978, -0.860), HAZ, bevel=0))
+for _cx in (-0.576, -0.288, 0.0, 0.288, 0.576):
+    H.append(box((0.308, 0.022, 0.08), (_cx, 1.04, _cler_z), GM_L, 0.004,
+                 rot=(0, 0, math.atan2(0.11, 0.288))))
+for _dx in (-0.432, -0.144, 0.144, 0.432):
+    H.append(box((0.018, 0.11, 0.08), (_dx, 1.04, _cler_z), T_LIGHT, bevel=0))
+H.append(box((1.44, 0.29, 0.018), (0, 0.945, -0.941), GM_D, 0.004))
+for _sx in (-1, 1):
+    H.append(box((0.02, 0.30, 0.08), (_sx * 0.72, 0.94, _cler_z), T_DARK, 0.004))
+    H.append(box((0.07, 0.35, 0.08), (_sx * 0.85, 0.92, _cler_z), GM_D, 0.008))
+    H.append(box((0.07, 0.02, 0.10), (_sx * 0.85, 1.10, _cler_z), T_MAIN, 0.005))
+    H.append(box((0.072, 0.03, 0.012), (_sx * 0.85, 0.86, -0.854), T_MAIN, bevel=0))
+    H.append(light((_sx * 0.85, 1.03, -0.855), 0.028))
+    H.append(beam((_sx * 0.55, 0.83, _cler_z), (_sx * 0.432, 1.09, _cler_z),
+                  0.025, 0.025, GM_D))
+H.append(box((1.63, 0.03, 0.03), (0, 1.08, -0.925), GM_D, 0.004))
+
 # Inset roof fans on the clear side strips, clear of the bay grilles and posts.
 H.extend(cooling_fan(0.79, 0.792, -0.68, 0.11))
 H.extend(cooling_fan(-0.79, 0.792, -0.68, 0.11))

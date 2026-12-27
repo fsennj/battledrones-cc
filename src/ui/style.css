@@ -401,6 +401,21 @@ button {
   font-weight: 700;
   line-height: 1;
 }
+.camera-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.camera-presets .zb {
+  font: 700 11px/1 system-ui, sans-serif;
+  padding: 0;
+  height: 34px;
+  border-radius: 7px;
+  color: #fee29b;
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .camera-presets { position: absolute; bottom: 0; left: 49px; flex-direction: row; }
+}
 .zb:active {
   background: #223048;
 }
@@ -5316,6 +5331,7 @@ button {
   overflow-x: auto;
   scrollbar-width: none;
 }
+.rndrecent[hidden],
 .rndrecent:empty {
   display: none;
 }
@@ -5353,7 +5369,7 @@ button {
   .rndbiome button.on span {
     display: none;
   }
-  .rndrecent {
+  #rndrecent {
     display: none;
   }
 }

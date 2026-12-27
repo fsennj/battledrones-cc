@@ -3,7 +3,7 @@ import { BUILDINGS } from "../src/sim/balance";
 import { MAPS, createMapWorld } from "../src/sim/maps";
 import type { Faction, World } from "../src/sim/types";
 import { hqOf } from "../src/sim/world";
-import { fitCamera, openingScale, startBox, wheelFactor, type Box } from "../src/game/framing";
+import { buildingFrame, detailScale, fitCamera, openingScale, startBox, wheelFactor, type Box } from "../src/game/framing";
 import { CameraRig } from "../src/game/three/camera";
 
 const DESKTOP_AREA: Box = { x0: 56, y0: 52, x1: 1136, y1: 792 };
@@ -70,6 +70,54 @@ function expectStartFits(def: (typeof MAPS)[number], faction: "blue" | "red", se
   for (const px of [s.x - 1, s.x + 1])
     for (const py of [s.y - 1, s.y + 1]) expectInsideArea(rig.project(px, py), setup.area);
 }
+
+describe("inspection camera", () => {
+  it("keeps the gantry mast and front corners in the visible area", () => {
+    for (const [width, height, area] of [[1366, 800, DESKTOP_AREA], [412, 850, PHONE_AREA]] as const) {
+      const rig = new CameraRig();
+      rig.setViewport(width, height);
+      const frame = buildingFrame(area, true);
+      rig.zoomAround(frame.zoom, (area.x0 + area.x1) / 2, frame.y, {x: 20, y: 20});
+      expect(rig.project(18.71, 20, 4.59).y).toBeGreaterThan(area.y0);
+      expect(rig.project(21.5, 21.5, 0).y).toBeLessThan(area.y1);
+    }
+  });
+
+  it("holds the selected base through the transition from overview against the camera bounds", () => {
+    const rig = new CameraRig();
+    rig.bounds = { x0: -2, y0: -2, x1: 130, y1: 130 };
+    rig.setViewport(844, 390);
+    const area = { x0: 56, y0: 52, x1: 650, y1: 382 };
+    fitCamera(rig, rig.bounds, area, openingScale(area));
+    const hq = { x: 112.5, y: 32.5 };
+    for (const z of [rig.zoom, 6, 12, 36, detailScale(area)]) rig.zoomAround(z, 353, 217, hq);
+    const at = rig.project(hq.x, hq.y);
+    expect(at.x).toBeCloseTo(353, 3);
+    expect(at.y).toBeCloseTo(217, 3);
+  });
+
+  it("fits a whole headquarters on a phone and brings it close on a notebook", () => {
+    for (const area of [DESKTOP_AREA, PHONE_AREA]) {
+      expect(detailScale(area)).toBeGreaterThan(openingScale(area) * 2);
+      expect(detailScale(area) * 4).toBeLessThan(area.x1 - area.x0);
+    }
+  });
+
+  it("lowers the pitch gradually while holding the cursor on the same tile", () => {
+    const rig = new CameraRig();
+    rig.setViewport(1366, 800);
+    rig.centerOn(31, 31);
+    const before = rig.ground(520, 425);
+    for (const zoom of [95, 155, 225]) {
+      const old = rig.pitchFor(rig.zoom);
+      rig.zoomAround(zoom, 520, 425);
+      expect(rig.pitchFor(zoom)).toBeLessThan(old);
+      const after = rig.ground(520, 425);
+      expect(after.x).toBeCloseTo(before.x, 3);
+      expect(after.y).toBeCloseTo(before.y, 3);
+    }
+  });
+});
 
 describe("openingScale", () => {
   it("targets 58..67 px/tile for a 1080x740 play area", () => {

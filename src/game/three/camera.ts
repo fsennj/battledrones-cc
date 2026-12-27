@@ -14,7 +14,7 @@ import * as THREE from "three";
  * flatness for real perspective — near units read big, the far edge recedes.
  */
 export const FOV = 15;
-/** Pitch (degrees below the horizon) zoomed all the way out / all the way in. */
+/** Tactical pitch range. The last part of the zoom lowers the view for close inspection. */
 const PITCH_FAR = 74;
 const PITCH_NEAR = 40;
 const ZOOM_FAR = 12;
@@ -59,7 +59,8 @@ export class CameraRig {
   pitchFor(zoom: number): number {
     const k = Math.min(1, Math.max(0, (zoom - ZOOM_FAR) / (ZOOM_NEAR - ZOOM_FAR)));
     const e = k * k * (3 - 2 * k);
-    return THREE.MathUtils.degToRad(PITCH_FAR + (PITCH_NEAR - PITCH_FAR) * e);
+    const detail = THREE.MathUtils.smoothstep(zoom, ZOOM_NEAR, 205);
+    return THREE.MathUtils.degToRad(PITCH_FAR + (PITCH_NEAR - PITCH_FAR) * e - 8 * detail);
   }
 
   /** Camera distance from the look-at point for the current zoom. */
@@ -206,10 +207,10 @@ export class CameraRig {
     this.apply();
   }
 
-  /** Zoom to `zoom`, keeping the ground under screen point (sx, sy) fixed. */
-  zoomAround(zoom: number, sx: number, sy: number): void {
-    if (zoom === this.zoom) return;
-    const a = this.ground(sx, sy);
+  /** Keep the cursor tile or an explicit world target under the screen anchor. */
+  zoomAround(zoom: number, sx: number, sy: number, target?: Pt): void {
+    if (zoom === this.zoom && !target) return;
+    const a = target ?? this.ground(sx, sy);
     this.zoom = zoom;
     this.apply();
     const b = this.ground(sx, sy);

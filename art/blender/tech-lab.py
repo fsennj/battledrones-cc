@@ -157,5 +157,44 @@ for s in (-1, 1):
 H.extend(pair_box((0.10, 0.024, 0.36), (0.88, 0.145, 0), T_MAIN, bevel=0.005))
 H.append(box((0.36, 0.024, 0.10), (0, 0.145, -0.88), T_MAIN, bevel=0.005))
 
+
+# Raised off-centre sea-green cell array in a warm pale frame, piped into the hull.
+_ax, _az = -0.485, -0.442
+H.extend([
+    drum(0.24, 0.22, 0.08, 12, (_ax, 0.735, _az), 0xD9CDB2, bevel=0.008),
+    drum(0.245, 0.245, 0.025, 12, (_ax, 0.755, _az), T_MAIN, 0.004),
+    drum(0.21, 0.205, 0.12, 12, (_ax, 0.835, _az), 0xB9A98A, bevel=0.008),
+])
+for _i in range(4):
+    _a = math.pi / 4 + _i * math.pi / 2
+    H.append(box((0.055, 0.44, 0.055), (_ax + 0.175 * math.cos(_a), 1.03, _az + 0.175 * math.sin(_a)),
+                 0xD9CDB2, bevel=0))
+H.append(torus(0.19, 0.02, (_ax, 0.90, _az), 0xB9A98A, seg=12, rot=(math.pi / 2, 0, 0)))
+H.append(torus(0.19, 0.028, (_ax, 1.25, _az), 0xD9CDB2, seg=12, rot=(math.pi / 2, 0, 0)))
+H.append(torus(0.195, 0.012, (_ax, 1.21, _az), AMBER, seg=12, rot=(math.pi / 2, 0, 0), grade=0))
+H.append(cyl(0.088, 0.092, 0.34, 12, (_ax, 1.04, _az), 0x3FBFA8))
+H.append(cyl(0.09, 0.09, 0.03, 8, (_ax, 1.225, _az), GM_D))
+for _i, _tint in enumerate((0x2FA88F, 0x63D2B8, 0x2FA88F, 0x63D2B8)):
+    _a = _i * math.pi / 2
+    H.append(cyl(0.052, 0.056, 0.28, 8, (_ax + 0.105 * math.cos(_a), 1.01, _az + 0.105 * math.sin(_a)), _tint))
+H.extend([
+    cyl(0.016, 0.016, 0.04, 8, (_ax, 1.27, _az), GM_D),
+    light((_ax, 1.295, _az), 0.04),
+])
+# External feed pipes on deck standoffs, entering the hull wall on both sides.
+H.extend([
+    beam((_ax - 0.18, 0.80, _az), (-0.79, 0.80, _az), 0.055, 0.055, CONCRETE),
+    box((0.05, 0.11, 0.05), (-0.55, 0.745, _az), GM_D, bevel=0),
+    box((0.05, 0.11, 0.05), (-0.68, 0.745, _az), GM_D, bevel=0),
+    cyl(0.042, 0.042, 0.06, 8, (_ax - 0.20, 0.80, _az), STEEL, rot=(0, 0, math.pi / 2)),
+    box((0.07, 0.07, 0.07), (-0.79, 0.80, _az), GM_D, bevel=0),
+    beam((-0.79, 0.80, _az), (-0.74, 0.48, _az - 0.02), 0.045, 0.045, CONCRETE),
+    beam((_ax, 0.86, _az - 0.18), (_ax, 0.86, -0.79), 0.04, 0.04, STEEL),
+    box((0.04, 0.17, 0.04), (_ax, 0.775, -0.58), GM_D, bevel=0),
+    cyl(0.038, 0.038, 0.06, 8, (_ax, 0.86, _az - 0.20), STEEL, rot=(math.pi / 2, 0, 0)),
+    box((0.06, 0.06, 0.06), (_ax, 0.86, -0.79), GM_D, bevel=0),
+    beam((_ax, 0.86, -0.79), (-0.36, 0.52, -0.72), 0.034, 0.034, STEEL),
+])
+
 join(H, "hull", ao=(0.24, 0.32))
 export_building("tech-lab")

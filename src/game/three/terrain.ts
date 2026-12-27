@@ -6,11 +6,11 @@ import { isExpandedMap } from "../../sim/maps";
 import { Terrain, type Biome, type Faction, type World } from "../../sim/types";
 import { Canopy } from "./canopy";
 import { coverGeos, groundCoverMat } from "./ground-cover";
-import { canopyDepth, canopyMat, fogged, fowUniforms, modelMat } from "./materials";
+import { canopyDepth, canopyMat, fogged, fowUniforms, landscapeMat, modelMat } from "./materials";
 import { shoreDistance } from "./shore";
 import { patchCrag, patchGround, patchLiquid, type GroundUniforms, type LiquidUniforms, type RockUniforms, type SurfaceUniforms } from "./terrain-glsl";
 import { bridgeGeometry, type DeckSpan } from "./terrain-bridges";
-import { cragGeometry, crystalGeos, hash, scrapGeos, treeGeos, type CragSpot } from "./terrain-props";
+import { cragGeometry, crystalGeos, distantTrees, hash, scrapGeos, treeGeos, type CragSpot } from "./terrain-props";
 import { groundSurfaceMask, PaintedColors, shoreMask, terrainNoise, textureMean } from "./terrain-tex";
 import { cloudTexture } from "./textures";
 
@@ -236,6 +236,7 @@ const UP = new THREE.Vector3(0, 1, 0);
 
 export class Terrain3D {
   readonly group = new THREE.Group();
+  readonly smallProps = new THREE.Group();
   private W: number;
   private H: number;
   /** Height lattice, (W*RES+1) × (H*RES+1). */
@@ -251,6 +252,10 @@ export class Terrain3D {
   private piles: Pile[] = [];
   /** The trees, thinned over squads in the woods (null: no woods). */
   private canopy: Canopy | null = null;
+  private distantCanopy: Canopy | null = null;
+  private closeFoliage: THREE.InstancedMesh[] = [];
+  private distantFoliage: THREE.InstancedMesh[] = [];
+  private distant = false;
   /** The bridges' main decks (they reach a little past their tiles onto the banks). */
   private spans: DeckSpan[] = [];
   private waterTime = { value: 0 };
@@ -273,12 +278,13 @@ export class Terrain3D {
   private shore: THREE.DataTexture;
 
   /**
-   * `uncharted`: the map is played blind (mode.ts unchartedMatch), so its unexplored ground is shrouded
-   * outright. Everything here (trees, crags, piles, bridges, water) is fogged by where it stands, and the
-   * skirt past the edge by the map tile it mirrors (terrain-glsl.ts), so the shroud hides all of it.
+   * A chart shades the fixed landscape beyond sight. Uncharted keeps the full
+   * shroud over unexplored tiles and the skirt that mirrors them.
    */
-  constructor(private world: World, private player: Faction, art: TerrainArt | null, opts: { uncharted?: boolean } = {}) {
+  constructor(private world: World, private player: Faction, art: TerrainArt | null, opts: { uncharted?: boolean; chart?: boolean } = {}) {
     this.shroud = opts.uncharted ? FOG_TARGET.uncharted : FOG_TARGET.unexplored;
+    this.group.add(this.smallProps);
+    fowUniforms.uChart.value = opts.chart && !opts.uncharted ? 1 : 0;
     this.W = world.width;
     this.H = world.height;
     this.look = LOOK[world.biome];
@@ -459,7 +465,7 @@ export class Terrain3D {
     const walls = this.stone?.walls ?? null;
     const key = `ground:${walls ? "rock" : "flat"}:${this.surface ? "detail" : "paint"}`;
     const groundMat = <T extends THREE.Material>(m: T) =>
-      fogged(m, { key, also: (s) => patchGround(s, uniforms, walls, this.surface, { uShore: { value: this.shore } }) });
+      fogged(m, { key, landscape: true, also: (s) => patchGround(s, uniforms, walls, this.surface, { uShore: { value: this.shore } }) });
     const size = art ? art.chunk / art.pxPerTile : Math.max(this.W, this.H); // tiles per chunk
     const px = art?.pxPerTile ?? 0; // the patch image's px per tile; only read by the baked meshes below
     // Quarters of a chunk, so the frustum can cull a huge battlefield in pieces. Only worth it
@@ -830,7 +836,7 @@ export class Terrain3D {
       uMode: { value: L.liquid },
       uWT: this.waterTime
     };
-    const water = fogged(mat, { key: `water${L.liquid}`, clouds: !lava, also: (s) => patchLiquid(s, uniforms) });
+    const water = fogged(mat, { key: `water${L.liquid}`, landscape: true, clouds: !lava, also: (s) => patchLiquid(s, uniforms) });
     const m = new THREE.Mesh(g, water);
     m.receiveShadow = !lava;
     m.renderOrder = 2;
@@ -844,7 +850,7 @@ export class Terrain3D {
     const { geo, spans } = bridgeGeometry(this.world, this.look.bridge, this.look.steel);
     this.spans = spans;
     if (!geo) return;
-    const m = new THREE.Mesh(geo, modelMat("normal"));
+    const m = new THREE.Mesh(geo, landscapeMat);
     m.userData.model = true;
     m.castShadow = true;
     m.receiveShadow = true;
@@ -925,8 +931,18 @@ export class Terrain3D {
     }
     if (spots.length) {
       const batches = this.scatter(treeGeos(w.biome), spots, canopyMat());
-      for (const { mesh } of batches) mesh.customDepthMaterial = canopyDepth;
+      for (const { mesh } of batches) {
+        mesh.customDepthMaterial = canopyDepth;
+        this.closeFoliage.push(mesh);
+      }
       this.canopy = new Canopy(this.W, this.H, batches);
+      const distant = this.scatter(distantTrees(w.biome), spots, canopyMat());
+      for (const { mesh } of distant) {
+        mesh.visible = false;
+        mesh.customDepthMaterial = canopyDepth;
+        this.distantFoliage.push(mesh);
+      }
+      this.distantCanopy = new Canopy(this.W, this.H, distant);
     }
   }
 
@@ -958,7 +974,10 @@ export class Terrain3D {
         sink: 0.003
       });
     }
-    if (spots.length) this.scatter(coverGeos(w.biome), spots, groundCoverMat(), false);
+    if (spots.length) {
+      const cover = this.scatter(coverGeos(w.biome), spots, groundCoverMat(), false);
+      for (const { mesh } of cover) this.closeFoliage.push(mesh);
+    }
   }
 
   /**
@@ -968,7 +987,7 @@ export class Terrain3D {
    * woods grow back.
    */
   thinCanopy(points: ArrayLike<number>, n: number, cot: number, dtMs: number): void {
-    this.canopy?.thin(points, n, cot, dtMs);
+    (this.distant ? this.distantCanopy : this.canopy)?.thin(points, n, cot, dtMs);
   }
 
   /**
@@ -1021,6 +1040,20 @@ export class Terrain3D {
           kind: k < 0.5 ? 0 : k < 0.82 ? 1 : 2,
           seed: i
         });
+      } else if (t === Terrain.Water && hash(i, 83) < 0.37 && (w.biome === "temperate" || w.biome === "tropical")) {
+        // Water-side stone clusters leave roads, fords and bridge ramps clear.
+        for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) {
+          const bank = this.tile(tx + dx, ty + dy);
+          if (bank !== Terrain.Rough && bank !== Terrain.Ground && bank !== Terrain.Forest) continue;
+          for (let k = -1; k <= 1; k++) {
+            const x = tx + 0.5 + dx * 0.435 + dy * k * 0.27;
+            const y = ty + 0.5 + dy * 0.435 - dx * k * 0.27;
+            const s = (k === 0 ? 0.34 : 0.16) + hash(i, 45 + k) * 0.19;
+            spots.push({ x, y, s, rot: hash(i, 51 + k) * 6, h: seat(x, y, s * 0.36) - 0.03,
+              tint: rockCol.clone().multiplyScalar(0.74 + hash(i, 63 + k) * 0.39), kind: 3, seed: i + k });
+          }
+          break;
+        }
       } else if ((t === Terrain.Rough || t === Terrain.Ground) && hash(i, 8) < 0.012) {
         // a few loose boulders: the biome's stone, warmed by the ground they sit in
         const x = tx + 0.5;
@@ -1038,9 +1071,10 @@ export class Terrain3D {
     const mat = stone
       ? fogged(new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: this.look.stone.rough, metalness: 0 }), {
           key: "crag",
+          landscape: true,
           also: (s) => patchCrag(s, stone)
         })
-      : modelMat("normal");
+      : landscapeMat;
     for (const batch of bySector(spots)) {
       const geo = cragGeometry(batch, w.biome, !!stone);
       if (!geo) continue;
@@ -1107,13 +1141,24 @@ export class Terrain3D {
     this.player = f;
   }
 
-  update(dtMs: number, showFog: boolean): void {
+  update(dtMs: number, showFog: boolean, zoom = Infinity): void {
+    // Hysteresis prevents flicker at the switch between tree meshes.
+    const distant = zoom < (this.distant ? 18 : 15);
+    if (this.distant !== distant) {
+      this.distant = distant;
+      this.smallProps.visible = !distant;
+      for (const mesh of this.closeFoliage) mesh.visible = !distant;
+      for (const mesh of this.distantFoliage) mesh.visible = distant;
+    }
     this.time += dtMs;
     const w = this.world;
     for (const p of this.piles) {
       const i = p.tile;
       const full = p.crystal ? ECONOMY.crystalPerTile : ECONOMY.scrapPerTile;
-      const ratio = w.scrap[i]! / full;
+      // An unknown pile would leave an opaque silhouette against the chart.
+      // Freeze the last seen size while the player's scouts are away.
+      const sight = showFog ? w.fog[this.player].vis[i] : Vis.Visible;
+      const ratio = sight === Vis.Visible ? w.scrap[i]! / full : sight === Vis.Explored ? Math.max(0, p.lastRatio) : 0;
       if (Math.abs(ratio - p.lastRatio) > 0.02 || (ratio === 0 && p.lastRatio !== 0)) {
         p.lastRatio = ratio;
         this.setPile(p, ratio);

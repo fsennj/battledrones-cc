@@ -2,7 +2,7 @@
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
-from building_detail import CONCRETE, RECESS, STEEL, beam, export_building, grille, threshold
+from building_detail import CONCRETE, RECESS, STEEL, beam, export_building, grille, rim, threshold
 
 H = [
     box((1.94, 0.12, 1.94), (0, 0.06, 0), GM_D, bevel=0.033, taper=0.024),
@@ -21,10 +21,6 @@ for x in (-0.437, 0.437):
         cyl(0.344, 0.344, 0.022, 16, (x, 0.825, z), T_LIGHT),
         cyl(0.348, 0.348, 0.035, 16, (x, 0.94, z), STEEL),
         drum(0.337, 0.234, 0.112, 16, (x, 1.0, z), GM_L, 0.009),
-        drum(0.231, 0.09, 0.09, 16, (x, 1.092, z), STEEL),
-        cyl(0.077, 0.101, 0.047, 10, (x, 1.154, z), GM_D),
-        cyl(0.073, 0.073, 0.014, 10, (x, 1.184, z), HAZ_D),
-        light((x, 1.205, z), 0.039),
     ])
     # Reinforcements and the caged access ladder on the sorting side.
     for a in (math.pi / 2, math.pi * 7 / 6, math.pi * 11 / 6):
@@ -166,6 +162,33 @@ for x in (-0.437, 0.437):
     H.append(cyl(0.028, 0.028, 0.30, 10, (x, 0.32, -0.72), GM_D))
     H.append(cyl(0.04, 0.04, 0.025, 10, (x, 0.22, -0.72), HAZ_D))
     H.append(tube(0.028, 0.12, 10, (x, 0.30, -0.75), GM_D))
+
+# Crown walks and overhead breathers: a flat safety deck with an amber-railed
+# walk around each silo top, joined by a blue-striped bridge, and a louvered
+# breather hood rising over the centre of each deck.
+for x in (-0.437, 0.437):
+    z = -0.428
+    H.append(cyl(0.40, 0.40, 0.045, 16, (x, 1.045, z), GM_L))
+    H.append(rim(0.31, 0.39, 1.068, HAZ, centre=(x, z), steps=16))
+    posts = []
+    for i in range(8):
+        a = i * math.pi / 4
+        px, pz = x + 0.365 * math.cos(a), z + 0.365 * math.sin(a)
+        posts.append((px, pz))
+        H.append(box((0.02, 0.186, 0.02), (px, 1.16, pz), GM_D, bevel=0))
+    for i in range(8):
+        a, b = posts[i], posts[(i + 1) % 8]
+        H.append(beam((a[0], 1.25, a[1]), (b[0], 1.25, b[1]), 0.018, 0.018, HAZ))
+        H.append(beam((a[0], 1.16, a[1]), (b[0], 1.16, b[1]), 0.018, 0.018, STEEL))
+    H.append(cyl(0.115, 0.13, 0.16, 12, (x, 1.145, z), GM_D))
+    H.append(cyl(0.131, 0.131, 0.025, 12, (x, 1.09, z), T_MAIN))
+    H.append(cyl(0.12, 0.12, 0.035, 12, (x, 1.19, z), HAZ))
+    H.append(cyl(0.13, 0.13, 0.02, 12, (x, 1.235, z), RECESS))
+    H.append(drum(0.165, 0.075, 0.07, 12, (x, 1.28, z), GM_L))
+    H.append(cyl(0.085, 0.085, 0.02, 12, (x, 1.32, z), T_MAIN))
+    H.append(light((x, 1.34, z), 0.03))
+H.append(box((0.16, 0.045, 0.34), (0, 1.045, -0.428), GM_L, bevel=0))
+H.append(box((0.16, 0.012, 0.34), (0, 1.073, -0.428), T_MAIN, bevel=0))
 
 join(H, "hull", ao=(0.24, 0.32))
 export_building("depot")

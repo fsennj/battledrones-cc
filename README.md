@@ -344,8 +344,15 @@ every order, note and radio line, in the [battle record viewer](https://simonw.g
   the original portraits against the new ones. The HD link opens
   `?map=archipelago&graphics=hd`. Pause and select **Graphics** to switch
   between adaptive rendering and HD. The opening camera fits the starting
-  force inside the HUD, and the wheel zooms towards the pointer. Explored
-  terrain stays lighter while unseen terrain remains covered.
+  force inside the HUD, and the wheel zooms towards the pointer.
+  **Map** (0) frames the whole field, **Base** (Home) returns to headquarters
+  and **Detail** (Z) inspects a selected friendly building or the view centre.
+  The catalogue and random map picker feature Coral Basin, Meadow Rings
+  and Amber Gorge, three reproducible 108×108 skirmish seeds.
+  In a charted local skirmish, distant terrain remains visible in muted
+  colours while enemy positions still require scouting. Uncharted matches
+  keep the full shroud. At strategic zoom the renderer switches to simpler
+  tree crowns and skips small ground cover.
   In tropical and temperate clearings, trees fade above visible ground
   units and buildings. The HQ carries a dish and radio mast, and a yellow
   crane spans the fabrication plant roof.

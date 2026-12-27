@@ -17,6 +17,8 @@ from building_detail import CONCRETE, HAZ, RECESS, STEEL, beam, export_building,
 
 WHITE = 0xD6DBE1     # models.ts WHITE (missile tubes)
 NOSE = 0xC8402E      # models.ts nose-cone red
+OLIVE = 0x6E7152     # muted weathered olive armour
+WARM = 0xA39E92      # light warm gray electronics housing
 
 PITCH = 0.34         # launcher elevation, same as the TS builder
 
@@ -99,6 +101,22 @@ for x in (-0.11, 0, 0.11):                       # six missiles, two staggered r
         T.append(box((0.014, 0.03, 0.042), (cell[0] + side * 0.052, cell[1], cell[2]),
                      GM_L, 0.003, rot=(PITCH, 0, 0)))
         T.append(tube(0.045, 0.015, 6, tip(base, -0.095, PITCH), RECESS, rot=(PITCH, 0, 0)))
+
+# A mirrored shield on each launcher rail supports a side-mounted optical sight.
+# plate and an amber sensor, topped by a single swept fin.
+T.extend(pair_box((0.035, 0.24, 0.36), (0.235, 0.28, -0.02), OLIVE, bevel=0.005, rot=(PITCH, 0, 0.24)))
+T.extend(pair_box((0.045, 0.018, 0.36), (0.207, 0.397, 0.019), GM_D, bevel=0.004, rot=(PITCH, 0, 0.24)))
+T.extend(pair_box((0.008, 0.05, 0.28), (0.257, 0.28, -0.02), T_MAIN, bevel=0.003, rot=(PITCH, 0, 0.24)))
+T.extend(pair_box((0.008, 0.04, 0.11), (0.273, 0.20, 0.02), HAZ, bevel=0.003, rot=(PITCH, 0, 0.24)))
+for s in (-1, 1):
+    T.append(beam((s * 0.245, 0.175, -0.11), (s * 0.17, 0.07, -0.09), 0.03, 0.03, GM_D))
+T.append(cyl(0.035, 0.035, 0.11, 10, (0.285, 0.30, 0.02), GM_D, rot=(0, 0, math.pi / 2)))
+T.append(cyl(0.07, 0.082, 0.12, 12, (0.33, 0.32, 0.0), WARM, rot=(math.pi / 2, 0, 0)))
+T.append(cyl(0.088, 0.088, 0.02, 12, (0.33, 0.32, -0.04), T_MAIN, rot=(math.pi / 2, 0, 0)))
+T.append(cyl(0.055, 0.055, 0.02, 12, (0.33, 0.32, -0.07), STEEL, rot=(math.pi / 2, 0, 0)))
+T.append(cyl(0.022, 0.022, 0.025, 8, (0.33, 0.32, -0.085), AMBER, rot=(math.pi / 2, 0, 0)))
+T.append(cyl(0.07, 0.07, 0.02, 12, (0.33, 0.32, 0.065), GM_D, rot=(math.pi / 2, 0, 0)))
+T.append(box((0.01, 0.09, 0.10), (0.33, 0.43, -0.01), GM_D, 0.003, rot=(-0.22, 0, 0)))
 join(T, "turret")
 
 export_building("sam-site")

@@ -711,8 +711,18 @@ const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
     b.box(0.9, 0.03, 0.02, [0, 0.35, 0.465], GM_D);
     b.box(0.9, 0.03, 0.02, [0, 0.35, -0.465], GM_D);
     for (const x of [-0.25, 0.25]) b.box(0.02, 0.5, 0.02, [x, 0.33, 0.465], GM_D);
-    light(b, [0, 0.671, 0], 0.04);
-    return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 0.72 };
+    // Interlocking precast buttresses and two raised armoured coping strips.
+    for (const side of [-1, 1]) {
+      b.block(0.82, 0.085, 0.155, [0, 0.72, side * 0.29], 0xb6af99, { bevel: 0.02 });
+      b.box(0.14, 0.008, 0.16, [0, 0.763, side * 0.29], t.dark);
+      for (const x of [-0.31, 0.31]) {
+        b.block(0.115, 0.56, 0.145, [x, 0.363, side * 0.407], 0x918c7d, { taper: 0.19, bevel: 0.017 });
+        b.box(0.098, 0.066, 0.017, [x, 0.532, side * 0.472], HAZ);
+      }
+    }
+    b.box(0.12, 0.035, 0.33, [0, 0.697, 0], GM_D);
+    light(b, [0, 0.725, 0], 0.055);
+    return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 0.77 };
   },
   gate: (t) => {
     const b = siteB();
@@ -733,7 +743,21 @@ const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
     for (const x of [-0.26, 0.26]) b.box(0.03, 0.015, 0.85, [x, 0.0625, 0], GM_L);
     for (const x of [-0.39, 0.39]) light(b, [x, 0.9, 0.31], 0.065);
     shutter.box(0.58, 0.07, 0.02, [0, 0.3, 0.085], GM_D);
-    return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 1,
+    for (const side of [-1, 1]) {
+      const x = side * 0.39;
+      b.block(0.19, 0.095, 0.28, [x, 1, 0], GM_D, { bevel: 0.02 });
+      b.cyl(0.059, 0.052, 0.081, 8, [x, 1.076, 0], AMBER, { glow: 0.65 });
+      for (const z of [-0.346, 0.346]) {
+        b.block(0.196, 0.81, 0.144, [x, 0.419, z], 0xaca38e, { taper: 0.19, bevel: 0.02 });
+        b.box(0.1, 0.21, 0.16, [x, 0.46, z], GM_D);
+        for (const y of [0.41, 0.51]) b.box(0.086, 0.049, 0.165, [x, y, z], HAZ);
+      }
+      for (let n = -2; n <= 2; n++) {
+        shutter.box(0.045, 0.064, 0.012, [n * 0.104, 0.12, side * 0.094], HAZ_D, { rot: [0, 0, 0.42] });
+        shutter.box(0.089, 0.206, 0.013, [n * 0.104, 0.29, side * 0.099], t.dark);
+      }
+    }
+    return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 1.12,
       parts: { shutter: { geo: shutter.build(), at: [0, 0, 0] } } };
   },
   "flak-tower": (t) => {
@@ -754,6 +778,19 @@ const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
     for (const x of [-0.135, 0.135]) for (const y of [0.11, 0.22])
       barrel(head, [x, y, -0.04], 0.029, 0.46, pitch, BARREL);
     head.box(0.25, 0.05, 0.26, [0, 0.29, 0.04], t.main);
+    // Paired ammunition drums turn with the guns. The raised sight clears the rails.
+    for (const side of [-1, 1]) {
+      const axle: Vec3 = [0, 0, Math.PI / 2];
+      head.cyl(0.116, 0.116, 0.147, 12, [side * 0.24, 0.148, 0.029], 0xb4aa8d, { rot: axle });
+      head.cyl(0.09, 0.09, 0.018, 12, [side * 0.316, 0.148, 0.029], t.dark, { rot: axle });
+      head.cyl(0.052, 0.052, 0.028, 8, [side * 0.328, 0.148, 0.029], HAZ, { rot: axle });
+      for (const z of [-0.278, 0.278]) {
+        b.block(0.137, 0.63, 0.137, [side * 0.278, 0.46, z], 0x918c7d, { taper: 0.29, bevel: 0.019 });
+        b.box(0.14, 0.09, 0.14, [side * 0.278, 0.314, z], t.main);
+      }
+    }
+    head.block(0.16, 0.114, 0.208, [0, 0.36, 0.045], GM_D, { bevel: 0.024 });
+    head.box(0.104, 0.052, 0.022, [0, 0.37, -0.06], GLASS, { glow: 0.7 });
     return { hull: b.build(), turret: head.build(), mount: [0, 0.95, 0], muzzle: barrelTip([0, 0.22, -0.04], 0.46, pitch), rotors: [], height: 1.42 };
   },
   mine: (t) => {
@@ -766,7 +803,15 @@ const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
     b.drum(0.2, 0.2, 0.015, 8, [0, 0.157, 0], GM_L, { bevel: 0.005 });
     for (const x of [-0.36, 0.36]) b.box(0.1, 0.045, 0.04, [x, 0.022, 0], GM_L);
     for (const z of [-0.36, 0.36]) b.box(0.04, 0.045, 0.1, [0, 0.022, z], GM_L);
-    return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 0.19 };
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      b.box(0.104, 0.044, 0.077, [0.262 * Math.sin(a), 0.092, 0.262 * Math.cos(a)],
+        i % 2 ? HAZ : GM_L, { rot: [0, a, 0] });
+    }
+    b.cyl(0.142, 0.125, 0.033, 12, [0, 0.174, 0], t.dark);
+    b.cyl(0.096, 0.092, 0.019, 12, [0, 0.199, 0], t.main);
+    light(b, [0, 0.211, 0], 0.056);
+    return { hull: b.build(), mount: [0, 0, 0], muzzle: [0, 0, 0], rotors: [], height: 0.24 };
   },
   hq: (t) => {
     const b = siteB();
@@ -1155,7 +1200,7 @@ const BUILDING_MODELS: Record<BuildingKind, (t: Team) => ModelDef> = {
       blink: { geo: blink.build(), at: [0, 0, 0] }
     };
     for (let i = 0; i < GANTRY_STAGES.length; i++) parts[`stage${i}`] = { geo: gantryStage(f, i).clone().applyMatrix4(m), at: [0, 0.285, 0] };
-    return { hull, mount: [0, 0, 0], muzzle: [0, 1.4, 0], rotors: [], parts, height: 3.3 };
+    return { hull, mount: [0, 0, 0], muzzle: [0, 1.4, 0], rotors: [], parts, height: 4.59 };
   }
 };
 

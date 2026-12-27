@@ -164,5 +164,27 @@ for side in (-1, 1):
     H.append(box((0.168, 0.047, 0.102), (0.553 * side, 0.556, 1.242), GM_D, 0.006))
     H.append(light((side * 0.56, 0.56, 1.296), 0.044))
 
+# Cantilevered command gallery over the main door, with angled wraparound glazing.
+H.extend([
+    box((1.37, 0.067, 0.45), (0, 0.705, 1.059), STEEL, 0.013),
+    box((1.26, 0.161, 0.349), (0, 0.811, 1.073), RECESS, 0.018),
+    box((1.417, 0.069, 0.449), (0, 0.924, 1.078), 0xC0BBA5, 0.016, taper=0.07),
+    box((0.282, 0.018, 0.407), (0, 0.963, 1.076), T_MAIN, 0.004),
+])
+for i in range(-3, 4):
+    H.append(box((0.15, 0.122, 0.032), (i * 0.174, 0.818, 1.253),
+                 0x548A98 if i % 2 else 0x7FB1B1, 0.005, rot=(0.19, 0, 0)))
+for side in (-1, 1):
+    H.append(beam((side * 0.65, 0.41, 1.156), (side * 0.65, 0.68, 1.244), 0.066, 0.062, GM_L))
+    H.append(box((0.023, 0.103, 0.26), (side * 0.634, 0.813, 1.077), 0x406671, 0.004))
+    H.append(light((side * 0.63, 0.915, 1.306), 0.047))
+    # Twin searchlights on swivel mounts above the forward guard towers.
+    x = side * 1.05
+    H.append(cyl(0.081, 0.1, 0.134, 8, (x, 1.087, 1.05), GM_D))
+    H.append(box((0.317, 0.142, 0.157), (x, 1.193, 1.073), T_DARK, 0.016))
+    for dx in (-0.075, 0.075):
+        H.append(tube(0.066, 0.12, 10, (x+dx, 1.197, 1.153), STEEL))
+        H.append(tube(0.05, 0.012, 10, (x+dx, 1.197, 1.216), 0xFFDE91, grade=0))
+
 join(H, "hull", ao=(0.24, 0.33))
 export_building("hq")

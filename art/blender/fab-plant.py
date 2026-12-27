@@ -116,5 +116,27 @@ for i in range(10):
 for t in (-0.25, 1.38):
     H.append(beam(jib(t, 1.32), jib(t, 1.50), 0.047, 0.045, GM_D))
 
+# Pressure tank bank at the end of the loading apron. Exposed return pipes
+# run back into the furnace hall underneath the roof line.
+for x in (0.735, 0.907):
+    H.extend([
+        drum(0.079, 0.077, 0.66, 12, (x, 0.478, 0.634), 0xBA7543, 0.01),
+        cyl(0.084, 0.055, 0.076, 12, (x, 0.841, 0.634), 0xD6B279),
+        cyl(0.029, 0.028, 0.072, 8, (x, 0.903, 0.634), STEEL),
+        tube(0.026, 0.387, 8, (x, 0.932, 0.457), 0x916138),
+        cyl(0.024, 0.024, 0.514, 8, (x, 0.679, 0.279), 0x916138),
+    ])
+    for y in (0.205, 0.661, 0.777):
+        H.append(cyl(0.085, 0.085, 0.042, 12, (x, y, 0.634), GM_D if y != 0.661 else T_MAIN))
+
+H.append(box((0.144, 0.067, 0.085), (0.867, 0.456, 0.278), GM_D, 0.007))
+
+# An access platform spans both stacks above the cooling fans.
+H.append(box((0.607, 0.037, 0.154), (0.466, 1.241, -0.51), 0xBCA467, 0.004))
+for x in (0.205, 0.476, 0.731):
+    H.append(beam((x, 0.898, -0.59), (x, 1.225, -0.464), 0.03, 0.036, GM_D))
+    H.append(box((0.017, 0.115, 0.017), (x, 1.306, -0.45), STEEL, 0))
+H.append(box((0.568, 0.021, 0.021), (0.466, 1.361, -0.45), 0xEAAC3F, 0))
+
 join(H, "hull", ao=(0.24, 0.32))
 export_building("fab-plant")

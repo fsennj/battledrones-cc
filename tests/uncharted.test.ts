@@ -20,6 +20,22 @@ const noop: unknown = new Proxy(function () {}, { get: (_t, k) => (k === Symbol.
 
 const ID = "random-temperate-k3x9a";
 
+it("keeps the terrain chart off in blind play and swaps distant crowns only at strategic zoom", () => {
+  const w = createMapWorld(ID, { seed: 1, objectives: true });
+  for (const uncharted of [true, false]) {
+    const terrain = new Terrain3D(w, "blue", null, { chart: true, uncharted });
+    expect(fowUniforms.uChart.value).toBe(uncharted ? 0 : 1);
+    const visible = () => terrain.group.children.filter((mesh) => mesh.visible).length;
+    terrain.update(250, true, 55);
+    const near = visible();
+    terrain.update(250, true, 6);
+    expect(visible()).toBeLessThan(near);
+    terrain.update(250, true, 60);
+    expect(visible()).toBe(near);
+    terrain.dispose();
+  }
+});
+
 /** The fog texture a fresh terrain settles to (one full fade step) for blue: (W+2)×(H+2) bytes, a border round the map. */
 function fogBytes(uncharted: boolean): { data: Uint8Array; W: number; H: number; vis: Uint8Array } {
   const w = createMapWorld(ID, { seed: 1, objectives: true });

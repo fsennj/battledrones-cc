@@ -157,5 +157,44 @@ for side in (-1, 1):
     H.append(box((0.18, 0.04, 0.16), (side * 1.30, 0.50, -1.30), T_DARK, 0.004))
     H.append(light((side * 1.30, 0.53, -1.415), 0.03))
 
+
+# Crown, heavy pulleys and signal mast on the non-crane (left) tower only.
+# The right tower, its crane cab and the central cradle bay are left untouched.
+x = -1.291
+# Stepped crown tiers, each seated on the one below and inside the tower column.
+H.append(box((0.40, 0.08, 2.00), (x, 3.23, 0), GM_D, 0.006))
+H.append(box((0.38, 0.30, 1.92), (x, 3.42, 0), GM, 0.01, taper=0.22))
+H.append(box((0.32, 0.06, 1.46), (x, 3.60, 0), T_MAIN, bevel=0))
+H.append(box((0.30, 0.26, 1.44), (x, 3.76, 0), GM_L, 0.008, taper=0.30))
+H.append(box((0.20, 0.14, 0.90), (x, 3.96, 0), GM_D, 0.008, taper=0.25))
+# Large striped triangles on both side faces, framing the second crown tier.
+for face_x in (-1.459, -1.109):
+    for sgn in (-1, 1):
+        for t0, t1, col in ((0.0, 1 / 3, HAZ), (1 / 3, 2 / 3, GM_D), (2 / 3, 1.0, T_MAIN)):
+            H.append(beam((face_x, 3.30 + 0.52 * t0, sgn * 0.88 * (1 - t0)),
+                          (face_x, 3.30 + 0.52 * t1, sgn * 0.88 * (1 - t1)), 0.07, 0.07, col))
+    H.append(box((0.10, 0.12, 0.16), (face_x, 3.82, 0), GM_D, bevel=0))
+# Heavy pulley on each end face of the first crown, held by deep side cheeks.
+for zend, rad in ((1, 0.19), (-1, 0.13)):
+    H.append(box((0.36, 0.09, 0.24), (x, 3.62, zend * 0.90), GM_D, bevel=0))
+    for dx in (-0.16, 0.16):
+        H.append(box((0.07, 0.44, 0.24), (x + dx, 3.42, zend * 0.90), GM_D, bevel=0))
+    H.append(tube(rad, 0.09, 12, (x, 3.42, zend * 1.02), GM_D))
+    H.append(tube(0.07, 0.13, 10, (x, 3.42, zend * 1.02), STEEL))
+    if zend == 1:
+        H.append(torus(0.17, 0.035, (x, 3.42, 1.02), HAZ, seg=10))
+# Signal mast on the top cap: braced pole, blue bands, crossarm and amber beacons.
+H.append(box((0.14, 0.08, 0.14), (x, 4.06, 0), GM_D, bevel=0))
+H.append(box((0.07, 0.49, 0.07), (x, 4.30, 0), GM_D, bevel=0))
+for y in (4.20, 4.44):
+    H.append(box((0.09, 0.10, 0.09), (x, y, 0), T_MAIN if y < 4.3 else T_DARK, bevel=0))
+for sgn in (-1, 1):
+    H.append(beam((x, 4.03, sgn * 0.32), (x, 4.41, 0), 0.04, 0.04, GM_D))
+H.append(box((0.06, 0.06, 0.70), (x, 4.44, 0), GM_D, bevel=0))
+for sgn in (-1, 1):
+    H.append(box((0.08, 0.08, 0.12), (x, 4.44, sgn * 0.30), T_LIGHT, bevel=0))
+    H.append(light((x, 4.44, sgn * 0.36), 0.04))
+H.append(light((x, 4.56, 0), 0.06))
+
 join(H, "hull", ao=(0.235, 0.32))
 export_building("gantry")

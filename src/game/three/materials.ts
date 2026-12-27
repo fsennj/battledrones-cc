@@ -7,10 +7,8 @@ import { POST } from "./post";
  *
  * - **Fog of war**: one (w+2)×(h+2) texture, a texel per tile, sampled by
  *   world position in every fogged material (terrain, models, trees, decals).
- *   Explored ground fades to a dimmed, greyed memory of itself; unexplored
- *   ground disappears under an opaque, biome-tinted shroud with slow drifting
- *   wisps, whose edge billows outward (never inward) — so it hides at least
- *   everything the old flat black did.
+ *   Charted skirmishes keep the static land and water visible as a dim relief
+ *   map. Other modes and all dynamic objects retain the full shroud.
  * - **Cloud shadows**: a tiling noise texture drifting over the world, the
  *   shade a little bluer than the sunlit ground.
  * - **Model shading**: vertex-coloured, flat-shaded models with a per-vertex
@@ -33,6 +31,7 @@ export const fowUniforms = {
   uFowMap: { value: null as THREE.Texture | null },
   uFowSize: { value: new THREE.Vector2(1, 1) },
   uFowOn: { value: 1 },
+  uChart: { value: 0 },
   uFowColor: { value: raw(FOW_COLOR) },
   uFowWisp: { value: raw(0x1c2a35) },
   uFowMemory: { value: new THREE.Color(0.86, 0.96, 1.12) },
@@ -78,6 +77,7 @@ varying vec3 vFowW;
 uniform sampler2D uFowMap;
 uniform vec2 uFowSize;
 uniform float uFowOn;
+uniform float uChart;
 uniform vec3 uFowColor;
 uniform vec3 uFowWisp;
 uniform vec3 uFowMemory;
@@ -89,13 +89,14 @@ uniform float uTime;
 float fowAt( vec2 p ) { return texture2D( uFowMap, ( p + 1.0 ) / uFowSize ).r; }
 `;
 // fog texels: 0 visible, 0.5 explored, 0.94 unexplored, 1 under Uncharted (blurred between; terrain.ts FOG_TARGET)
-const fragCode = (clouds: boolean) => /* glsl */ `
+const fragCode = (clouds: boolean, landscape: boolean | "scouted") => /* glsl */ `
   {
     ${POST ? "// (post: the encode is OutputPass's job, so the fog's display-space maths runs in sRGB and goes back to linear)\n    gl_FragColor = sRGBTransferOETF( gl_FragColor );" : ""}
     vec2 fp = vFowW.xz;
     ${clouds ? "float cl = texture2D( uCloudMap, fp * 0.032 + uCloudOffset ).r; gl_FragColor.rgb *= 1.0 - cl * uCloudK * uCloudTint;" : ""}
     float fw = 0.0;
     if ( uFowOn > 0.5 ) fw = fowAt( fp );
+    ${landscape === "scouted" ? "if (uChart > 0.5 && fw > 0.55) discard;" : ""}
     // visible ground (most of the screen in play) skips the rest
     if ( fw > 0.002 ) {
       // the wisps only touch the shroud (fw > 0.5): elsewhere they'd change nothing, so skip the lookup.
@@ -113,6 +114,10 @@ const fragCode = (clouds: boolean) => /* glsl */ `
       vec3 col = gl_FragColor.rgb;
       vec3 memory = mix( col, dot( col, vec3( 0.3, 0.59, 0.11 ) ) * uFowMemory, 0.56 ) * 0.71;
       float shroud = clamp( fw * 2.2 - 1.1, 0.0, 1.0 );
+      ${landscape ? `if (uChart > 0.5) {
+        memory = mix(col, memory, 0.74);
+        shroud *= 0.42;
+      }` : ""}
       col = mix( col, memory, min( 1.0, fw * 2.0 ) );
       col = mix( col, mix( uFowColor, uFowWisp, mist ), shroud );
       // a faint mist bank where the shroud meets the known map
@@ -127,7 +132,7 @@ type Shader = THREE.WebGLProgramParametersWithUniforms;
 /** Patch a material so the fog of war (and optionally cloud shadows) darken it. */
 export function fogged<T extends THREE.Material>(
   m: T,
-  o: { clouds?: boolean; key?: string; also?: (s: Shader) => void } = {}
+  o: { clouds?: boolean; landscape?: boolean | "scouted"; key?: string; also?: (s: Shader) => void } = {}
 ): T {
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, fowUniforms);
@@ -136,10 +141,10 @@ export function fogged<T extends THREE.Material>(
       .replace("#include <fog_vertex>", `#include <fog_vertex>\n${VERT_CODE}`);
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>\n${FRAG_DECL}`)
-      .replace("#include <fog_fragment>", `#include <fog_fragment>\n${fragCode(o.clouds ?? true)}`);
+      .replace("#include <fog_fragment>", `#include <fog_fragment>\n${fragCode(o.clouds ?? true, o.landscape ?? false)}`);
     o.also?.(shader);
   };
-  m.customProgramCacheKey = () => `fow:${o.clouds ?? true}:${o.key ?? ""}`;
+  m.customProgramCacheKey = () => `fow:${o.clouds ?? true}:${o.landscape ?? false}:${o.key ?? ""}`;
   return m;
 }
 
@@ -219,7 +224,7 @@ function paintGrain(): THREE.DataTexture {
 }
 const grain = paintGrain();
 
-function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = false): THREE.MeshStandardMaterial {
+function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = false, landscape = false): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({
     vertexColors: true,
     roughness: v.roughness ?? 0.78,
@@ -245,6 +250,7 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
     uSheenColor: { value: new THREE.Color(v.sheenColor ?? 0xffffff).multiplyScalar(elite ? ELITE_SHEEN : 1) }
   };
   return fogged(m, {
+    landscape: canopy || landscape,
     key: `model${v.ghost ? "g" : ""}${canopy ? "c" : ""}`,
     also: (s) => {
       Object.assign(s.uniforms, uniforms);
@@ -363,6 +369,9 @@ export function clearOfFog(root: THREE.Object3D): void {
     m.material = clearMat(v);
   });
 }
+
+/** Only for fixed scenery with no ownership or live resource information. */
+export const landscapeMat = modelMaterial(VARIANTS.normal, false, false, false, true);
 
 let canopyMat_: THREE.MeshStandardMaterial | null = null;
 

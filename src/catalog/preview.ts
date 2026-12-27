@@ -1,4 +1,29 @@
 import "./preview.css";
+import { FEATURED_MAPS } from "../game/featured-maps";
+import { mapById } from "../sim/maps";
+import { Terrain } from "../sim/types";
+
+/** Compact topographic charts use the same seeded terrain as the match. */
+function chart(id: string): HTMLCanvasElement {
+  const { size, random, biome } = mapById(id);
+  const canvas = make("canvas", "bd-chart");
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx || !random) return canvas;
+  const land = biome === "desert" ? "#b78b58" : biome === "tropical" ? "#82985d" : "#949664";
+  const colors: Partial<Record<Terrain, string>> = {
+    [Terrain.Forest]: "#375b40", [Terrain.Water]: "#29546a", [Terrain.Deep]: "#17344e",
+    [Terrain.Shallows]: "#60989b", [Terrain.Bridge]: "#ffdea2", [Terrain.Road]: "#e8c486",
+    [Terrain.Crystal]: "#8ce0d4", [Terrain.Rock]: "#61554a", [Terrain.Scrap]: "#f8b444",
+    [Terrain.Rough]: "#927357"
+  };
+  random.terrain.forEach((tile, index) => {
+    ctx.fillStyle = colors[tile as Terrain] ?? land;
+    ctx.fillRect(index % size, Math.floor(index / size), 1, 1);
+  });
+  return canvas;
+}
 
 function make<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -89,6 +114,20 @@ export function installPreview(
   show(0);
 
   strip.append(controls, compare);
+  const fields = make("div", "bd-fields");
+  for (const map of FEATURED_MAPS) {
+    const link = make("a", "bd-field");
+    link.href = `${root}?map=${map.id}&graphics=hd`;
+    const label = make("span", "bd-field-label");
+    const name = make("strong", "bd-field-name");
+    name.textContent = map.name;
+    const description = make("small", "bd-field-note");
+    description.textContent = tr(map.de, map.en);
+    label.append(name, description);
+    link.append(chart(map.id), label);
+    fields.append(link);
+  }
+  strip.append(fields);
   const nav = panel.querySelector("nav");
   if (nav !== null) {
     panel.insertBefore(strip, nav);

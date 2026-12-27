@@ -490,6 +490,28 @@ function broadleaf(b: ModelBuilder, v: number, tropical: boolean): void {
   if (!tropical) mossRing(b, v, 0.17, 0x4f6136);
 }
 
+/** Small crowns replace individual leaves and twigs in the full-map view. */
+export function distantTrees(biome: Biome): THREE.BufferGeometry[] {
+  const snow = biome === "arctic";
+  const colors = snow ? [0x9eb3bd, 0xd5e1e4] : biome === "volcanic" ? [0x483a32, 0x645344]
+    : biome === "desert" ? [0x756d39, 0x948341] : [0x344e27, 0x657934];
+  return [0, 1, 2].map((v) => {
+    const b = new ModelBuilder({ grade: 0.17 });
+    const conifer = snow || (biome === "temperate" && v === 2);
+    const tall = biome === "tropical" && v === 0;
+    const height = tall ? 1.04 : 0.64;
+    branch(b, [0, 0, 0], [0, height, 0], 0.072, 0.04, 0x5c4b38, 4);
+    if (conifer) {
+      b.cyl(0.04, 0.41, 0.77, 5, [0, 0.66, 0], colors[0]!);
+      b.cyl(0.02, 0.3, 0.72, 5, [0, 1.04, 0], colors[1]!);
+    } else {
+      tuft(b, 0.43, [0, height, 0], colors[0]!, [1.1, tall ? 0.45 : 0.93, 1]);
+      tuft(b, 0.32, [0.09, height + 0.16, -0.07], colors[1]!, [1, tall ? 0.46 : 0.94, 1]);
+    }
+    return b.build();
+  });
+}
+
 export function treeGeos(biome: Biome): THREE.BufferGeometry[] {
   const out: THREE.BufferGeometry[] = [];
   for (let v = 0; v < 6; v++) {
