@@ -61,8 +61,8 @@ const TRAIL_STEP = 0.15;
 
 /** Thick, sun-lit battle smoke: dark at the source, thinning to grey as it climbs. */
 const SMOKE: EmitCfg = {
-  tex: TEX.puff, tex2: TEX.puff2, life: [1000, 1800], speed: [0.06, 0.3], up: [0.35, 0.75], size: [0.42, 0.56], grow: [2.2, 3],
-  alpha: [0.72, 0], tints: [0x47433f, 0x3a3734, 0x524d47], end: 0x8f8a83, drag: 0.6, spin: 0.5, rot: 0.4, wind: WIND, fadeIn: 0.1, easeOut: true
+  tex: TEX.puff, tex2: TEX.puff2, life: [1000, 1800], speed: [0.06, 0.3], up: [0.35, 0.75], size: [0.42, 0.56], grow: [2.4, 3.3],
+  alpha: [0.7, 0], tints: [0x4a453f, 0x3a3734, 0x524d47, 0x5a5248], end: 0x92979b, drag: 0.65, spin: 0.6, rot: 0.4, wind: WIND, fadeIn: 0.1, easeOut: true
 };
 /** The rail rifle's ionised wake, glowing a moment along the shot's line. */
 const RAIL_WAKE: EmitCfg = {
@@ -71,32 +71,32 @@ const RAIL_WAKE: EmitCfg = {
 };
 /** Grey smoke off a damaged building's roof. */
 const DAMAGE_SMOKE: EmitCfg = {
-  ...SMOKE, life: [1500, 2400], up: [0.5, 0.85], size: [0.38, 0.5], grow: [2.6, 3.4], alpha: [0.62, 0],
-  tints: [0x6e6962, 0x7a756d], end: 0xa8a39b, wind: [0.4, 0.2]
+  ...SMOKE, life: [1500, 2400], up: [0.5, 0.85], size: [0.38, 0.5], grow: [2.8, 3.6], alpha: [0.58, 0],
+  tints: [0x6e6962, 0x7a756d, 0x7e7a73], end: 0xa6a9ad, wind: [0.4, 0.2]
 };
 /** Black smoke billowing off a burning one. Both lean well downwind, so the plume shows against the ground, not just the dark roof. */
 const BURN_SMOKE: EmitCfg = {
-  ...SMOKE, life: [1800, 2800], up: [0.6, 1.0], size: [0.5, 0.65], grow: [2.8, 3.6], alpha: [0.82, 0],
-  tints: [0x3a3633, 0x45403b, 0x4f4a44], end: 0x8a857e, wind: [0.4, 0.2]
+  ...SMOKE, life: [1800, 2800], up: [0.6, 1.0], size: [0.5, 0.65], grow: [3, 3.8], alpha: [0.78, 0],
+  tints: [0x3a3633, 0x45403b, 0x4f4a44, 0x4a423c], end: 0x96928d, wind: [0.4, 0.2]
 };
 /** Pale gun smoke at a muzzle. */
 const GUNSMOKE: EmitCfg = {
   tex: TEX.puff, tex2: TEX.puff2, life: [450, 800], speed: [0.05, 0.2], up: [0.15, 0.35], size: [0.16, 0.22], grow: [2, 2.8],
-  alpha: [0.5, 0], tints: [0xb8b2a8, 0xa39d94], end: 0xd6d1c8, drag: 0.5, spin: 0.4, rot: 0.4, wind: WIND, fadeIn: 0.15, easeOut: true
+  alpha: [0.46, 0], tints: [0xb8b2a8, 0xa39d94, 0x9fa8a8], end: 0xccd0d0, drag: 0.5, spin: 0.4, rot: 0.4, wind: WIND, fadeIn: 0.15, easeOut: true
 };
 /** Flames licking a burning building: hot yellow cooling to red as they rise and shrink. */
 const FIRE: EmitCfg = {
   tex: TEX.fire, additive: true, life: [320, 620], speed: [0.05, 0.3], up: [0.6, 1.2], size: [0.55, 0.75], grow: [0.45, 0.7],
-  alpha: [0.85, 0], tints: [0xffc257, 0xff9a2e, 0xffd98a], end: 0xc23a10, drag: 0.5, spin: 2.5
+  alpha: [0.9, 0], tints: [0xffc257, 0xff9a2e, 0xffd98a, 0xff7a1a], end: 0x9e2808, drag: 0.55, spin: 2.2
 };
 const SPARKS: EmitCfg = {
-  tex: TEX.spark, additive: true, life: [150, 450], speed: [1, 4], up: [0.5, 2.6], size: [0.18, 0.26], grow: [0.2, 0.3],
-  alpha: [1, 0], tints: [0xffffff, 0xfff0c0], end: 0xff8a2a, gravity: -6
+  tex: TEX.spark, additive: true, life: [150, 450], speed: [1, 4], up: [0.5, 2.6], size: [0.17, 0.25], grow: [0.15, 0.25],
+  alpha: [1, 0], tints: [0xffffff, 0xfff0c0, 0xffe9a8], end: 0xff6a12, gravity: -6.5, drag: 0.35
 };
 /** Glowing bits tossed out of a big blast that drift down. */
 const EMBERS: EmitCfg = {
-  tex: TEX.glow, additive: true, life: [600, 1100], speed: [0.5, 1.7], up: [1.4, 3], size: [0.1, 0.15], grow: [0.4, 0.6],
-  alpha: [1, 0], tints: [0xffd27a, 0xffb347], end: 0xff3a0a, gravity: -2.6, drag: 0.55
+  tex: TEX.glow, additive: true, life: [600, 1100], speed: [0.4, 1.8], up: [1.5, 3.2], size: [0.09, 0.14], grow: [0.3, 0.5],
+  alpha: [1, 0], tints: [0xffd27a, 0xffb347, 0xff8a3a], end: 0xd92a05, gravity: -3.4, drag: 0.45
 };
 const DEBRIS: EmitCfg = {
   tex: TEX.chunk, tex2: TEX.debris, life: [600, 950], speed: [0.8, 2.6], up: [2, 3.6], size: [0.12, 0.2], grow: [0.8, 1],
@@ -104,11 +104,11 @@ const DEBRIS: EmitCfg = {
 };
 const TRAIL: EmitCfg = {
   tex: TEX.smoke, life: [320, 600], speed: [0, 0.06], up: [0.04, 0.14], size: [0.16, 0.21], grow: [2.4, 3.2],
-  alpha: [0.5, 0], tints: [0xdedad3], end: 0xb4b0aa, wind: WIND, fadeIn: 0.08, easeOut: true
+  alpha: [0.46, 0], tints: [0xd9dcd8], end: 0xaab0b3, wind: WIND, fadeIn: 0.08, easeOut: true
 };
 /** The rocket motor's flame at the tail (a fresh one every frame reads as a steady burn). */
 const EXHAUST: EmitCfg = {
-  tex: TEX.fire, additive: true, life: [50, 90], size: [0.13, 0.17], grow: [0.5, 0.7], alpha: [0.9, 0], tints: [0xffd27a, 0xffb347], end: 0xff6a1e
+  tex: TEX.fire, additive: true, life: [50, 90], size: [0.13, 0.17], grow: [0.5, 0.7], alpha: [0.9, 0], tints: [0xffd27a, 0xffb347, 0xff8a2e], end: 0xff4d0f
 };
 /** Spray thrown up where a blast or a falling hull hits the water. */
 const SPLASH: EmitCfg = {
@@ -123,7 +123,7 @@ const SPRAY: EmitCfg = {
 /** Molten spatter flung up where something plunges into the lava, crusting dark as it falls back (light would vanish on the glow). */
 const LAVA_GOUT: EmitCfg = {
   tex: TEX.fire, life: [380, 650], speed: [0.4, 1.1], up: [1.4, 2.6], size: [0.13, 0.19], grow: [0.8, 1],
-  alpha: [1, 0.35], tints: [0xffc040, 0xff9a2e], end: 0x3a1a10, gravity: -6, drag: 0.7, spin: 3
+  alpha: [1, 0.35], tints: [0xffc040, 0xff9a2e, 0xff7a1e], end: 0x2e140c, gravity: -6, drag: 0.7, spin: 3
 };
 const HEAL: EmitCfg = {
   tex: TEX.spark, additive: true, life: [300, 600], speed: [0.1, 0.4], up: [0.4, 0.9], size: [0.22, 0.3], grow: [0, 0.1],
@@ -142,7 +142,7 @@ const HEARTS: EmitCfg = {
 /** A welding arc's spatter: white-hot, cooling to amber, falling. */
 const WELD: EmitCfg = {
   tex: TEX.spark, additive: true, life: [180, 420], speed: [0.6, 2.2], up: [0.2, 1.6], size: [0.1, 0.16], grow: [0.2, 0.3],
-  alpha: [1, 0], tints: [0xffffff, 0xfff4d0], end: 0xffa040, gravity: -7
+  alpha: [1, 0], tints: [0xffffff, 0xfff4d0, 0xffc040], end: 0xff8a28, gravity: -7.5, drag: 0.45
 };
 /**
  * A flier's own glow: a hot little light laid along its path every stretch flown, tinted per
@@ -160,8 +160,8 @@ const WASH_RING: EmitCfg = {
 };
 /** A small light at a hit point: the round's burn mark, winking out inside the dust. */
 const HIT_CORE: EmitCfg = {
-  tex: TEX.glow, additive: true, life: [90, 150], speed: [0, 0.05], size: [0.12, 0.18], grow: [1.3, 1.8],
-  alpha: [0.85, 0], tints: [0xfff2d0, 0xffdc8a], end: 0xff7a1e
+  tex: TEX.glow, additive: true, life: [90, 150], speed: [0, 0.05], size: [0.11, 0.16], grow: [1.4, 1.9],
+  alpha: [0.85, 0], tints: [0xfff2d0, 0xffdc8a, 0xffb347], end: 0xff5a0e
 };
 /** Ballistic tracers burn amber; lasers are drawn as beams in the shooter's colour. */
 const TRACER_TINT = 0xffd9a0;
@@ -753,12 +753,12 @@ export class Fx {
     const k = size > 1 ? 1 / Math.sqrt(size) : 1;
     const n = (a: number, b: number) => Math.round(a + size * b);
     // stage 1 (0 ms): the flash — a bloom of light, and a hard white core in it.
-    this.flash(p, size * flashK, 0xffc870, flashA * k);
+    this.flash(p, size * flashK, 0xffe6b0, flashA * k);
     tmpC.setHex(0xfff2d0);
-    pt.spawn({ x: p.x, y: p.h + 0.1, z: p.y, life: 110, tex: TEX.glow, size0: size * 0.65, size1: size * 1.12, alpha0: 0.78 * k * Math.min(1, flashA + 0.1), alpha1: 0, r: tmpC.r, g: tmpC.g, b: tmpC.b }, true);
+    pt.spawn({ x: p.x, y: p.h + 0.1, z: p.y, life: 110, tex: TEX.glow, size0: size * 0.6, size1: size * 1.18, alpha0: 0.85 * k * Math.min(1, flashA + 0.1), alpha1: 0, r: tmpC.r, g: tmpC.g, b: tmpC.b, r1: 1, g1: 0.55, b1: 0.18 }, true);
     // the smoke goes up at once, so the fire (spawned later) draws over it
     pt.emit(
-      { ...this.smoke, size: [0.32 * size + 0.18, 0.45 * size + 0.22], life: [1100 + size * 300, 1900 + size * 500], up: [0.4, 0.75 + size * 0.2], speed: [0.1, 0.25 + size * 0.2] },
+      { ...this.smoke, size: [0.32 * size + 0.18, 0.45 * size + 0.22], life: [1100 + size * 300, 1900 + size * 500], up: [0.4, 0.75 + size * 0.2], speed: [0.1, 0.25 + size * 0.2], grow: [2.4, 3.3], drag: 0.7, spin: 0.6, fadeIn: 0.12 },
       p.x, p.y, p.h + 0.15, n(1.5, 2.5)
     );
     const tw = this.v.tweens;
@@ -768,17 +768,17 @@ export class Fx {
     tw.after(45, () => {
       pt.emit(
         {
-          tex: TEX.fire, life: [280 + size * 40, 460 + size * 90], speed: [0.2 * size, 0.9 * size + 0.2], up: [0.3, 0.9], drag: 0.12,
-          size: [0.3 * size + 0.1, 0.55 * size + 0.16], grow: [1.5, 2.3], easeOut: true, spin: 1.6, spread: 0.14 * size,
-          alpha: [1, 0], fadeFast: true, tints: [0xffdc8a, 0xffc060, 0xffa848], end: 0xc4400e
+          tex: TEX.fire, life: [280 + size * 40, 460 + size * 90], speed: [0.2 * size, 0.9 * size + 0.2], up: [0.3, 0.9], drag: 0.18,
+          size: [0.3 * size + 0.1, 0.55 * size + 0.16], grow: [1.5, 2.3], easeOut: true, spin: 2, spread: 0.14 * size,
+          alpha: [1, 0], fadeFast: true, tints: [0xffdc8a, 0xffc060, 0xffa848, 0xffd98a], end: 0xb2380a
         },
         p.x, p.y, p.h + 0.1, n(2, 3)
       );
       pt.emit(
         {
           tex: TEX.fire, additive: true, life: [300, 480 + size * 90], speed: [0.05 * size, 0.25 * size], up: [0.2, 0.5], drag: 0.2,
-          size: [0.36 * size + 0.1, 0.5 * size + 0.12], grow: [1.2, 1.5], easeOut: true, spin: 1.6,
-          alpha: [0.65 * k, 0], tints: [0xffa040, 0xffb347], end: 0xa82c08
+          size: [0.36 * size + 0.1, 0.5 * size + 0.12], grow: [1.2, 1.5], easeOut: true, spin: 2,
+          alpha: [0.65 * k, 0], tints: [0xffb347, 0xff8a2e, 0xffc060], end: 0x9e2808
         },
         p.x, p.y, p.h + 0.1, n(1, 2)
       );
@@ -801,11 +801,11 @@ export class Fx {
    * embers, and a fresh bloom. What turns one big death into an event.
    */
   secondaryBlast(p: P3, size = 0.5): void {
-    this.flash(p, size * 1.7, 0xffb347, 0.8);
+    this.flash(p, size * 1.7, 0xffc98a, 0.8);
     this.v.particles.emit(
       {
-        tex: TEX.fire, life: [220, 380], speed: [0.2, 0.6], up: [0.3, 0.7], drag: 0.15, size: [0.2 * size + 0.12, 0.3 * size + 0.18],
-        grow: [1.5, 2.1], easeOut: true, spin: 2, alpha: [0.95, 0], fadeFast: true, tints: [0xffdc8a, 0xffb347], end: 0xc4400e
+        tex: TEX.fire, life: [220, 380], speed: [0.2, 0.6], up: [0.3, 0.7], drag: 0.2, size: [0.2 * size + 0.12, 0.3 * size + 0.18],
+        grow: [1.5, 2.1], easeOut: true, spin: 2.4, alpha: [0.95, 0], fadeFast: true, tints: [0xffdc8a, 0xffb347, 0xff9a30], end: 0xb2380a
       },
       p.x, p.y, p.h, 2
     );
@@ -858,8 +858,8 @@ export class Fx {
   plume(x: number, y: number, h: number, size: number, n: number): void {
     this.v.particles.emit(
       {
-        ...SMOKE, life: [2400, 3600], up: [0.5, 1.0], speed: [0.05, 0.25], size: [0.5 * size, 0.7 * size], grow: [2.4, 3.2],
-        alpha: [0.75, 0], tints: this.plumeTints, end: 0x8a857e, spread: 0.35 * size, fadeIn: 0.2
+        ...SMOKE, life: [2400, 3600], up: [0.5, 1.0], speed: [0.05, 0.25], size: [0.5 * size, 0.7 * size], grow: [2.6, 3.4],
+        alpha: [0.72, 0], tints: this.plumeTints, end: 0x95928c, spread: 0.35 * size, fadeIn: 0.2, wind: [0.35, 0.18], drag: 0.7, spin: 0.6
       },
       x, y, h, n
     );
@@ -890,13 +890,13 @@ export class Fx {
         }
       });
       this.v.tweens.after(560, () => this.shock(at.x, at.y, size * 1.5, 0xffcf9a, 0.4, 620));
-      this.v.tweens.after(180, () => this.emit({ ...EMBERS, life: [900, 1600] }, { ...at, h: at.h + 1.2 }, 6 + Math.round(size * 4)));
+      this.v.tweens.after(180, () => this.emit({ ...EMBERS, life: [900, 1600], up: [1.6, 3.2], gravity: -3.4, drag: 0.45 }, { ...at, h: at.h + 1.2 }, 6 + Math.round(size * 4)));
       for (let i = 0; i < 5; i++) this.dust(at.x + (Math.random() - 0.5) * size * 2, at.y + (Math.random() - 0.5) * size * 2);
       // camera shake is decided by render/juice-view.ts (on-screen deaths only)
       this.sound("bigExplosion", at.x, at.y);
     } else if (ev.kind === "unit" && !ev.air && this.squads?.diedAt(ev.x, ev.y)) {
       // a robot squad wiped out: its last robots topple in sparks (render/entities.ts), no fireball
-      this.emit({ ...SPARKS, speed: [0.8, 2.6] }, { ...at, h: at.h + 0.1 }, 7);
+      this.emit({ ...SPARKS, speed: [0.8, 2.6], up: [0.7, 2.4] }, { ...at, h: at.h + 0.1 }, 7);
       this.flash(at, 0.5, 0xffd27a, 0.6);
       this.dust(at.x, at.y);
     } else if (ev.kind === "unit") {
@@ -918,7 +918,7 @@ export class Fx {
           const p = { x: c.x + Math.cos(a) * r, y: c.y + Math.sin(a) * r, h: c.h };
           this.v.tweens.after(170 + i * 190, () => this.secondaryBlast(p, 0.4 + Math.random() * 0.25));
         }
-        if (!ev.air) this.v.tweens.after(150, () => this.emit({ ...EMBERS, life: [800, 1400] }, { ...c, h: c.h + 0.5 }, 5));
+        if (!ev.air) this.v.tweens.after(150, () => this.emit({ ...EMBERS, life: [800, 1400], up: [1.6, 3.1], gravity: -3.4, drag: 0.45 }, { ...c, h: c.h + 0.5 }, 5));
       }
       if (!ev.air) {
         // the dust ring the wreck rolls out over the ground it fell on

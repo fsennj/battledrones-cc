@@ -491,11 +491,26 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
         float swell = dot( vXZ, vec2( 1.62, 0.7 ) ) - uWT * 0.88 + n1 * 7.0 + n2 * 2.3;
         float crossSwell = dot( vXZ, vec2( -0.91, 2.07 ) ) + uWT * 0.65 + n2 * 5.6 - n1 * 1.4;
 
+        // Wake rings travelling outward from the shore: phase grows with depth and
+        // falls with time, bent by the broad fields so they break up instead of
+        // reading as concentric painted rings. Lower frequency at strategic zoom,
+        // where the short ripples have faded, so the wake stays readable.
+        float rippleK = mix( 24.0, 44.0, close );
+        float shoreRipple = 0.5 + 0.5 * sin( vDepth * rippleK - uWT * 2.4 + swell * 0.30 + n1 * 5.0 + n2 * 3.0 );
+        float rippleCore = smoothstep( 0.78, 0.97, shoreRipple );
+        float rippleMask = ( 1.0 - smoothstep( 0.03, 0.26, vDepth ) ) * ( 0.45 + 0.55 * close );
+        waterTilt += normalize( vec2( 1.62, 0.7 ) ) * ( shoreRipple - 0.5 ) * 0.10 * rippleMask;
+
         float ocean = smoothstep( 0.45, 1.16, vDepth );
         waterTilt *= mix( 1.0, 0.56, ocean );
         wc = mix( mix( uShallow, uDeep, dk ), uAbyss, ocean );
-        // a clear turquoise band over the shelf, then the depth takes over
-        wc = mix( wc, uShallow * 1.08, ( 1.0 - smoothstep( 0.06, 0.34, vDepth ) ) * 0.45 );
+        // a clear turquoise band over the shelf, then the depth takes over; the shelf
+        // edge wiggles with the broad wave fields (not a straight depth contour), and
+        // the pale skim over the bank stays readable when the short ripples fade
+        float shelfEdge = vDepth + ( n1 - 0.5 ) * 0.09 + ( h1 - 0.5 ) * 0.06 + ( h2 - 0.5 ) * 0.045 * close;
+        wc = mix( wc, uShallow * 1.10, ( 1.0 - smoothstep( 0.045, 0.34, shelfEdge ) ) * 0.5 );
+        float skim = ( 1.0 - smoothstep( 0.0, 0.075, shelfEdge ) ) * ( 0.65 + 0.35 * n2 );
+        wc = mix( wc, uShallow * 1.18 + vec3( 0.03, 0.05, 0.02 ), skim * 0.35 );
         wc *= 0.84 + 0.26 * n + 0.2 * ( h1 - 0.5 ) + 0.12 * ( h2 - 0.5 ) * close;
         // thin wave crests along the contours of the two drifting fields, in broken patches
         float crestA = 1.0 - smoothstep( 0.0, 0.035, abs( h1 - 0.5 + 0.35 * ( h2 - 0.5 ) ) );
@@ -511,25 +526,41 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
           // light, not a sheet — a sparkle mask breaks the glint into individual crests
           vec3 sun = normalize( uSunWorld );
           vec3 nrm = normalize( vec3( waterTilt.x * 3.2, 1.0, waterTilt.y * 3.2 ) );
-          float glint = pow( max( dot( nrm, normalize( sun + view ) ), 0.0 ), 88.0 );
+          float halfDot = max( dot( nrm, normalize( sun + view ) ), 0.0 );
+          float glint = pow( halfDot, 88.0 );
           float sparkle = smoothstep( 0.5, 0.92, texture2D( uTNoise, vXZ * 0.9 + vec2( uWT * 0.05, -uWT * 0.04 ) ).r );
-          wc += vec3( 1.0, 0.93, 0.76 ) * glint * ( 0.3 + 1.7 * sparkle * close ) * dk;
+          // Capillary glints: up close the fine sparkle field breaks the glint into
+          // points; at strategic zoom it mips flat, so break it instead by the broad
+          // crest contours and shoreline-ripple crests that still resolve there, and
+          // keep a broad low-power term so the sun's path does not vanish with close.
+          float capMask = max( crestA * smoothstep( 0.45, 0.82, n2 ),
+            max( crestB * smoothstep( 0.5, 0.85, n1 ), rippleCore * rippleMask ) );
+          float spark = mix( capMask, sparkle, close );
+          wc += vec3( 1.0, 0.93, 0.76 ) * glint * ( 0.3 + 1.6 * spark ) * dk;
+          wc += vec3( 1.0, 0.93, 0.76 ) * pow( halfDot, 22.0 ) * ( 1.0 - close ) * capMask * 0.18 * dk;
         }
         #endif
         // sand under the clear water: the shallows warm over the bank, the deep stays cold
-        wc *= 1.0 + vec3( 0.24, 0.1, -0.14 ) * ( 1.0 - smoothstep( 0.0, 0.09, vDepth ) ) * 0.7;
+        wc *= 1.0 + vec3( 0.24, 0.1, -0.14 ) * ( 1.0 - smoothstep( 0.0, 0.13, vDepth ) ) * 0.7;
 
         // Foam collects in broken bands near shores and at the edge of a reef.
         float surfaceNoise = texture2D( uTNoise, vXZ * 0.34 + vec2( uWT * 0.013, -uWT * 0.009 ) ).r;
         float lap = 0.040 + 0.020 * sin( swell + uWT * 0.9 );
         float depthPx = min( 0.016, fwidth( vDepth ) );
-        float lace = smoothstep( 0.23, 0.70, surfaceNoise );
-        float foam = ( 1.0 - smoothstep( 0.0, lap + depthPx, vDepth ) ) * ( 0.26 + lace * 0.60 );
-        float backwash = abs( vDepth - lap - 0.033 - 0.018 * sin( crossSwell ) );
-        foam = max( foam, ( 1.0 - smoothstep( 0.002, 0.017 + depthPx, backwash ) ) * lace * 0.42 );
+        // The fine surface field mips flat at strategic zoom; break the foam there
+        // with the broad wave fields instead, so the lap line stays ragged.
+        float lace = mix( smoothstep( 0.35, 0.75, n1 * 0.6 + n2 * 0.4 + 0.12 * ( h1 - 0.5 ) ),
+          smoothstep( 0.23, 0.70, surfaceNoise ), close );
+        float lapLocal = lap + ( lace - 0.5 ) * 0.018 + rippleCore * 0.012;
+        float foam = ( 1.0 - smoothstep( 0.0, lapLocal + depthPx, vDepth ) ) * ( 0.22 + 0.62 * lace );
+        // Wake rings just behind the lap, in broken lace.
+        foam = max( foam, rippleCore * rippleMask * lace * 0.34 );
+        float backwash = abs( vDepth - lapLocal - 0.033 - 0.018 * sin( crossSwell ) - 0.008 * ( n2 - 0.5 ) );
+        foam = max( foam, ( 1.0 - smoothstep( 0.002, 0.017 + depthPx + 0.010 * ( 1.0 - close ), backwash ) )
+          * lace * ( 0.30 + 0.30 * rippleCore ) );
         float shelfBreak = abs( vDepth - 0.60 - 0.028 * sin( swell ) );
-        float crest = ( 1.0 - smoothstep( 0.01, 0.069, shelfBreak ) ) * smoothstep( 0.37, 0.73, n2 )
-          * ( 0.52 + 0.48 * sin( crossSwell ) );
+        float crest = ( 1.0 - smoothstep( 0.01, 0.069 + 0.020 * ( 1.0 - close ), shelfBreak ) )
+          * smoothstep( 0.37, 0.73, n2 ) * ( 0.52 + 0.48 * sin( crossSwell ) );
         foam = max( foam, crest * ( 0.32 + lace * 0.35 ) );
 
         // Two interleaved patterns of light over the submerged bank and shallows: a net of ribs,
@@ -542,6 +573,9 @@ export function patchLiquid(s: Shader, u: LiquidUniforms): void {
         float caustic = ( core + ( 1.0 - smoothstep( 0.014, 0.105, web ) ) * 0.55 ) * ( 0.55 + 0.45 * close );
         float shelf = smoothstep( 0.018, 0.085, vDepth ) * ( 1.0 - smoothstep( 0.16, 0.38, vDepth ) );
         wc += ( mix( uShallow, vec3( 0.31, 0.6, 0.44 ), 0.24 ) + vec3( 0.2, 0.16, 0.05 ) * core ) * ( caustic * shelf * 0.5 );
+        // Shoreline ripples light the shallow water itself, so the wake reads even
+        // where it sits below the foam line.
+        wc += vec3( 0.10, 0.16, 0.15 ) * rippleCore * rippleMask;
         // the sun's mirror: a faint warm band on the water along the sun's world azimuth (the same
         // uSunWorld pattern as the glint), widening with distance from the camera, lit unevenly by
         // the broad ripple noise — the sun's path on the sea, world-space, no extra passes
