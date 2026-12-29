@@ -4,6 +4,7 @@ import { Vis } from "../../sim/fog";
 import { isRandomMapId } from "../../sim/mapgen";
 import { isExpandedMap } from "../../sim/maps";
 import { Terrain, type Biome, type Faction, type World } from "../../sim/types";
+import { alpineLandmark } from "./alpine";
 import { Canopy } from "./canopy";
 import { coverGeos, groundCoverMat } from "./ground-cover";
 import { bridgeMat, canopyDepth, canopyMat, fogged, fowUniforms, landscapeMat, modelMat, salvageMat } from "./materials";
@@ -311,6 +312,13 @@ export class Terrain3D {
     this.buildGround(art, painted);
     this.buildWater();
     this.buildBridges();
+    const landmark = alpineLandmark(world.mapId, this.spans, (x, z) => this.heightAt(x, z));
+    if (landmark) {
+      const mesh = new THREE.Mesh(landmark, landscapeMat);
+      mesh.name = "alpine-landmark";
+      mesh.receiveShadow = mesh.castShadow = true;
+      this.group.add(mesh);
+    }
     this.buildTrees();
     this.buildGroundCover();
     this.buildRocks(painted);
@@ -857,10 +865,11 @@ export class Terrain3D {
 
   /** Every bridge, one merged model mesh (see terrain-bridges.ts). */
   private buildBridges(): void {
-    const { geo, spans } = bridgeGeometry(this.world, this.look.bridge, this.look.steel);
+    const steel = this.look.steel || this.world.mapId === "inn-bend-expanded";
+    const { geo, spans } = bridgeGeometry(this.world, this.look.bridge, steel);
     this.spans = spans;
     if (!geo) return;
-    const m = new THREE.Mesh(geo, this.look.steel ? landscapeMat : bridgeMat);
+    const m = new THREE.Mesh(geo, steel ? landscapeMat : bridgeMat);
     m.userData.model = true;
     m.castShadow = true;
     m.receiveShadow = true;

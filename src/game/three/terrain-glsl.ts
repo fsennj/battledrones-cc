@@ -270,7 +270,7 @@ const ROAD_WEAR = /* glsl */ `
             float base = dot( clay, vec3( 0.28, 0.59, 0.13 ) );
             float fertile = smoothstep(0.28,0.78,sdd+0.12*(broken.r-0.5)) * (1.0-sw.a);
             float soil = smoothstep(0.56,0.78,scatter);
-            vec3 turf = mix(vec3(0.095,0.112,0.046),vec3(0.174,0.163,0.082),
+            vec3 turf = mix(vec3(0.054,0.106,0.047),vec3(0.159,0.196,0.078),
               smoothstep(0.2,0.78,field.g*0.68+broken.r*0.32+fleck*0.68));
             turf = mix(turf,vec3(0.172,0.125,0.073),soil);
             // Keep painted highlights and cavities visible at every mip level.
@@ -281,6 +281,9 @@ const ROAD_WEAR = /* glsl */ `
             path *= 1.0 - 0.28 * smoothstep(0.24,0.48,road) * (1.0 - smoothstep(0.53,0.85,road));
             vec3 meadow = mix(turf,path,track);
             float land = smoothstep(0.23,0.83,sw.r+sw.b+0.4*fleck);
+            // Cooler shadowed grass along the treeline, sunlit straw on open ground.
+            vec3 grassTint = mix(vec3(0.70,0.87,0.91), vec3(1.06,1.15,0.96), smoothstep(0.24,0.70,field.g));
+            meadow *= mix(grassTint, vec3(1.0), max(track,soil));
             diffuseColor.rgb = mix(clay,meadow,land * fertile * uMeadow);
           }
           // Two independently rotated fields break up mirrored repeats across chunk seams.

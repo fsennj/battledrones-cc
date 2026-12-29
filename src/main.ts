@@ -314,18 +314,39 @@ function showMenu(linkedMap?: string | null): void {
   menu.id = "splash";
   menu.className = "menu";
   const diffs = Object.keys(DIFFICULTY) as Difficulty[];
+  const alpine = ["woergl-sidings-expanded", "inn-bend-expanded"].map((id) => mapById(id));
   menu.innerHTML = `
     <div class="keyart" aria-hidden="true"></div>
     <button class="round menu-mute" id="menu-mute">Sound <span aria-hidden="true"></span></button>
     <div class="menu-shell">
       <header class="menu-brand">
         <h1 class="logo">BATTLE <span>DRONES</span></h1>
-        <a class="model-link" href="./models.html#buildings">v2.5 · 3D models</a>
+        <a class="model-link" href="./models.html#buildings">Explore 3D models ↗</a>
         <p class="sub" id="sub"></p>
       </header>
       <main class="menu-inner" aria-labelledby="menu-heading">
-        <h2 id="menu-heading"></h2>
-        <p id="menu-selection" class="menu-selection"></p>
+        <div class="brief-heading">
+          <h2 id="menu-heading"></h2>
+          <p id="menu-selection" class="menu-selection"></p>
+        </div>
+        <section class="field-brief" aria-label="Battlefield briefing" hidden>
+          <button id="survey">
+            <img alt="" draggable="false" />
+            <span>View map <b aria-hidden="true">↗</b></span>
+          </button>
+          <div class="field-copy">
+            <div class="field-data"></div>
+            <h3></h3>
+            <p></p>
+          </div>
+        </section>
+        <section class="alpine" aria-label="Alpine Front maps" hidden>
+          <h3>Alpine Front</h3>
+          ${alpine.map((m) => `<button data-alpine="${m.id}">
+            <img alt="" src="${mapThumbUrl(m.id)}" draggable="false" />
+            <span>${m.name}<small>${m.biome}</small></span>
+          </button>`).join("")}
+        </section>
         <button class="cta big" id="play">Play</button>
         <div class="menu-links">
           <button type="button" id="match-settings-toggle" aria-controls="match-settings" aria-expanded="false">Change match</button>
@@ -565,12 +586,15 @@ function showMenu(linkedMap?: string | null): void {
       })
       .join("");
   }
+  const brief = menu.querySelector<HTMLElement>(".field-brief")!;
+  const survey = menu.querySelector<HTMLButtonElement>("#survey")!;
+  const alpineRow = menu.querySelector<HTMLElement>(".alpine")!;
   const sync = () => {
     const survival = gameMode.mode === "survival";
     const opsMode = gameMode.mode === "ops";
     career.sync();
     for (const id of ["#opsum", "#opcards", "#opblurb"]) menu.querySelector<HTMLElement>(id)!.hidden = !opsMode;
-    for (const id of ["#maps", "#blurb", "#menu-difficulty"]) menu.querySelector<HTMLElement>(id)!.hidden = opsMode;
+    for (const id of ["#maps", "#menu-difficulty"]) menu.querySelector<HTMLElement>(id)!.hidden = opsMode;
     menu.querySelector("#menu-field-label")!.textContent = opsMode ? "Mission" : "Battlefield";
     syncRandom();
     ops.sync();
@@ -646,9 +670,25 @@ function showMenu(linkedMap?: string | null): void {
     menu.querySelector("#menu-heading")!.textContent = opsMode ? "Ops" : survival ? "Last Stand" : "Skirmish";
     const mapLabel = blind ? "Uncharted" : m.name;
     const rules = gameMode.mode === "skirmish" && activeMutators().length > 0 ? " · Mutators on" : "";
+    // Never paint a hidden seed, including after switching away from a known field.
+    brief.hidden = opsMode || survival || blind;
+    menu.querySelector<HTMLElement>("#blurb")!.hidden = opsMode || !brief.hidden;
+    alpineRow.hidden = opsMode || survival || !matchSettings.hidden || !moreOptions.hidden;
+    for (const button of alpineRow.querySelectorAll<HTMLButtonElement>("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.alpine === shown));
+    }
+    const image = survey.querySelector("img")!;
+    if (brief.hidden) {
+      image.removeAttribute("src");
+    } else {
+      image.src = mapThumbUrl(shown);
+      brief.querySelector("h3")!.textContent = m.name;
+      brief.querySelector(".field-data")!.textContent = `${m.biome} · ${m.size}×${m.size} · ${m.players ?? 2} players`;
+      brief.querySelector("p")!.textContent = m.blurb;
+    }
     menu.querySelector("#menu-selection")!.textContent = opsMode
       ? locked ? `${sel.title} · Locked` : mapById(sel.map).name
-      : `${mapLabel} · ${DIFFICULTY[gameMode.difficulty].label}${rules}`;
+      : `${brief.hidden ? mapLabel + " · " : ""}${DIFFICULTY[gameMode.difficulty].label}${rules}`;
     play.textContent = opsMode
       ? locked ? "Mission locked" : `Play ${sel.title}`
       : survival ? "Start Last Stand" : `Play ${mapLabel}`;
@@ -668,6 +708,7 @@ function showMenu(linkedMap?: string | null): void {
       sync();
     } else {
       menuLinks.before(play);
+      alpineRow.hidden = gameMode.mode !== "skirmish" || section !== null;
     }
   };
   settingsToggle.addEventListener("click", () => showSection(matchSettings.hidden ? matchSettings : null));
@@ -750,6 +791,7 @@ function showMenu(linkedMap?: string | null): void {
     sfx.play("click", 0.5);
     openMapPreview(mapById(randomId), {
       host: menu,
+      mutators: activeMutators(),
       playLabel: gameMode.mode === "survival" ? "▶ Start Last Stand" : "▶ Play this map",
       onPlay: () => {
         gameMode.mapId = randomId;
@@ -762,6 +804,22 @@ function showMenu(linkedMap?: string | null): void {
       }
     });
   };
+  survey.addEventListener("click", () => {
+    if (brief.hidden) return;
+    if (isRandomMapId(shownMap())) return previewRandom();
+    openMapPreview(mapById(shownMap()), {
+      host: menu,
+      mutators: activeMutators(),
+      onPlay: () => void begin(false)
+    });
+  });
+  for (const button of alpineRow.querySelectorAll<HTMLButtonElement>("button")) {
+    button.addEventListener("click", () => {
+      gameMode.mapId = button.dataset.alpine!;
+      saveSettings();
+      sync();
+    });
+  }
   menu.querySelector("#rndfull")!.addEventListener("click", previewRandom);
   menu.querySelector("#rndrecent")!.addEventListener("click", (e) => {
     const id = (e.target as HTMLElement).closest<HTMLElement>("[data-id]")?.dataset.id;

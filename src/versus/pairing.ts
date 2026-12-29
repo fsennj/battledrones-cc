@@ -38,7 +38,7 @@
  *   nonce 16 (1…65535; 0: none)  heard 16 (the peer nonce this phone hears; 0: none)  rxq 3
  *   ping 8 (link clock at the start of the packet carrying it, 10 ms units, mod 256)
  *   echo 8 (the newest peer ping heard)  hold 7 (10 ms units from hearing it to this packet's start; 127: too old, or none)
- *   hasConfig 1 (host only), then: map 4 (0–5: classic map; 8–12: biome, then seed 32; 15: expanded map, then index 3)
+ *   hasConfig 1 (host only), then: map 4 (0–5: classic map; 8–12: biome, then seed 32; 15/14: expanded maps 0–7/8–15, then index 3)
  *     mutators 12 (MUTATOR_IDS order, first mutator first)  delay 3 (D − 3)  hostSide 1 (0: the host plays blue)  fast 1
  *   confHash 16 (0: none yet)  pick 2 (OPENER_IDS index; 3: none)  picked 1  go 1, then theirs 2 (the peer's pick as held here)
  *
@@ -231,7 +231,11 @@ const PERIOD_GUESS_MS = 200;
 const SLOTS_KEPT = 6;
 /** Map codes 8… are random maps, BIOMES order. */
 const MAP_RANDOM = 8;
+// Keep the first eight fields at code 15. A second page keeps the packet length unchanged.
 const MAP_EXPANDED = 15;
+const MAP_EXPANDED_NEXT = 14;
+const EXPANDED_BITS = 3;
+const PAGE_SIZE = 1 << EXPANDED_BITS;
 const MUTATOR_BITS = 12;
 /** type, role, proto and build: the part every protocol version shares. */
 const HEADER_BITS = 2 + 1 + 4 + 16;
@@ -319,10 +323,13 @@ function mapCode(mapId: string): { code: number; seed: number | null; expanded?:
   const i = DUEL_MAPS.findIndex((m) => m.id === mapId);
   if (i >= 0 && i < MAP_RANDOM) return { code: i, seed: null };
   const expanded = EXPANDED_DUEL_MAPS.findIndex((m) => m.id === mapId);
-  if (expanded >= 0) return { code: MAP_EXPANDED, seed: null, expanded };
+  if (expanded >= 0 && expanded < PAGE_SIZE * 2) {
+    const code = expanded < PAGE_SIZE ? MAP_EXPANDED : MAP_EXPANDED_NEXT;
+    return { code, seed: null, expanded: expanded % PAGE_SIZE };
+  }
   const r = parseRandomMapId(mapId);
   const b = r ? BIOMES.indexOf(r.biome) : -1;
-  if (r && b >= 0 && MAP_RANDOM + b < 16) return { code: MAP_RANDOM + b, seed: r.seed };
+  if (r && b >= 0 && MAP_RANDOM + b < MAP_EXPANDED_NEXT) return { code: MAP_RANDOM + b, seed: r.seed };
   throw new RangeError(`map ${mapId} can't be named in a lobby frame`);
 }
 
@@ -361,7 +368,7 @@ export function writeLobbyFrame(f: LobbyFrame): { bits: Uint8Array; nbits: numbe
     if (m.expanded !== undefined && f.proto < 2) throw new RangeError("expanded maps need lobby protocol 2");
     wr.bits(m.code, 4);
     if (m.seed !== null) wr.bits(m.seed, 32);
-    if (m.expanded !== undefined) wr.bits(m.expanded, 3);
+    if (m.expanded !== undefined) wr.bits(m.expanded, EXPANDED_BITS);
     for (const id of c.mutators) if (!isMutatorId(id)) throw new RangeError(`no mutator ${id}`);
     if (MUTATOR_IDS.length > MUTATOR_BITS) throw new RangeError("more mutators than the frame's field: widen it, and bump LOBBY_PROTO");
     for (const id of MUTATOR_IDS) wr.bit(c.mutators.includes(id) ? 1 : 0);
@@ -408,8 +415,9 @@ export function readLobbyFrame(bits: Uint8Array, nbits: number): LobbyFrame {
     let mapId: string;
     if (code < DUEL_MAPS.length) mapId = DUEL_MAPS[code]!.id;
     else if (code >= MAP_RANDOM && code < MAP_RANDOM + BIOMES.length) mapId = randomMapId(BIOMES[code - MAP_RANDOM]!, rd.bits(32));
-    else if (code === MAP_EXPANDED && head.proto >= 2) {
-      const map = EXPANDED_DUEL_MAPS[rd.bits(3)];
+    else if ((code === MAP_EXPANDED || code === MAP_EXPANDED_NEXT) && head.proto >= 2) {
+      const base = code === MAP_EXPANDED ? 0 : PAGE_SIZE;
+      const map = EXPANDED_DUEL_MAPS[base + rd.bits(EXPANDED_BITS)];
       if (!map) throw new CodecError("invalid expanded map index");
       mapId = map.id;
     } else throw new CodecError(`map code ${code}`);
@@ -490,7 +498,9 @@ export function confHash(c: DuelConfig, plan: BandPlan, hostNonce: number, guest
   const m = mapCode(c.mapId);
   let mask = 0;
   for (let i = 0; i < MUTATOR_IDS.length; i++) if (c.mutators.includes(MUTATOR_IDS[i]!)) mask |= 1 << i;
-  const h = hash32(0x5d0c, m.code, m.seed ?? 0, mask, c.delay, c.hostSide === "blue" ? 0 : 1, c.fast ? 1 : 0, plan === "high" ? 0 : 1, hostNonce, guestNonce);
+  // Slots 0–7 repeat on each page. Include both the slot and the page code.
+  const field = m.expanded ?? m.seed ?? 0;
+  const h = hash32(0x5d0c, m.code, field, mask, c.delay, c.hostSide === "blue" ? 0 : 1, c.fast ? 1 : 0, plan === "high" ? 0 : 1, hostNonce, guestNonce);
   return h & 0xffff || 0xffff;
 }
 

@@ -15,7 +15,7 @@ def dome(radius, base):
         mesh.verts.remove(vertex)
     mesh.to_mesh(obj.data)
     mesh.free()
-    return _finish(obj, 0x527F87, (0, base, 0), (0, 0, 0), 0, grade=0.53)
+    return _finish(obj, 0x20869A, (0, base, 0), (0, 0, 0), 0, grade=0.53)
 
 
 H = [
@@ -185,6 +185,39 @@ for side in (-1, 1):
     for dx in (-0.075, 0.075):
         H.append(tube(0.066, 0.12, 10, (x+dx, 1.197, 1.153), STEEL))
         H.append(tube(0.05, 0.012, 10, (x+dx, 1.197, 1.216), 0xFFDE91, grade=0))
+
+# A segmented titanium shell wraps the sides of the observatory. A narrow
+# break between each panel leaves the glazed dome visible from the air.
+def shell_point(angle, elevation, radius):
+    return (math.cos(angle)*radius*math.cos(elevation), base+radius*math.sin(elevation),
+            math.sin(angle)*radius*math.cos(elevation))
+
+
+for panel in (0, 1, 3, 4, 5, 7):
+    a = panel*math.pi/4
+    for lower, upper, metal in ((0.15, 0.39, T_MAIN), (0.41, 0.61, 0xD5D8CC),
+                                (0.63, 0.68, T_DARK)):
+        arc = [a + step*0.154 for step in range(-2, 3)]
+        vertices = [shell_point(az, el, 0.729) for az in arc for el in (lower, upper)]
+        H.append(marking(vertices, [(i, i+1, i+3, i+2) for i in range(0, 8, 2)], metal))
+    H.append(beam(shell_point(a, 0.17, 0.737), shell_point(a, 0.34, 0.737), 0.049, 0.018, AMBER))
+
+# Deep flank buttresses and two inset light bars on each tower.
+for side in (-1, 1):
+    for z in (-0.52, 0.52):
+        H.append(box((0.23, 0.57, 0.27), (side*1.27, 0.404, z), T_DARK, 0.035,
+                     rot=(0, 0, side*0.25)))
+        H.append(box((0.265, 0.058, 0.299), (side*1.237, 0.677, z), T_MAIN, 0.012))
+        H.append(box((0.193, 0.016, 0.052), (side*1.237, 0.712, z), 0xE2DFCD, 0))
+    for end in (-1, 1):
+        x, z = side*1.05, end*1.05
+        for y, r, color in ((0.444, 0.303, T_DARK), (0.518, 0.294, T_MAIN),
+                            (0.578, 0.283, 0xDDD9C3)):
+            H.append(cyl(r, r+0.006, 0.07 if y < 0.55 else 0.036, 8, (x, y, z), color))
+        H.append(cyl(0.319, 0.319, 0.033, 8, (x, 0.802, z), AMBER, grade=0))
+    # Chevron on the roof of the control gallery.
+    H.append(beam((side*0.27, 0.984, 1.171), (0, 0.984, 1.006), 0.074, 0.03, T_DARK))
+    H.append(beam((side*0.26, 0.99, 1.151), (0, 0.99, 0.986), 0.048, 0.032, 0xFFF4D8))
 
 join(H, "hull", ao=(0.24, 0.33))
 export_building("hq")

@@ -274,6 +274,7 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
     uDesat: { value: v.desat ?? 0 },
     uSheen: elite ? eliteUniform : { value: v.sheen ?? 0 },
     uSurfaceFinish: { value: canopy || v.ghost || v.roughness !== undefined ? 0 : 1 },
+    uEnamel: { value: canopy || finish || v.ghost || v.roughness !== undefined ? 0 : 1 },
     uPaintGrain: { value: grain },
     uSheenColor: { value: new THREE.Color(v.sheenColor ?? 0xffffff).multiplyScalar(elite ? ELITE_SHEEN : 1) }
   };
@@ -299,7 +300,8 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
           uniform sampler2D uPaintGrain;
           uniform vec3 uTint; uniform float uFlash; uniform vec3 uFlashColor; uniform float uGlowK; uniform float uBleach;
           uniform float uFlashLit; uniform float uDesat; uniform float uSheen; uniform vec3 uSheenColor;
-          uniform float uSurfaceFinish;`
+          uniform float uSurfaceFinish;
+          uniform float uEnamel;`
         )
         // lamps light themselves: less lit diffuse, more emission, so they stay saturated under tone mapping
         .replace(
@@ -326,7 +328,15 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
           float chroma = ( brightest - min( glowBase.r, min( glowBase.g, glowBase.b ) ) ) / max( brightest, 0.01 );
           float steel = uSurfaceFinish * ( 1.0 - smoothstep( 0.18, 0.52, chroma ) )
             * smoothstep( 0.028, 0.18, brightest ) * ( 1.0 - min( 1.0, vGlow ) );
-          roughnessFactor = clamp( roughnessFactor + 0.035 * uSurfaceFinish - 0.30 * steel - 0.32 * wear, 0.40, 1.0 );`
+          // Blue-green glazing is separate from all four team paints. Glass reflects the
+          // sky more strongly than coloured armour, black tyres and unpainted metal.
+          float glazing = uEnamel * smoothstep(0.06, 0.17, min(glowBase.g, glowBase.b) - glowBase.r)
+            * smoothstep(0.51, 0.65, glowBase.g / max(0.01, glowBase.b))
+            * smoothstep(0.65, 0.86, glowBase.b / max(0.01, glowBase.g));
+          float enamel = uEnamel * smoothstep(0.43, 0.83, chroma)
+            * smoothstep(0.045, 0.32, brightest) * (1.0 - min(1.0, vGlow));
+          roughnessFactor = clamp( roughnessFactor + 0.035 * uSurfaceFinish - 0.30 * steel
+            - 0.32 * wear - 0.24 * enamel - 0.36 * glazing, 0.23, 1.0 );`
         )
         .replace(
           "#include <metalnessmap_fragment>",
@@ -340,6 +350,17 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
           float wall = 1.0 - max( 0.0, dot( normal, viewMatrix[ 1 ].xyz ) );
           diffuseColor.rgb *= 1.0 - 0.38 * wall * ( 1.0 - smoothstep( -0.02, 0.32, vFowW.y ) ) * ( 1.0 - min( 1.0, vGlow ) );
           totalEmissiveRadiance += glowBase * vGlow * uGlowK * 1.05 + uFlashColor * ( uFlash + glowBase * uFlashLit );
+          if (uEnamel > 0.0) {
+            // Grazing light separates silhouettes in shadow. The broad sky reflection
+            // moves with the normal, so the curved HQ reads differently from flat roofs.
+            float rim = 1.0 - abs(dot(normal, normalize(vViewPosition)));
+            float sky = dot(normal, viewMatrix[1].xyz);
+            float horizon = 1.0 - smoothstep(0.0, 0.18, abs(sky - 0.63 + wear * 0.36));
+            totalEmissiveRadiance += vec3(0.50, 0.77, 1.0) * (rim * rim * (0.046 + steel * 0.12 + enamel * 0.04)
+              + glazing * (0.055 + 0.32 * horizon + 0.12 * max(sky, 0.0)));
+            diffuseColor.rgb *= 1.0 + enamel * 0.35;
+            totalEmissiveRadiance += glowBase * (enamel * 0.14 + vGlow * uGlowK * 0.45);
+          }
           diffuseColor.rgb = mix( diffuseColor.rgb, uFlashColor, uFlash * uBleach );
           if ( uSheen > 0.0 ) {
             float edge = 1.0 - abs( dot( normal, normalize( vViewPosition ) ) );

@@ -41,5 +41,15 @@ for s in (-1, 1):
     ]
 T += cannon(0, 0.34, -0.104, -0.44, 0.024)
 T += cupola(0.057, 0.379, 0.054, 0.054)
+# Raised rangefinder, recognition paint and twin aerials on the turret bustle.
+T += [
+    box((0.062, 0.012, 0.14), (-0.038, 0.386, 0.024), T_MAIN, 0.002),
+    box((0.063, 0.006, 0.024), (-0.038, 0.395, 0.068), 0xEEEBD8, 0),
+    box((0.062, 0.043, 0.046), (-0.079, 0.4, -0.022), IRON, 0.007),
+    box((0.045, 0.017, 0.008), (-0.079, 0.401, -0.046), 0x43D8D6, 0),
+]
+for s in (-1, 1):
+    T.append(drum(0.011, 0.009, 0.051, 6, (s*0.073, 0.379, 0.171), IRON))
+    T.append(drum(0.004, 0.002, 0.144, 5, (s*0.073, 0.47, 0.18), BARREL, rot=(0.12, 0, 0)))
 turret = join(T, "turret", shift=(0, 0.27, 0.04))
 export_and_preview(hull, turret, "stinger", ortho=1.45)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createMapWorld, EXPANDED_MAPS, mapById } from "../src/sim/maps";
+import { createMapWorld, EXPANDED_MAPS, mapById, NEW_BATTLEFIELDS } from "../src/sim/maps";
 import { findPath } from "../src/sim/movement";
 import { sidesOf } from "../src/sim/sides";
 import { Terrain } from "../src/sim/types";
@@ -30,7 +30,9 @@ describe("expanded battlefields", () => {
         expect(findPath(w, home.x, home.y, enemy.x, enemy.y, "ground", home.faction)).not.toBeNull();
       }
     });
+  }
 
+  for (const def of [...EXPANDED_MAPS, ...NEW_BATTLEFIELDS]) {
     if (def.players !== 4) it(`shares ${def.name} over the sound duel protocol`, () => {
       const f = writeLobbyFrame({
         role: "host", proto: LOBBY_PROTO, build: 123, nonce: 1, heard: 0, rxq: 0, ping: 0, echo: 0, hold: 0,

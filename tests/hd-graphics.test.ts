@@ -14,7 +14,7 @@ describe("HD rendering", () => {
     expect(hdPixelRatio(3840, 2160, 2)).toBe(1);
   });
 
-  it.each(["stinger", "mastodon", "hq", "fab-plant"] as const)("loads just the visible %s and keeps team colours and pivots", async kind => {
+  it.each(["stinger", "mastodon", "hq", "fab-plant", "harvester"] as const)("loads just the visible %s and keeps team colours and pivots", async kind => {
     const model = (team: "blue" | "red") => kind === "hq" || kind === "fab-plant"
       ? buildingDef(kind, team) : unitDef(kind, team);
     const fallback = model("blue");
@@ -35,7 +35,7 @@ describe("HD rendering", () => {
     expect(blue.hull.attributes.position!.count).toBe(red.hull.attributes.position!.count);
     const paint = blue.hull.attributes.color!.array;
     expect(paint.some((c, i) => c !== red.hull.attributes.color!.array[i])).toBe(true);
-    if (kind === "hq" || kind === "fab-plant") return;
+    if (kind === "hq" || kind === "fab-plant" || kind === "harvester") return;
     const turret = blue.turret!.boundingBox!;
     expect(turret.min.y + blue.mount[1]).toBeCloseTo(blue.mount[1], 1);
     expect(turret.min.z).toBeCloseTo(blue.muzzle[2], 2);

@@ -138,5 +138,28 @@ for x in (0.205, 0.476, 0.731):
     H.append(box((0.017, 0.115, 0.017), (x, 1.306, -0.45), STEEL, 0))
 H.append(box((0.568, 0.021, 0.021), (0.466, 1.361, -0.45), 0xEAAC3F, 0))
 
+# Overhead travelling crane with a suspended lifting magnet above the loading bay.
+YELLOW = 0xF5A329
+for side in (-1, 1):
+    x = side*0.657
+    H.extend([
+        box((0.1, 1.021, 0.11), (x, 0.654, 0.559), STEEL, 0.012),
+        box((0.137, 0.453, 0.152), (x, 0.379, 0.553), T_MAIN, 0.012),
+        beam((x, 0.692, 0.322), (x, 1.09, 0.558), 0.052, 0.065, YELLOW),
+        box((0.171, 0.07, 0.185), (x, 1.121, 0.565), RECESS, 0.008),
+        light((x, 1.204, 0.553), 0.063)
+    ])
+for y in (1.047, 1.187):
+    H.append(box((1.523, 0.042, 0.116), (0, y, 0.678), YELLOW, 0.005))
+for i in range(10):
+    x = -0.75 + i*0.15
+    a, b = (1.051, 1.179) if i % 2 else (1.179, 1.051)
+    H.append(beam((x, a, 0.675), (x+0.15, b, 0.675), 0.029, 0.048, YELLOW))
+H.append(box((0.26, 0.217, 0.2), (-0.276, 1.113, 0.681), T_MAIN, 0.019))
+for x in (-0.332, -0.22):
+    H.append(cyl(0.009, 0.009, 0.233, 6, (x, 0.897, 0.696), RECESS))
+H.append(drum(0.133, 0.087, 0.068, 10, (-0.276, 0.788, 0.696), YELLOW, 0.005))
+H.append(cyl(0.136, 0.136, 0.036, 10, (-0.276, 0.741, 0.696), GM_D))
+
 join(H, "hull", ao=(0.24, 0.32))
 export_building("fab-plant")

@@ -759,6 +759,60 @@ export const NEW_BATTLEFIELDS: MapDef[] = [
       p.blob(44, 53, 2.6, Terrain.Scrap, 0.26, OPEN);
       p.blob(56, 69, 2, Terrain.Crystal, 0.22, OPEN);
     }
+  },
+  {
+    id: "woergl-sidings-expanded", name: "Wörgl Sidings", biome: "temperate", size: 88,
+    blurb: "Race through the rail yard or raid the crystal sidings behind the ridges.",
+    hq: [9, 60], seed: 181, startUnits: ["engineer"],
+    uplinks: [[44, 44], [43, 16]], dropSites: [[27, 21], [35, 44], [26, 71]],
+    flanks: [[58, 16], [55, 37], [55, 51], [58, 72]],
+    paint(p) {
+      p.scatter(4, 4, 42, 84, 23, 2.6, Terrain.Forest, [G]);
+      for (const spine of [
+        [[5, 33], [14, 29], [18, 19]],
+        [[33, 25], [42, 29], [50, 29]],
+        [[18, 52], [24, 55], [25, 61]]
+      ] as Pt[][]) {
+        p.stroke(spine, 11, Terrain.Rough, 0.39);
+        p.stroke(spine, 6, Terrain.Rock, 0.33);
+      }
+      p.blob(7, 8, 8, Terrain.Water, 0.35);
+      p.blob(40, 6, 6, Terrain.Forest, 0.32, OPEN);
+      p.stroke([[11, 62], [12, 44], [23, 36], [28, 16], [60, 16]], 3.2, Terrain.Road, 0.05, LAND);
+      p.stroke([[11, 62], [18, 72], [30, 72], [33, 55], [33, 44]], 3, Terrain.Road, 0.04, LAND);
+      p.stroke([[12, 44], [44, 44]], 4, Terrain.Road, 0, LAND);
+      p.stroke([[24, 44], [31, 37], [57, 37], [64, 44]], 2, Terrain.Road, 0, LAND);
+      p.stroke([[33, 55], [38, 51], [38, 44]], 2, Terrain.Road, 0, LAND);
+      p.blob(16, 63, 2, Terrain.Scrap, 0.18, OPEN);
+      p.blob(22, 79, 2.5, Terrain.Scrap, 0.26, OPEN);
+      p.blob(35, 20, 2.4, Terrain.Scrap, 0.24, OPEN);
+      p.blob(40, 54, 2, Terrain.Crystal, 0.14, OPEN);
+    }
+  },
+  {
+    id: "inn-bend-expanded", name: "Inn Bend", biome: "arctic", size: 88,
+    blurb: "Hold the central bridge or cross at the two wide fords beyond the ice.",
+    hq: [9, 52], seed: 191, startUnits: ["engineer"],
+    uplinks: [[44, 44], [30, 16]], dropSites: [[25, 18], [32, 44], [38, 68]],
+    flanks: [[47, 16], [55, 35], [55, 53], [63, 72]],
+    paint(p) {
+      const river: Pt[] = [[48, -5], [47, 5], [36, 16], [36, 24], [44, 34], [44, 44]];
+      p.stroke(river, 15, Terrain.Rough, 0.23);
+      p.stroke(river, 8.5, Terrain.Water, 0.16);
+      p.blob(38, 22, 6.5, Terrain.Water, 0.24);
+      p.stroke([[7, 31], [15, 29], [22, 32]], 7, Terrain.Rock, 0.33, LAND);
+      p.stroke([[29, 55], [34, 60], [42, 60]], 6, Terrain.Rock, 0.26, LAND);
+      p.scatter(4, 4, 36, 82, 20, 2.8, Terrain.Forest, [G]);
+      p.stroke([[11, 53], [19, 44], [25, 27], [24, 16], [47, 16], [57, 28], [55, 44]], 3, Terrain.Road, 0.08, LAND);
+      p.stroke([[11, 53], [20, 69], [31, 72]], 3, Terrain.Road, 0.07, LAND);
+      p.stroke([[19, 44], [44, 44]], 4, Terrain.Road, 0, LAND);
+      p.stroke([[35, 44], [53, 44]], 4, Terrain.Bridge, 0, WET);
+      p.stroke([[24, 16], [47, 16]], 5, Terrain.Shallows, 0, WET);
+      p.blob(16, 54, 1.9, Terrain.Scrap, 0.18, OPEN);
+      p.blob(14, 40, 2.4, Terrain.Scrap, 0.26, OPEN);
+      p.blob(28, 76, 2.5, Terrain.Scrap, 0.24, OPEN);
+      p.blob(29, 21, 2.2, Terrain.Crystal, 0.16, OPEN);
+    }
   }
 ];
 

@@ -1,12 +1,14 @@
 import { BUILDINGS, OBJECTIVES } from "../sim/balance";
-import type { MapDef } from "../sim/maps";
+import { createMapWorld, type MapDef } from "../sim/maps";
+import type { MutatorId } from "../sim/rules";
+import { turnPoint } from "../sim/sides";
 import type { UplinkDef } from "../sim/objectives";
 import { Terrain, type Biome } from "../sim/types";
-import { paintMapPixels } from "../game/terrain-paint";
+import { paintTerrainPixels } from "../game/terrain-paint";
 
 /**
  * The full-map preview (the menu's 🔍 View full map, Preview mode): a big,
- * crisp painting of a generated map with both HQs, the Uplinks and the
+ * crisp painting of the battlefield with all HQs, the Uplinks and the
  * supply-drop sites marked, its vital statistics, and Play / Reroll / Close.
  * Tapping the map toggles fit and 2× (scroll or drag to look around).
  */
@@ -66,10 +68,12 @@ function patches(grid: Uint8Array, n: number, hit: (i: number) => boolean, min =
   return count;
 }
 
-/** A generated map's vital statistics, read off its terrain grid (null for a hand-made map). */
-export function mapStats(def: MapDef): MapStats | null {
-  const g = def.random?.terrain;
-  if (!g) return null;
+/** Use the same grid for resource counts and the enlarged tactical map. */
+function previewGrid(def: MapDef): Uint8Array {
+  return def.random?.terrain ?? createMapWorld(def.id).terrain;
+}
+
+export function mapStats(def: MapDef, g = previewGrid(def)): MapStats {
   const n = def.size;
   const wet = (t: number) => t === Terrain.Water || t === Terrain.Deep;
   let water = 0;
@@ -79,7 +83,8 @@ export function mapStats(def: MapDef): MapStats | null {
     else if (t === Terrain.Forest) forest++;
   }
   // a ford's core: Shallows further than the biome's rim from any dry tile (Chebyshev distance)
-  const rim = RIM[def.biome] ?? 0;
+  // Only generated fields have automatic shallows along the shoreline.
+  const rim = def.random ? RIM[def.biome] ?? 0 : 0;
   let fordAt = (i: number) => g[i] === Terrain.Shallows;
   if (rim) {
     const dist = new Int16Array(g.length).fill(-1);
@@ -120,15 +125,44 @@ export function mapStats(def: MapDef): MapStats | null {
   };
 }
 
+// Static aerials use the very same bake as the 3D terrain. Download only the selected field.
+// The procedural canvas also works offline if an aerial has never been fetched.
+const aerials = import.meta.glob<string>("../../art/previews/terrain-*.jpg", {
+  eager: true, query: "?url", import: "default"
+});
+
+/** Match advice to the active unit restrictions. Directions refer to the chart, for either side. */
+export function fieldTactics(id: string, rules: readonly MutatorId[]): [string, string] | undefined {
+  const air = rules.includes("airwar");
+  const infantry = rules.includes("infantrywar");
+  const walkers = rules.includes("nomads") || rules.includes("armada");
+  if (id === "woergl-sidings-expanded") return [
+    air ? "Fly across the ridge to the crystal spur. Watch for enemy harvesters and keep an escort near your own." :
+    infantry ? "Send a Trooper Squad to the yard. Keep a second squad near the switches to cover a retreat." :
+    walkers ? "Anchor a Goliath near the first scrap field. Watch the switches before advancing along the tracks." :
+    "Take the yard with light tanks. Leave infantry on the central relay while the armour patrols the switches.",
+    air ? "Draw their interceptors to the yard and send a second flight around the lake." :
+    "If the centre is fortified, follow the outer road. Raid the crystal spur and withdraw behind the ridge."
+  ];
+  if (id === "inn-bend-expanded") return [
+    air ? "Cross the river away from the bridge. Watch the crystal fields near the two fords for exposed harvesters." :
+    infantry ? "Spread squads across the near bank. Watch the nearest ford before moving onto the bridge." :
+    walkers ? "Secure the near bank with a Goliath. Keep the route from the first scrap field to the bridge clear." :
+    "Scout the ford closest to your base. A squad at its relay can watch the crossing while tanks hold the bridge.",
+    air ? "Send a second flight along the river and turn inland behind the defenders." :
+    "If the bridge is blocked, split your force between the two fords. Approach the far bank from both directions."
+  ];
+}
+
 /** Painted previews, kept for a few maps so reopening (or rerolling back via a chip) is instant. */
 const painted = new Map<string, HTMLCanvasElement>();
 
-function paintCanvas(def: MapDef): HTMLCanvasElement | null {
+function paintCanvas(def: MapDef, grid: Uint8Array): HTMLCanvasElement {
   const hit = painted.get(def.id);
   if (hit) return hit;
-  const data = paintMapPixels(def, PREVIEW_PX);
-  if (!data) return null;
-  const px = def.size * PREVIEW_PX;
+  const scale = Math.min(PREVIEW_PX, Math.floor(1536 / def.size));
+  const px = def.size * scale;
+  const data = paintTerrainPixels(grid, def.size, def.biome, def.random?.seed ?? def.seed, scale, 0, 0, px, px);
   const cv = document.createElement("canvas");
   cv.width = cv.height = px;
   cv.getContext("2d")!.putImageData(new ImageData(data as Uint8ClampedArray<ArrayBuffer>, px, px), 0, 0);
@@ -141,38 +175,59 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
 const f1 = (v: number) => +v.toFixed(2);
 
-/** The markers, in tile units (the SVG's viewBox is the map): HQs, Uplinks with their capture rings, drop sites. */
-function markersSvg(def: MapDef): string {
+/** Tile masks keep the resource fields visible on aerials, including inlets and split deposits. */
+function deposits(grid: Uint8Array, size: number): string {
+  let scrap = "", crystal = "";
+  grid.forEach((tile, i) => {
+    if (tile !== Terrain.Scrap && tile !== Terrain.Crystal) return;
+    const square = `M${i % size} ${Math.floor(i / size)}h1v1h-1Z`;
+    if (tile === Terrain.Scrap) scrap += square;
+    else crystal += square;
+  });
+  return `<path class="mk-scrap" d="${scrap}"/><path class="mk-crystal" d="${crystal}"/>`;
+}
+
+/** Tactical overlays in tile units, using the same rotations as the match. */
+function markersSvg(def: MapDef, grid: Uint8Array, start: string): string {
   const n = def.size;
   const hs = BUILDINGS.hq.size;
   const [hx, hy] = def.hq;
-  const hq = (x: number, y: number, side: "b" | "r") =>
+  const turns = def.players === 4 ? [0, 1, 2, 3] : [0, 2];
+  const hq = (x: number, y: number, side: string) =>
     `<g class="mk-hq ${side}"><rect x="${x - 0.9}" y="${y - 0.9}" width="${hs + 1.8}" height="${hs + 1.8}" rx="1.1" class="halo"/>` +
     `<rect x="${x}" y="${y}" width="${hs}" height="${hs}" rx="0.5"/>` +
-    `<text x="${x + hs / 2}" y="${y + hs / 2}">HQ</text></g>`;
+    `<text x="${x + hs / 2}" y="${y + hs / 2}">${start === "HQ" ? "HQ" : "○"}</text></g>`;
   const pts: [number, number][] = [];
   const add = (x: number, y: number) => {
     if (!pts.some(([a, b]) => Math.hypot(a - x, b - y) < 0.01)) pts.push([x, y]);
   };
   for (const u of def.uplinks as readonly UplinkDef[]) {
     const [x, y] = Array.isArray(u) ? u : u.at;
-    add(x, y);
-    add(n - x, n - y);
+    for (const q of turns) {
+      const p = turnPoint(q, n, n, x, y);
+      add(p.x, p.y);
+    }
   }
   const r = OBJECTIVES.uplink.radius;
   const uplinks = pts
     .map(([x, y]) => `<g class="mk-up"><circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" class="ring"/><circle cx="${f1(x)}" cy="${f1(y)}" r="0.75"/></g>`)
     .join("");
   const drops = def.dropSites
-    .flatMap(([x, y]) => [[x, y], [n - x, n - y]])
+    .flatMap(([x, y]) => turns.map((q) => {
+      const p = turnPoint(q, n, n, x, y);
+      return [p.x, p.y];
+    }))
     .map(([x, y]) => `<rect class="mk-drop" x="${f1(x! - 0.8)}" y="${f1(y! - 0.8)}" width="1.6" height="1.6" transform="rotate(45 ${f1(x!)} ${f1(y!)})"/>`)
     .join("");
-  return `<svg class="mp-marks" viewBox="0 0 ${n} ${n}" aria-hidden="true">${uplinks}${drops}${hq(hx, hy, "b")}${hq(n - hx - hs, n - hy - hs, "r")}</svg>`;
+  const bases = turns.map((q) => {
+    const p = turnPoint(q, n - hs, n - hs, hx, hy);
+    return hq(p.x, p.y, ["b", "g", "r", "p"][q]!);
+  }).join("");
+  return `<svg class="mp-marks" viewBox="0 0 ${n} ${n}" aria-hidden="true">${deposits(grid, n)}${uplinks}${drops}${bases}</svg>`;
 }
 
-function statChips(def: MapDef): string {
-  const s = mapStats(def);
-  if (!s) return "";
+function statChips(def: MapDef, grid: Uint8Array): string {
+  const s = mapStats(def, grid);
   const lava = def.biome === "volcanic";
   const chip = (icon: string, v: number | string, label: string, zero = v === 0) =>
     `<span class="mp-chip${zero ? " zero" : ""}">${icon} <b>${v}</b> ${label}</span>`;
@@ -195,20 +250,24 @@ export interface MapPreviewHooks {
   /** Start the match on the previewed map (the overlay has closed). */
   onPlay(): void;
   /** Roll another map (the menu keeps its pick in step) and hand it over to show. */
-  onReroll(): MapDef;
+  onReroll?(): MapDef;
+  mutators?: readonly MutatorId[];
   onClose?(): void;
 }
 
 /** The open preview's close() (one at a time: reopening closes the last, Esc listener and all). */
 let closeOpen: (() => void) | null = null;
 
-/** Open the full-map preview of a generated map. Returns its close(). */
+/** Open a tactical preview. Only generated maps can be rerolled. Returns its close(). */
 export function openMapPreview(def: MapDef, hooks: MapPreviewHooks): () => void {
   closeOpen?.();
+  const rules = hooks.mutators ?? [];
+  const start = rules.includes("nomads") || rules.includes("armada") ? "start" : "HQ";
   const wrap = document.createElement("div");
   wrap.className = "mapprev";
   wrap.setAttribute("role", "dialog");
   wrap.setAttribute("aria-modal", "true");
+  wrap.setAttribute("aria-label", "Tactical map");
   wrap.innerHTML = `
     <div class="mp-box">
       <div class="mp-head">
@@ -223,18 +282,24 @@ export function openMapPreview(def: MapDef, hooks: MapPreviewHooks): () => void 
         <p class="mp-blurb"></p>
         <div class="mp-stats"></div>
         <div class="mp-legend">
-          <span><i class="k-hq b"></i>Your HQ</span>
-          <span><i class="k-hq r"></i>Enemy HQ</span>
+          ${(def.players === 4 ? ["Blue", "Red", "Green", "Purple"] : ["Blue", "Red"])
+            .map(side => `<span><i class="k-hq ${side[0]!.toLowerCase()}"></i>${side} ${start}</span>`).join("")}
           <span><i class="k-up"></i>Uplink</span>
           <span><i class="k-drop"></i>Supply drop</span>
+          <span><i class="mk-scrap"></i>Scrap</span>
+          <span><i class="mk-crystal"></i>Crystal</span>
         </div>
+        <div class="mp-tactics" hidden></div>
         <div class="mp-actions">
           <button class="cta alt" data-a="close">✕ Close</button>
-          <button class="cta alt" data-a="reroll">🎲 Reroll</button>
+          ${hooks.onReroll ? '<button class="cta alt" data-a="reroll">🎲 Reroll</button>' : ""}
           <button class="cta" data-a="play"></button>
         </div>
       </div>
     </div>`;
+  const previous = document.activeElement;
+  const background = [...hooks.host.children].filter((el): el is HTMLElement => el instanceof HTMLElement && !el.inert);
+  for (const el of background) el.inert = true;
   hooks.host.appendChild(wrap);
   wrap.querySelector('[data-a="play"]')!.textContent = hooks.playLabel ?? "▶ Play this map";
   const view = wrap.querySelector<HTMLElement>(".mp-view")!;
@@ -246,33 +311,51 @@ export function openMapPreview(def: MapDef, hooks: MapPreviewHooks): () => void 
     const info = d.random;
     wrap.querySelector(".mp-name")!.textContent = d.name;
     wrap.querySelector(".mp-meta")!.innerHTML =
-      `<b>#${esc(info?.code ?? "")}</b> · ${BIOME_ICON[d.biome]} ${cap(d.biome)}` +
+      (info ? `<b>#${esc(info.code)}</b> · ` : `${d.players ?? 2} players · `) +
+      `${BIOME_ICON[d.biome]} ${cap(d.biome)}` +
       (info ? ` · ${esc(cap(info.layout.replace(/-/g, " ")))}` : "") +
       ` · ${d.size}×${d.size}`;
     wrap.querySelector(".mp-blurb")!.textContent = d.blurb;
-    wrap.querySelector(".mp-stats")!.innerHTML = statChips(d);
+    const grid = previewGrid(d);
+    wrap.querySelector(".mp-stats")!.innerHTML = statChips(d, grid);
     setZoom(false);
-    stage.querySelector("canvas")?.remove();
+    const tips = fieldTactics(d.id, rules);
+    const notes = wrap.querySelector<HTMLElement>(".mp-tactics")!;
+    notes.hidden = !tips;
+    if (tips) notes.innerHTML = `<h3>Opening move</h3><p>${esc(tips[0])}</p><h3>Flanking route</h3><p>${esc(tips[1])}</p>`;
+    stage.querySelector(".mp-img")?.remove();
     stage.querySelector(".mp-marks")?.remove();
     stage.classList.add("busy");
-    // paint after the overlay (or the new header) is on screen: ~1.4 Mpx takes a moment on a phone
-    requestAnimationFrame(() =>
-      setTimeout(() => {
-        if (my !== token || !wrap.isConnected) return;
-        let cv: HTMLCanvasElement | null = null;
-        try {
-          cv = paintCanvas(d);
-        } catch (e) {
-          console.warn("map preview paint failed:", d.id, e);
-        }
-        if (cv) {
-          cv.className = "mp-img";
-          stage.prepend(cv);
-        }
-        stage.insertAdjacentHTML("beforeend", markersSvg(d));
-        stage.classList.remove("busy");
-      }, 0)
-    );
+    const show = (image: HTMLImageElement | HTMLCanvasElement | null) => {
+      if (my !== token || !wrap.isConnected) return;
+      if (image) {
+        image.className = "mp-img";
+        stage.prepend(image);
+      } else {
+        wrap.querySelector(".mp-blurb")!.textContent = "Terrain preview unavailable. Showing positions only.";
+      }
+      stage.insertAdjacentHTML("beforeend", markersSvg(d, grid, start));
+      stage.classList.remove("busy");
+    };
+    const paint = () => requestAnimationFrame(() => setTimeout(() => {
+      if (my !== token || !wrap.isConnected) return;
+      let cv: HTMLCanvasElement | null = null;
+      try {
+        cv = paintCanvas(d, grid);
+      } catch (e) {
+        console.warn("map preview paint failed:", d.id, e);
+      }
+      show(cv);
+    }, 0));
+    const url = aerials[`../../art/previews/terrain-${d.id}.jpg`];
+    if (url) {
+      const photo = new Image();
+      photo.alt = d.name;
+      photo.draggable = false;
+      photo.onload = () => show(photo);
+      photo.onerror = paint;
+      photo.src = url;
+    } else paint();
   };
 
   // zoom: tap toggles fit ↔ 2× around the tapped point; zoomed, the view scrolls (drag with a mouse)
@@ -340,6 +423,8 @@ export function openMapPreview(def: MapDef, hooks: MapPreviewHooks): () => void 
     if (closeOpen === close) closeOpen = null;
     window.removeEventListener("keydown", onKey, true);
     wrap.remove();
+    for (const el of background) el.inert = false;
+    if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
     hooks.onClose?.();
   }
   wrap.addEventListener("click", (e) => {
@@ -347,7 +432,7 @@ export function openMapPreview(def: MapDef, hooks: MapPreviewHooks): () => void 
     if (t === wrap) return close(); // (a tap on the backdrop)
     const a = t.closest<HTMLElement>("[data-a]")?.dataset.a;
     if (a === "close") close();
-    else if (a === "reroll") render(hooks.onReroll());
+    else if (a === "reroll" && hooks.onReroll) render(hooks.onReroll());
     else if (a === "play") {
       close();
       hooks.onPlay();

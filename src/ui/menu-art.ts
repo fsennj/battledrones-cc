@@ -134,8 +134,8 @@ export function decorateMenu(menu: HTMLElement): void {
   const shell = menu.querySelector<HTMLElement>(".menu-shell");
   if (shell) {
     const foot = document.createElement("footer");
-    const version = typeof __VERSION_TAG__ === "string" ? __VERSION_TAG__ : "0.2.0";
-    foot.innerHTML = `<span>BATTLE DRONES · v${version}</span><span>Online battles pair over the public relay</span>`;
+    const version = typeof __VERSION_TAG__ === "string" ? `v${__VERSION_TAG__}` : "Alpine Front";
+    foot.innerHTML = `<span>BATTLE DRONES · ${version}</span><span>Online battles pair over the public relay</span>`;
     foot.style.cssText = `grid-column:1 / -1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;` +
       `padding-top:12px;border-top:1px solid rgba(255, 214, 110, 0.18);color:var(--dim);` +
       `font-family:${MONO};font-size:11px;letter-spacing:0.12em;text-transform:uppercase;min-width:0;`;

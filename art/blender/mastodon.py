@@ -49,5 +49,16 @@ for s in (-1, 1):
     for z in (-0.065, 0, 0.065):
         T.append(box((0.05, 0.023, 0.041), (s * 0.188, 0.547, z), SAGE, 0.004))
 T += cupola(0.091, 0.576, 0.147, 0.079)
+# Armoured shoulder racks sit above the track line and traverse with the guns.
+for s in (-1, 1):
+    T.append(box((0.087, 0.091, 0.261), (s*0.27, 0.498, 0.107), IRON, 0.009))
+    for j in range(3):
+        z = 0.018 + j*0.091
+        T.append(box((0.095, 0.072, 0.081), (s*0.269, 0.558, z), T_MAIN, 0.012, taper=0.1))
+        T.append(box((0.041, 0.007, 0.06), (s*0.269, 0.595, z), 0xE2DFCE if j == 1 else T_DARK, 0))
+    T.append(box((0.038, 0.012, 0.161), (s*0.074, 0.582, 0.023), T_MAIN, 0.003))
+T.append(drum(0.074, 0.068, 0.073, 8, (-0.102, 0.596, 0.186), IRON))
+T.append(box((0.124, 0.069, 0.06), (-0.102, 0.641, 0.177), OLIVE, 0.006))
+T.append(box((0.097, 0.042, 0.011), (-0.102, 0.641, 0.146), 0x43D8D6, 0))
 turret = join(T, "turret", shift=(0, 0.39, 0.06))
 export_and_preview(hull, turret, "mastodon", ortho=2.15)
