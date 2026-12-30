@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createWorld, spawnBuilding } from "../src/sim/world";
 import type { Controller } from "../src/game/controller";
 import type { UnitKind } from "../src/sim/types";
-import { CommandUi } from "../src/ui/command";
+import { CommandUi, TABS } from "../src/ui/command";
 
 const TAB_IDS = ["build", "defense", "ground", "infantry", "air"] as const;
 
@@ -28,12 +28,12 @@ function markers(open: (typeof TAB_IDS)[number], keys: string[]): Record<string,
     badges(now: number): void;
   };
   inner.intel.count = (k) => (k === "hornet" ? 6 : 0);
-  for (const t of TAB_IDS) {
+  for (const t of TABS) {
     const tab = { classList: { contains: () => t === open } };
     inner.tabNotes.set(t, { idle: { hidden: true, closest: () => tab }, ctr: { hidden: true, closest: () => tab } as never });
   }
   inner.badges(0);
-  return Object.fromEntries(TAB_IDS.map((t) => [t, !inner.tabNotes.get(t)!.ctr.hidden]));
+  return Object.fromEntries(TABS.map((t) => [t, !inner.tabNotes.get(t)!.ctr.hidden]));
 }
 
 describe("build-bar counter markers", () => {

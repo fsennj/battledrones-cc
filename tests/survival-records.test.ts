@@ -19,4 +19,10 @@ describe("loadBest", () => {
     stored({ "riverlands:normal": { best: 2, kills: "<img src=x>" } });
     expect(loadBest("riverlands", "normal")).toEqual({ best: 2, kills: 0, runs: 0 });
   });
+
+  it("takes no negative number", () => {
+    stored({ "riverlands:normal": { best: -1, kills: 1, runs: 1 }, "frostbite:normal": { best: 2, kills: -5, runs: -1 } });
+    expect(loadBest("riverlands", "normal")).toBeNull();
+    expect(loadBest("frostbite", "normal")).toEqual({ best: 2, kills: 0, runs: 0 });
+  });
 });

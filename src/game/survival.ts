@@ -42,7 +42,7 @@ type Records = Record<string, LastStandRecord>;
 
 const recKey = (mapId: string, difficulty: string) => `${mapId}:${difficulty}`;
 
-const num = (v: unknown): number => (Number.isFinite(v) ? (v as number) : 0);
+const num = (v: unknown): number => (Number.isFinite(v) && (v as number) >= 0 ? (v as number) : 0);
 
 function loadAll(): Records {
   try {
@@ -52,7 +52,7 @@ function loadAll(): Records {
     // (these end up in the menu's markup: an entry is numbers, or it isn't one)
     return Object.fromEntries(
       Object.entries(parsed as Record<string, Partial<LastStandRecord> | null>)
-        .filter(([, r]) => Number.isFinite(r?.best))
+        .filter(([, r]) => Number.isFinite(r?.best) && r!.best! >= 0)
         .map(([k, r]) => [k, { best: num(r!.best), kills: num(r!.kills), runs: num(r!.runs) }])
     );
   } catch {

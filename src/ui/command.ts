@@ -49,7 +49,7 @@ const icon = (kind: string) => iconUrl(kind, PLAYER);
 
 /** Build-bar tabs, as the HUD names them (src/ui/hud.ts). */
 type BuildTab = "build" | "defense" | FactoryTab;
-const TABS: BuildTab[] = ["build", "defense", "ground", "infantry", "air"];
+export const TABS: BuildTab[] = ["build", "defense", "ground", "infantry", "air"];
 /** Defences with a counter entry: they sit on the Defences tab, so their ⚔ does too. */
 const DEFENCES = (Object.keys(COUNTERS) as (UnitKind | BuildingKind)[]).filter((k): k is BuildingKind => k in BUILDINGS);
 

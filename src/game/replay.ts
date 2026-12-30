@@ -86,7 +86,12 @@ export class ReplayFeed implements MatchFeed {
 
   private index(): void {
     this.byTick.clear();
-    for (const [tick, , cmds] of this.record.turns) this.byTick.set(tick, [...(this.byTick.get(tick) ?? []), ...cmds]);
+    for (const [tick, , cmds] of this.record.turns) {
+      const at = this.byTick.get(tick);
+      // (appended one by one: copying the list for each turn takes quadratic time on a made-up record)
+      if (at) for (const c of cmds) at.push(c);
+      else this.byTick.set(tick, [...cmds]);
+    }
     this.hashes = new Map(this.record.hashes);
   }
 
@@ -194,8 +199,8 @@ export function pinnedLink(feed: ReplayFeed): string | null {
   return `${new URL(`${v}/`, root).href}?replay=${encodeURIComponent(feed.url)}`;
 }
 
-/** Longest battle the viewer takes, in ticks. The seek bar steps the sim up to this far. */
-const MAX_REPLAY_TICKS = 1_000_000;
+/** Longest battle the viewer takes, in ticks (55 hours at 10 a second). The seek bar steps the sim up to this far. */
+const MAX_REPLAY_TICKS = 2_000_000;
 
 const listOfLists = (x: unknown): boolean => Array.isArray(x) && x.every(Array.isArray);
 
@@ -205,6 +210,8 @@ function isPlayable(r: BattleRecord): boolean {
   return (
     Array.isArray(r.mutators) &&
     !!r.openers && Object.values(r.openers).every((o) => !o || isOpenerId(o)) &&
+    // (the side labels are cut out of the player names)
+    Object.values(r.seats).every((s) => s?.player == null || typeof s.player === "string") &&
     // (a fraction of a tick per round would make the round number all but endless)
     Number.isSafeInteger(r.round) && r.round > 0 &&
     Number.isSafeInteger(tick) && tick >= 0 && tick <= MAX_REPLAY_TICKS &&

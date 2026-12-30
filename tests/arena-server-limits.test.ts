@@ -33,4 +33,10 @@ describe("the arena server", () => {
     expect((await fetch(`${srv.urls.control}/abort`, { method: "POST", body: "{}" })).status).toBe(200);
     expect(arena.over).toBe(true);
   });
+
+  it("changes nothing on a GET to a seat tool that acts", async () => {
+    const { srv } = await start();
+    for (const name of ["orders", "end_round", "wait"]) expect((await fetch(`${srv.urls.blue}/${name}`)).status, name).toBe(405);
+    expect((await fetch(`${srv.urls.blue}/observe`)).status).toBe(200);
+  });
 });

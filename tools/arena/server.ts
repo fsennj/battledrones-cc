@@ -188,6 +188,7 @@ export async function serveArena(arena: Arena, opts: ServeOptions): Promise<Aren
         const side = bySeatToken.get(parts[1]!);
         if (!side) throw new HttpError(403, "unknown seat");
         const name = parts[2]!;
+        if (req.method !== "POST" && ["orders", "end_round", "wait"].includes(name)) throw new HttpError(405, "POST only");
         if (name === "status") return send(res, 200, arena.status(side));
         if (name === "sync") {
           await until(() => arena.over || arena.turnOpen(side));

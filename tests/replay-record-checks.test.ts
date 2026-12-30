@@ -31,6 +31,7 @@ describe("a battle record is checked before it plays", () => {
     ["a tick that is text", (r) => (r.end.tick = "100")],
     ["no radio", (r) => delete r.radio],
     ["a radio line that is no list", (r) => (r.radio = [null])],
+    ["a player name that is no text", (r) => (r.seats.blue.player = 42)],
     ["a turn that is no list", (r) => (r.turns = [null])],
     ["a turn without commands", (r) => (r.turns = [[1, "blue"]])],
     ["a hash that is no pair", (r) => (r.hashes = [5])],
@@ -43,6 +44,10 @@ describe("a battle record is checked before it plays", () => {
     it(`refuses ${name}`, () => {
       expect(() => parseRecord(broken(change))).toThrow(/Invalid replay format/);
     });
+
+  it("accepts a battle of 30 hours (the arena takes --max-minutes 1800)", () => {
+    expect(() => parseRecord(broken((r) => (r.end.tick = 1800 * 60 * 10)))).not.toThrow();
+  });
 
   it("accepts every committed showcase battle", () => {
     expect(showcase.length).toBeGreaterThan(5);

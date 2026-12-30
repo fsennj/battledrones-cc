@@ -12,4 +12,10 @@ describe("takeRematch", () => {
     expect(takeRematch()).toEqual({ code: "ABCD", map: "riverlands", mutators: ["rapidfab"], difficulty: "normal" });
     expect(takeRematch()).toBeNull();
   });
+
+  it("hands over no duplicate, inherited or conflicting mutator", () => {
+    const plan = JSON.stringify({ code: "ABCD", map: "riverlands", mutators: ["toString", "airwar", "infantrywar", "airwar"] });
+    vi.stubGlobal("sessionStorage", { getItem: () => plan, removeItem() {} });
+    expect(takeRematch()?.mutators).toEqual(["airwar"]);
+  });
 });
