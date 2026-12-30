@@ -194,6 +194,26 @@ export function pinnedLink(feed: ReplayFeed): string | null {
   return `${new URL(`${v}/`, root).href}?replay=${encodeURIComponent(feed.url)}`;
 }
 
+/** Longest battle the viewer takes, in ticks. The seek bar steps the sim up to this far. */
+const MAX_REPLAY_TICKS = 1_000_000;
+
+const listOfLists = (x: unknown): boolean => Array.isArray(x) && x.every(Array.isArray);
+
+/** The fields the viewer indexes, iterates or divides by. */
+function isPlayable(r: BattleRecord): boolean {
+  const tick = r.end?.tick ?? r.tick;
+  return (
+    Array.isArray(r.mutators) &&
+    !!r.openers && Object.values(r.openers).every((o) => !o || isOpenerId(o)) &&
+    // (a fraction of a tick per round would make the round number all but endless)
+    Number.isSafeInteger(r.round) && r.round > 0 &&
+    Number.isSafeInteger(tick) && tick >= 0 && tick <= MAX_REPLAY_TICKS &&
+    listOfLists(r.radio) && listOfLists(r.hashes) &&
+    r.turns.every((t) => Array.isArray(t) && Array.isArray(t[2])) &&
+    Array.isArray(r.log) && r.log.every((l) => !!l && Array.isArray(l.orders) && Array.isArray(l.results))
+  );
+}
+
 /** A battle record from its JSON, checked enough to play: throws a message a person can act on. */
 export function parseRecord(text: string): BattleRecord {
   let r: BattleRecord;
@@ -206,6 +226,7 @@ export function parseRecord(text: string): BattleRecord {
     throw new Error("Invalid replay format. Choose a Battle Drones record saved from a match.");
   if (!isKnownMapId(r.map)) throw new Error(`This battle was played on "${r.map}", a map this version of the game doesn't have`);
   if (!r.end && !r.tick) throw new Error("This battle hasn't been played past its first round yet");
+  if (!isPlayable(r)) throw new Error("Invalid replay format. Choose a Battle Drones record saved from a match.");
   return r;
 }
 
