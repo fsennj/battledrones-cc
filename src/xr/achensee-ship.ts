@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { World } from "../sim/types";
-import type { Language } from "../ui/language";
+import type { Language } from "./achensee-text";
 import { achenseeText } from "./achensee-text";
 
 type Surface = (x: number, z: number) => number;

@@ -1,4 +1,4 @@
-import type { Language } from "../ui/language";
+import type { Language } from "./achensee-text";
 import { achenseeText } from "./achensee-text";
 
 // Operator timetable, 04 July–30 August 2026. Chainage is in kilometres from Jenbach.

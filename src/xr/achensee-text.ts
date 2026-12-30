@@ -1,4 +1,4 @@
-import type { Language } from "../ui/language";
+export type Language = "de" | "en";
 
 const phrases = {
   supplyTitle: ["Versorgung der Gaisalm", "Supplies for the Gaisalm"],
