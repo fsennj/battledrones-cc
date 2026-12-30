@@ -19,6 +19,9 @@ import { SIDES } from "../../src/arena/match";
 import { playScripted, type Script } from "../../src/arena/scripted";
 import type { Faction } from "../../src/sim/types";
 
+/** An arena battle is a duel: only these two sides have seats. */
+type Side = (typeof SIDES)[number];
+
 export interface ServeOptions {
   port: number;
   /** Seats played in-process by a script. */
@@ -89,9 +92,9 @@ function readBody(req: IncomingMessage): Promise<string> {
 
 export async function serveArena(arena: Arena, opts: ServeOptions): Promise<ArenaServer> {
   const log = opts.log ?? (() => {});
-  const seatTokens: Record<Faction, string> = { blue: token(), red: token() };
+  const seatTokens: Record<Side, string> = { blue: token(), red: token() };
   const controlToken = token();
-  const bySeatToken = new Map<string, Faction>(SIDES.map((s) => [seatTokens[s], s]));
+  const bySeatToken = new Map<string, Side>(SIDES.map((s) => [seatTokens[s], s]));
   let waiters: (() => void)[] = [];
   let finish!: () => void;
   const done = new Promise<void>((ok) => (finish = ok));
@@ -231,7 +234,7 @@ export async function serveArena(arena: Arena, opts: ServeOptions): Promise<Aren
   });
 
   /** MCP over Streamable HTTP, the small part a tools-only client needs: initialize, tools/list, tools/call, ping. */
-  const mcp = async (res: ServerResponse, msg: Record<string, unknown> | Record<string, unknown>[], side: Faction) => {
+  const mcp = async (res: ServerResponse, msg: Record<string, unknown> | Record<string, unknown>[], side: Side) => {
     const one = async (m: Record<string, unknown>) => {
       const id = m.id;
       const params = (m.params ?? {}) as Record<string, unknown>;

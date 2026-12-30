@@ -40,7 +40,7 @@ export const RADIO_MAX = 120;
 /** If an agent never picks, it gets this opener. */
 export const DEFAULT_OPENER: OpenerId = "industry";
 
-export const SIDES: Faction[] = ["blue", "red"];
+export const SIDES: ("blue" | "red")[] = ["blue", "red"];
 
 export type SeatSpec =
   | { kind: "agent"; player?: string; settings?: Record<string, unknown> }

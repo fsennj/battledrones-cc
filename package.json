@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tools.json",
+    "build": "npm run typecheck && vite build",
     "build:pages": "node tools/build-pages.mjs",
     "preview": "vite preview",
     "test": "vitest run && node --test tools/pages-archive.test.mjs",
@@ -27,6 +27,7 @@
     "three": "^0.185.1"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "@types/three": "^0.185.4",
     "playwright-core": "^1.61.1",
     "typescript": "^5.6.0",

@@ -33,7 +33,7 @@ import type { Faction } from "../src/sim/types";
 import { playMatch, type Match, type UnitGroup } from "./pacing-match";
 import type { Difficulty } from "../src/sim/ai/commander";
 
-const SIDES: Faction[] = ["blue", "red"];
+const SIDES: ("blue" | "red")[] = ["blue", "red"];
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(name);

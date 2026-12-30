@@ -131,7 +131,7 @@ const noGoliath = process.argv.includes("--no-goliath");
 /** What one match did with Goliaths (GOLIATH.md "What to measure"). */
 interface GoliathLog {
   /** Match seconds of each side's first rollout (null: none). */
-  first: Record<Faction, number | null>;
+  first: Partial<Record<Faction, number | null>>;
   rollouts: number;
   gantries: number;
   /** Per dead Goliath: seconds alive, scrap of kills, scrap unloaded at it. */
@@ -154,7 +154,7 @@ function goliathWatch(): { log: GoliathLog; tick(w: World): void } {
     outposts: 0, outpostScrap: 0, lifts: 0, anchors: 0, afterHq: null
   };
   const born = new Map<number, { t: number; killed: number; earned: number }>();
-  const hqFell: Record<Faction, number | null> = { blue: null, red: null };
+  const hqFell: Partial<Record<Faction, number | null>> = { blue: null, red: null };
   return {
     log,
     tick(w: World) {
@@ -192,7 +192,7 @@ function goliathWatch(): { log: GoliathLog; tick(w: World): void } {
       if (w.winner) {
         const loser: Faction = w.winner === "blue" ? "red" : "blue";
         const fell = hqFell[loser];
-        if (fell !== null && t - fell > 0.5) log.afterHq = t - fell;
+        if (fell != null && t - fell > 0.5) log.afterHq = t - fell;
         for (const [, r] of born) log.survivors.push({ life: t - r.t, killed: r.killed, earned: r.earned });
         born.clear();
       }

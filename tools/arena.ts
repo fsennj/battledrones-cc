@@ -77,7 +77,7 @@ function matchArgs() {
   return { map, seed, mutators: mutators as MutatorId[], roundTicks, maxTicks, out: arg("out", join(ROOT, "battles"))! };
 }
 
-const who = (r: BattleRecord, f: Faction) => r.seats[f].player;
+const who = (r: BattleRecord, f: Faction) => r.seats[f]!.player;
 const clock = (t: number) => `${Math.floor(t / TICK_RATE / 60)}:${String(Math.floor(t / TICK_RATE) % 60).padStart(2, "0")}`;
 const verdict = (r: BattleRecord) =>
   !r.end ? "unfinished" : r.end.winner ? `${r.end.winner} (${who(r, r.end.winner)}) wins at ${clock(r.end.tick)}${r.end.reason === "hq" ? "" : ` (${r.end.reason})`}` : `${r.end.reason === "aborted" ? "aborted" : "draw"} at ${clock(r.end.tick)}`;
