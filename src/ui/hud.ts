@@ -991,7 +991,7 @@ const ALL_UNITS = UNIT_TABS.flatMap((t) => t.kinds);
 const tabOf = (kind: UnitKind): Tab => UNIT_TABS.find((t) => t.kinds.includes(kind))?.tab ?? "ground";
 
 /** Counter hints for the info card, distilled from the duel matrix (tools/balance.ts). */
-const MATCHUPS: Partial<Record<UnitKind | BuildingKind, { strong: string; weak: string }>> = {
+const MATCHUPS: Record<UnitKind | BuildingKind, { strong: string; weak: string }> = {
   harvester: { strong: "—", weak: "Everything. Guard it." },
   scout: { strong: "Spotting through the fog", weak: "Flak, Raptors, SAMs" },
   stinger: { strong: "Flak, Mortars, Lancers, Harvesters", weak: "Wasps, Mastodons, Hornets" },
@@ -1013,7 +1013,17 @@ const MATCHUPS: Partial<Record<UnitKind | BuildingKind, { strong: string; weak: 
   turret: { strong: "Raids by ground or air, infantry", weak: "Mortars, Hornets" },
   "sam-site": { strong: "Aircraft at long range", weak: "Any ground unit" },
   "assembly-bay": { strong: "Cheap squads that hold woods and Uplinks", weak: "Splash: Mortars, Hornets" },
-  gantry: { strong: "Builds Goliaths, the base that walks", weak: "Always in the enemy's sight; Mortars, Hornets" }
+  gantry: { strong: "Builds Goliaths, the base that walks", weak: "Always in the enemy's sight; Mortars, Hornets" },
+  hq: { strong: "Swats early drone raids", weak: "Ground assaults. Guard it." },
+  "fab-plant": { strong: "Ground vehicles, the heavy ones with a Tech Lab", weak: "Unarmed. Guard it." },
+  airpad: { strong: "Flying drones: fast, over water and rock", weak: "Unarmed. Guard it." },
+  "tech-lab": { strong: "Opens the heavy units in every factory", weak: "Unarmed. Guard it." },
+  depot: { strong: "Shorter Harvester trips from far fields", weak: "Unarmed. Raiders like it." },
+  radar: { strong: "A wide view through the fog", weak: "Unarmed and fragile" },
+  wall: { strong: "Stopping ground units", weak: "Aircraft fly over it; Mortars break it" },
+  gate: { strong: "Yours drive through, theirs are stopped", weak: "Aircraft fly over it; Mortars break it" },
+  "flak-tower": { strong: "Drone packs that come close", weak: "Any ground unit" },
+  mine: { strong: "Bunched enemy ground units", weak: "One blast only; aircraft fly over it" }
 };
 
 /** A Goliath's weapon systems in the order damage takes them, with short labels for the selection panel. */
