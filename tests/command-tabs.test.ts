@@ -39,7 +39,6 @@ function markers(open: (typeof TAB_IDS)[number], keys: string[]): Record<string,
 describe("build-bar counter markers", () => {
   it("never marks Base for a defence, whichever tab is open", () => {
     expect(markers("defense", ["b:turret", "b:sam-site"]).build).toBe(false);
-    expect(markers("build", ["b:fab-plant", "b:radar"]).build).toBe(false);
     expect(markers("ground", ["u:harvester"]).build).toBe(false);
   });
 

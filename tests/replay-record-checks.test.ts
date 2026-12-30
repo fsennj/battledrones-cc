@@ -33,6 +33,7 @@ describe("a battle record is checked before it plays", () => {
     ["a radio line that is no list", (r) => (r.radio = [null])],
     ["a player name that is no text", (r) => (r.seats.blue.player = 42)],
     ["a turn that is no list", (r) => (r.turns = [null])],
+    ["a command that is no object", (r) => (r.turns = [[1, "blue", [null]]])],
     ["a turn without commands", (r) => (r.turns = [[1, "blue"]])],
     ["a hash that is no pair", (r) => (r.hashes = [5])],
     ["no log", (r) => delete r.log],

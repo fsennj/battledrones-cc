@@ -10,7 +10,8 @@ describe("the built pages", () => {
   it("load no stylesheet, font or script from another origin", () => {
     expect(pages.length).toBe(5);
     for (const [name, html] of pages) {
-      const external = [...html.matchAll(/<(?:link|script)\b[^>]*?\b(?:href|src)="(?:https?:)?\/\/[^"]*"/g)].map((m) => m[0]);
+      // (tags in either quote, and what a style block pulls in)
+      const external = [...html.matchAll(/<(?:link|script)\b[^>]*?\b(?:href|src)=["'](?:https?:)?\/\/[^"']*["']|(?:@import\s+(?:url\()?|url\()\s*["']?(?:https?:)?\/\/[^"')\s]*/g)].map((m) => m[0]);
       expect(external, name).toEqual([]);
     }
   });

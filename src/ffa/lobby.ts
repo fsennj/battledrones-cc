@@ -192,7 +192,7 @@ export function showHostLobby(o: HostLobbyOptions): void {
     <h2>🌐 Four-player battle</h2>
     <p class="sh-sub">${ruleLine(o.map, o.mutators, o.difficulty)}</p>
     <label class="ffa-name">Your name <input id="ffa-name" maxlength="16" autocomplete="nickname" value="${esc(name)}" placeholder="Host" /></label>
-    <p class="ffa-lbl">Send each friend the link for a seat (or let them scan its QR code). Code <b>${code}</b></p>
+    <p class="ffa-lbl">Send each friend the link for a seat (or let them scan its QR code). Code <b>${esc(code)}</b></p>
     <div class="ffa-seats" id="ffa-seats"></div>
     <p class="ffa-lbl">Your opener</p>
     <div class="seg ffa-picks" id="ffa-picks"></div>

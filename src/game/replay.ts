@@ -216,7 +216,7 @@ function isPlayable(r: BattleRecord): boolean {
     Number.isSafeInteger(r.round) && r.round > 0 &&
     Number.isSafeInteger(tick) && tick >= 0 && tick <= MAX_REPLAY_TICKS &&
     listOfLists(r.radio) && listOfLists(r.hashes) &&
-    r.turns.every((t) => Array.isArray(t) && Array.isArray(t[2])) &&
+    r.turns.every((t) => Array.isArray(t) && Array.isArray(t[2]) && t[2].every((c) => !!c && typeof c === "object")) &&
     Array.isArray(r.log) && r.log.every((l) => !!l && Array.isArray(l.orders) && Array.isArray(l.results))
   );
 }
