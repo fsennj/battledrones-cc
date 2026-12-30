@@ -35,8 +35,9 @@ describe("the arena server", () => {
   });
 
   it("changes nothing on a GET to a seat tool that acts", async () => {
-    const { srv } = await start();
+    const { arena, srv } = await start();
     for (const name of ["orders", "end_round", "wait"]) expect((await fetch(`${srv.urls.blue}/${name}`)).status, name).toBe(405);
+    expect(arena.turnOpen("blue")).toBe(true);
     expect((await fetch(`${srv.urls.blue}/observe`)).status).toBe(200);
   });
 });

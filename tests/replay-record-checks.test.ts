@@ -36,6 +36,14 @@ describe("a battle record is checked before it plays", () => {
     ["a command that is a number", (r) => (r.turns = [[1, "blue", [5]]])],
     ["a command that is no object", (r) => (r.turns = [[1, "blue", [null]]])],
     ["a turn tick that is text", (r) => (r.turns = [["10", "blue", []]])],
+    ["a turn tick that is no whole number", (r) => (r.turns = [[10.5, "blue", []]])],
+    ["a turn tick before the battle", (r) => (r.turns = [[-1, "blue", []]])],
+    ["a hash tick that is text", (r) => (r.hashes = [["100", "x"]])],
+    ["a hash tick after the battle", (r) => (r.hashes = [[r.end.tick + 1, "x"]])],
+    ["a radio tick that is text", (r) => (r.radio = [["abc", "blue", "hi"]])],
+    ["a radio line without a side and text", (r) => (r.radio = [[1]])],
+    ["a hash without its value", (r) => (r.hashes = [[1]])],
+    ["a command that is a list", (r) => (r.turns = [[1, "blue", [[]]]])],
     ["a turn without commands", (r) => (r.turns = [[1, "blue"]])],
     ["a hash that is no pair", (r) => (r.hashes = [5])],
     ["no log", (r) => delete r.log],
@@ -50,6 +58,12 @@ describe("a battle record is checked before it plays", () => {
 
   it("accepts a battle of 30 hours (the arena takes --max-minutes 1800)", () => {
     expect(() => parseRecord(broken((r) => (r.end.tick = 1800 * 60 * 10)))).not.toThrow();
+  });
+
+  it("accepts a battle an upgrade made shorter, with its later commands and radio lines kept (arena upgrade)", () => {
+    expect(() =>
+      parseRecord(broken((r) => ((r.turns = [[r.end.tick + 50, "blue", []]]), (r.radio = [[r.end.tick + 50, "blue", "late"]]))))
+    ).not.toThrow();
   });
 
   it("accepts every committed showcase battle", () => {

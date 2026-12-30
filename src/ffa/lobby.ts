@@ -376,7 +376,7 @@ export function takeRematch(): FfaRematch | null {
     const raw = sessionStorage.getItem(FFA_REMATCH_KEY);
     sessionStorage.removeItem(FFA_REMATCH_KEY);
     const p = JSON.parse(raw ?? "null") as FfaRematch | null;
-    return p && typeof p.code === "string" && typeof p.map === "string" && Array.isArray(p.mutators) ? { ...p, mutators: makeRules(p.mutators.filter(isMutatorId)).mutators, difficulty: Object.hasOwn(DIFFICULTY, p.difficulty) ? p.difficulty : "normal" } : null;
+    return p && typeof p.code === "string" && typeof p.map === "string" && Array.isArray(p.mutators) ? { ...p, mutators: makeRules(p.mutators.filter(isMutatorId)).mutators, difficulty: typeof p.difficulty === "string" && Object.hasOwn(DIFFICULTY, p.difficulty) ? p.difficulty : "normal" } : null;
   } catch {
     return null;
   }

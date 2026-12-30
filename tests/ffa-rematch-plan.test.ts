@@ -7,9 +7,9 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("takeRematch", () => {
   it("keeps the known mutators only, and takes the plan once", () => {
-    const store = new Map([[FFA_REMATCH_KEY, JSON.stringify({ code: "ABCD", map: "riverlands", mutators: ["rapidfab", "gone", 7], difficulty: "normal" })]]);
+    const store = new Map([[FFA_REMATCH_KEY, JSON.stringify({ code: "ABCD", map: "riverlands", mutators: ["rapidfab", "gone", 7], difficulty: "hard" })]]);
     vi.stubGlobal("sessionStorage", { getItem: (k: string) => store.get(k) ?? null, removeItem: (k: string) => store.delete(k) });
-    expect(takeRematch()).toEqual({ code: "ABCD", map: "riverlands", mutators: ["rapidfab"], difficulty: "normal" });
+    expect(takeRematch()).toEqual({ code: "ABCD", map: "riverlands", mutators: ["rapidfab"], difficulty: "hard" });
     expect(takeRematch()).toBeNull();
   });
 
@@ -20,8 +20,10 @@ describe("takeRematch", () => {
   });
 
   it("falls back to normal for a difficulty this build doesn't know", () => {
-    const plan = JSON.stringify({ code: "ABCD", map: "riverlands", mutators: [], difficulty: "toString" });
-    vi.stubGlobal("sessionStorage", { getItem: () => plan, removeItem() {} });
-    expect(takeRematch()?.difficulty).toBe("normal");
+    for (const difficulty of ["toString", ["hard"], 3, null]) {
+      const plan = JSON.stringify({ code: "ABCD", map: "riverlands", mutators: [], difficulty });
+      vi.stubGlobal("sessionStorage", { getItem: () => plan, removeItem() {} });
+      expect(takeRematch()?.difficulty, String(difficulty)).toBe("normal");
+    }
   });
 });

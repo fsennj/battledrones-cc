@@ -207,6 +207,10 @@ const listOfLists = (x: unknown): boolean => Array.isArray(x) && x.every(Array.i
 /** The fields the viewer indexes, iterates or divides by. */
 function isPlayable(r: BattleRecord): boolean {
   const tick = r.end?.tick ?? r.tick;
+  /** A whole tick of this battle. An upgraded record (arena upgrade) can end sooner and keep later commands and radio lines. */
+  const at = (x: unknown): boolean => Number.isSafeInteger(x) && (x as number) >= 0;
+  /** Hashes are taken as the battle is played, so none lies past its end. */
+  const played = (x: unknown): boolean => at(x) && (x as number) <= tick!;
   return (
     Array.isArray(r.mutators) &&
     !!r.openers && Object.values(r.openers).every((o) => !o || isOpenerId(o)) &&
@@ -215,8 +219,9 @@ function isPlayable(r: BattleRecord): boolean {
     // (a fraction of a tick per round would make the round number all but endless)
     Number.isSafeInteger(r.round) && r.round > 0 &&
     Number.isSafeInteger(tick) && tick >= 0 && tick <= MAX_REPLAY_TICKS &&
-    listOfLists(r.radio) && listOfLists(r.hashes) &&
-    r.turns.every((t) => Array.isArray(t) && Number.isSafeInteger(t[0]) && Array.isArray(t[2]) && t[2].every((c) => !!c && typeof c === "object")) &&
+    listOfLists(r.radio) && r.radio.every((l) => at(l[0]) && typeof l[1] === "string" && typeof l[2] === "string") &&
+    listOfLists(r.hashes) && r.hashes.every((h) => played(h[0]) && typeof h[1] === "string") &&
+    r.turns.every((t) => Array.isArray(t) && at(t[0]) && Array.isArray(t[2]) && t[2].every((c) => !!c && typeof c === "object" && !Array.isArray(c))) &&
     Array.isArray(r.log) && r.log.every((l) => !!l && Array.isArray(l.orders) && Array.isArray(l.results))
   );
 }
