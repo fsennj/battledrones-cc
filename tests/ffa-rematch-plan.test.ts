@@ -1,0 +1,15 @@
+// The stored rematch plan: ids this build doesn't know are dropped, not handed to the lobby.
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { FFA_REMATCH_KEY } from "../src/ffa/feed";
+import { takeRematch } from "../src/ffa/lobby";
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("takeRematch", () => {
+  it("keeps the known mutators only, and takes the plan once", () => {
+    const store = new Map([[FFA_REMATCH_KEY, JSON.stringify({ code: "ABCD", map: "riverlands", mutators: ["rapidfab", "gone", 7], difficulty: "normal" })]]);
+    vi.stubGlobal("sessionStorage", { getItem: (k: string) => store.get(k) ?? null, removeItem: (k: string) => store.delete(k) });
+    expect(takeRematch()).toEqual({ code: "ABCD", map: "riverlands", mutators: ["rapidfab"], difficulty: "normal" });
+    expect(takeRematch()).toBeNull();
+  });
+});

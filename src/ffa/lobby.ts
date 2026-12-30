@@ -11,7 +11,7 @@ import qrcode from "qrcode-generator";
 import { DIFFICULTY, type Difficulty, type StrategyName } from "../sim/ai/commander";
 import { mapById } from "../sim/maps";
 import { OPENERS, OPENER_IDS, type OpenerId } from "../sim/openers";
-import { MUTATORS, type MutatorId } from "../sim/rules";
+import { MUTATORS, isMutatorId, type MutatorId } from "../sim/rules";
 import { SIDE_CSS, SIDE_NAME } from "../game/side-style";
 import { roomCode } from "../net/relay-socket";
 import { FfaFeed, FFA_REMATCH_KEY, type FfaRematch } from "./feed";
@@ -376,7 +376,7 @@ export function takeRematch(): FfaRematch | null {
     const raw = sessionStorage.getItem(FFA_REMATCH_KEY);
     sessionStorage.removeItem(FFA_REMATCH_KEY);
     const p = JSON.parse(raw ?? "null") as FfaRematch | null;
-    return p && typeof p.code === "string" && typeof p.map === "string" && Array.isArray(p.mutators) ? p : null;
+    return p && typeof p.code === "string" && typeof p.map === "string" && Array.isArray(p.mutators) ? { ...p, mutators: p.mutators.filter(isMutatorId) } : null;
   } catch {
     return null;
   }
