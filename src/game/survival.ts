@@ -42,19 +42,26 @@ type Records = Record<string, LastStandRecord>;
 
 const recKey = (mapId: string, difficulty: string) => `${mapId}:${difficulty}`;
 
+const num = (v: unknown): number => (Number.isFinite(v) ? (v as number) : 0);
+
 function loadAll(): Records {
   try {
     const raw = localStorage.getItem(KEY);
     const parsed = raw ? (JSON.parse(raw) as unknown) : null;
-    return parsed && typeof parsed === "object" ? (parsed as Records) : {};
+    if (!parsed || typeof parsed !== "object") return {};
+    // (these end up in the menu's markup: an entry is numbers, or it isn't one)
+    return Object.fromEntries(
+      Object.entries(parsed as Record<string, Partial<LastStandRecord> | null>)
+        .filter(([, r]) => Number.isFinite(r?.best))
+        .map(([k, r]) => [k, { best: num(r!.best), kills: num(r!.kills), runs: num(r!.runs) }])
+    );
   } catch {
     return {}; // storage blocked: no records, the mode still works
   }
 }
 
 export function loadBest(mapId: string, difficulty: string): LastStandRecord | null {
-  const r = loadAll()[recKey(mapId, difficulty)];
-  return r && typeof r.best === "number" ? r : null;
+  return loadAll()[recKey(mapId, difficulty)] ?? null;
 }
 
 export interface RunResult {
