@@ -47,22 +47,23 @@ const BADGE_MS = 250;
 /** A squad chip's portrait, in our side's paint (red's art when we play red). */
 const icon = (kind: string) => iconUrl(kind, PLAYER);
 
+/** Build-bar tabs, as the HUD names them (src/ui/hud.ts). */
+type BuildTab = "build" | "defense" | FactoryTab;
+const TABS: BuildTab[] = ["build", "defense", "ground", "infantry", "air"];
+/** Defences with a counter entry: they sit on the Defences tab, so their ⚔ does too. */
+const DEFENCES = (Object.keys(COUNTERS) as (UnitKind | BuildingKind)[]).filter((k): k is BuildingKind => k in BUILDINGS);
+
 /**
  * Build-bar tab of each build option (for the tab's ⚔ dot): a unit sits on
  * its factory's tab, and the Goliath on Vehicles (the Gantry isn't one of
  * the factories the idle watch nags about, so it has no tab of its own).
  */
-const TAB_OF = (key: string): "build" | FactoryTab => {
-  if (key.startsWith("b:")) return "build";
+const TAB_OF = (key: string): BuildTab => {
+  if (key.startsWith("b:")) return (DEFENCES as string[]).includes(key.slice(2)) ? "defense" : "build";
   const kind = key.slice(2) as UnitKind;
   if (kind === "goliath") return "ground";
   return FACTORY_TAB[UNITS[kind].builtAt] ?? "ground";
 };
-
-/** Build-bar tabs, as the HUD names them (src/ui/hud.ts). */
-const TABS: ("build" | FactoryTab)[] = ["build", "ground", "infantry", "air"];
-/** Defences with a counter entry: the Base tab's ⚔ while another tab is open. */
-const DEFENCES = (Object.keys(COUNTERS) as (UnitKind | BuildingKind)[]).filter((k): k is BuildingKind => k in BUILDINGS);
 
 /** One-time tips offered when the selection calls for them (CommandUi.update). */
 const SELECTION_HINTS: [string, string][] = [
@@ -412,7 +413,7 @@ export class CommandUi {
   private badges(now: number): void {
     const w = this.h.world;
     this.idle = this.idleWatch.update(this.simT);
-    const tabCtr: Record<"build" | FactoryTab, boolean> = { build: false, ground: false, infantry: false, air: false };
+    const tabCtr: Record<BuildTab, boolean> = { build: false, defense: false, ground: false, infantry: false, air: false };
     for (const btn of this.h.root.querySelectorAll<HTMLElement>(".bb[data-key]")) {
       const key = btn.dataset.key!;
       const kind = key.slice(2) as UnitKind | BuildingKind;
@@ -430,16 +431,15 @@ export class CommandUi {
       if (tabCtr[tab] || this.h.root.querySelector(`.bb[data-key="u:${kind}"]`)) continue;
       if (counterAdvice(w, PLAYER, this.intel, kind, this.simT).active && !unitBlocker(w, PLAYER, kind)) tabCtr[tab] = true;
     }
-    if (
-      !this.h.root.querySelector('.bb[data-key^="b:"]') &&
-      DEFENCES.some((k) => counterAdvice(w, PLAYER, this.intel, k, this.simT).active && !buildingBlocker(w, PLAYER, k))
-    )
-      tabCtr.build = true;
+    for (const k of DEFENCES) {
+      if (tabCtr.defense || this.h.root.querySelector(`.bb[data-key="b:${k}"]`)) continue;
+      if (counterAdvice(w, PLAYER, this.intel, k, this.simT).active && !buildingBlocker(w, PLAYER, k)) tabCtr.defense = true;
+    }
     for (const [t, n] of this.tabNotes) {
       const tab = n.idle.closest<HTMLElement>(".tab");
       const current = !!tab?.classList.contains("on");
-      const idle = !current && t !== "build" && this.idle[t as FactoryTab];
-      const ctr = !current && tabCtr[t as "build" | FactoryTab];
+      const idle = !current && (this.idle[t as FactoryTab] ?? false);
+      const ctr = !current && tabCtr[t as BuildTab];
       if (n.idle.hidden === idle) n.idle.hidden = !idle;
       if (n.ctr.hidden === ctr) n.ctr.hidden = !ctr;
     }
