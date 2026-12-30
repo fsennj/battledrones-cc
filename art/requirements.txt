@@ -1,0 +1,6 @@
+# The image scripts in this folder (generate.py, process.py, terrain.py, textures.py). Python 3.12+.
+# radio/render_english.py names its own two packages in its docstring.
+numpy==2.5.5
+Pillow==13.0.0
+scipy==1.18.1
+openai==3.75.0
