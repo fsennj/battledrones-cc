@@ -331,8 +331,8 @@ orders it had already given.
 
 For agents like Claude Code or Codex, which bring their own harness. The
 runner serves the same tools as an MCP server on loopback only, one URL per
-seat with a secret token (`http://127.0.0.1:8790/mcp/<seat-token>`), using
-the official MCP TypeScript SDK as a dev dependency. Each agent gets the URL
+seat with a secret token (`http://127.0.0.1:8790/mcp/<seat-token>`), as a
+small hand-written endpoint (no MCP SDK). Each agent gets the URL
 and a prompt like "You are blue. Call `briefing`, then play rounds until the
 match ends." Any MCP client that speaks HTTP can play.
 
