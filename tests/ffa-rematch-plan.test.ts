@@ -18,4 +18,10 @@ describe("takeRematch", () => {
     vi.stubGlobal("sessionStorage", { getItem: () => plan, removeItem() {} });
     expect(takeRematch()?.mutators).toEqual(["airwar"]);
   });
+
+  it("falls back to normal for a difficulty this build doesn't know", () => {
+    const plan = JSON.stringify({ code: "ABCD", map: "riverlands", mutators: [], difficulty: "toString" });
+    vi.stubGlobal("sessionStorage", { getItem: () => plan, removeItem() {} });
+    expect(takeRematch()?.difficulty).toBe("normal");
+  });
 });
