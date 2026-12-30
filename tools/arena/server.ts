@@ -83,7 +83,8 @@ function readBody(req: IncomingMessage): Promise<string> {
     req.setEncoding("utf8");
     req.on("data", (c: string) => {
       s += c;
-      if (s.length > 1e6) req.destroy();
+      // (with the error, or neither "end" nor "error" fires and the request is never settled)
+      if (s.length > 1e6) req.destroy(new Error("body too large"));
     });
     req.on("end", () => ok(s));
     req.on("error", fail);
@@ -205,6 +206,7 @@ export async function serveArena(arena: Arena, opts: ServeOptions): Promise<Aren
         const name = parts[2];
         if (name === "state") return send(res, 200, { round: arena.round, over: arena.over, end: arena.record.end, blue: arena.status("blue"), red: arena.status("red") });
         if (name === "record") return send(res, 200, arena.record);
+        if (req.method !== "POST") throw new HttpError(405, "POST only");
         const a = json();
         const side = a.side === "red" ? "red" : "blue";
         if (name === "seat_info") {
