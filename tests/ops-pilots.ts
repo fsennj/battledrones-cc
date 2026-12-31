@@ -283,6 +283,23 @@ export const defenderPilot: PilotFactory = (w0) => {
 
 /** The pilots each op is checked with (tests: at least one must complete it). */
 export const PILOTS: Record<string, Record<string, PilotFactory>> = {
+  greenline: { convoy: scriptPilot({
+    build: ["turret", "fab-plant"], harvesters: 6, fab: () => "flak-crawler",
+    hold: () => ({ x: 14, y: 94 }), attackAt: Infinity
+  }) },
+  "cinder-flight": { air: scriptPilot({
+    build: [], harvesters: 0, hold: () => ({ x: 12, y: 49 }), attackAt: 0, targets: ["sam-site", "airpad"]
+  }) },
+  "cold-relay": { guard: scriptPilot({
+    build: ["turret", "turret", "turret"], harvesters: 4, fab: () => "lancer",
+    anchor: () => ({ x: 5, y: 34 }), hold: () => ({ x: 5, y: 34 }), attackAt: Infinity
+  }) },
+  whiteout: { strike: strikePilot },
+  "dust-watch": { defender: defenderPilot },
+  "night-freight": { armour: scriptPilot({
+    build: [], harvesters: 4, fab: () => "stinger",
+    hold: () => ({ x: 20, y: 90 }), attackAt: 0, targets: ["fab-plant"]
+  }) },
   bridgehead: {
     idle: idlePilot,
     holder: scriptPilot({

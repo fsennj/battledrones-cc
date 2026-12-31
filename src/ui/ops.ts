@@ -1,8 +1,9 @@
 import { DIFFICULTY } from "../sim/ai/commander";
 import { BUILDINGS, UNITS } from "../sim/balance";
-import { MAPS } from "../sim/maps";
+import { mapById } from "../sim/maps";
 import {
-  OPS,
+  ALL_OPS,
+  chapterOf,
   fmtClock,
   goalText,
   isAchieveGoal,
@@ -20,6 +21,7 @@ import { GROUND_COMBAT, MUTATORS } from "../sim/rules";
 import type { World } from "../sim/types";
 import { sfx } from "../game/audio";
 import { mapAssetBase } from "../game/assets";
+import { WORLDS } from "../game/world-themes";
 import { loadCareer, opUnlocked, opsCompleted, settlementOf, starCount, type CareerData } from "../game/career";
 import { addReportSection, type ReportContext, type ReportOpts } from "./report";
 import { openSheet } from "./career";
@@ -31,8 +33,13 @@ import { openSheet } from "./career";
  */
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
-const mapName = (id: string) => MAPS.find((m) => m.id === id)?.name ?? id;
+const mapName = (id: string) => mapById(id).name;
 const STAR_KEYS = ["★", "★★", "★★★"];
+
+function missionLabel(op: OpDef): string {
+  const { world, number, total } = chapterOf(op);
+  return `${world === "original" ? "Original" : WORLDS[world].name} · Mission ${number} of ${total}`;
+}
 
 /** "vs Rush · Hard", "Last Stand waves", "no enemy commander". */
 export function enemyLine(op: OpDef): string {
@@ -47,7 +54,7 @@ const starRow = (mask: number) => [1, 2, 4].map((b) => (mask & b ? "★" : "☆"
 
 /** Star conditions as list items: what each star needs (and which you hold). */
 function starListHtml(op: OpDef, mask: number, live?: OpStatus): string {
-  const rows: { text: string; cls: string }[] = [{ text: "Complete the op", cls: mask & 1 ? "got" : "" }];
+  const rows: { text: string; cls: string }[] = [{ text: "Complete the mission", cls: mask & 1 ? "got" : "" }];
   op.stars.forEach((g, i) => {
     const bit = 2 << i;
     const e = live?.stars[i]?.eval;
@@ -180,7 +187,7 @@ export function createOpsHud(pill: HTMLElement, root: HTMLElement, w: World, opt
   card.addEventListener("click", closeCard);
 
   const cardHtml = (st: OpStatus) => `
-    <div class="oi-head"><em>${op.icon}</em><b>${esc(op.title)}</b><span>Op ${opIndex(op.id) + 1}</span></div>
+    <div class="oi-head"><b>${esc(op.title)}</b><span>Mission ${chapterOf(op).number}</span></div>
     ${goalListHtml(op, st)}
     ${starListHtml(op, 0, st)}`;
   function renderCard(): void {
@@ -240,7 +247,7 @@ export function createOpsHud(pill: HTMLElement, root: HTMLElement, w: World, opt
       head: {
         title: won ? "OP COMPLETE" : "OP FAILED",
         cls: won ? "win" : "lose",
-        sub: `Op ${opIndex(op.id) + 1} · ${op.title} · ${mapName(op.map)} · ${fmtClock(r?.secs ?? 0)}`
+        sub: `${missionLabel(op)} · ${op.title} · ${mapName(op.map)} · ${fmtClock(r?.secs ?? 0)}`
       },
       actions,
       rematchLabel: won ? "↻ Replay" : "↻ Retry"
@@ -250,7 +257,7 @@ export function createOpsHud(pill: HTMLElement, root: HTMLElement, w: World, opt
   update();
   return {
     update,
-    pauseLine: () => `Op ${opIndex(op.id) + 1} · ${op.title} · ${enemyLine(op)}`,
+    pauseLine: () => `${missionLabel(op)} · ${op.title} · ${enemyLine(op)}`,
     pauseHtml: () => {
       const st = opStatus(w);
       return st ? `<div class="op-pause">${goalListHtml(op, st)}${starListHtml(op, 0, st)}</div>` : "";
@@ -310,14 +317,15 @@ export interface MenuOps {
   /** The op the Play button starts (the selected card). */
   selected(): OpDef;
   locked(op: OpDef): boolean;
+  stars(op: OpDef): number;
   openBrief(op: OpDef): void;
 }
 
-/** "🎖 Ops · 7/24 ★ · 4 of 8 open" */
+/** Career progress across all four campaigns. */
 function summaryHtml(c: CareerData): string {
-  const stars = OPS.reduce((n, o) => n + starCount(c.ops[o.id]?.stars ?? 0), 0);
-  const done = opsCompleted(c);
-  return `🎖 <b>${done}/${OPS.length}</b> complete · <b>${stars}/${OPS.length * 3}</b> ★`;
+  const stars = ALL_OPS.reduce((n, o) => n + starCount(c.ops[o.id]?.stars ?? 0), 0);
+  const done = opsCompleted(c, ALL_OPS);
+  return `🎖 <b>${done}/${ALL_OPS.length}</b> complete · <b>${stars}/${ALL_OPS.length * 3}</b> ★`;
 }
 
 function cardHtml(op: OpDef, c: CareerData): string {
@@ -344,14 +352,14 @@ export function mountMenuOps(menu: HTMLElement, hooks: { start(op: OpDef): void;
   let career = loadCareer();
   const locked = (op: OpDef) => !opUnlocked(career, op.id);
   /** Default pick: the first open op not yet completed. */
-  const fallback = () => OPS.find((o) => !locked(o) && !((career.ops[o.id]?.stars ?? 0) & 1)) ?? OPS[0]!;
+  const fallback = () => ALL_OPS.find((o) => !locked(o) && !((career.ops[o.id]?.stars ?? 0) & 1)) ?? ALL_OPS[0]!;
   const selected = () => opById(hooks.selectedId()) ?? fallback();
 
   const render = () => {
     career = loadCareer();
     if (sum) sum.innerHTML = summaryHtml(career);
     if (cards) {
-      cards.innerHTML = OPS.map((o) => cardHtml(o, career)).join("");
+      cards.innerHTML = ALL_OPS.map((o) => cardHtml(o, career)).join("");
       cards.querySelectorAll<HTMLElement>(".opcard").forEach((el) =>
         el.addEventListener("click", () => {
           const op = opById(el.dataset.op!)!;
@@ -378,7 +386,7 @@ export function mountMenuOps(menu: HTMLElement, hooks: { start(op: OpDef): void;
     if (blurb) {
       const need = opIndex(sel.id) + 1 - 3 - opsCompleted(career);
       blurb.innerHTML = locked(sel)
-        ? `🔒 Complete ${need} more op${need === 1 ? "" : "s"} to unlock <b>${esc(sel.title)}</b>`
+        ? `🔒 Complete ${need} more original mission${need === 1 ? "" : "s"} to unlock <b>${esc(sel.title)}</b>`
         : `<b>${esc(sel.tagline)}</b><small>${mapName(sel.map)} · ${enemyLine(sel)}</small>`;
     }
   };
@@ -389,7 +397,7 @@ export function mountMenuOps(menu: HTMLElement, hooks: { start(op: OpDef): void;
     const note = rulesNote(op);
     const wrap = openSheet(menu, "opbrief", `<div class="ob-head">
         <img src="${mapAssetBase(op.map)}/thumb.webp" alt="" draggable="false"/>
-        <div><span class="ob-n">Op ${opIndex(op.id) + 1} of ${OPS.length}</span><h2>${op.icon} ${esc(op.title)}</h2>
+        <div><span class="ob-n">${missionLabel(op)}</span><h2>${esc(op.title)}</h2>
           <p class="ob-where">${mapName(op.map)} · ${enemyLine(op)}</p></div>
         <button class="sheet-close x" aria-label="Close">✕</button>
       </div>
@@ -403,10 +411,10 @@ export function mountMenuOps(menu: HTMLElement, hooks: { start(op: OpDef): void;
         <div class="ob-r">
           <h3>Stars ${mask ? `<small>best ${starRow(mask)}${rec?.bestSecs != null ? ` · ${fmtClock(rec.bestSecs)}` : ""}</small>` : ""}</h3>
           ${starListHtml(op, mask)}
-          <p class="ob-tip">💡 ${esc(op.tip)}</p>
+          <p class="ob-tip"><b>Tip</b> ${esc(op.tip)}</p>
         </div>
       </div>
-      <div class="sh-actions"><button class="cta" id="ob-start">▶ Start op</button></div>`);
+      <div class="sh-actions"><button class="cta" id="ob-start">▶ Start mission</button></div>`);
     wrap.querySelector("#ob-start")?.addEventListener("click", () => hooks.start(op));
   }
 
@@ -417,6 +425,7 @@ export function mountMenuOps(menu: HTMLElement, hooks: { start(op: OpDef): void;
     sync,
     selected,
     locked,
+    stars: op => starCount(career.ops[op.id]?.stars ?? 0),
     openBrief
   };
 }

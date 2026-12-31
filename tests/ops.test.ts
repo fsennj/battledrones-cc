@@ -5,6 +5,8 @@ import { buildingBlocker, unitBlocker } from "../src/sim/economy";
 import { createMapWorld } from "../src/sim/maps";
 import {
   OPS,
+  ALL_OPS,
+  CAMPAIGNS,
   OPS_OPEN_AT_START,
   evalGoal,
   goalText,
@@ -40,8 +42,8 @@ describe("Ops: setup", () => {
   it("has 6–8 ops with unique ids, real maps and two star conditions each", () => {
     expect(OPS.length).toBeGreaterThanOrEqual(6);
     expect(OPS.length).toBeLessThanOrEqual(8);
-    expect(new Set(OPS.map((o) => o.id)).size).toBe(OPS.length);
-    for (const op of OPS) {
+    expect(new Set(ALL_OPS.map((o) => o.id)).size).toBe(ALL_OPS.length);
+    for (const op of ALL_OPS) {
       expect(op.goals.length).toBeGreaterThan(0);
       expect(op.stars).toHaveLength(2);
       expect(op.goals.some((g) => ["destroyHq", "destroy", "survive", "waves", "deliver"].includes(g.type))).toBe(true);
@@ -50,7 +52,7 @@ describe("Ops: setup", () => {
     }
   });
 
-  for (const op of OPS)
+  for (const op of ALL_OPS)
     it(`${op.id}: places everything on legal ground and runs 60 s without errors`, () => {
       const w = opWorld(op.id);
       expect(w.ops?.id).toBe(op.id);
@@ -213,7 +215,7 @@ describe("Ops: goals", () => {
 });
 
 describe("Ops: every op is beatable, and none is won by doing nothing", () => {
-  for (const op of OPS)
+  for (const op of ALL_OPS)
     it(`${op.id}`, () => {
       // a pilot that wins on any of the first three seeds counts: one fixed
       // seed of a knife-edge op flips on any small change to unit pathing
@@ -252,6 +254,27 @@ describe("Ops: campaign progress", () => {
   const result = (id: string, won: boolean, stars: number, secs = 200): MatchResult => ({
     kind: "op", mapId: opById(id)!.map, difficulty: "normal", won, secs, buildingsLost: 0,
     medals: [], mutators: [], daily: null, op: { id, stars }
+  });
+
+  it("keeps the new missions playable and their records separate from original unlocks", () => {
+    let c = emptyCareer();
+    expect(opUnlocked(c, "unknown")).toBe(false);
+    expect(nextOp("unknown")).toBeNull();
+    for (const arc of [CAMPAIGNS.tiberium, CAMPAIGNS.alert, CAMPAIGNS.generals]) {
+      expect(arc).toHaveLength(2);
+      expect(nextOp(arc[0]!.id)).toBe(arc[1]);
+      expect(nextOp(arc[1]!.id)).toBeNull();
+      for (const op of arc) {
+        expect(opUnlocked(c, op.id)).toBe(true);
+        const clear = applyResult(c, result(op.id, true, 7), 100);
+        expect(clear.s.op?.unlocked).toBeNull();
+        c = clear.career;
+        expect(c.ops[op.id]?.stars).toBe(7);
+      }
+    }
+    expect(opsCompleted(c, ALL_OPS)).toBe(6);
+    expect(opsCompleted(c)).toBe(0);
+    expect(opUnlocked(c, OPS[3]!.id)).toBe(false);
   });
 
   it("banks stars (best of all attempts), XP, and unlocks the next op", () => {

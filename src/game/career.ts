@@ -196,10 +196,14 @@ export interface OpRecord {
   wins: number;
 }
 
-/** Ops completed (any stars). */
-export const opsCompleted = (c: CareerData): number => OPS.filter((o) => (c.ops[o.id]?.stars ?? 0) & 1).length;
-/** Is this op open yet? The first three are; each completion opens one more. */
-export const opUnlocked = (c: CareerData, id: string): boolean => OPS.findIndex((o) => o.id === id) < opsUnlocked(opsCompleted(c));
+/** Only original campaign wins advance its unlocks. */
+export const opsCompleted = (c: CareerData, ops = OPS): number => ops.filter((o) => (c.ops[o.id]?.stars ?? 0) & 1).length;
+export function opUnlocked(c: CareerData, id: string): boolean {
+  const op = opById(id);
+  if (!op) return false;
+  const index = OPS.indexOf(op);
+  return index < 0 || index < opsUnlocked(opsCompleted(c));
+}
 
 export function emptyCareer(): CareerData {
   return {

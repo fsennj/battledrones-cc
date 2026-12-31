@@ -367,10 +367,142 @@ export const OPS: OpDef[] = [
   }
 ];
 
-export const opById = (id: string): OpDef | null => OPS.find((o) => o.id === id) ?? null;
-export const opIndex = (id: string): number => OPS.findIndex((o) => o.id === id);
-/** The op after this one (null at the end of the campaign). */
-export const nextOp = (id: string): OpDef | null => OPS[opIndex(id) + 1] ?? null;
+/** Each theatre has its own sequence. Only the original campaign uses progressive unlocks. */
+export const CAMPAIGNS = {
+  original: OPS,
+  tiberium: [
+    {
+      id: "greenline", title: "Greenline", icon: "💎", map: "riverlands-expanded",
+      tagline: "Ship 6,000 scrap before the valley closes",
+      brief: "Two harvesters have clearance to cross the quarantine line. Keep at least one of the original pair alive and ship 6,000 scrap in four minutes. Enemy aircraft are already crossing the river.",
+      tip: "Train extra harvesters at the HQ right away. Park the Flak Crawlers along their route.",
+      ai: { strategy: "airswarm", difficulty: "normal" }, scrap: 950,
+      setup(_w, o) {
+        o.removeUnits("blue", "harvester");
+        o.units("blue", "harvester", 2, 13, 97, "convoy");
+        o.units("blue", "flak-crawler", 2, 10, 91);
+        o.units("red", "wasp", 3, 53, 56);
+      },
+      goals: [
+        { type: "deliver", scrap: 6000 }, { type: "within", secs: 240 },
+        { type: "protect", tag: "convoy", min: 1, label: "Keep an original harvester", short: "Convoy" }
+      ],
+      stars: [
+        { type: "protect", tag: "convoy", min: 2, label: "Save both original harvesters", short: "Convoy" },
+        { type: "within", secs: 180 }
+      ]
+    },
+    {
+      id: "cinder-flight", title: "Cinder Flight", icon: "🔥", map: "ashlands",
+      tagline: "Knock out both airpads in the ash fields",
+      brief: "We traced the raiders to two airpads flanking the northeast HQ. The volcanic plume will ground our aircraft in three minutes. Destroy both pads before it hits. You have one squadron and no reserves.",
+      tip: "Lead with Raptors against the fighter screen. Focus the Hornets on the SAM site first.",
+      ai: { strategy: "airswarm", difficulty: "easy", tweak: DEFENSIVE },
+      rules: { playerBans: { units: ALL_UNITS, buildings: ALL_BUILDINGS }, playerIncome: 0, calldowns: false },
+      scrap: 0,
+      setup(_w, o) {
+        o.removeUnits("blue", "harvester");
+        o.units("blue", "hornet", 5, 11, 51);
+        o.units("blue", "raptor", 3, 12, 49);
+        o.building("red", "airpad", 51, 6);
+        o.building("red", "airpad", 59, 11);
+        o.building("red", "sam-site", 54, 10);
+        o.units("red", "raptor", 2, 52, 11);
+      },
+      goals: [{ type: "destroy", kind: "airpad", count: 2 }, { type: "within", secs: 180 }],
+      stars: [{ type: "maxLosses", n: 1, kind: "hornet" }, { type: "within", secs: 100 }]
+    }
+  ],
+  alert: [
+    {
+      id: "cold-relay", title: "Cold Relay", icon: "📡", map: "frostbite",
+      tagline: "Guard the relay until the upload finishes",
+      brief: "The Tech Lab north of our HQ is sending the enemy flight plan to the valley. Keep it online for three minutes. Red has tanks on the ice and a factory running at full speed.",
+      tip: "Cover the approaches with turrets. Your Fab Plant can build Lancers while the lab stands.",
+      ai: { strategy: "rush", difficulty: "normal", tweak: { assaultValue: 1700 } }, scrap: 1100,
+      setup(_w, o) {
+        o.building("blue", "fab-plant", 8, 39);
+        o.building("blue", "tech-lab", 4, 36, "relay");
+        o.building("red", "fab-plant", 37, 5);
+        o.units("red", "stinger", 3, 35, 10);
+      },
+      goals: [
+        { type: "survive", secs: 180 },
+        { type: "protect", tag: "relay", min: 1, label: "Keep the Tech Lab standing", short: "Relay" }
+      ],
+      stars: [{ type: "maxLosses", n: 0, buildings: true }, { type: "maxLosses", n: 5 }]
+    },
+    {
+      id: "whiteout", title: "Whiteout", icon: "❄️", map: "inn-bend-expanded",
+      tagline: "Break the eastern HQ before the pass freezes",
+      brief: "The relay caught a gap in enemy patrols over the Inn. Push east along the valley with your armour and air cover. Destroy the HQ in four minutes. The mountain pass has cut off our supply line.",
+      tip: "Keep the tanks together on the road and send the Hornets over the river to take out the turret.",
+      ai: { strategy: "balanced", difficulty: "normal", tweak: DEFENSIVE },
+      rules: { playerIncome: 0, calldowns: false }, scrap: 850,
+      setup(_w, o) {
+        o.removeUnits("blue", "harvester");
+        o.units("blue", "mastodon", 3, 15, 52);
+        o.units("blue", "stinger", 4, 16, 51);
+        o.units("blue", "hornet", 3, 12, 49);
+        o.building("red", "turret", 73, 35);
+        o.units("red", "stinger", 4, 70, 37);
+        o.units("red", "flak-crawler", 2, 73, 34);
+      },
+      goals: [{ type: "destroyHq" }, { type: "within", secs: 240 }],
+      stars: [{ type: "maxLosses", kind: "mastodon", n: 0 }, { type: "within", secs: 150 }]
+    }
+  ],
+  generals: [
+    {
+      id: "dust-watch", title: "Dust Watch", icon: "🏜️", map: "dune-sea-expanded",
+      tagline: "Hold the desert outpost through five waves",
+      brief: "A supply train is crossing the dunes behind us. Hold the outpost through five waves. A heavy column will lead the last push. Use the quiet between attacks to expand your perimeter.",
+      tip: "Check the next wave direction and rally units there. Leave room for anti-air fire near your HQ.",
+      ai: "survival", survival: { difficulty: "normal", firstWave: 35, interval: 35 }, scrap: 1250,
+      setup(_w, o) {
+        o.building("blue", "fab-plant", 12, 96);
+        o.units("blue", "harvester", 1, 11, 94);
+      },
+      goals: [{ type: "waves", count: 5 }],
+      stars: [{ type: "maxLosses", n: 1, buildings: true }, { type: "within", secs: 240 }]
+    },
+    {
+      id: "night-freight", title: "Night Freight", icon: "🚆", map: "iron-junction-expanded",
+      tagline: "Wreck the two factories at the rail junction",
+      brief: "The convoy made it. Its cargo gives us a head start on the two factories beside Red’s northeast HQ. Both sides can build at double speed. Knock out the factories within five minutes.",
+      tip: "Send your armour up the road now. Use the air wing to hit the factories while the tanks draw fire.",
+      ai: { strategy: "rush", difficulty: "normal" }, rules: { mutators: ["rapidfab"] }, scrap: 1200,
+      setup(_w, o) {
+        o.building("blue", "fab-plant", 17, 96);
+        o.units("blue", "mastodon", 3, 20, 91);
+        o.units("blue", "hornet", 4, 18, 90);
+        o.units("blue", "stinger", 5, 22, 89);
+        o.building("red", "fab-plant", 105, 30);
+        o.building("red", "fab-plant", 111, 35);
+        o.building("red", "turret", 108, 35);
+      },
+      goals: [{ type: "destroy", kind: "fab-plant", count: 2 }, { type: "within", secs: 300 }],
+      stars: [{ type: "maxLosses", n: 8 }, { type: "within", secs: 180 }]
+    }
+  ]
+} satisfies Record<string, OpDef[]>;
+
+export const ALL_OPS: OpDef[] = Object.values(CAMPAIGNS).flat();
+export const opById = (id: string): OpDef | null => ALL_OPS.find((o) => o.id === id) ?? null;
+export const opIndex = (id: string): number => ALL_OPS.findIndex((o) => o.id === id);
+export function chapterOf(op: OpDef) {
+  for (const world of Object.keys(CAMPAIGNS) as (keyof typeof CAMPAIGNS)[]) {
+    const ops: readonly OpDef[] = CAMPAIGNS[world];
+    const index = ops.findIndex(entry => entry.id === op.id);
+    if (index >= 0) return { world, number: index + 1, total: ops.length, next: ops[index + 1] ?? null };
+  }
+  throw new Error(`Unknown mission ${op.id}`);
+}
+
+export function nextOp(id: string): OpDef | null {
+  const op = opById(id);
+  return op ? chapterOf(op).next : null;
+}
 /** How many ops are open: the first three, plus one more per op completed. */
 export const OPS_OPEN_AT_START = 3;
 export const opsUnlocked = (completed: number): number => Math.min(OPS.length, OPS_OPEN_AT_START + completed);

@@ -6,7 +6,7 @@ import { MUTATORS, MUTATOR_IDS, bannedBy, rulesOf, toggleMutator, type MutatorId
 import type { BuildingKind, Faction, UnitKind, World } from "../sim/types";
 import { sfx } from "../game/audio";
 import { mapAssetBase } from "../game/assets";
-import { OPS, fmtClock } from "../sim/ops";
+import { ALL_OPS, fmtClock } from "../sim/ops";
 import {
   RANKS,
   STAR_LABELS,
@@ -299,8 +299,8 @@ export function showCareerSheet(host: HTMLElement, c: CareerData = loadCareer())
        <span><b>${totalStars}</b>/${PLAYABLE_MAPS.length * 9} stars</span>
        <span><b>🔥 ${currentStreak(c, day)}</b>daily streak${c.daily.bestStreak > 1 ? ` (best ${c.daily.bestStreak})` : ""}</span>
      </div>
-     <h3>Ops <small>${opsCompleted(c)}/${OPS.length} complete</small></h3>
-     <table class="cs-table">${OPS.map((o) => {
+     <h3>Ops <small>${opsCompleted(c, ALL_OPS)}/${ALL_OPS.length} complete</small></h3>
+     <table class="cs-table">${ALL_OPS.map((o) => {
        const r = c.ops[o.id];
        return `<tr><td>${o.icon} ${o.title}</td><td class="st${r?.stars ? " got" : ""}">${starsText(r?.stars ?? 0)}</td><td>${r?.bestSecs != null ? fmtClock(r.bestSecs) : "—"}</td></tr>`;
      }).join("")}</table>

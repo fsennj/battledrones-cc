@@ -16,6 +16,8 @@ import { restoreWorld } from "./restore";
 import { GestureRecognizer, isHoldRelease, strandedPointers, type GesturePointer } from "./gestures";
 import { announce } from "./announce";
 import { gameMode, matchOptions, unchartedMatch } from "./mode";
+import { graphicsQuality } from "./graphics";
+import { currentWorldTheme } from "./world-themes";
 import { music } from "./music";
 import { BattleMood } from "./score";
 import { voices, type VoiceHooks } from "./voices";
@@ -247,8 +249,8 @@ export class GameScene {
 
     // ---- the 3D view
     this.stage = new Stage(parent, dpr);
-    this.stage.setBiome(this.world.biome);
-    if (new URLSearchParams(location.search).get("graphics") === "hd") this.stage.setHD(true);
+    this.stage.setBiome(this.world.biome, currentWorldTheme());
+    this.stage.setQuality(graphicsQuality());
     this.terrain = new Terrain3D(this.world, PLAYER, art, { uncharted, chart: !feed && gameMode.mode === "skirmish" });
     this.stage.scene.add(this.terrain.group);
     installWorldProps(this.terrain.smallProps, this.world, this.terrain);

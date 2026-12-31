@@ -5,7 +5,7 @@ import { MatchRecorder } from "../src/game/recorder";
 import { createAiState, tickAi, type AiState } from "../src/sim/ai/commander";
 import { worldHash } from "../src/sim/checksum";
 import { createMapWorld, type MatchOptions } from "../src/sim/maps";
-import { OPS, opAiState, opById } from "../src/sim/ops";
+import { ALL_OPS, opAiState, opById } from "../src/sim/ops";
 import { allowedOpener, pickAiOpener } from "../src/sim/openers";
 import { step } from "../src/sim/sim";
 import type { Faction } from "../src/sim/types";
@@ -81,7 +81,7 @@ describe("a match played here, as a battle record (Copy replay JSON)", () => {
     replaysExactly(m);
   });
 
-  for (const op of OPS)
+  for (const op of ALL_OPS)
     it(`op ${op.id}: its own setup and enemy`, () => {
       const def = opById(op.id)!;
       const m = play(def.map, { seed: 5, op: op.id }, 900, { blue: createAiState(undefined, "normal", 4), red: opAiState(def, 6) });

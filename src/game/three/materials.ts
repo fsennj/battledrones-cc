@@ -252,6 +252,13 @@ function paintGrain(): THREE.DataTexture {
 }
 const grain = paintGrain();
 
+/** Reflection colours follow the same sky and terrain as the stage's hemisphere light. */
+export const reflections = {
+  uSkyLight: { value: new THREE.Color() },
+  uGroundLight: { value: new THREE.Color() },
+  uReflection: { value: 0 }
+};
+
 function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = false, finish?: "timber" | "stone" | "salvage"): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({
     vertexColors: true,
@@ -265,6 +272,7 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
   // (alpha to coverage: with MSAA the canopy fades in steps with no sorting; without, it's cut at half)
   m.alphaToCoverage = canopy;
   const uniforms = {
+    ...reflections,
     uTint: { value: new THREE.Color(v.tint) },
     uFlash: { value: v.flash },
     uFlashColor: { value: new THREE.Color(v.flashColor) },
@@ -301,6 +309,8 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
           uniform vec3 uTint; uniform float uFlash; uniform vec3 uFlashColor; uniform float uGlowK; uniform float uBleach;
           uniform float uFlashLit; uniform float uDesat; uniform float uSheen; uniform vec3 uSheenColor;
           uniform float uSurfaceFinish;
+          uniform vec3 uSkyLight, uGroundLight;
+          uniform float uReflection;
           uniform float uEnamel;`
         )
         // lamps light themselves: less lit diffuse, more emission, so they stay saturated under tone mapping
@@ -360,6 +370,16 @@ function modelMaterial(v: VariantSpec, elite: boolean, canopy = false, clear = f
               + glazing * (0.055 + 0.32 * horizon + 0.12 * max(sky, 0.0)));
             diffuseColor.rgb *= 1.0 + enamel * 0.35;
             totalEmissiveRadiance += glowBase * (enamel * 0.14 + vGlow * uGlowK * 0.45);
+            if (uReflection > 0.0) {
+              // The reflected horizon rolls over glass and fittings as the camera turns.
+              vec3 ray = reflect(-normalize(vViewPosition), normal);
+              float elevation = dot(ray, viewMatrix[1].xyz);
+              float blur = 0.04 + roughnessFactor * 0.25;
+              vec3 light = mix(uGroundLight * 0.45, uSkyLight, smoothstep(-blur, blur, elevation));
+              float fresnel = 0.09 + 0.91 * pow(clamp(rim, 0.0, 1.0), 4.0);
+              float gloss = 0.42 * steel + 0.12 * enamel + 1.1 * glazing;
+              totalEmissiveRadiance += light * gloss * fresnel * uReflection;
+            }
           }
           diffuseColor.rgb = mix( diffuseColor.rgb, uFlashColor, uFlash * uBleach );
           if ( uSheen > 0.0 ) {

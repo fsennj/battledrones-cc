@@ -1,16 +1,45 @@
 # battledrones-cc — a Command & Conquer look for Battle Drones
 
 > **Battle Drones was created by [Simon Willison](https://github.com/simonw) ([simonw/battledrones](https://github.com/simonw/battledrones), Apache-2.0).**
-> The game, its simulation, balance, art, multiplayer and replays are his work. This repository
-> only adds a visual layer on top of his `v14`. To play or contribute to the original game, go to
-> his repository.
+> The original game, simulation, balance, art, multiplayer and replays are his work. This branch adds a visual layer, a world picker and six original Battle Drones missions.
 
-Six rendering commits on top of [simonw/battledrones](https://github.com/simonw/battledrones) `v14`
+The original visual fork began with six rendering commits on top of [simonw/battledrones](https://github.com/simonw/battledrones) `v14`
 (`ca4f13b`, the tip of upstream `main`). Camera, light, ground, HUD chrome and one selection detail.
-The simulation, the balance, the network protocol and replay determinism are untouched, and the
-game's own replay check is the proof: on this tree it still ends on the same world hash as stock v14.
+The measurements below describe that earlier revision. This branch extends the mission catalog in `src/sim/ops.ts`, which changes the simulation build hash. Use the same build on both sides for multiplayer.
 
 Before/after renders and the numbers measured from them: [`cc-look/`](cc-look/).
+
+## World and theme
+
+Choose **Original**, **Tiberium**, **Red Alert** or **Generals** on the main menu. Open **Maps**, pick a battlefield, then press **Play**. Each world lists its suggested fields first. Skirmish offers all 18 built-in maps. Last Stand shows supported maps only. Picking a map from Missions returns you to Skirmish.
+
+**Match the map** uses the preset shown for each battlefield. Pick a specific theme in the dropdown to override it. **Keep current map** changes just the look, including on generated maps. To restore standard lighting, choose **Original** and **Keep current map**. Close the picker or press Escape to discard changes.
+
+On the [3D models page](models.html), **Game world & theme** changes the viewer lighting and the theme used in the next match. It keeps the selected map.
+
+The 30 choices are Battle Drones visual presets. The 17 PC entries follow the [Ultimate Collection](https://store.steampowered.com/bundle/39394/). The other 13 draw on [spin-offs and mobile variants](https://cncnz.com/games/), [Retaliation](https://cnc-comm.com/red-alert/retaliation), [both remasters](https://store.steampowered.com/app/1213210/), [Legions](https://www.levelinfinite.com/news/level-infinite-reaches-agreement-with-ea-for-all-new-command-conquer-legions/) and [Aurora](https://aurora.refracted.au/). The picker groups the iOS editions together and labels Legions and the 2013 project as concepts.
+
+| World | PC games and expansions | Extra presets | Total |
+|---|---:|---:|---:|
+| Tiberium | 8 | 7 | 15 |
+| Red Alert | 7 | 5 | 12 |
+| Generals | 2 | 1 | 3 |
+
+Presets use existing Battle Drones maps and art, with original palettes for the sky, sun, haze, shroud and control panel. Selection is local to this browser. Presets leave faction colors, game rules, network messages and replay records unchanged. They include no C&C assets, music or campaigns. The [catalog](src/game/world-themes.ts) pairs each preset with a battlefield.
+
+## Missions and graphics
+
+Open **Missions** from the main menu or any world. Switch worlds at the top of the picker. Each mission has a fixed map, an objective and two bonus stars. Select a briefing, then **Start mission**. Tap the objective in battle to see live progress. After a win, **Next** stays in the same campaign.
+
+| World | First mission | Second mission |
+|---|---|---|
+| Tiberium | Greenline · Protect the harvesters | Cinder Flight · Raid two airpads |
+| Red Alert | Cold Relay · Defend the Tech Lab | Whiteout · Strike across the Inn |
+| Generals | Dust Watch · Survive five waves | Night Freight · Hit the factories |
+
+These six missions are open immediately. The eight Original missions retain their own unlock order. Only wins in Original advance that campaign. The career screen records stars and best times across all 14 missions. A link such as `?mission=cold-relay&graphics=ultra` opens a briefing once and respects unlocks.
+
+Choose **Auto**, **HD** or **Ultra** on the main menu or while paused. The browser remembers the setting. Auto responds fastest to frame rate changes. HD supersamples standard displays. Ultra targets up to twice the resolution in each direction within a 4K pixel budget. It adds sky reflections on glass and metal, finer shadows on desktop GPUs, and drifting weather. Reduced motion turns the weather off. Phones have smaller budgets, software WebGL disables cast shadows, and sustained slow rendering reduces detail until performance recovers.
 
 ## The six commits
 
@@ -321,7 +350,7 @@ every order, note and radio line, in the [battle record viewer](https://simonw.g
   base), Robot Love 💘 (two enemy Goliaths that meet fall in love, and
   the battle ends in a draw) and Goliath Armada 🚁 (each side starts with
   nothing but four Goliaths in the air, two Condors carrying each).
-- **Ops**: a campaign of eight short missions with a twist and three stars
+- **Original campaign** includes eight short missions with a twist and three stars
   each — hold the Riverlands bridge against a Rush, deliver 10,000 scrap under
   Air Swarm raids, decapitate a base with a fixed strike group, win on a
   frozen 3,000-scrap budget, raid with aircraft only, survive Ironclad on Hard,
@@ -343,14 +372,14 @@ every order, note and radio line, in the [battle record viewer](https://simonw.g
   In v2.5, open `models.html#buildings` or `models.html#units` to compare
   the original portraits against the new ones. The HD link opens
   `?map=archipelago&graphics=hd`. Pause and select **Graphics** to switch
-  between adaptive rendering and HD. The opening camera fits the starting
+  between Auto, HD and Ultra. The opening camera fits the starting
   force inside the HUD, and the wheel zooms towards the pointer.
   **Map** (0) frames the whole field, **Base** (Home) returns to headquarters
   and **Detail** (Z) inspects a selected friendly building or the view centre.
   The catalogue and random map picker feature Coral Basin, Meadow Rings
   and Amber Gorge, three reproducible 108×108 skirmish seeds.
   Built-in and random maps share the same biome textures for ground, gravel,
-  roads and water, ice or lava. Both graphics modes use the current 3D models.
+  roads and water, ice or lava. All graphics modes use the current 3D models.
   In a charted local skirmish, distant terrain remains visible in muted
   colours while enemy positions still require scouting. Uncharted matches
   keep the full shroud. At strategic zoom the renderer switches to simpler

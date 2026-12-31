@@ -1,10 +1,13 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { Biome } from "../../sim/types";
+import { themeSunScale, type WorldTheme } from "../world-themes";
+import { graphicsLimits, type Quality } from "../graphics";
+import { Weather } from "./weather";
 import { CameraRig } from "./camera";
 import { GroundGfx } from "./ground-gfx";
 import { SquadRig } from "./infantry";
-import { discMat, glowMat, modelMat, setFogLook, type FogLook } from "./materials";
+import { discMat, glowMat, modelMat, reflections, setFogLook, type FogLook } from "./materials";
 import { ScreenLayer } from "./screen";
 import { POST, PostFx, setPostGrade } from "./post";
 
@@ -85,6 +88,25 @@ const LOOKS: Record<Biome, Look> = {
     fog: { shroud: 0x061a20, wisp: 0x15363c, memory: [0.84, 1.0, 1.1], cloud: [1, 0.93, 0.8] }
   }
 };
+
+/** Keep terrain reflectivity and visibility rules local to the biome. */
+export function battlefieldLook(biome: Biome, theme?: WorldTheme): Look {
+  const base = LOOKS[biome];
+  if (!theme) return base;
+  const { sky, sun, haze, stars } = theme;
+  const tint = (color: number, strength: number) =>
+    new THREE.Color(color).lerp(new THREE.Color(haze), strength).getHex();
+  return {
+    ...base, sky, sun, haze, stars,
+    ground: tint(base.ground, 0.32),
+    sunI: base.sunI * themeSunScale(theme),
+    sunGlow: tint(sun, 0.54),
+    bg: tint(base.bg, 0.06),
+    cloud: tint(base.cloud, 0.38),
+    grade: [tint(base.grade[0], 0.4), tint(base.grade[1], 0.26), tint(sun, 0.35)],
+    fog: { ...base.fog, shroud: tint(base.fog.shroud, 0.09), wisp: tint(base.fog.wisp, 0.4) }
+  };
+}
 
 /**
  * The sky's horizon colours, in display space, shared by reference with the terrain's
@@ -414,10 +436,7 @@ export const SUN_DIR = new THREE.Vector3(-0.85, 0.69, -0.54).normalize();
  */
 export const GAME_TONE = { mapping: THREE.ACESFilmicToneMapping, exposure: 1.05 };
 
-/** Supersample standard displays, with a 4K pixel budget for high-density screens. */
-export function hdPixelRatio(width: number, height: number, dpr: number): number {
-  return Math.min(2, Math.max(1.5, dpr), Math.sqrt((3840 * 2160) / (width * height)));
-}
+export { hdPixelRatio } from "../graphics";
 
 export class Stage {
   readonly renderer: THREE.WebGLRenderer;
@@ -427,6 +446,12 @@ export class Stage {
   readonly sun: THREE.DirectionalLight;
   readonly hemi: THREE.HemisphereLight;
   readonly sky = new Sky();
+  private readonly weather = new Weather();
+  private readonly coarse = matchMedia("(pointer: coarse)").matches;
+  private readonly maxSize: number;
+  private targetRatio = 1;
+  private mode: Quality = "auto";
+  private recoveredShadows = false;
   /** The land's distance haze: the far ground dissolves into the sky's own band. */
   private haze = new THREE.FogExp2(0x000000, 0.002);
   private biomeHaze = this.haze.density;
@@ -439,7 +464,7 @@ export class Stage {
   private pen = 1.7;
   /** Adaptive resolution: the 3D view's current pixel ratio and the controller's state. */
   private ratio: number;
-  private autoSettings?: { ratio: number; shadows: boolean; size: number; sky: boolean };
+  private autoSettings?: { ratio: number | undefined; shadows: boolean; size: number; sky: boolean };
   private ema = 16;
   private slowFor = 0;
   private slowFrames = 0;
@@ -450,8 +475,12 @@ export class Stage {
 
   constructor(private parent: HTMLElement, public dpr: number) {
     const r = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", alpha: false });
-    this.ratio = dpr;
-    r.setPixelRatio(dpr);
+    const gl = r.getContext();
+    this.maxSize = Math.min(r.capabilities.maxTextureSize, gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
+    this.software = isSoftwareGl(r);
+    const limits = this.limits();
+    this.ratio = this.targetRatio = limits.ratio;
+    r.setPixelRatio(this.ratio);
     r.outputColorSpace = THREE.SRGBColorSpace;
     // Filmic: highlights roll off into white instead of clipping, shadows keep a little colour,
     // and the whole frame gains the contrast the old near-neutral curve had none of.
@@ -468,7 +497,7 @@ export class Stage {
     parent.appendChild(r.domElement);
     this.renderer = r;
     this.scene.fog = this.haze;
-    this.scene.add(this.sky.group);
+    this.scene.add(this.sky.group, this.weather.field);
 
     // The grade rides over the 3D view, under the 2D overlay's labels; it costs one composited
     // layer, no shader and no frame work. (?post=1 grades in OutputPass itself, see post.ts.)
@@ -485,8 +514,7 @@ export class Stage {
     const sun = new THREE.DirectionalLight(0xffffff, 2.3);
     sun.castShadow = true;
     // phones get a lighter shadow map; desktops a crisper one
-    const coarse = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
-    const size = coarse ? 1024 : 2048;
+    const size = limits.shadowSize;
     sun.shadow.mapSize.set(size, size);
     // soft edges, for free: the kernel's spread in texels of the shadow map (setBiome sets the
     // biome's own value; the ladder's 1024 map gets proportionally fewer texels for the same
@@ -508,10 +536,7 @@ export class Stage {
     this.scene.environmentIntensity = LOOKS.temperate.reflection;
     pmrem.dispose();
 
-    this.software = isSoftwareGl(r);
     if (this.software) {
-      this.ratio = Math.min(1, dpr);
-      r.setPixelRatio(this.ratio);
       r.shadowMap.enabled = false;
       sun.castShadow = false;
       this.sky.detail(false);
@@ -540,11 +565,13 @@ export class Stage {
     this.scene.background = new THREE.Color(color);
   }
 
-  setBiome(b: Biome): void {
-    const l = LOOKS[b];
+  setBiome(b: Biome, theme?: WorldTheme): void {
+    const l = battlefieldLook(b, theme);
     this.scene.background = new THREE.Color(l.bg);
     this.hemi.color.setHex(l.sky);
     this.hemi.groundColor.setHex(l.ground);
+    reflections.uSkyLight.value.setHex(l.sky);
+    reflections.uGroundLight.value.setHex(l.ground);
     this.hemi.intensity = l.hemi;
     this.sun.color.setHex(l.sun);
     this.sun.intensity = l.sunI;
@@ -556,6 +583,7 @@ export class Stage {
     this.haze.color.setHex(l.haze);
     this.biomeHaze = l.hazeK;
     this.sky.look(l);
+    this.weather.look(b, theme);
     setPostGrade(l.haze);
     if (!POST) {
       const [top, bottom, sunward] = l.grade;
@@ -567,13 +595,19 @@ export class Stage {
     setFogLook(l.fog);
   }
 
+  private limits() {
+    return graphicsLimits(this.mode, this.parent.clientWidth || window.innerWidth,
+      this.parent.clientHeight || window.innerHeight, this.dpr, this.software, this.coarse, this.maxSize);
+  }
+
   resize(): void {
     const w = this.parent.clientWidth || window.innerWidth;
     const h = this.parent.clientHeight || window.innerHeight;
-    if (this.hd) {
-      this.ratio = hdPixelRatio(w, h, this.dpr);
-      if (this.renderer.getPixelRatio() !== this.ratio) this.renderer.setPixelRatio(this.ratio);
-    }
+    this.dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    const atTarget = this.ratio >= this.targetRatio;
+    this.targetRatio = this.limits().ratio;
+    this.ratio = atTarget ? this.targetRatio : Math.min(this.ratio, this.targetRatio);
+    if (this.renderer.getPixelRatio() !== this.ratio) this.renderer.setPixelRatio(this.ratio);
     this.renderer.setSize(w, h, false);
     this.post?.setSize(w, h, this.ratio);
     this.rig.setViewport(w, h);
@@ -598,30 +632,32 @@ export class Stage {
     for (const p of this.renderer.info.programs ?? []) p.getUniforms();
   }
 
-  get hd(): boolean {
-    return this.autoSettings !== undefined;
+  get quality(): Quality {
+    return this.mode;
   }
 
-  /** Local to this match. Switching back resumes the adaptive settings that were in use. */
-  setHD(enabled: boolean): void {
-    if (enabled === this.hd) return;
-    const saved = this.autoSettings;
-    if (saved) {
-      this.autoSettings = undefined;
-      this.setShadowSize(saved.size);
-      this.setShadows(saved.shadows);
-      this.sky.detail(saved.sky);
-      this.setRatio(saved.ratio);
-    } else {
+  /** Preserve the adaptive state through HD ↔ Ultra switches. */
+  setQuality(quality: Quality): void {
+    if (this.mode === quality) return;
+    if (this.mode === "auto") {
       this.autoSettings = {
-        ratio: this.ratio, shadows: this.renderer.shadowMap.enabled,
+        ratio: this.ratio < this.targetRatio ? this.ratio : undefined, shadows: this.renderer.shadowMap.enabled,
         size: this.sun.shadow.mapSize.x, sky: this.sky.detailed
       };
-      this.setShadowSize(2048);
-      this.setShadows(true);
-      this.sky.detail(true);
-      this.resize();
     }
+    this.mode = quality;
+    this.recoveredShadows = false;
+    reflections.uReflection.value = quality === "ultra" ? 1 : 0;
+    const limits = this.limits();
+    const saved = quality === "auto" ? this.autoSettings : undefined;
+    this.targetRatio = limits.ratio;
+    this.ratio = Math.min(this.targetRatio, saved?.ratio ?? limits.ratio);
+    this.setShadowSize(saved?.size ?? limits.shadowSize);
+    this.setShadows(saved?.shadows ?? limits.shadows);
+    this.applyPenumbra();
+    this.sky.detail(saved?.sky ?? limits.sky);
+    this.resize();
+    this.ema = 16;
     this.slowFor = this.slowFrames = this.fastFor = 0;
     this.settle = 1500;
   }
@@ -634,35 +670,45 @@ export class Stage {
    * the resolution creeps back up. The HUD and overlay stay crisp.
    */
   adapt(frameMs: number): void {
-    if (this.hd) return;
-    const ms = Math.min(1500, Math.max(1, frameMs));
+    // Bound a hitch's influence. A single shader compile must not demote the scene.
+    const ms = Math.min(250, Math.max(1, frameMs));
     this.ema += (ms - this.ema) * 0.2;
     this.settle = Math.max(0, this.settle - ms);
     if (this.settle > 0) return;
-    const slow = this.ema > 42;
+    const slow = this.ema > 42 && ms > 33;
     this.slowFor = slow ? this.slowFor + ms : 0;
     this.slowFrames = slow ? this.slowFrames + 1 : 0;
     this.fastFor = this.ema < 22 ? this.fastFor + ms : 0;
     // (a crawl acts within a few frames; a mild slump only once it has lasted)
-    if (this.slowFor > 1200 || (this.ema > 150 && this.slowFrames >= 3)) {
+    const adaptive = this.mode === "auto" || this.software;
+    if (this.slowFor > (adaptive ? 1200 : 5000) || (adaptive && this.ema > 150 && this.slowFrames >= 3)) {
       this.slowFor = 0;
       this.slowFrames = 0;
       this.degrade();
       this.settle = Math.min(1500, this.ema * 2);
-    } else if (this.fastFor > 6000 && this.ratio < this.dpr) {
+    } else if (this.fastFor > 6000) {
       this.fastFor = 0;
-      this.setRatio(Math.min(this.dpr, this.ratio * 1.2));
+      const limits = this.limits();
+      if (this.ratio < Math.min(1, this.targetRatio)) {
+        this.setRatio(Math.min(1, this.targetRatio, this.ratio * 1.2));
+      } else if (limits.shadows && !this.renderer.shadowMap.enabled && !this.recoveredShadows) {
+        this.setShadows(true);
+        this.recoveredShadows = true;
+      } else if (this.renderer.shadowMap.enabled && this.sun.shadow.mapSize.x < limits.shadowSize) {
+        this.setShadowSize(this.sun.shadow.mapSize.x * 2);
+      } else if (limits.sky && !this.sky.detailed) this.sky.detail(true);
+      else if (this.ratio < this.targetRatio) this.setRatio(Math.min(this.targetRatio, this.ratio * 1.2));
+      else return;
       this.settle = 3000;
     }
   }
 
   /**
-   * The shadow's softness. `pen` is the penumbra in texels of a 2048 map; three scales the kernel
-   * by 1/mapSize in the shader, so world softness is constant when `radius` moves with mapSize
-   * (radius is a uniform — no recompile).
+   * Scale the penumbra with the shadow map up to HD. Keep the five PCF taps closer
+   * together at 4096 for sharper edges without widely spaced samples.
    */
   private applyPenumbra(): void {
-    this.sun.shadow.radius = this.pen * (this.sun.shadow.mapSize.x / 2048);
+    this.sun.shadow.radius = Math.min(2.8, this.pen * (this.sun.shadow.mapSize.x / 2048));
   }
 
   /** One step cheaper, in order of what costs most for the least loss: pixels above 1× (and the sky's stars), the shadow map, shadows, then pixels again. */
@@ -672,15 +718,15 @@ export class Stage {
     if (this.ratio > 1.01) {
       this.setRatio(Math.max(1, this.ratio * k));
       if (this.ratio <= 1.01) this.sky.detail(false); // at 1× the sky's noise is pure fill cost
-    } else if (this.renderer.shadowMap.enabled && shadow.mapSize.x > 1024) {
-      this.setShadowSize(1024);
+    } else if (this.sky.detailed) this.sky.detail(false);
+    else if (this.renderer.shadowMap.enabled && shadow.mapSize.x > 1024) {
+      this.setShadowSize(shadow.mapSize.x / 2);
     } else if (this.renderer.shadowMap.enabled) this.setShadows(false);
     else if (this.ratio > 0.5) this.setRatio(Math.max(0.5, this.ratio * k));
   }
 
   private setRatio(r: number): void {
     this.ratio = r;
-    this.renderer.setPixelRatio(r);
     this.resize();
     this.ema = 30;
   }
@@ -741,7 +787,9 @@ export class Stage {
     this.fitShadow();
     // the sky is a set of directions, not a place: keep its dome on the camera
     this.sky.placeAt(this.rig.camera.position);
-    this.sky.time(performance.now() * 0.001);
+    const time = performance.now() * 0.001;
+    this.sky.time(time);
+    this.weather.update(this.mode === "ultra" && this.sky.group.visible && this.ratio >= 0.9, this.rig, this.ratio, time);
     if (this.post) this.post.render();
     else this.renderer.render(this.scene, this.rig.camera);
   }
@@ -758,7 +806,10 @@ export class Stage {
   }
 
   destroy(): void {
+    reflections.uReflection.value = 0;
+    this.weather.dispose();
     this.sky.dispose();
+    this.sun.shadow.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
     this.screen.destroy();

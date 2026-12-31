@@ -1,5 +1,6 @@
 import {additionalCountries} from "./catalog/ausbau";
 import { installPreview } from "./catalog/preview";
+import { THEMES, WORLDS, currentWorldTheme, selectWorldTheme, themeSunScale, watchWorldTheme } from "./game/world-themes";
 declare const __UPGRADED_MODELS__: string[];
 // The catalogue can be mounted in front of a versioned game build.
 const catalogueRoot = document.documentElement.dataset.gameRoot ?? "./";
@@ -714,6 +715,30 @@ function padTextures(): [THREE.CanvasTexture, THREE.CanvasTexture] {
   return [grid, new THREE.CanvasTexture(a)];
 }
 installCatalogLanguage();
+const modelTheme = document.querySelector<HTMLSelectElement>("#model-theme")!;
+for (const [id, world] of Object.entries(WORLDS)) {
+  const group = document.createElement("optgroup");
+  group.label = world.name;
+  for (const theme of THEMES.filter(t => t.world === id)) {
+    group.append(new Option(theme.title, theme.id));
+  }
+  modelTheme.append(group);
+}
+function lightModels(): void {
+  const theme = currentWorldTheme();
+  modelTheme.value = theme?.id ?? "";
+  hemi.color.setHex(theme?.sky ?? 0xc6d8ff);
+  sun.color.setHex(theme?.sun ?? 0xffeed0);
+  sun.intensity = 4.05 * (theme ? themeSunScale(theme) : 1);
+  if (theme) document.body.style.setProperty("--viewer-haze", "#" + theme.haze.toString(16).padStart(6, "0"));
+  else document.body.style.removeProperty("--viewer-haze");
+}
+modelTheme.addEventListener("change", () => {
+  selectWorldTheme(modelTheme.value);
+  lightModels();
+});
+watchWorldTheme(lightModels);
+lightModels();
 const [GRID, FADE] = padTextures();
 
 const dpr = Math.min(2, Math.max(matchMedia("(pointer: coarse)").matches ? 1 : 1.5, window.devicePixelRatio || 1));

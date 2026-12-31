@@ -1,3 +1,4 @@
+import { mountGraphics } from "./ui/graphics";
 import { DIFFICULTY, type Difficulty } from "./sim/ai/commander";
 import { PLAYABLE_MAPS, isKnownMapId, mapById, mapPickerName } from "./sim/maps";
 import { BIOMES, RANDOM_MAP_SIZE, RANDOM_PREFIX, isRandomMapId, parseRandomMapId, randomMapId, rollRandomMapId, seedCode, seedFromText } from "./sim/mapgen";
@@ -13,7 +14,7 @@ import { loadBest } from "./game/survival";
 import { HELP_HTML } from "./ui/hud";
 import { mountMenuCareer, openSheet, starsText } from "./ui/career";
 import { dailyOp, today, type DailyOp } from "./game/daily";
-import { opById, type OpDef } from "./sim/ops";
+import { chapterOf, opById, type OpDef } from "./sim/ops";
 import type { MutatorId } from "./sim/rules";
 import { mountMenuOps } from "./ui/ops";
 import { fullscreen, resetAudioSession } from "./ui/fullscreen";
@@ -22,6 +23,8 @@ import { scrollCue } from "./ui/hscroll";
 import { showReplayPicker } from "./ui/replay-picker";
 import { openMapPreview } from "./ui/map-preview";
 import { decorateMenu } from "./ui/menu-art";
+import { applyWorldPalette, mountWorldButtons } from "./ui/world-picker";
+import { currentWorldTheme, selectWorldTheme, watchWorldTheme, THEMES, WORLDS } from "./game/world-themes";
 // (types only: the sound duel's code is a lazily loaded chunk, reached through loadDuel() alone)
 import type * as DuelLobby from "./versus/lobby";
 import type { VersusFeed } from "./versus/feed";
@@ -179,6 +182,7 @@ async function startGame(feed?: MatchFeed): Promise<void> {
     // /?side=red applies to solo skirmish. A feed brings its own side.
     const asRed = new URLSearchParams(location.search).get("side") === "red";
     if (asRed && !feed && gameMode.mode === "skirmish" && !gameMode.spectator && !gameMode.daily && !gameMode.op) setLocalSide("red");
+    applyWorldPalette(currentWorldTheme());
     const scene = new GameScene(game, dpr(), art, feed);
     window.addEventListener("resize", () => scene.resize());
     window.addEventListener("orientationchange", () => setTimeout(() => scene.resize(), 200));
@@ -270,7 +274,7 @@ function idFromSeedText(text: string, biome: Biome): string {
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
 
-function showMenu(linkedMap?: string | null): void {
+function showMenu(linkedMap?: string | null, linkedMission?: OpDef | null): void {
   loadSettings();
   // "Rematch" from an end screen: what to skip straight into (read below)
   let token: string | null = null;
@@ -317,6 +321,7 @@ function showMenu(linkedMap?: string | null): void {
   const alpine = ["woergl-sidings-expanded", "inn-bend-expanded"].map((id) => mapById(id));
   menu.innerHTML = `
     <div class="keyart" aria-hidden="true"></div>
+    <div id="menu-graphics"></div>
     <button class="round menu-mute" id="menu-mute">Sound <span aria-hidden="true"></span></button>
     <div class="menu-shell">
       <header class="menu-brand">
@@ -329,6 +334,7 @@ function showMenu(linkedMap?: string | null): void {
           <h2 id="menu-heading"></h2>
           <p id="menu-selection" class="menu-selection"></p>
         </div>
+        <section id="world-picker" aria-label="World selection"></section>
         <section class="field-brief" aria-label="Battlefield briefing" hidden>
           <button id="survey">
             <img alt="" draggable="false" />
@@ -349,6 +355,7 @@ function showMenu(linkedMap?: string | null): void {
         </section>
         <button class="cta big" id="play">Play</button>
         <div class="menu-links">
+          <button type="button" id="missions" aria-haspopup="dialog">Missions</button>
           <button type="button" id="match-settings-toggle" aria-controls="match-settings" aria-expanded="false">Change match</button>
           <button type="button" id="more-options-toggle" aria-controls="more-options" aria-expanded="false">More options</button>
         </div>
@@ -356,7 +363,7 @@ function showMenu(linkedMap?: string | null): void {
           <div class="seg modes" id="gmode" role="group" aria-label="Game mode">
             <button data-m="skirmish">Skirmish</button>
             <button data-m="survival">Last Stand</button>
-            <button data-m="ops">Ops</button>
+            <button data-m="ops">Missions</button>
           </div>
           <p class="lsbest" id="lsbest" hidden></p>
           <h3 class="menu-label" id="menu-field-label">Battlefield</h3>
@@ -452,15 +459,20 @@ function showMenu(linkedMap?: string | null): void {
   // Document-relative URLs keep the cover artwork working in versioned builds.
   const art = menu.querySelector<HTMLElement>(".keyart")!;
   const showCover = (mapId: string) => {
-    const cover = mapId === "dune-sea" || mapId === "dune-sea-expanded" ? "dune-sea" : "river-valley";
-    if (menu.dataset.cover === cover) return;
-    menu.dataset.cover = cover;
-    art.style.backgroundImage = `url(assets/ui/covers/${cover}.webp)`;
+    const theme = currentWorldTheme();
+    showWorld(theme);
+    const desert = mapId === "dune-sea" || mapId === "dune-sea-expanded";
+    const cover = theme ? WORLDS[theme.world].art : desert ? "covers/dune-sea" : "covers/river-valley";
+    if (art.dataset.path === cover) return;
+    art.dataset.path = cover;
+    menu.dataset.cover = cover.split("/").pop()!;
+    art.style.backgroundImage = `url(assets/ui/${cover}.webp)`;
   };
 
   // menu music: a gentle take on the selected map's theme, from the first touch
   const biomeOf = (id: string) => mapById(id).biome;
   if (!duelRematch) sfx.unlockOnGesture();
+  mountGraphics(menu.querySelector<HTMLElement>("#menu-graphics")!);
   const muteBtn = menu.querySelector<HTMLButtonElement>("#menu-mute")!;
   const muteState = muteBtn.querySelector("span")!;
   const syncMute = () => {
@@ -519,6 +531,8 @@ function showMenu(linkedMap?: string | null): void {
     start: (op) => void begin(false, () => startOp(op)),
     selectedId: () => gameMode.opId,
     select: (id) => {
+      const op = opById(id);
+      if (op) pairMission(op);
       gameMode.opId = id;
       saveSettings();
       sync(); // the Play button names the picked op
@@ -528,6 +542,34 @@ function showMenu(linkedMap?: string | null): void {
   const offered = (id: string) => gameMode.mode !== "survival" || mapById(id).lastStand !== false;
   /** The map the menu shows and Play starts: the pick, or the first one offered in this mode. */
   const shownMap = () => (offered(gameMode.mapId) ? gameMode.mapId : PLAYABLE_MAPS.find((x) => offered(x.id))!.id);
+  function briefMission(op: OpDef, themeId: string): void {
+    if (ops.locked(op)) return;
+    selectWorldTheme(themeId);
+    gameMode.mode = "ops";
+    gameMode.opId = op.id;
+    saveSettings();
+    showSection(null);
+    sync();
+    ops.openBrief(op);
+  }
+  const showWorld = mountWorldButtons(menu.querySelector<HTMLElement>("#world-picker")!, menu.querySelector<HTMLButtonElement>("#missions")!, () => ({
+    maps: PLAYABLE_MAPS.filter(m => offered(m.id)),
+    currentMap: gameMode.mode === "ops" ? ops.selected().map : shownMap(),
+    inMission: gameMode.mode === "ops",
+    ops,
+    brief: briefMission,
+    apply: (themeId, mapId) => {
+      selectWorldTheme(themeId);
+      if (mapId) {
+        if (gameMode.mode === "ops") gameMode.mode = "skirmish";
+        gameMode.mapId = mapId;
+        saveSettings();
+        showSection(null);
+      }
+      sync();
+      if (mapId) play.scrollIntoView({ block: "nearest" });
+    }
+  }));
   let menuBiome: string | null = null;
   // the map and Ops rows scroll sideways on phones: fade + chevrons say so
   const mapRow = scrollCue(menu.querySelector<HTMLElement>("#maps")!);
@@ -667,7 +709,7 @@ function showMenu(linkedMap?: string | null): void {
     const sel = ops.selected();
     showCover(opsMode ? sel.map : shown);
     const locked = opsMode && ops.locked(sel);
-    menu.querySelector("#menu-heading")!.textContent = opsMode ? "Ops" : survival ? "Last Stand" : "Skirmish";
+    menu.querySelector("#menu-heading")!.textContent = opsMode ? "Missions" : survival ? "Last Stand" : "Skirmish";
     const mapLabel = blind ? "Uncharted" : m.name;
     const rules = gameMode.mode === "skirmish" && activeMutators().length > 0 ? " · Mutators on" : "";
     // Never paint a hidden seed, including after switching away from a known field.
@@ -697,6 +739,7 @@ function showMenu(linkedMap?: string | null): void {
     menu.querySelector("#play-spectate")!.textContent = survival ? "Watch AI defend" : "Watch AI vs AI";
   };
   sync();
+  const offWorldTheme = watchWorldTheme(sync);
   const showSection = (section: HTMLElement | null) => {
     matchSettings.hidden = section !== matchSettings;
     moreOptions.hidden = section !== moreOptions;
@@ -864,6 +907,7 @@ function showMenu(linkedMap?: string | null): void {
     }
     offMute();
     offUpdate();
+    offWorldTheme();
     menu.remove();
     void startGame(feed);
   };
@@ -1085,16 +1129,26 @@ function showMenu(linkedMap?: string | null): void {
     rematch = token === "1" || token === "spectate" || token === "daily" || !!op;
     if (token === "spectate") gameMode.spectator = true; // another AI-vs-AI match
     if (token === "daily") startDaily(dailyOp(today()));
-    if (op) startOp(op);
+    if (op) {
+      if (op.id !== gameMode.opId) pairMission(op);
+      startOp(op);
+    }
   } catch {
     /* ignore */
   }
   if (rematch) {
     offMute();
     offUpdate();
+    offWorldTheme();
     menu.remove();
     void startGame();
     // audio needs a gesture: sfx.unlockOnGesture() (above) starts it on the first touch
+  } else if (linkedMission && !linkedMap && !invite && !ffaJoin && !duelRematch && !ffaRematch) {
+    if (ops.locked(linkedMission)) {
+      gameMode.mode = "ops";
+      gameMode.opId = linkedMission.id;
+      showSection(matchSettings);
+    } else briefMission(linkedMission, missionTheme(linkedMission));
   }
 }
 
@@ -1128,7 +1182,19 @@ function watchSetup(feed: { record: { map: string; mutators: MutatorId[] } }): v
   Object.assign(gameMode, { mapId: feed.record.map, spectator: true, mode: "skirmish", mutators: feed.record.mutators, daily: null, op: null });
 }
 
-/** Point the next match at an op (not saved: the op fixes map, enemy and rules). */
+function missionTheme(op: OpDef): string {
+  const { world } = chapterOf(op);
+  return THEMES.find(t => t.world === world && t.mapId === op.map)?.id ?? "";
+}
+
+/** Follow automatically matched maps to the next chapter, retaining a custom palette. */
+function pairMission(op: OpDef): void {
+  const { world } = chapterOf(op);
+  const active = currentWorldTheme();
+  if (active?.world === world && active.mapId !== opById(gameMode.opId)?.map) return;
+  selectWorldTheme(missionTheme(op));
+}
+
 function startOp(op: OpDef): void {
   // remember the pick (and the Ops tab) before the op's own map and difficulty take over
   gameMode.opId = op.id;
@@ -1156,10 +1222,12 @@ if (replayLink) void watchLinked(replayLink, import.meta.env.DEV && params.has("
 else {
   // /?map=<id> (the random map panel's 🔗 link): preselect that map once; the saved pick carries it after
   const linkedMap = params.get("map")?.trim().toLowerCase();
-  if (params.has("map")) {
+  const linkedMission = opById(params.get("mission")?.trim().toLowerCase() ?? "");
+  if (params.has("map") || params.has("mission")) {
     params.delete("map");
+    params.delete("mission");
     const q = params.toString();
     history.replaceState(null, "", `${location.pathname}${q ? `?${q}` : ""}${location.hash}`);
   }
-  showMenu(linkedMap);
+  showMenu(linkedMap, linkedMission);
 }
